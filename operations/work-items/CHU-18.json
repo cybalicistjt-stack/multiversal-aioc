@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "chu-facs",
+  "program_id": "CHU",
+  "work_item_id": "CHU-18",
+  "attempt_id": "CHU-18-attempt-001",
+  "title": "Downtime, Combat Aftermath and Map/VTT Integration",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue following CHU-17 standalone production integration.",
+  "authority_type": "owner_scoped_standalone_system_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/creature-harvesting-utilization/CHU_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "One reusable schematic map definition, two independent campaign placements, four fixture sites, GM/player display projections, exact scene/site/token/owner/event/version linkage.",
+      "Confirmed death, nonsapient review, access, custody, material binding, condition and procedure gates; reuse CHU-15F numerical material previews.",
+      "D26 downtime proposal or live-play handoff, ICF-13 zone-specific source-native foraging and D17 inventory boundary; offline JSON export."
+    ],
+    "boundaries": [
+      "Fictional fixture only, not actual map-maker/VTT integration, movement, encounter placement or GM command execution. Role switch is display filtering only; embedded data is accessible and not a security boundary.",
+      "Manual snapshot/evidence and condition factor, not authenticated event/owner state or automatically computed elapsed-time decay. Defeat/incapacitation is not death. Sapience unknown or confirmed routes to owner adjudication.",
+      "Independent single-material previews, no canonical yield, loot, quality, actual resource reservation, depletion, inventory, token, campaign, time or map mutation. D26 task is a review handoff, not native activity schema/command. No native acceptance."
+    ]
+  },
+  "evidence": {
+    "html_filename": "Multiversal_CHU_18.html",
+    "html_sha256": "d3576149a901c492aa981aa3c736b75f4f8c022cca0a2358afde127945ee6938",
+    "html_bytes": 42558679,
+    "html_library_file_id": "libfile_c6e848f0585881919039fd66ee8ea501",
+    "html_library_path": "/Multiversal/CHU/Multiversal_CHU_18.html",
+    "data_filename": "Multiversal_CHU_18_Aftermath_Rules.json",
+    "data_sha256": "61c02386ecd556929e9430b59f2035a176793b53d3d16a33de11aad5869cc5ab",
+    "data_bytes": 4197,
+    "data_library_file_id": "libfile_5067d2fe2c5081919cecab36cc01cf1d",
+    "data_library_path": "/Multiversal/CHU/Multiversal_CHU_18_Aftermath_Rules.json",
+    "predecessor_html_sha256": "064ef785b1afbc737f39b41beba655c0f6cd9d15c1eef2a4b4b5fd7e0994b80b",
+    "counts": {
+      "map_definitions": 1,
+      "campaign_placements": 2,
+      "fixture_sites": 4,
+      "viewer_projections": 2,
+      "resolution_modes": 2,
+      "chu18_checks": 33,
+      "prior_checks": 641,
+      "total_checks": 674,
+      "new_canonical_yields": 0
+    },
+    "validation": "Focused predecessor red test failed for missing aftermath workbench; final command python /tmp/test18.py /mnt/data/Multiversal_CHU_18.html ran 33/33 new plus 641/641 predecessor checks in system Chromium via Playwright set_content. Actual role filtering, campaign isolation, valid carcass preview/download parsed, stale export invalidation, missing gates, 390px viewport and zero page errors. Forest site restricted to matching source zone, wrong-zone regression check added. Additional tests written during implementation; not full TDD. Direct file-origin and native acceptance not run.",
+    "source_receipts": [
+      {
+        "repository": "cybalicistjt-stack/Multiversal-app",
+        "path": "DevelopmentBible/04-user-experience/campaign-session-and-scene-builder.md",
+        "blob": "72b30c530144bd6a5bc4117c9abb220ad6728ff5"
+      },
+      {
+        "repository": "cybalicistjt-stack/Multiversal-app",
+        "path": "governance/application-planning/loot-scavenge-salvage/LSS-01_SOURCE_SYSTEM_CROSSWALK_AND_AUTHORITY_MAP.md",
+        "blob": "7038621cd26eae42a630f9f66ea6d02d7d4b27c9"
+      },
+      {
+        "repository": "cybalicistjt-stack/Multiversal-app",
+        "path": "schemas/domains/downtime-projects/campaign-activity.schema.json",
+        "blob": "ca1f8d5523bc1df56d6eb570899ca87d20e369e7"
+      },
+      {
+        "path": "governance/application-planning/ingredient-cultivation-foodcraft/ICF-07_CREATURE_HARVEST_BUTCHERY_BIOLOGICAL_INGREDIENT_SYSTEM.md",
+        "blob": "02663b0e5841770b8fb0a14e22090994cbd61782"
+      }
+    ],
+    "prior_ops5_validation": {
+      "candidate_head": "dbdb52ef77b4c88fd09bd594313a1f939ab5479c",
+      "workflow_run": 46181223551,
+      "conclusion": "success",
+      "publication": "not merged; superseded by CHU-18 candidate"
+    }
+  },
+  "active_substep": "standalone_aftermath_workbench_delivered",
+  "planned_successor": "CHU-19",
+  "next_action": "On owner Continue, CHU-19 consolidate and refine cumulative standalone HTML playtester. Audit navigation, usability, data duplication, startup and search performance, common typed material handoffs, source evidence and exported review artifacts. Preserve all prior workflows, explicit gaps and non-executable boundaries; do not authorize native implementation.",
+  "successor_rule": "Strict CHU-01..20 before FACS-01..30; no automatic product implementation.",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_aftermath_workbench_delivered",
+      "evidence": "Two independent campaign placements, four fixture sites, 674 passing checks, exact HTML/JSON saved"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone artifact delivered and locally verified; protected-main publication remains subject to exact-head acceptance."
+    }
+  }
+}
