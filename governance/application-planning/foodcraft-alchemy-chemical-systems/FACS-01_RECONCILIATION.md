@@ -1,0 +1,5 @@
+# FACS-01 — Existing rules, content and implementation reconciliation
+
+## Initial pass A
+
+16 exact source and contract receipts, 28 review records (14 foundation, four reference, two conflicting, eight gaps). Existing summary counts: ICF-03 176, ICF-04 242, ICF-05 234, ICF-06 312 primary records (964 total); ICF-10 400 preparations; ICF-14 compact corpus 216 concrete culinary +92 templates +11 source =319 records; DPL-04 four formula references; DPL-05 19 health definitions. Counts not a fresh row-level census. Alchemy preparation penalty +1/+2 conflict and Chaos Chow overload DC conflict retained; Sulfur/Charcoal Dust identities unresolved, preservation stacking order, crop appendix/units, harvest and chemistry/health gaps retained. Actual native contract exports inspected only. Verified CHU-20 baseline and all prior tests; FACS search/filter/export/mobile checks 9/9, 705/705 predecessor, 714 total. Exact source receipts in audit JSON, artifact hashes and Library references in FACS-01 checkpoint. Continue FACS-01B materialized content and remaining owner reconciliation before FACS-02. Native acceptance outstanding.
