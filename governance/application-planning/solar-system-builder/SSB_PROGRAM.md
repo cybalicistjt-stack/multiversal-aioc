@@ -111,3 +111,6 @@ See operations/work-items/SSB-R30.json for sources, fingerprint, applicability a
 
 ## R31 tidal interactions — cumulative research evidence
 See operations/work-items/SSB-R31.json for sources, fingerprint, applicability and verification. Differential gravity, equilibrium displacement, synchronous eccentricity heating/damping, circular constant-time-lag spin and prescribed orbital torque. No coupled evolution or resonance capture. 1135/1135 checks, 186 panels, 165 guides. Progress 31/105; next R32 natural satellites. Protected-main registration pending PR #2067.
+
+## R32 natural satellites — cumulative research evidence
+See operations/work-items/SSB-R32.json for sources, fingerprint, applicability and verification. Two-body satellite orbit, fluid Roche limit, restricted circular Hill factors, synodic phase, apparent eclipse overlap, mutual Hill spacing and commensurability. No formation or N-body evolution simulation. 1171/1171 checks, 192 panels, 177 guides. Progress 32/105; next R33 rings and debris. Protected-main registration pending PR #2067.
