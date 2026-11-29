@@ -36,3 +36,6 @@ Observed baseline:
 
 ## Status
 EMB-01 bounded baseline delivered and verified; owner review pending. Next bounded cycle EMB-02. No production authority or canonical rule change. Preserve EETB-27 exact artifact as comparison baseline.
+
+## Terminal study closeout — EMB-17 (2026-11-29)
+All 17 planned standalone cycles delivered. Final golden and integration receipt: `EMB-17_GOLDEN_PLAYTEST_AND_INTEGRATION_HANDOFF.md` (commit 684a980ea9a43c513097661a753117def807be2a). Final tester 1,034/1,034 regression checks, including 23 integrated checks; actual full JSON scenario import exact equality; original embedded sources unchanged. Direct file navigation blocked by runner policy, persistent localStorage/physical-device/authenticated production acceptance unverified. Owner evaluation pending; no canonical rule mutation or product implementation authority. No automatic successor. EETB history preserved. This is the terminal record of the standalone study on the planning branch, not a CURRENT selector or protected-main publication.
