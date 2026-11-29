@@ -102,3 +102,6 @@ See operations/work-items/SSB-R27.json for sources, fingerprint, applicability a
 
 ## R28 planetary climate — cumulative research evidence
 See operations/work-items/SSB-R28.json for sources, fingerprint, applicability and verification. Global effective temperature, single-layer greenhouse, eccentric orbit mean flux, equal-area regional transport, one-box step response, local albedo feedback. No coupled circulation or composition-to-opacity model. 1027/1027 checks, 168 panels, 129 guides. Progress 28/105; next R29 planetary hydrology. Protected-main registration pending PR #2067.
+
+## R29 planetary hydrology — cumulative research evidence
+See operations/work-items/SSB-R29.json for sources, fingerprint, applicability and verification. Equivalent water depth, saturation and dew point, isobaric condensation, evaporation energy, finite watershed storage/runoff, conductive ice growth. No coupled climate or geographic water distribution. 1063/1063 checks, 174 panels, 141 guides. Progress 29/105; next R30 rotation and axial tilt. Protected-main registration pending PR #2067.
