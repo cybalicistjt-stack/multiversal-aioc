@@ -114,3 +114,6 @@ See operations/work-items/SSB-R31.json for sources, fingerprint, applicability a
 
 ## R32 natural satellites — cumulative research evidence
 See operations/work-items/SSB-R32.json for sources, fingerprint, applicability and verification. Two-body satellite orbit, fluid Roche limit, restricted circular Hill factors, synodic phase, apparent eclipse overlap, mutual Hill spacing and commensurability. No formation or N-body evolution simulation. 1171/1171 checks, 192 panels, 177 guides. Progress 32/105; next R33 rings and debris. Protected-main registration pending PR #2067.
+
+## R33 planetary rings and debris — cumulative research evidence
+See operations/work-items/SSB-R33.json for sources, fingerprint, applicability and verification. Uniform annulus mass and geometric optical depth, Keplerian shear, dilute particle collisions, diffusion scale, moon commensurability and stellar debris radiation pressure. No coupled ring formation, gap opening or long-term evolution. 1207/1207 checks, 198 panels, 189 guides. Progress 33/105; next R34 orbital stability. Protected-main registration pending PR #2067.
