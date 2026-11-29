@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R15",
+  "attempt_id": "SSB-R15-attempt-001",
+  "title": "Stellar evolution research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R15 HTML",
+      "Bounded lifetime interpolation, solar-mass example timeline, same-phase supplied track interpolation, prescribed mass loss, adiabatic orbital response, irradiation and geometric clearance",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Textbook reference models separate; synthetic track anchors are not MIST data; no self-consistent evolutionary tracks or remnant mapping",
+      "Adiabatic guard is heuristic; no impulsive mass loss, tides, binary transfer, climate or survival certification",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R15_Stellar_Evolution_Tester.html",
+    "html_sha256": "6634d8f53460a3fa663e11a502507053a1d6b7f6b293ae646f957da4ee8fa0f1",
+    "bytes": 228173,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused lifetime contract RED on R14 missing evLife, GREEN on R15; system Chromium document loading 555/555 numerical checks (519 predecessor + 36 new), 90 populated lab outputs, unique IDs, out-of-range lifetime mass and rapid mass-loss orbit rejected/restored, R14 navigation, embedded payload byte-identical to R14 and original astrodom.html, 37 placements and Falling Mother 31.00°, zero page errors. Direct file navigation and physical devices not tested. Red-first proof limited to focused lifetime contract.",
+    "sources": [
+      "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants",
+      "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars",
+      "https://doi.org/10.3847/0004-637X/823/2/102",
+      "https://doi.org/10.1093/mnras/stt1451"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R16 stellar radiation, winds and flares; preserve R01–R15 and Dominix.",
+  "planned_successor": "SSB-R16",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "555/555 numerical checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
