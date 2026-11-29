@@ -105,3 +105,6 @@ See operations/work-items/SSB-R28.json for sources, fingerprint, applicability a
 
 ## R29 planetary hydrology — cumulative research evidence
 See operations/work-items/SSB-R29.json for sources, fingerprint, applicability and verification. Equivalent water depth, saturation and dew point, isobaric condensation, evaporation energy, finite watershed storage/runoff, conductive ice growth. No coupled climate or geographic water distribution. 1063/1063 checks, 174 panels, 141 guides. Progress 29/105; next R30 rotation and axial tilt. Protected-main registration pending PR #2067.
+
+## R30 planetary rotation and axial tilt — cumulative research evidence
+See operations/work-items/SSB-R30.json for sources, fingerprint, applicability and verification. Mean solar day, obliquity and declination, geometric daily insolation, centrifugal correction, slow homogeneous fluid flattening, local Coriolis diagnostics. No coupled climate or spin evolution. 1099/1099 checks, 180 panels, 153 guides. Progress 30/105; next R31 tidal interactions. Protected-main registration pending PR #2067.
