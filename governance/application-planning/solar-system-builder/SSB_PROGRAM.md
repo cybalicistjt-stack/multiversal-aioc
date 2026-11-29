@@ -96,3 +96,6 @@ See operations/work-items/SSB-R25.json for sources, artifact fingerprint, limita
 
 ## R26 atmospheric chemistry — cumulative research evidence
 See operations/work-items/SSB-R26.json for sources, artifact fingerprint, limitations and verification. Net oxygen-limited methane oxidation, prescribed local band photolysis and oxidant loss, fixed-K water-gas shift equilibrium, local ozone source/loss and mixing time ratio. No coupled chemical network, spectral transfer or ozone-column prediction. 955/955 checks, 156 panels, 105 guides. Progress 26/105; next R27 atmospheric escape. Protected-main registration pending PR #2067.
+
+## R27 atmospheric escape — cumulative research evidence
+See operations/work-items/SSB-R27.json for sources, fingerprint, applicability and verification. Local binding and Kn, classical Jeans flux, energy-limited XUV work and Roche factor, trace diffusion supply, finite inventory. Separate conditional limits; no coupled escape or atmospheric viability prediction. 991/991 checks, 162 panels, 117 guides. Progress 27/105; next R28 planetary climate. Protected-main registration pending PR #2067.
