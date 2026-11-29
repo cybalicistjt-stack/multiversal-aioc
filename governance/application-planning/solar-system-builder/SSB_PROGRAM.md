@@ -93,3 +93,6 @@ Centered vacuum dipole B=B_eq*(R/r)^3*sqrt(1+3 sin² latitude); formal standoff 
 
 ## R25 atmospheric formation — cumulative research evidence
 See operations/work-items/SSB-R25.json for sources, artifact fingerprint, limitations and verification. Thin hydrostatic pressure; six-species mass-to-mole conversion; prescribed volatile release, retention and impact erosion; constant source and first-order sink; isothermal column. No coupled chemistry or escape model. Shared learning reset click-away regression reproduced on R24 and corrected in R25. 919/919 checks; 150 learning panels, 93 guides. Progress 25/105; next R26 atmospheric chemistry. Protected-main registration pending PR #2067.
+
+## R26 atmospheric chemistry — cumulative research evidence
+See operations/work-items/SSB-R26.json for sources, artifact fingerprint, limitations and verification. Net oxygen-limited methane oxidation, prescribed local band photolysis and oxidant loss, fixed-K water-gas shift equilibrium, local ozone source/loss and mixing time ratio. No coupled chemical network, spectral transfer or ozone-column prediction. 955/955 checks, 156 panels, 105 guides. Progress 26/105; next R27 atmospheric escape. Protected-main registration pending PR #2067.
