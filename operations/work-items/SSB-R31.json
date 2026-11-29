@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R31",
+  "attempt_id": "SSB-R31-attempt-001",
+  "title": "Tidal interactions and learning",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone research tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R31 HTML",
+      "Differential tidal gravity, prescribed equilibrium Love-number displacement, low-e synchronous heating and local eccentricity damping, circular constant-time-lag spin, prescribed orbital torque migration",
+      "186 learning panels and 165 dedicated guides, six new and six retrofits",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Independent idealizations; no coupled orbit-spin-thermal solver, resonance capture, obliquity tides, ocean response or Roche stability",
+      "Radius/separation ≤0.05, displacement/radius ≤0.01, eccentricity ≤0.1, secondary/primary mass ≤0.01, Q≥10 and small phase-lag guards are conservative software choices; supplied Q and time lag are separate models",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R31_Tidal_Interactions_Learning_Tester.html",
+    "html_sha256": "8d906e02e932e6da479bb23fe592f105aef1c809aca1fab9b82f01aa26d87f28",
+    "bytes": 483282,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused synchronous heating contract RED on R30 missing tideHeating, GREEN on R31 positive heating, circular zero and quadratic eccentricity scaling. Chromium document loading 1135/1135 checks (1099 prior +36 new), 186 populated non-error outputs and learning panels, 165 valid guide keys, unique IDs, 36 passing R31 labels, changed eccentricity comparison, invalid eccentricity rejection, direct-click reset while field focused, previous R30 navigation, legacy payload byte-identical to original astrodom.html, 37 placements and epoch 31.00, zero page errors. Direct file navigation and physical devices not tested; red-first evidence limited to focused heating contract.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4582693/",
+      "https://doi.org/10.1007/s11214-024-01049-2",
+      "https://doi.org/10.1051/0004-6361/201424211",
+      "https://doi.org/10.1088/0004-637X/789/1/30"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R32 natural satellites; preserve cumulative labs and learning layer, add guides and retrofit older labs.",
+  "planned_successor": "SSB-R32",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "1135/1135 checks, 186 panels, 165 guides and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
