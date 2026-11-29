@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R12",
+  "attempt_id": "SSB-R12-attempt-001",
+  "title": "Computational physics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R12 HTML",
+      "Fixed Euler/RK4 decay, step-refinement order, adaptive RK4 step doubling, normalized circular-orbit Euler/Verlet comparison, periodic explicit 1D diffusion, compensated summation",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Reduced scalar and normalized test problems; no generalized N-body, stiff solver, multidimensional PDE or certified global error bounds",
+      "Work and timestep guards specific to examples; conservation not proof of physical stability",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R12_Computational_Physics_Tester.html",
+    "html_sha256": "f30d1af12a336b3a4e8eed9ea723c4c684dd2170dead84a4a834335bde2668b2",
+    "bytes": 188059,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused fixed-step decay contract RED on R11, GREEN on R12; system Chromium document loading 444/444 checks (408 predecessor + 36 new), 72 populated outputs, unique IDs, unstable diffusion timestep rejected and restored, R11 navigation, legacy payload byte-identical to original astrodom.html, 37 placements and Falling Mother 31.00°, zero page errors. Direct file:// navigation blocked by environment administrator; physical devices not tested. Red-first proof limited to focused contract.",
+    "sources": [
+      "https://compphysics.github.io/ComputationalPhysics/doc/pub/ode/html/ode.html",
+      "https://www.physics.rutgers.edu/~haule/ComputationalPhysics/Numerical_Error.html",
+      "https://rebound.hanno-rein.de/integrators/",
+      "https://mude.citg.tudelft.nl/book/2026/numerical_methods_for_PDEs/diffusion_equation.html"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R13 molecular clouds and stellar formation; retain R01–R12 and Dominix.",
+  "planned_successor": "SSB-R13",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "444/444 checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
