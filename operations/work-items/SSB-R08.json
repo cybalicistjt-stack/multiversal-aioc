@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R08",
+  "attempt_id": "SSB-R08-attempt-001",
+  "title": "Radiation physics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R08 standalone HTML",
+      "Photon properties, Planck/Wien/Stefan blackbody diagnostics, integrated spectral bands, inverse-square irradiation, direct-beam extinction and first-interaction partition, Rayleigh comparison",
+      "Repair inherited duplicate em ID causing R03 gravity-energy UI failure",
+      "Preserve original Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Ideal blackbody, not actual stellar spectrum; no climate, dose, multiple scattering, sky color, or line-by-line opacity solver",
+      "Point-source size ratio and Rayleigh size thresholds are conservative heuristics",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R08_Radiation_Physics_Tester.html",
+    "html_sha256": "d97cfd93c536a63470628337f52b2294005161547ec22200cb33c0ef788b048d",
+    "bytes": 135106,
+    "artifact_location": "Conversation attachment",
+    "validation": "Node 285/285 checks (243 predecessor + 42 new); Chromium document loading 285/285, six new outputs, invalid large Rayleigh scatterer and negative cross section rejected, R07 navigation, byte-identical legacy payload, 37 legacy rows and Falling Mother 31.00°, zero page errors. Initial browser test exposed duplicate inherited em ID; renamed electromagnetism section and tab, confirmed R03 energy output and all default outputs populated without ERROR. Direct file navigation and physical devices not tested.",
+    "sources": [
+      "https://physics.nist.gov/cuu/Constants/",
+      "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+      "https://openstax.org/books/university-physics-volume-3/pages/6-key-equations",
+      "https://courses.ems.psu.edu/meteo300/book/export/html/526",
+      "https://www.cv.nrao.edu/~sransom/web/Ch2.html"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R09 physical chemistry: mixture fractions, partial pressures, ideal-gas and equilibrium foundations, chemical reactions and thermodynamic applicability; preserve R01–R08 and Dominix.",
+  "planned_successor": "SSB-R09",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "285/285 numerical checks, Chromium UI and legacy regression, inherited duplicate ID repaired"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
