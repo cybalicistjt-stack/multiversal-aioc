@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R30",
+  "attempt_id": "SSB-R30-attempt-001",
+  "title": "Planetary rotation and axial tilt",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone research tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R30 HTML",
+      "Signed mean solar/sidereal period, seasonal declination, geometric daily insolation, spherical centrifugal correction, slow homogeneous fluid flattening, local Coriolis/Rossby diagnostics",
+      "180 learning panels and 153 dedicated guides, six new and six retrofits",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "No coupled seasonal climate, precession, tides, actual mass shedding, atmospheric circulation, or self-consistent oblate gravity",
+      "Frozen declination during solar day; small rotation q≤0.05 guard for homogeneous fluid flattening; undefined local Rossby at equator; not universal physical thresholds",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R30_Planetary_Rotation_Learning_Tester.html",
+    "html_sha256": "968685fda5598c1bfa70b4a6f622ac187aa3b452c9dcd83bf5c84d1b4b23ef4b",
+    "bytes": 466126,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused solar-day contract RED on R29 absent rotSolarDay, GREEN on R30 prograde, retrograde, synchronous. Chromium document load 1099/1099 checks (1063 prior +36 new), 180 populated non-error outputs and learning panels, 153 valid guide keys, unique IDs, 36 passing R30 labels, changed latitude comparison, invalid latitude rejection, direct-click reset while field focused, previous R29 navigation, legacy payload byte-identical to original astrodom.html, 37 placements and epoch 31.00, zero page errors. Initial flattening reference assertion failed; independently recalculated reference 0.004288693535 and corrected approximate expected value before successful full run. Direct file navigation and physical devices not tested; red-first evidence limited to focused day contract.",
+    "sources": [
+      "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+      "https://gmd.copernicus.org/articles/16/2371/2023/gmd-16-2371-2023.html",
+      "https://farside.ph.utexas.edu/teaching/celestial/Celestialhtml/node52.html",
+      "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_%28Stull%29/10%253A_Atmospheric_Forces_and_Winds/10.02%253A_Section_3-"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R31 tidal interactions; preserve cumulative labs and learning layer, add guides and retrofit older labs.",
+  "planned_successor": "SSB-R31",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "1099/1099 checks, 180 panels, 153 guides and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
