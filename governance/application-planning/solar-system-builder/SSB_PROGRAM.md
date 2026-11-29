@@ -99,3 +99,6 @@ See operations/work-items/SSB-R26.json for sources, artifact fingerprint, limita
 
 ## R27 atmospheric escape — cumulative research evidence
 See operations/work-items/SSB-R27.json for sources, fingerprint, applicability and verification. Local binding and Kn, classical Jeans flux, energy-limited XUV work and Roche factor, trace diffusion supply, finite inventory. Separate conditional limits; no coupled escape or atmospheric viability prediction. 991/991 checks, 162 panels, 117 guides. Progress 27/105; next R28 planetary climate. Protected-main registration pending PR #2067.
+
+## R28 planetary climate — cumulative research evidence
+See operations/work-items/SSB-R28.json for sources, fingerprint, applicability and verification. Global effective temperature, single-layer greenhouse, eccentric orbit mean flux, equal-area regional transport, one-box step response, local albedo feedback. No coupled circulation or composition-to-opacity model. 1027/1027 checks, 168 panels, 129 guides. Progress 28/105; next R29 planetary hydrology. Protected-main registration pending PR #2067.
