@@ -108,3 +108,6 @@ See operations/work-items/SSB-R29.json for sources, fingerprint, applicability a
 
 ## R30 planetary rotation and axial tilt — cumulative research evidence
 See operations/work-items/SSB-R30.json for sources, fingerprint, applicability and verification. Mean solar day, obliquity and declination, geometric daily insolation, centrifugal correction, slow homogeneous fluid flattening, local Coriolis diagnostics. No coupled climate or spin evolution. 1099/1099 checks, 180 panels, 153 guides. Progress 30/105; next R31 tidal interactions. Protected-main registration pending PR #2067.
+
+## R31 tidal interactions — cumulative research evidence
+See operations/work-items/SSB-R31.json for sources, fingerprint, applicability and verification. Differential gravity, equilibrium displacement, synchronous eccentricity heating/damping, circular constant-time-lag spin and prescribed orbital torque. No coupled evolution or resonance capture. 1135/1135 checks, 186 panels, 165 guides. Progress 31/105; next R32 natural satellites. Protected-main registration pending PR #2067.
