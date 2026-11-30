@@ -16,3 +16,6 @@
 | E11 | Integrated acceptance and release review: rerun gates, owner device file origin/recovery, handoff, explicit approval; no release claim if gates fail. |
 
 R14 acceptance thresholds unchanged; PWS27 G2 failed (precipitation 19.48%, evaporation 18.81% n16->32 vs 2%); G3 blocked, G4 incomplete, G5 pending. Diagnostics do not certify or automatically repair physics. Original 42/42 plus new 0/11 at approval. Begin E01.
+
+## Owner-directed progression — 2026-11-30
+E01–E05 delivered; E06 cumulative reference workspace and E07 evaluation tooling delivered, scientific data acquisition and independent observational acceptance deferred by owner direction, not passed. Proceed directly to E08, E09, E10, E11; do not block independent implementation on missing data or repeat recovery without changed evidence. Preserve G2 failed, G3 blocked, G4 incomplete, G5 pending. Latest cumulative artifact PWS_E07_Validation_Workspace.html SHA256 001aa8a576828c0b94cc1d552f442834f5b0ad35aeb4578505c50dda9f868e4f. See PWS-E07_SCIENTIFIC_EVALUATION.md. 5 fully delivered + 2 delivered with deferred evidence + 4 remaining; no release approval.
