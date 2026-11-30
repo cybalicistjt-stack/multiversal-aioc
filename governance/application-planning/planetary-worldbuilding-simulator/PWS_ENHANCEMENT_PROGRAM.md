@@ -23,3 +23,7 @@ E01–E05 delivered; E06 cumulative reference workspace and E07 evaluation tooli
 
 ## E08 delivered — 2026-11-30
 Map-first graphical presentation, grouped layers/navigation, mobile and keyboard workflow delivered in PWS_E08_Map_First_Workspace.html SHA256 02b70f25ae03212fb1deed75265138a98d02e0678c22e3275b41f43bc1aa8fd0. See PWS-E08_MAP_FIRST_USABILITY.md. 6 fully delivered + 2 with deferred validation + 3 remaining. Next E09 Solar System Builder integration; E06/E07 scientific dependencies remain deferred and gates unchanged. No release claim.
+
+
+## E09 delivered — 2026-11-30
+Native SSB-I01 system JSON exchange delivered in PWS_E09_Solar_System_Exchange.html SHA256 066f870635512aa483b4371ff18a5d37c74388558d92dd91cc3fd62438110019. Actual two-app roundtrip validated for explicit single-star scope; other configurations withheld. See PWS-E09_SOLAR_SYSTEM_BUILDER_EXCHANGE.md. 7 fully delivered + 2 with deferred validation + 2 remaining. Next E10 Map Maker integration; scientific gates unchanged. No release claim.
