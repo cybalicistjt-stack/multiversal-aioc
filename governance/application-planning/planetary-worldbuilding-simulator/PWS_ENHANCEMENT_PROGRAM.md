@@ -27,3 +27,7 @@ Map-first graphical presentation, grouped layers/navigation, mobile and keyboard
 
 ## E09 delivered — 2026-11-30
 Native SSB-I01 system JSON exchange delivered in PWS_E09_Solar_System_Exchange.html SHA256 066f870635512aa483b4371ff18a5d37c74388558d92dd91cc3fd62438110019. Actual two-app roundtrip validated for explicit single-star scope; other configurations withheld. See PWS-E09_SOLAR_SYSTEM_BUILDER_EXCHANGE.md. 7 fully delivered + 2 with deferred validation + 2 remaining. Next E10 Map Maker integration; scientific gates unchanged. No release claim.
+
+
+## E10 delivered — 2026-11-30
+Native regional Map Maker cutout exchange delivered in PWS_E10_Map_Maker_Exchange.html SHA256 46116cf90d0c095a1aaeb4a794bcda9efc4eb015ab80af943a57b1ad44b8017e. Actual MMHT-UX-03 import/export verified including source receipt and clipped river. See PWS-E10_MAP_MAKER_EXCHANGE.md. 8 fully delivered + 2 with deferred validation + 1 remaining. Next E11 integrated acceptance and final review; scientific gates unchanged. No release claim.
