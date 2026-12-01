@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "program_id": "CSHT",
+  "work_item_id": "CSHT-32",
+  "attempt_id": "CSHT-32-attempt-001",
+  "title": "Hobbies, games, sports, recreation and collections",
+  "status": "bounded_standalone_candidate_focused_core_verified_browser_pending",
+  "owner_selected": true,
+  "execution_authority": "owner_scoped_standalone_cozy_tester",
+  "implementation_authority": false,
+  "source_program": "governance/application-planning/cozy-solo-html-tester/CSHT_PROGRAM.md",
+  "predecessor": {
+    "blob": "89119ec93b553054bfe8998f152e383f6c38070d",
+    "head": "e14d5db10ab43af2c2acc812c5c2371cc592e157"
+  },
+  "source_reuse": {
+    "application_head": "db8e2d9b9d6cbc72f4386f6af2a5b98d01936e7f",
+    "DPL10": "54d8720d2e193a4e161b50e78232e21863970116",
+    "MAL10": "3384f6a108602043668ca71410d61f0c7e68147b",
+    "CEL05": "82dd49604938cbf63f9141ba1ddf0ce8beede378"
+  },
+  "evidence": {
+    "html": {
+      "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-32/Multiversal_CSHT_32.html",
+      "blob": "faf137e24b7577021f7ca73526bbd0fdc8b71da6"
+    },
+    "focused_tests": [
+      {
+        "name": "predecessor lacks leisure operation (RED)",
+        "pass": true
+      },
+      {
+        "name": "old initial saves identical across profiles",
+        "pass": true
+      },
+      {
+        "name": "read costs time only, no XP or reward",
+        "pass": true
+      },
+      {
+        "name": "wrong pattern no award, correct pattern unlocks prize",
+        "pass": true
+      },
+      {
+        "name": "finite prize modifies existing stock once and no wallet changes",
+        "pass": true
+      },
+      {
+        "name": "no unearned prize",
+        "pass": true
+      },
+      {
+        "name": "stale and duplicate receipts rejected",
+        "pass": true
+      },
+      {
+        "name": "far away cannot use leisure",
+        "pass": true
+      },
+      {
+        "name": "collection deduplicates and records first receipt",
+        "pass": true
+      },
+      {
+        "name": "new save exact replay; prior saves still round-trip",
+        "pass": true
+      },
+      {
+        "name": "sports DC, time and energy; deterministic replay",
+        "pass": true
+      },
+      {
+        "name": "life isolation",
+        "pass": true
+      },
+      {
+        "name": "legacy schema rejects leisure",
+        "pass": true
+      },
+      {
+        "name": "UI navigation and controls present",
+        "pass": true
+      }
+    ],
+    "browser": "not_run",
+    "inherited_regression": "unavailable predecessor evidence ZIP"
+  },
+  "planned_successor": "CSHT-33",
+  "next_action": "Verify browser and inherited regressions when evidence is available; owner may select CSHT-33. Preserve standalone scope."
+}
