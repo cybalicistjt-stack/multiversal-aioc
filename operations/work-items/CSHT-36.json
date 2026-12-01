@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "program_id": "CSHT",
+  "work_item_id": "CSHT-36",
+  "attempt_id": "CSHT-36-attempt-001",
+  "title": "Integration contract rehearsal",
+  "status": "source_side_rehearsal_verified_target_compatibility_blocked_external",
+  "owner_selected": true,
+  "execution_authority": "owner_scoped_contract_rehearsal_only",
+  "implementation_authority": false,
+  "source_program": "governance/application-planning/cozy-solo-html-tester/CSHT_PROGRAM.md",
+  "predecessor": {
+    "blob": "746e25f2990dfa2ee2e96ffce3dfd1ff78377bc9",
+    "head": "e70f2487262da37e35ad2351dfb74d5b1f666e4b"
+  },
+  "target": {
+    "filename": "Multiversal_Consolidated_Convergence_24.html",
+    "sha256": "c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9",
+    "bytes": 57005492,
+    "authority": "CSHT_PROGRAM.md and historical Multiversal_Convergence_24_Audit.json",
+    "historicalChecks": "71/71 scoped; not full gameplay acceptance",
+    "freshTargetBytes": "not_recovered",
+    "actualBytesVerified": false,
+    "mergeAllowed": false
+  },
+  "evidence": {
+    "html": {
+      "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-36/Multiversal_CSHT_36_Rehearsal.html",
+      "blob": "514eedf319d0289bb7618d3c0463e306d357f3a0",
+      "bytes": 159799
+    },
+    "audit": "5e91cb79b93aed4f1f9a37ec17a58c2b27621adf",
+    "contract": "7f4d917073283671bc97285c22136882c62a580a",
+    "report": "155e965d68331557a1322f895a5ce48a06a874b6",
+    "test": "c1afe3698154c784a466a2222662c85a7b5674a8",
+    "tests": [
+      {
+        "name": "source archive exact replay of 48 accepted receipts and active life",
+        "pass": true
+      },
+      {
+        "name": "existing CSHT34 four-life archive still accepted",
+        "pass": true
+      },
+      {
+        "name": "historical pin remains unverified without actual target bytes",
+        "pass": true
+      },
+      {
+        "name": "wrong target bytes fail closed",
+        "pass": true
+      },
+      {
+        "name": "same size wrong digest is not a match",
+        "pass": true
+      },
+      {
+        "name": "even simulated exact byte attestation cannot enable merge",
+        "pass": true
+      },
+      {
+        "name": "namespaces separate same local IDs in independent lives",
+        "pass": true
+      },
+      {
+        "name": "operation, actor, storage and vehicle IDs do not collide in actual source",
+        "pass": true
+      },
+      {
+        "name": "actual final cells, clock and currency preserved without conversion",
+        "pass": true
+      },
+      {
+        "name": "real asset closure validated; identical definitions eligible for reuse only",
+        "pass": true
+      },
+      {
+        "name": "synthetic same-ID different digest conflict, not dedup",
+        "pass": true
+      },
+      {
+        "name": "same bytes but incompatible rights/metadata not reused",
+        "pass": true
+      },
+      {
+        "name": "player scene projection contains only currently visible local features",
+        "pass": true
+      },
+      {
+        "name": "shareable diagnostic excludes notes, raw identities, inventory, currency, routes and art bytes",
+        "pass": true
+      },
+      {
+        "name": "campaign transfer unavailable and no target mutations",
+        "pass": true
+      },
+      {
+        "name": "tampered archive cannot be staged even with recomputed digest",
+        "pass": true
+      },
+      {
+        "name": "staging is reversible by discarding in-memory state; source exact roundtrip",
+        "pass": true
+      },
+      {
+        "name": "no target adapter or executable commit route; all ten seams explicitly blocked",
+        "pass": true
+      }
+    ],
+    "workspace": "6022ffb34d8eb1f0be718b62c94493262ca9d570",
+    "browser": "not_run",
+    "inherited_regression": "not_run"
+  },
+  "planned_successor": "CSHT-37",
+  "next_action": "Recover original exact CV24 HTML or owner-approved alternative, verify hash and inspect real target ports. No merge until compatibility gate cleared; preserve CSHT35 and CV24."
+}
