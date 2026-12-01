@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "program_id": "CSHT",
+  "work_item_id": "CSHT-18",
+  "attempt_id": "CSHT-18-attempt-001",
+  "title": "CEL-02 personal economy, price and availability, budgets, orders and reinvestment",
+  "status": "bounded_standalone_tester_candidate_delivered",
+  "owner_selected": true,
+  "selected_by_owner": "Continue following CSHT-17; owner explicitly requires reuse of existing native app systems including economics",
+  "implementation_authority": false,
+  "execution_authority": "owner_scoped_standalone_cozy_tester",
+  "source_program": "governance/application-planning/cozy-solo-html-tester/CSHT_PROGRAM.md",
+  "plan_blob": "b83fff9719455adc995e1c87c73b1cd799010982",
+  "ops5_revision": 684,
+  "predecessor": {
+    "filename": "Multiversal_CSHT_17.html",
+    "sha256": "61cbf608ca5a289a696c25c626616a6042b33542de26675c55bdd4c241b40743"
+  },
+  "source_reuse": {
+    "repository": "cybalicistjt-stack/Multiversal-app",
+    "source_blobs": {
+      "MIB13": "635d3a4a59e4bb29ba24601c532f8ad14a03ea21",
+      "CEL02": "6c5567b3de2b7abcc7ad92414e70b60e340a9f2e",
+      "MIB13_starter": "578890915987ec94059894af7cacb81ab7a05fcb",
+      "CEL02_starter": "9e90b06fe39f1a3c4dc1c47e0eae0015e5a76542",
+      "runtime": "9db749778f5ce17ded60a18972125b90f08ac56b",
+      "registry": "18592aa5623a5242d8a2b555a992a02eca6c7060",
+      "native_integration_test": "37c64cf5c2bdf8080bc455d6b699bd5bf9c042e8"
+    },
+    "method": "Bounded browser JavaScript port of price/availability, budget and order projection behavior and authored starter records; not full native runtime execution. D17-style custody and value-owner mutations use single existing standalone receipt engine."
+  },
+  "evidence": {
+    "html": {
+      "filename": "Multiversal_CSHT_18.html",
+      "bytes": 81077,
+      "sha256": "ba1da60f86bde3a472a79d2348a268a341245736a40b6ac63d55932abc165fa7",
+      "source_file_ref": "file_000000007004820e993fc121cf9a704b"
+    },
+    "zip": {
+      "filename": "Multiversal_CSHT_18_Regression_Evidence.zip",
+      "bytes": 101455,
+      "sha256": "354ade42be03a8357f334a445cae93d0b86331db765c6b91c35b6240031f7338",
+      "source_file_ref": "file_0000000027b8820e8f3383e98c1f1d81"
+    },
+    "audit": {
+      "filename": "Multiversal_CSHT_18_Audit.md",
+      "sha256": "890ba70f99663f82cd3eba8befc5607688a5243626940a5f4178c3fd8109eb53"
+    },
+    "example_save": {
+      "filename": "Multiversal_CSHT_18_Example_Save.json",
+      "sha256": "6d938ecbda8bd07c6f775aa237a62c1ce1fd6a30b32dc593293a3feb3243c1ae"
+    },
+    "repository_exact_artifacts": [
+      {
+        "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-18/Multiversal_CSHT_18.html",
+        "blob": "babefd6ba614b2a1c0ca15c8dd088576cdcf1df7"
+      },
+      {
+        "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-18/Multiversal_CSHT_18_Audit.md",
+        "blob": "a649b64c98924821a45020d0a72bd83b28cf42bb"
+      },
+      {
+        "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-18/Multiversal_CSHT_18_Example_Save.json",
+        "blob": "ae67040b53510e3b62d49ae77d9d09366c832117"
+      }
+    ],
+    "validation": {
+      "node": {
+        "passed": 33,
+        "failed": 0,
+        "predecessor": 25,
+        "new": 8
+      },
+      "browser": {
+        "passed": 63,
+        "failed": 0,
+        "predecessor": 40,
+        "new": 23,
+        "mode": "offline Chromium set_content",
+        "direct_file": "ERR_BLOCKED_BY_ADMINISTRATOR",
+        "page_errors": 0
+      },
+      "save": "csht-recovery/3 for opt-in CEL-02 profile; actual recovery/2 save unchanged on roundtrip; recovery/1 preserved"
+    }
+  },
+  "boundaries": [
+    "Historical recovery gaps persist. No native app or protected main mutation.",
+    "Native starter currency, authored quote prices, budget, order quantities and provenance reused. Explicit new Marks life; no invented exchange from legacy credits.",
+    "Opening brass and local finite merchant balances/stock are new demonstration fixtures. One purchase and sale order per life; three inspection choices share a one-off obligation. Reinvestment records service/APW intent, not actual project progress.",
+    "No canonical Northshore transport or tariff settlement, general trade routes, arbitrary order creation, recurring obligations, autonomous simulation, native service invocation or full native MIB-13 orchestration; other currencies/markets remain blocked without authorized mappings.",
+    "Direct-file launch blocked by environment; offline browser full HTML tested. No durable restart or physical device validation. Full source/test ZIP delivered in chat; actual HTML backed in repository."
+  ],
+  "planned_successor": "CSHT-19",
+  "next_action": "Owner Continue may start NPC population, routines, contacts and dialogue using exact backed CSHT-18 HTML. Inspect and reuse native application source owners for subsequent domains; preserve one authority per subsystem, distinguish source-backed behavior from fixtures, and deliver cumulative HTML, source/regression ZIP, audit and example save every cycle. Back up exact HTML to draft track."
+}
