@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "program_id": "CSHT",
+  "work_item_id": "CSHT-34",
+  "attempt_id": "CSHT-34-attempt-001",
+  "title": "Persistence, recovery, portable saves and hardware performance",
+  "status": "bounded_standalone_candidate_focused_core_verified_browser_pending",
+  "owner_selected": true,
+  "execution_authority": "owner_scoped_standalone_cozy_tester",
+  "implementation_authority": false,
+  "source_program": "governance/application-planning/cozy-solo-html-tester/CSHT_PROGRAM.md",
+  "predecessor": {
+    "blob": "6f8e9779110726d4ce3cb5a2a73244286e00732c",
+    "head": "b8f5b08e34885f7167d235436f82eddb5cab54d6"
+  },
+  "evidence": {
+    "html": {
+      "path": "governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-34/Multiversal_CSHT_34.html",
+      "blob": "24984aef2003023aae74c12d7871447821eb1903"
+    },
+    "audit": "892858eaf932e253e2019c891fbaca3bcd583ea7",
+    "workspace": "72a1af2111f15188c3b59a73f9fc34f9378fa69c",
+    "core": "f58c64eac954df640beed18411f960c5f7742303",
+    "report": "4e9fc91d2b2fd075870597157f53770441d402f5",
+    "tests": [
+      {
+        "name": "all four actual CSHT33 saves replay exactly",
+        "pass": true
+      },
+      {
+        "name": "full archive replay and active identity, pack dependencies",
+        "pass": true
+      },
+      {
+        "name": "digest rejects corrupt projection",
+        "pass": true
+      },
+      {
+        "name": "recomputed digest cannot bypass receipt replay",
+        "pass": true
+      },
+      {
+        "name": "duplicate identities and absent active rejected",
+        "pass": true
+      },
+      {
+        "name": "pack dependency deletion rejected even with recomputed envelope hash",
+        "pass": true
+      },
+      {
+        "name": "legacy workspace all-or-nothing and migration",
+        "pass": true
+      },
+      {
+        "name": "two alternating slots reopen newest and retain prior",
+        "pass": true
+      },
+      {
+        "name": "quota failure keeps previously valid slots byte-identical",
+        "pass": true
+      },
+      {
+        "name": "corrupt latest falls back, locks writes until explicit recovery",
+        "pass": true
+      },
+      {
+        "name": "both invalid stay locked and raw retained",
+        "pass": true
+      },
+      {
+        "name": "rollback writes previous as newer generation",
+        "pass": true
+      },
+      {
+        "name": "stale second-window writer rejected",
+        "pass": true
+      },
+      {
+        "name": "malformed legacy never partially installs a life",
+        "pass": true
+      },
+      {
+        "name": "incremental visibility matches complete replay on all example receipts",
+        "pass": true
+      },
+      {
+        "name": "no elapsed wall time or unaccepted state at restart",
+        "pass": true
+      },
+      {
+        "name": "archive size bounds and unsupported headers",
+        "pass": true
+      },
+      {
+        "name": "UI integration syntax and anchors",
+        "pass": true
+      }
+    ],
+    "bench": {
+      "incremental120MovesMs": 233,
+      "oneFullReplay120MovesMs": 231,
+      "visibilityEqual": true,
+      "fiveFourLifeArchiveReplaysMs": 244,
+      "archiveCharacters": 47249,
+      "packEncodedPNGBytes": 655,
+      "packDecodedRGBABytes": 7168
+    },
+    "browser": "not_run",
+    "inherited_regression": "prior full ZIP unavailable"
+  },
+  "planned_successor": "CSHT-35",
+  "next_action": "Owner Continue may select CSHT-35 standalone golden-life acceptance; actual browser restart, DOM, physical hardware and inherited regressions remain open."
+}
