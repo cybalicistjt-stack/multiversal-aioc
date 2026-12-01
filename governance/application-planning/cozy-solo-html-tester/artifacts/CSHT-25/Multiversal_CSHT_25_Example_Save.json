@@ -1,0 +1,498 @@
+{
+  "schema": "csht-recovery/10",
+  "origin": {
+    "id": "life-1796151067050-no23r2jir6p",
+    "name": "Home repair life",
+    "species": "Human",
+    "map": "lighthouse",
+    "profile": "cel02"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "base",
+        "action": "claim",
+        "socket": null,
+        "item": null,
+        "token": "[\"life-1796151067050-no23r2jir6p\",0,\"lighthouse\",false,true,{}]",
+        "id": "life-1796151067165-u82cse6iep",
+        "rev": 0
+      },
+      "meta": {
+        "base": {
+          "action": "claim",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "life-1796151067050-no23r2jir6p",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 0,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "install",
+        "socket": "home-a",
+        "item": "repair",
+        "token": "[\"life-1796151067050-no23r2jir6p\",1,\"lighthouse\",true,true,{}]",
+        "id": "life-1796151067248-cxe0fuldq16",
+        "rev": 1
+      },
+      "meta": {
+        "base": {
+          "action": "install",
+          "socket": "home-a",
+          "item": "repair",
+          "placementId": "life-1796151067050-no23r2jir6p:life-1796151067248-cxe0fuldq16",
+          "definition": "facility:repair-workshop-standard",
+          "owner": "life-1796151067050-no23r2jir6p",
+          "host": "base:workshop-outpost-standard",
+          "source": "MIB-14:facility:repair-workshop-standard",
+          "supplyCost": 3,
+          "minutes": 30,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "power-off",
+        "socket": null,
+        "item": null,
+        "token": "[\"life-1796151067050-no23r2jir6p\",2,\"lighthouse\",true,true,{\"home-a\":{\"item\":\"repair\",\"id\":\"life-1796151067050-no23r2jir6p:life-1796151067248-cxe0fuldq16\"}}]",
+        "id": "life-1796151067332-61m2ympt6ho",
+        "rev": 2
+      },
+      "meta": {
+        "base": {
+          "action": "power-off",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "life-1796151067050-no23r2jir6p",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 5,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": false,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 515
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "power-on",
+        "socket": null,
+        "item": null,
+        "token": "[\"life-1796151067050-no23r2jir6p\",3,\"lighthouse\",true,false,{\"home-a\":{\"item\":\"repair\",\"id\":\"life-1796151067050-no23r2jir6p:life-1796151067248-cxe0fuldq16\"}}]",
+        "id": "life-1796151067416-3roezhn2ogr",
+        "rev": 3
+      },
+      "meta": {
+        "base": {
+          "action": "power-on",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "life-1796151067050-no23r2jir6p",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 5,
+          "atomic": true,
+          "powerBefore": false,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 515
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 520
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "settle",
+        "offer": "cel02-order:buy-brass-scrap",
+        "quote": "fnv1a32:889db4bb",
+        "id": "life-1796151067635-ez3kppkcckc",
+        "rev": 4
+      },
+      "meta": {
+        "economy": {
+          "action": "settle",
+          "offer": "cel02-order:buy-brass-scrap",
+          "quote": {
+            "quoteId": "quote:cel02:blackglass-brass",
+            "priceId": "price:blackglass-brass-scrap",
+            "priceVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 300,
+            "finalAmountMinor": 330,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 300,
+                "afterMinor": 300,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "prov:mib13:price:brass-scrap"
+                ]
+              },
+              {
+                "stage": "scarcity-demand",
+                "beforeMinor": 300,
+                "afterMinor": 330,
+                "appliedModifierIds": [
+                  "market:blackglass-storm-scarcity"
+                ],
+                "sourceReferences": [
+                  "fixture:mib13:blackglass-storm-market"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "fixture:mib13:blackglass-storm-market",
+              "prov:mib13:price:brass-scrap"
+            ],
+            "checksum": "fnv1a32:25ba5e6d"
+          },
+          "availability": {
+            "marketId": "market:blackglass-harbor-supply",
+            "marketVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "currencyId": "currency:storm-coast-mark",
+            "available": true,
+            "reasons": [],
+            "checksum": "fnv1a32:9f3e2414"
+          },
+          "token": "fnv1a32:889db4bb",
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 660,
+              "from": "life-1796151067050-no23r2jir6p",
+              "to": "blackglass"
+            },
+            {
+              "kind": "asset",
+              "definitionStableId": "material:lighthouse-brass-scrap",
+              "quantity": 2,
+              "from": "blackglass",
+              "to": "life-1796151067050-no23r2jir6p"
+            }
+          ],
+          "before": {
+            "wallet": 4000,
+            "brass": 1,
+            "merchant": {
+              "cash": 10000,
+              "brass": 10,
+              "version": 0
+            }
+          },
+          "after": {
+            "wallet": 3340,
+            "brass": 3,
+            "merchant": {
+              "cash": 10660,
+              "brass": 8,
+              "version": 1
+            }
+          },
+          "authority": "local-MIB13-D17-fixture-adapter",
+          "projectIntent": null
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 520
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 520
+      }
+    },
+    {
+      "op": {
+        "kind": "workshop",
+        "recipe": "bracket",
+        "token": "[\"life-1796151067050-no23r2jir6p\",5,\"lighthouse\",\"home-a-station\",\"bracket\"]",
+        "id": "life-1796151067765-nahy4xes7cj",
+        "rev": 5
+      },
+      "meta": {
+        "workshop": {
+          "recipe": "bracket",
+          "station": "home-a-station",
+          "scene": "lighthouse",
+          "scope": "source-backed-recipe/local-execution",
+          "inputs": [
+            {
+              "item": "brass",
+              "qty": 2,
+              "unit": "piece",
+              "definition": "material:lighthouse-brass-scrap"
+            }
+          ],
+          "output": {
+            "item": "bracket",
+            "qty": 1,
+            "unit": "piece",
+            "definition": "item:lighthouse-lantern-bracket"
+          },
+          "minutes": 30,
+          "energy": 1,
+          "source": "MIB-12:recipe:lighthouse-lantern-bracket@1.0.0",
+          "quality": "serviceable",
+          "shelfLife": null,
+          "canonicalEffectApplied": false,
+          "atomic": true,
+          "lineage": [
+            "material:lighthouse-brass-scrap"
+          ],
+          "assetAuthority": "D17 local receipt adapter",
+          "policy": "Explicit local time/energy; bracket counted brass unit maps to one piece only in CEL-02; no live native service or spoilage model"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 520
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 550
+      }
+    },
+    {
+      "op": {
+        "kind": "note",
+        "text": "stale placement",
+        "id": "life-1796151067932-07aewr3cfcot",
+        "rev": 6
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 550
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 550
+      }
+    }
+  ],
+  "projection": {
+    "id": "life-1796151067050-no23r2jir6p",
+    "name": "Home repair life",
+    "species": "Human",
+    "start": "lighthouse",
+    "map": "lighthouse",
+    "x": 2,
+    "y": 2,
+    "time": 550,
+    "rev": 7,
+    "xp": 200,
+    "energy": 7,
+    "stock": {
+      "supplies": 0,
+      "credits": 3340,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "brass": 1,
+      "bracket": 1,
+      "practicemeal": 0,
+      "driedherbs": 0,
+      "practiceextract": 0,
+      "practiceflour": 0
+    },
+    "economy": {
+      "profile": "cel02",
+      "currencyId": "currency:storm-coast-mark",
+      "budget": {
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500
+      },
+      "markets": {
+        "blackglass": {
+          "cash": 10660,
+          "brass": 8,
+          "version": 1
+        },
+        "northshore": {
+          "cash": 10000,
+          "brass": 0,
+          "version": 0
+        }
+      },
+      "fulfilled": [
+        "buy"
+      ]
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": [
+      "stale placement"
+    ]
+  }
+}

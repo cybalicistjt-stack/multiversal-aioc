@@ -1,0 +1,160 @@
+{
+  "tests": [
+    {
+      "name": "source archive exact replay of 48 accepted receipts and active life",
+      "pass": true
+    },
+    {
+      "name": "existing CSHT34 four-life archive still accepted",
+      "pass": true
+    },
+    {
+      "name": "historical pin remains unverified without actual target bytes",
+      "pass": true
+    },
+    {
+      "name": "wrong target bytes fail closed",
+      "pass": true
+    },
+    {
+      "name": "same size wrong digest is not a match",
+      "pass": true
+    },
+    {
+      "name": "even simulated exact byte attestation cannot enable merge",
+      "pass": true
+    },
+    {
+      "name": "namespaces separate same local IDs in independent lives",
+      "pass": true
+    },
+    {
+      "name": "operation, actor, storage and vehicle IDs do not collide in actual source",
+      "pass": true
+    },
+    {
+      "name": "actual final cells, clock and currency preserved without conversion",
+      "pass": true
+    },
+    {
+      "name": "real asset closure validated; identical definitions eligible for reuse only",
+      "pass": true
+    },
+    {
+      "name": "synthetic same-ID different digest conflict, not dedup",
+      "pass": true
+    },
+    {
+      "name": "same bytes but incompatible rights/metadata not reused",
+      "pass": true
+    },
+    {
+      "name": "player scene projection contains only currently visible local features",
+      "pass": true
+    },
+    {
+      "name": "shareable diagnostic excludes notes, raw identities, inventory, currency, routes and art bytes",
+      "pass": true
+    },
+    {
+      "name": "campaign transfer unavailable and no target mutations",
+      "pass": true
+    },
+    {
+      "name": "tampered archive cannot be staged even with recomputed digest",
+      "pass": true
+    },
+    {
+      "name": "staging is reversible by discarding in-memory state; source exact roundtrip",
+      "pass": true
+    },
+    {
+      "name": "no target adapter or executable commit route; all ten seams explicitly blocked",
+      "pass": true
+    }
+  ],
+  "diagnostic": {
+    "schema": "csht-integration-diagnostic/1",
+    "scope": "personal-practice",
+    "sourceLifeCount": 2,
+    "sourceReceiptCount": 48,
+    "assetCount": 4,
+    "targetPin": {
+      "bytes": 57005492,
+      "sha256": "c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9",
+      "bytesVerified": false,
+      "codeInspected": false
+    },
+    "seams": [
+      {
+        "id": "identity",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "map",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "asset",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "inventory",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "currency",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "time",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "action",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "vehicle",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "save",
+        "status": "blocked_target_uninspected"
+      },
+      {
+        "id": "privacy",
+        "status": "blocked_target_uninspected"
+      }
+    ],
+    "targetWrites": 0,
+    "canonicalWrites": 0,
+    "campaignWrites": 0,
+    "commitAllowed": false
+  },
+  "source": {
+    "lifeCount": 2,
+    "receipts": 48,
+    "sourceDigest": "cd2edc3dd1badbf8acb4de59e806b0ba2e484f06697ec540702fe02a4d6d3bab",
+    "lifeRevisions": [
+      37,
+      11
+    ]
+  },
+  "target": {
+    "filename": "Multiversal_Consolidated_Convergence_24.html",
+    "sha256": "c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9",
+    "bytes": 57005492,
+    "authority": "CSHT_PROGRAM.md and historical Multiversal_Convergence_24_Audit.json",
+    "historicalChecks": "71/71 scoped; not full gameplay acceptance",
+    "freshTargetBytes": "not_recovered"
+  },
+  "syntheticCollisionTestsOnly": true,
+  "mode": "actual CSHT35 source core, synthetic target comparison only; CV24 bytes absent",
+  "htmlBytes": 159799,
+  "targetActualBytesVerified": false,
+  "cvPortValidation": "not_run",
+  "browser": "not_run",
+  "inheritedRegression": "not_run",
+  "mergeAllowed": false
+}

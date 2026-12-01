@@ -1,0 +1,642 @@
+{
+  "schema": "csht-recovery/3",
+  "origin": {
+    "id": "life-1796144870780-4enljhejmao",
+    "name": "Lighthouse Keeper",
+    "species": "Human",
+    "map": "lighthouse",
+    "profile": "cel02"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "economy",
+        "action": "budget",
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500,
+        "id": "life-1796144871013-h6hgnfrnj2o",
+        "rev": 0
+      },
+      "meta": {
+        "economy": {
+          "action": "budget",
+          "before": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          },
+          "after": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          }
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "settle",
+        "offer": "cel02-order:buy-brass-scrap",
+        "quote": "fnv1a32:ab62d984",
+        "id": "life-1796144871097-2zyh2pqn18h",
+        "rev": 1
+      },
+      "meta": {
+        "economy": {
+          "action": "settle",
+          "offer": "cel02-order:buy-brass-scrap",
+          "quote": {
+            "quoteId": "quote:cel02:blackglass-brass",
+            "priceId": "price:blackglass-brass-scrap",
+            "priceVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 300,
+            "finalAmountMinor": 330,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 300,
+                "afterMinor": 300,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "prov:mib13:price:brass-scrap"
+                ]
+              },
+              {
+                "stage": "scarcity-demand",
+                "beforeMinor": 300,
+                "afterMinor": 330,
+                "appliedModifierIds": [
+                  "market:blackglass-storm-scarcity"
+                ],
+                "sourceReferences": [
+                  "fixture:mib13:blackglass-storm-market"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "fixture:mib13:blackglass-storm-market",
+              "prov:mib13:price:brass-scrap"
+            ],
+            "checksum": "fnv1a32:25ba5e6d"
+          },
+          "availability": {
+            "marketId": "market:blackglass-harbor-supply",
+            "marketVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "currencyId": "currency:storm-coast-mark",
+            "available": true,
+            "reasons": [],
+            "checksum": "fnv1a32:9f3e2414"
+          },
+          "token": "fnv1a32:ab62d984",
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 660,
+              "from": "life-1796144870780-4enljhejmao",
+              "to": "blackglass"
+            },
+            {
+              "kind": "asset",
+              "definitionStableId": "material:lighthouse-brass-scrap",
+              "quantity": 2,
+              "from": "blackglass",
+              "to": "life-1796144870780-4enljhejmao"
+            }
+          ],
+          "before": {
+            "wallet": 4000,
+            "brass": 1,
+            "merchant": {
+              "cash": 10000,
+              "brass": 10,
+              "version": 0
+            }
+          },
+          "after": {
+            "wallet": 3340,
+            "brass": 3,
+            "merchant": {
+              "cash": 10660,
+              "brass": 8,
+              "version": 1
+            }
+          },
+          "authority": "local-MIB13-D17-fixture-adapter",
+          "projectIntent": null
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "inventory",
+        "action": "reserve",
+        "item": "brass",
+        "qty": 1,
+        "location": "carried",
+        "purpose": "Keep for work",
+        "id": "life-1796144871214-0die8qmdqog",
+        "rev": 2
+      },
+      "meta": {
+        "inventory": {
+          "action": "reserve",
+          "item": "brass",
+          "location": "carried",
+          "qty": 1,
+          "reservation": "life-1796144871214-0die8qmdqog"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "inventory",
+        "action": "release",
+        "reservation": "life-1796144871214-0die8qmdqog",
+        "id": "life-1796144871314-70h8lpaprdw",
+        "rev": 3
+      },
+      "meta": {
+        "inventory": {
+          "action": "release",
+          "item": "brass",
+          "location": "carried",
+          "qty": 1,
+          "reservation": "life-1796144871214-0die8qmdqog"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "settle",
+        "offer": "cel02-order:sell-brass-northshore",
+        "quote": "fnv1a32:e4b0d57a",
+        "id": "life-1796144871430-2pvgdxblv6e",
+        "rev": 4
+      },
+      "meta": {
+        "economy": {
+          "action": "settle",
+          "offer": "cel02-order:sell-brass-northshore",
+          "quote": {
+            "quoteId": "quote:cel02:northshore-brass-buy",
+            "priceId": "price:northshore-brass-buy",
+            "priceVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "marketReference": "market:northshore-foundry-exchange",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 520,
+            "finalAmountMinor": 520,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 520,
+                "afterMinor": 520,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "prov:mib13:price:northshore-brass-buy"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "prov:mib13:price:northshore-brass-buy"
+            ],
+            "checksum": "fnv1a32:3907f531"
+          },
+          "availability": {
+            "marketId": "market:northshore-foundry-exchange",
+            "marketVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "currencyId": "currency:storm-coast-mark",
+            "available": true,
+            "reasons": [],
+            "checksum": "fnv1a32:02d61832"
+          },
+          "token": "fnv1a32:e4b0d57a",
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 1560,
+              "from": "northshore",
+              "to": "life-1796144870780-4enljhejmao"
+            },
+            {
+              "kind": "asset",
+              "definitionStableId": "material:lighthouse-brass-scrap",
+              "quantity": 3,
+              "from": "life-1796144870780-4enljhejmao",
+              "to": "northshore"
+            }
+          ],
+          "before": {
+            "wallet": 3340,
+            "brass": 3,
+            "merchant": {
+              "cash": 10000,
+              "brass": 0,
+              "version": 0
+            }
+          },
+          "after": {
+            "wallet": 4900,
+            "brass": 0,
+            "merchant": {
+              "cash": 8440,
+              "brass": 3,
+              "version": 1
+            }
+          },
+          "authority": "local-MIB13-D17-fixture-adapter",
+          "projectIntent": null
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "budget",
+        "reserve": 1000,
+        "ceiling": 499,
+        "target": 2500,
+        "id": "life-1796144871480-0gfmcibvpf5k",
+        "rev": 5
+      },
+      "meta": {
+        "economy": {
+          "action": "budget",
+          "before": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          },
+          "after": {
+            "reserve": 1000,
+            "ceiling": 499,
+            "target": 2500
+          }
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "budget",
+        "reserve": 4800,
+        "ceiling": 1500,
+        "target": 2500,
+        "id": "life-1796144871547-zje2bge9o7",
+        "rev": 6
+      },
+      "meta": {
+        "economy": {
+          "action": "budget",
+          "before": {
+            "reserve": 1000,
+            "ceiling": 499,
+            "target": 2500
+          },
+          "after": {
+            "reserve": 4800,
+            "ceiling": 1500,
+            "target": 2500
+          }
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "budget",
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500,
+        "id": "life-1796144871596-b2mf8rfz5uu",
+        "rev": 7
+      },
+      "meta": {
+        "economy": {
+          "action": "budget",
+          "before": {
+            "reserve": 4800,
+            "ceiling": 1500,
+            "target": 2500
+          },
+          "after": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          }
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "settle",
+        "offer": "cel02-reinvest:inspection-and-maintenance",
+        "quote": "fnv1a32:2738d7a8",
+        "id": "life-1796144871662-7du308ey77w",
+        "rev": 8
+      },
+      "meta": {
+        "economy": {
+          "action": "settle",
+          "offer": "cel02-reinvest:inspection-and-maintenance",
+          "quote": {
+            "quoteId": "quote:cel02:lantern-inspection",
+            "priceId": "price:blackglass-lantern-inspection",
+            "priceVersion": "1.0.0",
+            "subjectReference": "service:blackglass-lantern-inspection",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 500,
+            "finalAmountMinor": 500,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 500,
+                "afterMinor": 500,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "prov:mib13:price:lantern-inspection"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "prov:mib13:price:lantern-inspection"
+            ],
+            "checksum": "fnv1a32:706e5c7a"
+          },
+          "availability": {
+            "marketId": "market:blackglass-harbor-supply",
+            "marketVersion": "1.0.0",
+            "serviceReference": "service:blackglass-lantern-inspection",
+            "currencyId": "currency:storm-coast-mark",
+            "available": true,
+            "reasons": [],
+            "checksum": "fnv1a32:7e79f830"
+          },
+          "token": "fnv1a32:2738d7a8",
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 500,
+              "from": "life-1796144870780-4enljhejmao",
+              "to": "blackglass"
+            },
+            {
+              "kind": "service",
+              "serviceReference": "service:blackglass-lantern-inspection",
+              "quantity": 1,
+              "from": "blackglass",
+              "to": "life-1796144870780-4enljhejmao",
+              "apwActivityReference": "apw-activity:lighthouse-maintenance-reinvestment"
+            }
+          ],
+          "before": {
+            "wallet": 4900,
+            "brass": 0,
+            "merchant": {
+              "cash": 10660,
+              "brass": 8,
+              "version": 1
+            }
+          },
+          "after": {
+            "wallet": 4400,
+            "brass": 0,
+            "merchant": {
+              "cash": 11160,
+              "brass": 8,
+              "version": 2
+            }
+          },
+          "authority": "local-MIB13-D17-fixture-adapter",
+          "projectIntent": "apw-activity:lighthouse-maintenance-reinvestment"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    }
+  ],
+  "projection": {
+    "id": "life-1796144870780-4enljhejmao",
+    "name": "Lighthouse Keeper",
+    "species": "Human",
+    "start": "lighthouse",
+    "map": "lighthouse",
+    "x": 2,
+    "y": 2,
+    "time": 480,
+    "rev": 9,
+    "xp": 200,
+    "energy": 8,
+    "stock": {
+      "supplies": 3,
+      "credits": 4400,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "brass": 0
+    },
+    "economy": {
+      "profile": "cel02",
+      "currencyId": "currency:storm-coast-mark",
+      "budget": {
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500
+      },
+      "markets": {
+        "blackglass": {
+          "cash": 11160,
+          "brass": 8,
+          "version": 2
+        },
+        "northshore": {
+          "cash": 8440,
+          "brass": 3,
+          "version": 1
+        }
+      },
+      "fulfilled": [
+        "buy",
+        "sell",
+        "inspection"
+      ]
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": []
+  }
+}

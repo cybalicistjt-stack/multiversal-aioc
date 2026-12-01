@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multiversal — CSHT37 local integration builder</title><style>:root{color-scheme:dark}body{font:16px/1.55 system-ui;background:#101b26;color:#eef4f1;margin:0}main{max-width:760px;padding:32px 20px;margin:auto}section{background:#1b2d38;border:1px solid #3b5460;border-radius:10px;padding:20px;margin:18px 0}h1{font-size:1.7rem;margin-bottom:0}h2{font-size:1.15rem}label{display:block;margin:16px 0}button{font:inherit;background:#8fcbb3;color:#142f26;padding:12px 18px;border:0;border-radius:7px;font-weight:600}button:disabled{opacity:.45}a{color:#b9e6ce}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#bdcbd0}</style></head><body><main><small>MULTIVERSAL / CSHT-37</small><h1>Local integration builder</h1><p>Build a new private HTML candidate from the exact CV24 and CSHT35 inputs. Both originals remain unchanged. No upload, network request, or save migration is performed.</p><section><h2>1. Select the original CV24 HTML</h2><p>Extract <strong>Multiversal tester 24.html</strong> from your ZIP first.</p><label>Consolidated HTML <input type="file" id="cv" accept=".html,text/html"></label><h2>2. Cozy Solo source</h2><p id="cozyStatus">Select exact CSHT35 HTML. <a href="https://github.com/cybalicistjt-stack/multiversal-aioc/blob/e70f2487262da37e35ad2351dfb74d5b1f666e4b/governance/application-planning/cozy-solo-html-tester/artifacts/CSHT-35/Multiversal_CSHT_35.html" target="_blank" rel="noopener noreferrer">Get CSHT35 source from GitHub</a>.</p><label id="cozyLabel">Cozy HTML <input type="file" id="cozy" accept=".html,text/html"></label><button id="build" disabled>Verify and create combined HTML</button><pre id="status" role="status">Select both pinned source files.</pre></section><section><h2>Scope</h2><p>Personal Home and Cozy Solo are added to CV24. Shared check arithmetic is used; Personal practice inventory, maps, clocks and saves remain separate until native owner ports are proven. Existing campaign routes are preserved. This is a private integration candidate, not production or full gameplay convergence.</p><p>Open the generated HTML, select Personal, then Cozy Solo. Import your standalone Cozy workspace using its own Recovery controls. Back up both Personal and campaign data independently.</p></section></main><script id="assembly-code">
+/* CSHT-37 deterministic local assembly; no network, no writing to either input. */
+const CV_PIN={bytes:57005492,sha256:'c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9'};
+const CSHT_PIN={bytes:273791,sha256:'4d0ac9e2de8ada743d745659153d5c19848ca28cc912e34310180f9ea951a10e'};
+const OUTPUT='Multiversal_Convergence_24_CSHT37_Integration_Candidate.html';
+function exact(s,old,next){const p=s.indexOf(old);if(p<0||s.indexOf(old,p+old.length)>=0)throw Error('Unexpected source anchor: '+old.slice(0,90));return s.slice(0,p)+next+s.slice(p+old.length);}
+function patchCozy(s){
+ s=exact(s,'meta.total=roll+a.skills[op.skill];','meta.total=window.parent.CSHT37Port.total(roll,[a.skills[op.skill]]);');
+ s=exact(s,"const journalKeys=['multiversal.csht.workspace/1:a','multiversal.csht.workspace/1:b'];","const journalKeys=['multiversal.csht37.personal.workspace/1:a','multiversal.csht37.personal.workspace/1:b'];");
+ s=exact(s,"const legacyKey='multiversal.csht.recovery/1';","const legacyKey='multiversal.csht37.personal.recovery/1';");
+ s=exact(s,"function commit(op){try{check(ready&&!recoveryBusy,", "function commit(op){try{check(window.parent.CSHT37Port.isActive(),'Personal Cozy is inactive');check(ready&&!recoveryBusy,");
+ s=exact(s,"function loop(now){if(currentPage==='world'||currentPage==='assets')render(now);requestAnimationFrame(loop)}","function loop(now){if(window.parent.CSHT37Port.isActive()&&(currentPage==='world'||currentPage==='assets'))render(now);requestAnimationFrame(loop)}");
+ s=exact(s,'<body><header>','<body><header>'); // exact original anchor; no structural substitution needed
+ return s;
+}
+const hostRuntime=`
+/* CSHT37: private Personal practice route, separate from native campaign owners. */
+let csht37Frame=null;
+window.CSHT37Port=Object.freeze({version:'37.1',isActive:()=>mode==='personal'&&active==='cozy'&&!document.hidden,total:(base,mods)=>window.MVRules.total(base,mods)});
+function csht37Show(){
+ if(mode!=='personal'||active!=='cozy')throw Error('Open Personal Cozy first');
+ if(csht37Frame)return;
+ const raw=$('csht37-payload').textContent.trim();
+ if(!raw){$('csht37-state').textContent='No embedded Cozy payload. Build with the exact CSHT35 source.';return;}
+ const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),source=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
+ const frame=document.createElement('iframe');frame.id='csht37-frame';frame.title='Personal Cozy Solo';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads allow-modals allow-forms');frame.style.cssText='width:100%;height:calc(100dvh - var(--head-height,100px) - 145px);min-height:530px;border:0;border-radius:8px;background:#17212a';
+ frame.addEventListener('load',()=>{$('csht37-state').textContent='Cozy source loaded. Use its own recovery controls to import a standalone workspace. Campaign backups do not contain Personal Cozy data.';});
+ csht37Frame=frame;frame.srcdoc=source;$('csht37-host').append(frame);
+}
+function csht37PersonalHome(){
+ $('mv-home-title').textContent='Your Personal Workspace';$('mv-home-intro').textContent='Explore and play independently of a campaign. Personal practice outcomes do not become campaign assets.';
+ $('mv-primary-title').textContent='Cozy Solo';$('mv-primary-desc').textContent='Choose a life, explore, work, gather and build at your own pace.';$('mv-primary-action').dataset.open='cozy';$('mv-primary-action').textContent='Open Cozy Solo';$('mv-resume').hidden=true;
+ $('mv-home-campaign').textContent='No campaign required';$('mv-home-character').textContent='Independent Personal life';$('mv-context').textContent='Personal practice · no GM';
+ const list=$('mv-quick');list.replaceChildren(...['cozy','rules'].map(id=>{const a=document.createElement('article');a.className='card';const h=document.createElement('h3');h.textContent=MVUI_INFO[id][0];const p=document.createElement('p');p.textContent=MVUI_INFO[id][1];const b=mvNavButton(id);a.append(h,p,b);return a;}));
+}
+function csht37Context(){const p=mode==='personal';for(const id of ['connect','files','mv-mobile-connect','mv-mobile-files','mv-all-actions','about'])$(id).hidden=p;$('csht37-personal-save').hidden=!p;}
+`;
+function patchCV(cv,cozyB64){
+ const R=(a,b)=>{cv=exact(cv,a,b);};
+ R('<title>Multiversal · Convergence 24 — Acceptance candidate</title>','<title>Multiversal · CV24 + CSHT37 — Integration candidate</title>');
+ R('CONSOLIDATED PLAYTEST · CONVERGENCE 24','CONSOLIDATED PLAYTEST · CV24 + CSHT37');
+ R('<button data-mode="player" aria-pressed="false">Player</button>','<button data-mode="personal" aria-pressed="false">Personal</button><button data-mode="player" aria-pressed="false">Player</button>');
+ R('<button id="files">Save & recovery</button>','<button id="files">Save & recovery</button><button id="csht37-personal-save" data-open="cozy" hidden>Personal saves</button>');
+ R('<span>Characters</span></button></section>','<span>Characters</span></button><button type="button" data-open="cozy" hidden aria-current="false"><span class="mv-nav-icon" aria-hidden="true">⌂</span><span>Cozy Solo</span></button></section>');
+ R('<article hidden></article><section id="identity-workspace"','<section id="cozy-workspace" hidden style="padding:12px;max-width:1600px;margin:auto"><h1 id="cozy-title" tabindex="-1" style="margin:0;font-size:1.2rem">Personal Cozy Solo</h1><p id="csht37-state" role="status" style="font-size:13px;margin:6px 0">Loading verified Personal module…</p><div id="csht37-host"></div><p class="quiet">Local practice only. Shared check arithmetic; independent Personal inventory, maps, clock and saves until native owner mappings are authorized. This private tester is not an authenticated player distribution.</p></section><article hidden></article><section id="identity-workspace"');
+ R("const titles={home:'Home',","const titles={home:'Home',cozy:'Cozy Solo',");
+ R("(mode==='tools'?'Tools':mode==='gm'?'GM':'Player')+' · '+titles[active]","(mode==='personal'?'Personal':mode==='tools'?'Tools':mode==='gm'?'GM':'Player')+' · '+titles[active]");
+ R("if(!['player','gm','tools'].includes(next))return;","if(!['personal','player','gm','tools'].includes(next))return;");
+ R("f.contentWindow.MVAdapter?.setRole(mode);","f.contentWindow.MVAdapter?.setRole(mode==='personal'?'player':mode);");
+ R("if(mode==='player'&&['map','npc','facs','economy','scenes','study','materials','timeline','spatial','properties','fleet','identity'].includes(active)){","if(mode==='personal'){await open('home');return;}if(active==='cozy'){await open('home');return;}if(mode==='player'&&['map','npc','facs','economy','scenes','study','materials','timeline','spatial','properties','fleet','identity'].includes(active)){");
+ R("if(!Object.hasOwn(titles,id))throw Error('Unknown workspace');const seq=++navigation;","if(!Object.hasOwn(titles,id))throw Error('Unknown workspace');if(mode==='personal'&&!['home','cozy','rules'].includes(id))throw Error('This route requires a different workspace context');if(id==='cozy'&&mode!=='personal')throw Error('Cozy requires Personal context');$('cozy-workspace').hidden=true;const seq=++navigation;");
+ R("active=id;if(id!=='study')cv12ReleaseStudy();updateHeader();$('corpus-workspace').hidden=true;if(id==='identity')", "active=id;if(id!=='study')cv12ReleaseStudy();updateHeader();$('corpus-workspace').hidden=true;if(id==='cozy'){frames.forEach(f=>f.hidden=true);$('workspace').hidden=true;$('home').hidden=true;$('loading').hidden=true;$('cozy-workspace').hidden=false;$('cozy-title').focus();csht37Show();return;}if(id==='identity')");
+ R("function backup(){return {format:","function backup(){if(mode==='personal')throw Error('Use Personal Cozy export; campaign backups exclude it');return {format:");
+ R("async function restore(doc,memoryOnly=false){if(window.cv23RecoveryBusy", "async function restore(doc,memoryOnly=false){if(mode==='personal')throw Error('Campaign restore unavailable in Personal');$('cozy-workspace').hidden=true;if(window.cv23RecoveryBusy");
+ R("setMode,sharedRole:()=>mode};", "setMode,sharedRole:()=>mode==='personal'?'player':mode};");
+ R(" if(b.dataset.mode){await setMode(b.dataset.mode);return;}"," if(mode==='personal'&&['connect','files','refresh-connections','send-gm','send-downtime','backup','apply-restore','diagnostics','about','mv-mobile-connect','mv-mobile-files'].includes(b.id)){status('Use Personal Cozy saves; campaign tools are unavailable here',true);return;}\n if(b.dataset.mode){await setMode(b.dataset.mode);return;}");
+ R("const MVUI_GROUPS=[['Overview',['home','character']]","const MVUI_GROUPS=[['Overview',['home','character','cozy']]");
+ R("const MVUI_INFO={identity:","const MVUI_INFO={cozy:['Cozy Solo','Independent Personal practice and exploration','⌂'],identity:");
+ R("const mvAllowed=id=>Object.hasOwn(MVUI_INFO,id)&&(mode!=='player'||MVUI_PLAYER.has(id));","const mvAllowed=id=>Object.hasOwn(MVUI_INFO,id)&&(mode==='personal'?['home','cozy','rules'].includes(id):id!=='cozy'&&(mode!=='player'||MVUI_PLAYER.has(id)));");
+ R("function mvHome(){const h=", "function mvHome(){csht37Context();if(mode==='personal'){csht37PersonalHome();return;}const h=");
+ R("(mode==='tools'?'Tools':mode==='gm'?'GM':'Player')+' / '+mvGroup(active)","(mode==='personal'?'Personal':mode==='tools'?'Tools':mode==='gm'?'GM':'Player')+' / '+mvGroup(active)");
+ R("function mvPaletteContent(){const query=", "function mvPaletteContent(){if(mode==='personal'){$('mv-palette').close();status('Full content library is not projected for Personal practice');return;}const query=");
+ // Define bridge before original mvUpdate invokes it, after core shell and rules exist.
+ R('/* Navigation metadata only; never creates gameplay state. */',hostRuntime+'\n/* Navigation metadata only; never creates gameplay state. */');
+ R('</body></html>','<script type="application/octet-stream" id="csht37-payload">'+cozyB64+'<\/script>\n</body></html>');
+ return cv;
+}
+function b64Utf8(s){const bytes=new TextEncoder().encode(s);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
+async function verifyInput(bytes,pin,label){if(bytes.byteLength!==pin.bytes)throw Error(label+' byte length mismatch');if(!globalThis.crypto?.subtle)throw Error('SHA-256 unavailable; use the local Python/Node build route');const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!==pin.sha256)throw Error(label+' SHA-256 mismatch');return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}
+async function assemble(cvBytes,cozyBytes){const [cv,cozy]=await Promise.all([verifyInput(cvBytes,CV_PIN,'CV24'),verifyInput(cozyBytes,CSHT_PIN,'CSHT35')]);return patchCV(cv,b64Utf8(patchCozy(cozy)));}
+if(typeof module!=='undefined')module.exports={CV_PIN,CSHT_PIN,OUTPUT,exact,patchCV,patchCozy,assemble,b64Utf8,verifyInput};
+
+</script><script id="builder-ui">
+const EMBEDDED_CSHT35='';
+const by=id=>document.getElementById(id);let busy=false;function update(){by('build').disabled=busy||!by('cv').files[0]||(!EMBEDDED_CSHT35&&!by('cozy').files[0]);}if(EMBEDDED_CSHT35){by('cozyLabel').hidden=true;by('cozyStatus').textContent='Exact CSHT35 source included. No second file needed.';by('status').textContent='Select the extracted CV24 HTML.';}by('cv').onchange=by('cozy').onchange=update;
+by('build').onclick=async()=>{if(busy)return;busy=true;update();by('status').textContent='Verifying exact SHA-256 pins…';try{const cv=new Uint8Array(await by('cv').files[0].arrayBuffer()),cozy=EMBEDDED_CSHT35?Uint8Array.from(atob(EMBEDDED_CSHT35),c=>c.charCodeAt(0)):new Uint8Array(await by('cozy').files[0].arrayBuffer());const result=await assemble(cv,cozy);const blob=new Blob([result],{type:'text/html;charset=utf-8'});const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=OUTPUT;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);by('status').textContent='Verified both originals. Generated '+OUTPUT+' ('+blob.size.toLocaleString()+' bytes). Full integrated acceptance remains pending.';}catch(e){by('status').textContent='Build rejected: '+e.message;}finally{busy=false;update();}};
+</script></body></html>

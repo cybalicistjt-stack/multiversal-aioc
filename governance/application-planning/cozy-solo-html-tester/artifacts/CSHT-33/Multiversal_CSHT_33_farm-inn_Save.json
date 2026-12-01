@@ -1,0 +1,1205 @@
+{
+  "schema": "csht-recovery/18",
+  "origin": {
+    "id": "farm",
+    "name": "Path Review",
+    "species": "Human",
+    "map": "lighthouse",
+    "profile": "cel02"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "life-path",
+        "path": "farm-inn",
+        "token": "[\"farm\",0,null]",
+        "consent": true,
+        "id": "select-farm",
+        "rev": 0
+      },
+      "meta": {
+        "lifePath": {
+          "path": "farm-inn",
+          "previous": null,
+          "source": "CEL-01 explicit authored goal; CSHT-33 local template",
+          "awards": false,
+          "automatic": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "claim",
+        "token": "[\"farm\",1,\"lighthouse\",false,true,{}]",
+        "id": "farm-1",
+        "rev": 1
+      },
+      "meta": {
+        "base": {
+          "action": "claim",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "farm",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 0,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "install",
+        "token": "[\"farm\",2,\"lighthouse\",true,true,{}]",
+        "socket": "home-a",
+        "item": "food",
+        "id": "farm-2",
+        "rev": 2
+      },
+      "meta": {
+        "base": {
+          "action": "install",
+          "socket": "home-a",
+          "item": "food",
+          "placementId": "farm:farm-2",
+          "definition": "facility:foodcraft-station-standard",
+          "owner": "farm",
+          "host": "base:workshop-outpost-standard",
+          "source": "MIB-14:facility:foodcraft-station-standard",
+          "supplyCost": 2,
+          "minutes": 30,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      }
+    },
+    {
+      "op": {
+        "kind": "enterprise",
+        "action": "open",
+        "token": "fnv1a32:6a34cd3d",
+        "id": "farm-3",
+        "rev": 3
+      },
+      "meta": {
+        "enterprise": {
+          "action": "open",
+          "flow": "control",
+          "amountMinor": 0,
+          "quote": null,
+          "source": "DPL-08:business-type:source:retail; local control",
+          "minutes": 5,
+          "legs": [],
+          "before": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "after": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 515
+      }
+    },
+    {
+      "op": {
+        "kind": "enterprise",
+        "action": "upkeep",
+        "token": "fnv1a32:e650612a",
+        "id": "farm-4",
+        "rev": 4
+      },
+      "meta": {
+        "enterprise": {
+          "action": "upkeep",
+          "flow": "outflow",
+          "amountMinor": 200,
+          "quote": {
+            "quoteId": "quote:csht26:upkeep",
+            "priceId": "price:csht26:upkeep",
+            "priceVersion": "1",
+            "subjectReference": "service:csht26:upkeep",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 200,
+            "finalAmountMinor": 200,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 200,
+                "afterMinor": 200,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "CEL-04:workshop-upkeep:200 minor; local 15-minute shift"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "CEL-04:workshop-upkeep:200 minor; local 15-minute shift"
+            ],
+            "checksum": "fnv1a32:5b5cd2eb"
+          },
+          "source": "CEL-04:workshop-upkeep:200 minor; local 15-minute shift",
+          "minutes": 15,
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 200,
+              "from": "farm",
+              "to": "blackglass"
+            },
+            {
+              "kind": "service",
+              "reference": "service:csht26:upkeep",
+              "from": "blackglass",
+              "to": "farm"
+            }
+          ],
+          "before": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "after": {
+            "wallet": 3800,
+            "clearing": 10200
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 515
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 530
+      }
+    },
+    {
+      "op": {
+        "kind": "enterprise",
+        "action": "lodging",
+        "token": "fnv1a32:bfb12c09",
+        "id": "farm-5",
+        "rev": 5
+      },
+      "meta": {
+        "enterprise": {
+          "action": "lodging",
+          "flow": "inflow",
+          "amountMinor": 400,
+          "quote": {
+            "quoteId": "quote:csht26:lodging",
+            "priceId": "price:csht26:lodging",
+            "priceVersion": "1",
+            "subjectReference": "service:csht26:lodging",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 400,
+            "finalAmountMinor": 400,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 400,
+                "afterMinor": 400,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "fixture:csht26:room-price-and-stay; CEL-04 guest choice"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "fixture:csht26:room-price-and-stay; CEL-04 guest choice"
+            ],
+            "checksum": "fnv1a32:18766e0d"
+          },
+          "source": "fixture:csht26:room-price-and-stay; CEL-04 guest choice",
+          "minutes": 480,
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 400,
+              "from": "blackglass",
+              "to": "farm"
+            },
+            {
+              "kind": "service",
+              "reference": "service:csht26:lodging",
+              "from": "farm",
+              "to": "blackglass"
+            }
+          ],
+          "before": {
+            "wallet": 3800,
+            "clearing": 10200
+          },
+          "after": {
+            "wallet": 4200,
+            "clearing": 9800
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 530
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 1010
+      }
+    },
+    {
+      "op": {
+        "kind": "enterprise",
+        "action": "close",
+        "token": "fnv1a32:d0cbe050",
+        "id": "farm-6",
+        "rev": 6
+      },
+      "meta": {
+        "enterprise": {
+          "action": "close",
+          "flow": "control",
+          "amountMinor": 0,
+          "quote": null,
+          "source": "DPL-08:local explicit close",
+          "minutes": 5,
+          "legs": [],
+          "before": {
+            "wallet": 4200,
+            "clearing": 9800
+          },
+          "after": {
+            "wallet": 4200,
+            "clearing": 9800
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 1010
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 1015
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 13,
+        "y": 6,
+        "id": "farm-7",
+        "rev": 7
+      },
+      "meta": {
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ]
+        ],
+        "feet": 42.5
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 1015
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1016
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "claim",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",8,\"lighthouse\",\"farm-lighthouse\",0,false,0,false,0,false]",
+        "id": "farm-8",
+        "rev": 8
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "claim",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": false,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 0
+          },
+          "minutes": 0,
+          "energy": 0,
+          "seed": 0,
+          "waterGallons": 0,
+          "roll": null,
+          "dc": null,
+          "yield": 0,
+          "outcome": "accepted",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1016
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1016
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "plant",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",9,\"lighthouse\",\"farm-lighthouse\",0,false,0,false,0,true]",
+        "id": "farm-9",
+        "rev": 9
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "plant",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 15,
+          "energy": 1,
+          "seed": 1,
+          "waterGallons": 0,
+          "roll": null,
+          "dc": null,
+          "yield": 0,
+          "outcome": "accepted",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1016
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1031
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",10,\"lighthouse\",\"farm-lighthouse\",1,true,0,false,0,true]",
+        "id": "farm-10",
+        "rev": 10
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": true,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 3,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "critical-failure: practice pests",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 1031
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 11111
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "clear",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",11,\"lighthouse\",\"farm-lighthouse\",1,true,0,true,0,true]",
+        "id": "farm-11",
+        "rev": 11
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "clear",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 15,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 0,
+          "roll": 12,
+          "dc": 12,
+          "yield": 0,
+          "outcome": "success",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 11111
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 11126
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",12,\"lighthouse\",\"farm-lighthouse\",1,true,0,false,0,true]",
+        "id": "farm-12",
+        "rev": 12
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 9,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "failure: delayed",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 11126
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 21206
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",13,\"lighthouse\",\"farm-lighthouse\",1,true,0,false,0,true]",
+        "id": "farm-13",
+        "rev": 13
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": true,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 4,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "critical-failure: practice pests",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 21206
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31286
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "clear",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",14,\"lighthouse\",\"farm-lighthouse\",1,true,0,true,0,true]",
+        "id": "farm-14",
+        "rev": 14
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "clear",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": true,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 15,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 0,
+          "roll": 11,
+          "dc": 12,
+          "yield": 0,
+          "outcome": "failure",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31286
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31301
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "clear",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",15,\"lighthouse\",\"farm-lighthouse\",1,true,0,true,0,true]",
+        "id": "farm-15",
+        "rev": 15
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "clear",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": true,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 15,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 0,
+          "roll": 20,
+          "dc": 12,
+          "yield": 0,
+          "outcome": "success",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31301
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31316
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "rest",
+        "id": "farm-16",
+        "rev": 16
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31316
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31376
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",17,\"lighthouse\",\"farm-lighthouse\",1,true,0,false,0,true]",
+        "id": "farm-17",
+        "rev": 17
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 1,
+            "active": true,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 12,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "success",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 31376
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 41456
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",18,\"lighthouse\",\"farm-lighthouse\",1,true,1,false,0,true]",
+        "id": "farm-18",
+        "rev": 18
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 2,
+            "active": true,
+            "pests": false,
+            "bonus": 1,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 15,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "enhanced-success",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 41456
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 51536
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "maintain",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",19,\"lighthouse\",\"farm-lighthouse\",1,true,2,false,1,true]",
+        "id": "farm-19",
+        "rev": 19
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "maintain",
+          "after": {
+            "claimed": true,
+            "growth": 3,
+            "active": true,
+            "pests": false,
+            "bonus": 2,
+            "cycle": 1
+          },
+          "minutes": 10080,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 10,
+          "roll": 18,
+          "dc": 10,
+          "yield": 0,
+          "outcome": "enhanced-success",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 51536
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 61616
+      }
+    },
+    {
+      "op": {
+        "kind": "farm",
+        "action": "harvest",
+        "plot": "farm-lighthouse",
+        "token": "[\"farm\",20,\"lighthouse\",\"farm-lighthouse\",1,true,3,false,2,true]",
+        "id": "farm-20",
+        "rev": 20
+      },
+      "meta": {
+        "farm": {
+          "plot": "farm-lighthouse",
+          "scene": "lighthouse",
+          "facility": "crop-field",
+          "action": "harvest",
+          "after": {
+            "claimed": true,
+            "growth": 0,
+            "active": false,
+            "pests": false,
+            "bonus": 0,
+            "cycle": 1
+          },
+          "minutes": 15,
+          "energy": 1,
+          "seed": 0,
+          "waterGallons": 0,
+          "roll": 8,
+          "dc": 10,
+          "yield": 5,
+          "outcome": "failure",
+          "source": "ICF-13:production-activity:cultivation@1.0.0; CEL-03 cultivation; APW-D26; D17",
+          "policy": "fixture:csht21:practice grain only; 3 weekly growth checks; 10 gal each; 4 base bundles; integer +/-1 per 25% outcome; no native conversion or passive progress",
+          "canonicalOutputCreated": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 61616
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 13,
+        "y": 6,
+        "time": 61631
+      }
+    }
+  ],
+  "projection": {
+    "id": "farm",
+    "name": "Path Review",
+    "species": "Human",
+    "start": "lighthouse",
+    "map": "lighthouse",
+    "x": 13,
+    "y": 6,
+    "time": 61631,
+    "rev": 21,
+    "xp": 200,
+    "energy": 1,
+    "stock": {
+      "supplies": 1,
+      "credits": 4200,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "brass": 1,
+      "farmseed": 1,
+      "farmwater": 4,
+      "practicegrain": 5
+    },
+    "economy": {
+      "profile": "cel02",
+      "currencyId": "currency:storm-coast-mark",
+      "budget": {
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500
+      },
+      "markets": {
+        "blackglass": {
+          "cash": 9800,
+          "brass": 10,
+          "version": 2
+        },
+        "northshore": {
+          "cash": 10000,
+          "brass": 0,
+          "version": 0
+        }
+      },
+      "fulfilled": []
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "farmseed": 0,
+          "farmwater": 0,
+          "practicegrain": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "farmseed": 0,
+          "farmwater": 0,
+          "practicegrain": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "farmseed": 0,
+          "farmwater": 0,
+          "practicegrain": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "farmseed": 0,
+          "farmwater": 0,
+          "practicegrain": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "farmseed": 0,
+          "farmwater": 0,
+          "practicegrain": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": []
+  }
+}

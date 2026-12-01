@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "program_id": "CSHT",
+  "work_item_id": "CSHT-12",
+  "attempt_id": "CSHT-12-attempt-001",
+  "title": "Avatar and NPC graphics, appearance and equipment rendering",
+  "status": "bounded_standalone_tester_delivered",
+  "owner_selected": true,
+  "selected_by_owner": "Continue following CSHT-11 delivery",
+  "implementation_authority": false,
+  "execution_authority": "owner_scoped_standalone_cozy_tester",
+  "source_program": "governance/application-planning/cozy-solo-html-tester/CSHT_PROGRAM.md",
+  "plan_blob": "b83fff9719455adc995e1c87c73b1cd799010982",
+  "ops5_revision": 684,
+  "evidence": {
+    "filename": "Multiversal_CSHT_12.html",
+    "sha256": "a3e7094bd2f26fd58bf073c213dc79fe29ed5307ff0c566ec6e6f31d7343efce",
+    "bytes": 562058,
+    "regression_filename": "Multiversal_CSHT_12_Regression_Evidence.zip",
+    "regression_sha256": "ef71ba659722c58deaecd3e6d3fe164aefba0c14a1136b16bd2131f907617b72",
+    "audit_sha256": "5e9c95802c3de8eb489d9ae776cedc9826e48eb2758d544f8afb0c61ebfdfe5d",
+    "checks": {
+      "appearance": 34,
+      "coverage": 5,
+      "navigation": 44,
+      "renderer": 23,
+      "scene": 33,
+      "action": 35,
+      "total": 174
+    },
+    "source": "PCV-02 pixelAvatar.ts 89c036873433b9a11913f3cfdecc7fc054be8252; MVPS-21 9aa83b79674d3a756cb8966d0642e3c5ad90be3a; MCCS-13 55297c959f6657f6cc908d1da99905d029094130; AXI-01 730e21dcb82df74ad9220f34b5d15b1d8b4faeea",
+    "coverage": {
+      "current_profiles": 26,
+      "partial_pixel_profiles": 2,
+      "token_fallback": 24,
+      "static_npc_fixtures": 6,
+      "certified_production_rigs": 0
+    },
+    "save_format": "v8 for customized lives; untouched lives remain v7",
+    "cv24_sha256": "c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9"
+  },
+  "boundaries": [
+    "Human and Elf only partial front-facing previews, not fitted/canonical species artwork. Source PCV-02 component port; Elf ear and face/clothing detail overlays newly authored.",
+    "Cosmetic equipment preview only; never grants ownership or renders as live equipped gear. No unsupported humanoid silhouette substitution.",
+    "NPCs are static presentation fixtures only, not simulation entities or collision objects. No authenticated visibility or production certification.",
+    "Local structural receipt validation, not tamper-proof authentication. 64-receipt limit; offline Chromium set_content; direct-file launch, browser-restart persistence and physical hardware remain unverified.",
+    "Initial missing-interface and altered-preview failures observed; other assertions not individually red-tested. Four predecessor suites rerun, not all historical suites.",
+    "Protected main, CURRENT, LANES and CV24 unchanged. Draft CSHT governance evidence track only."
+  ],
+  "planned_successor": "CSHT-13",
+  "next_action": "Owner direction to begin directional walking animation and NPC movement; retain accepted-position and time authority."
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "csht-integration-contract/1",
+  "source": {
+    "head": "e70f2487262da37e35ad2351dfb74d5b1f666e4b",
+    "html": "746e25f2990dfa2ee2e96ffce3dfd1ff78377bc9",
+    "workspace": "6022ffb34d8eb1f0be718b62c94493262ca9d570"
+  },
+  "target": {
+    "filename": "Multiversal_Consolidated_Convergence_24.html",
+    "sha256": "c52cabf83d99063f24b30cb4b39dac33b7fb04738c4ca4714d62a82951d5b4c9",
+    "bytes": 57005492,
+    "authority": "CSHT_PROGRAM.md and historical Multiversal_Convergence_24_Audit.json",
+    "historicalChecks": "71/71 scoped; not full gameplay acceptance",
+    "freshTargetBytes": "not_recovered"
+  },
+  "ports": [
+    {
+      "id": "identity",
+      "source": "Personal life ID; name/species are display only; tuple namespace, no Campaign character binding",
+      "requiredTarget": "CV native character identity and explicit binding",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "map",
+      "source": "Life-local scene IDs and integer cells; 2.5 ft per cell; exact links, wall/door and visibility",
+      "requiredTarget": "CV shared map/floor calibration, owned-token projection and accepted route",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "asset",
+      "source": "Verified source/derivative PNG digests, rights, anchors and frames",
+      "requiredTarget": "CV native asset catalog, content-addressed dedup and distribution rules",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "inventory",
+      "source": "Existing carried/storage, reservation, equipment and recipe receipt owner; exact fixture units",
+      "requiredTarget": "CV native quantity lots, ledger and custody ports; no parallel stock truth",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "currency",
+      "source": "Credits vs Storm Coast Marks minor units; separate wallets and market counterparties",
+      "requiredTarget": "CV settlement quote, currency/unit registry and budget owner; no conversion",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "time",
+      "source": "Local game minutes, accepted revisions and explicit day-close fixture",
+      "requiredTarget": "CV timeline owner, calibrated movement costs and clock mapping; no wall-clock advance",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "action",
+      "source": "Stable op IDs/revisions, fresh reviews, bounded consent and receipts",
+      "requiredTarget": "CV owning-domain submit/review/commit, Personal authorization and mandatory GM stop",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "vehicle",
+      "source": "Per-life Kestrel asset, cargo custody and local station grant",
+      "requiredTarget": "CV fleet registration, local deck mapping, native seat/cargo authority",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "save",
+      "source": "csht-workspace/1, life recovery/1..19, verified archive and explicit rollback",
+      "requiredTarget": "CV full checkpoint schema, staged validation, isolated transaction and restore",
+      "status": "blocked_target_uninspected"
+    },
+    {
+      "id": "privacy",
+      "source": "Explicit Personal scope; no campaign references, no GM role promotion; owner-only private archive",
+      "requiredTarget": "CV contextual roles, safe shell route, no GM data or other-life leak",
+      "status": "blocked_target_uninspected"
+    }
+  ],
+  "mergeAllowed": false,
+  "rollback": "discard staged personal rehearsal; no writes",
+  "targetInspection": "blocked_external"
+}

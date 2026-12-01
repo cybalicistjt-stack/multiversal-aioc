@@ -1,0 +1,660 @@
+{
+  "schema": "csht-recovery/15",
+  "origin": {
+    "id": "routine-upkeep",
+    "name": "routine-upkeep",
+    "species": "Human",
+    "map": "lighthouse",
+    "profile": "cel02"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "base",
+        "action": "claim",
+        "token": "[\"routine-upkeep\",0,\"lighthouse\",false,true,{}]",
+        "id": "routine-upkeep-0",
+        "rev": 0
+      },
+      "meta": {
+        "base": {
+          "action": "claim",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "routine-upkeep",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 0,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "enterprise",
+        "action": "open",
+        "token": "fnv1a32:dea6effa",
+        "id": "routine-upkeep-1",
+        "rev": 1
+      },
+      "meta": {
+        "enterprise": {
+          "action": "open",
+          "flow": "control",
+          "amountMinor": 0,
+          "quote": null,
+          "source": "DPL-08:business-type:source:retail; local control",
+          "minutes": 5,
+          "legs": [],
+          "before": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "after": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "grant",
+        "steps": [
+          "upkeep"
+        ],
+        "pace": "bounded-batch",
+        "limits": {
+          "minutes": 120,
+          "energy": 3,
+          "currency": 0
+        },
+        "token": "fnv1a32:f49a9ed4",
+        "consent": true,
+        "id": "life-1796154076829-prkkjmiw9xn",
+        "rev": 2
+      },
+      "meta": {
+        "routine": {
+          "action": "grant",
+          "runId": "life-1796154076829-prkkjmiw9xn",
+          "plan": {
+            "scope": {
+              "life": "routine-upkeep",
+              "map": "lighthouse",
+              "x": 2,
+              "y": 2
+            },
+            "pace": "bounded-batch",
+            "steps": [
+              {
+                "id": "upkeep",
+                "label": "Pay existing shift workshop upkeep",
+                "minutes": 15,
+                "energy": 0,
+                "resources": {},
+                "currency": 200,
+                "source": "CEL04_WORKSHOP_UPKEEP / existing enterprise:upkeep",
+                "target": "enterprise-desk"
+              }
+            ],
+            "limits": {
+              "minutes": 120,
+              "energy": 3,
+              "currency": 0
+            },
+            "resources": {},
+            "token": "fnv1a32:f49a9ed4",
+            "maximumSteps": 1,
+            "realMoneySpentCents": 0,
+            "source": "CEL-04 / APM scoped local foreground delegation"
+          },
+          "foregroundOnly": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "step",
+        "token": "fnv1a32:72acc70b",
+        "id": "life-1796154076879-6cqgc4lzk4j:0",
+        "rev": 3,
+        "retry": false
+      },
+      "meta": {
+        "routine": {
+          "action": "step",
+          "runId": "life-1796154076829-prkkjmiw9xn",
+          "step": "upkeep",
+          "index": 0,
+          "outcome": "stopped",
+          "stopReason": "new-cost-required",
+          "detail": "new-cost-required"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "revoke",
+        "token": "fnv1a32:8b951c78",
+        "id": "life-1796154076928-qu63qfslgc",
+        "rev": 4
+      },
+      "meta": {
+        "routine": {
+          "action": "revoke",
+          "runId": "life-1796154076829-prkkjmiw9xn",
+          "stopReason": "grant-revoked"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "grant",
+        "steps": [
+          "upkeep"
+        ],
+        "pace": "bounded-batch",
+        "limits": {
+          "minutes": 120,
+          "energy": 3,
+          "currency": 200
+        },
+        "token": "fnv1a32:7ca33c1f",
+        "consent": true,
+        "id": "life-1796154077167-3eiogv89cs5",
+        "rev": 5
+      },
+      "meta": {
+        "routine": {
+          "action": "grant",
+          "runId": "life-1796154077167-3eiogv89cs5",
+          "plan": {
+            "scope": {
+              "life": "routine-upkeep",
+              "map": "lighthouse",
+              "x": 2,
+              "y": 2
+            },
+            "pace": "bounded-batch",
+            "steps": [
+              {
+                "id": "upkeep",
+                "label": "Pay existing shift workshop upkeep",
+                "minutes": 15,
+                "energy": 0,
+                "resources": {},
+                "currency": 200,
+                "source": "CEL04_WORKSHOP_UPKEEP / existing enterprise:upkeep",
+                "target": "enterprise-desk"
+              }
+            ],
+            "limits": {
+              "minutes": 120,
+              "energy": 3,
+              "currency": 200
+            },
+            "resources": {},
+            "token": "fnv1a32:7ca33c1f",
+            "maximumSteps": 1,
+            "realMoneySpentCents": 0,
+            "source": "CEL-04 / APM scoped local foreground delegation"
+          },
+          "foregroundOnly": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "step",
+        "token": "fnv1a32:b1b2db41",
+        "id": "life-1796154077228-6ce3fi0ff33:0",
+        "rev": 6,
+        "retry": false
+      },
+      "meta": {
+        "enterprise": {
+          "action": "upkeep",
+          "flow": "outflow",
+          "amountMinor": 200,
+          "quote": {
+            "quoteId": "quote:csht26:upkeep",
+            "priceId": "price:csht26:upkeep",
+            "priceVersion": "1",
+            "subjectReference": "service:csht26:upkeep",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 200,
+            "finalAmountMinor": 200,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 200,
+                "afterMinor": 200,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "CEL-04:workshop-upkeep:200 minor; local 15-minute shift"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "CEL-04:workshop-upkeep:200 minor; local 15-minute shift"
+            ],
+            "checksum": "fnv1a32:5b5cd2eb"
+          },
+          "source": "CEL-04:workshop-upkeep:200 minor; local 15-minute shift",
+          "minutes": 15,
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 200,
+              "from": "routine-upkeep",
+              "to": "blackglass"
+            },
+            {
+              "kind": "service",
+              "reference": "service:csht26:upkeep",
+              "from": "blackglass",
+              "to": "routine-upkeep"
+            }
+          ],
+          "before": {
+            "wallet": 4000,
+            "clearing": 10000
+          },
+          "after": {
+            "wallet": 3800,
+            "clearing": 10200
+          },
+          "native": null,
+          "staffConsent": null,
+          "staffRole": null,
+          "relationshipChanged": false,
+          "automaticSettlement": false,
+          "atomic": true
+        },
+        "routine": {
+          "action": "step",
+          "runId": "life-1796154077167-3eiogv89cs5",
+          "step": "upkeep",
+          "index": 0,
+          "outcome": "accepted",
+          "child": {
+            "kind": "enterprise",
+            "action": "upkeep",
+            "token": "fnv1a32:9cadd461"
+          },
+          "authorization": "fnv1a32:b1b2db41",
+          "cost": {
+            "minutes": 15,
+            "energy": 0,
+            "currency": 200,
+            "resources": {}
+          },
+          "stopReason": null,
+          "source": "CEL04_WORKSHOP_UPKEEP / existing enterprise:upkeep",
+          "manualFallbackAvailable": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 485
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 500
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "grant",
+        "steps": [
+          "storage",
+          "oil"
+        ],
+        "pace": "bounded-batch",
+        "limits": {
+          "minutes": 120,
+          "energy": 3,
+          "currency": 0
+        },
+        "token": "fnv1a32:d239dd57",
+        "consent": true,
+        "id": "life-1796154077431-o305fpxvmzg",
+        "rev": 7
+      },
+      "meta": {
+        "routine": {
+          "action": "grant",
+          "runId": "life-1796154077431-o305fpxvmzg",
+          "plan": {
+            "scope": {
+              "life": "routine-upkeep",
+              "map": "lighthouse",
+              "x": 2,
+              "y": 2
+            },
+            "pace": "bounded-batch",
+            "steps": [
+              {
+                "id": "storage",
+                "label": "Check nearby storage",
+                "minutes": 5,
+                "energy": 0,
+                "resources": {},
+                "currency": 0,
+                "source": "CEL04_CHECK_STORAGE; local 5-minute check",
+                "target": "chest-lighthouse"
+              },
+              {
+                "id": "oil",
+                "label": "Native lantern oil top-off (blocked)",
+                "minutes": 0,
+                "energy": 0,
+                "resources": {},
+                "currency": 0,
+                "barrier": "unsupported-owner-resource",
+                "source": "CEL04_TOP_OFF_LANTERN: 1 lamp-oil measure; no authorized item mapping",
+                "target": null
+              }
+            ],
+            "limits": {
+              "minutes": 120,
+              "energy": 3,
+              "currency": 0
+            },
+            "resources": {},
+            "token": "fnv1a32:d239dd57",
+            "maximumSteps": 2,
+            "realMoneySpentCents": 0,
+            "source": "CEL-04 / APM scoped local foreground delegation"
+          },
+          "foregroundOnly": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 500
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 500
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "step",
+        "token": "fnv1a32:68efc8ef",
+        "id": "life-1796154077478-6ew8rqh8x1r:0",
+        "rev": 8,
+        "retry": false
+      },
+      "meta": {
+        "routine": {
+          "action": "step",
+          "runId": "life-1796154077431-o305fpxvmzg",
+          "step": "storage",
+          "index": 0,
+          "outcome": "accepted",
+          "child": null,
+          "authorization": "fnv1a32:68efc8ef",
+          "cost": {
+            "minutes": 5,
+            "energy": 0,
+            "currency": 0,
+            "resources": {}
+          },
+          "stopReason": null,
+          "source": "CEL04_CHECK_STORAGE; local 5-minute check",
+          "manualFallbackAvailable": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 500
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 505
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "step",
+        "token": "fnv1a32:d58bb95b",
+        "id": "life-1796154077478-6ew8rqh8x1r:1",
+        "rev": 9,
+        "retry": false
+      },
+      "meta": {
+        "routine": {
+          "action": "step",
+          "runId": "life-1796154077431-o305fpxvmzg",
+          "step": "oil",
+          "index": 1,
+          "outcome": "stopped",
+          "stopReason": "unsupported-owner-resource",
+          "detail": "CEL04_TOP_OFF_LANTERN: 1 lamp-oil measure; no authorized item mapping"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 505
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 505
+      }
+    }
+  ],
+  "projection": {
+    "id": "routine-upkeep",
+    "name": "routine-upkeep",
+    "species": "Human",
+    "start": "lighthouse",
+    "map": "lighthouse",
+    "x": 2,
+    "y": 2,
+    "time": 505,
+    "rev": 10,
+    "xp": 200,
+    "energy": 8,
+    "stock": {
+      "supplies": 3,
+      "credits": 3800,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "brass": 1
+    },
+    "economy": {
+      "profile": "cel02",
+      "currencyId": "currency:storm-coast-mark",
+      "budget": {
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500
+      },
+      "markets": {
+        "blackglass": {
+          "cash": 10200,
+          "brass": 10,
+          "version": 1
+        },
+        "northshore": {
+          "cash": 10000,
+          "brass": 0,
+          "version": 0
+        }
+      },
+      "fulfilled": []
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": []
+  }
+}
