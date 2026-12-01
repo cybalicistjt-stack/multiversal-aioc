@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multiversal • Cozy Solo CSHT-17 Inventory</title><style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1a2632;--border:#344653;--text:#e6edf0;--muted:#a5b9c5;--accent:#83dcc4;--warn:#e3b67e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203b44,#101820 60%);color:var(--text);font:15px/1.45 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;background:#101c25;border:1px solid #4c6573;border-radius:7px;padding:9px 12px}button{cursor:pointer}button:hover{background:#2c4653}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #83dcc4;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:#286653;border-color:#83dcc4}header{padding:18px 24px;display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--border)}h1,h2,h3,p{margin:0 0 9px}h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase}.muted,small{color:var(--muted)}.warning{color:var(--warn)}.status{min-height:24px;padding:8px 18px;background:#192c34;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.shell{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:240px minmax(0,1fr) 288px;gap:14px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0;box-shadow:0 5px 20px #0002}.stack{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.split{justify-content:space-between}.fields label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}.fields input,.fields select,.fields textarea{display:block;width:100%;margin-top:4px}.nav button{text-align:left}.nav button[aria-current=true]{border-color:var(--accent);background:#25463f}.pill{border:1px solid var(--border);border-radius:20px;padding:4px 8px;font-size:12px}.metric{padding:8px;background:#13212a;border-radius:8px}.metric strong{display:block;font-size:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.mapwrap{position:relative;background:#101b22;border:1px solid #45616c;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:manipulation;image-rendering:pixelated}#mapHint{padding:8px;font-size:12px}.pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;justify-content:center}.pad button{padding:0;height:44px}.pad .up{grid-column:2}.pad .left{grid-column:1}.list{display:grid;gap:7px;max-height:320px;overflow:auto}.entry{padding:9px;border-radius:7px;background:#14202a;border:1px solid var(--border)}.entry b{display:block}.entry button{margin-top:6px}.bar{height:10px;border-radius:8px;background:#101b23;overflow:hidden}.bar span{display:block;background:var(--accent);height:100%}details{margin-top:10px}summary{cursor:pointer;color:var(--accent)}.hidden,[hidden]{display:none!important}textarea{min-height:80px;resize:vertical}a{color:var(--accent)}@media(max-width:1100px){.shell{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(max-width:680px){header{padding:12px;align-items:flex-start;flex-direction:column}.shell{display:flex;flex-direction:column;padding:9px}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.right{display:flex;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}button{min-height:44px}.mapwrap{margin:0 -4px}.pad button{min-height:44px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><header><div><div class="eyebrow">Multiversal / Personal workspace</div><h1>Cozy Solo <span class="pill">CSHT-17 · personal inventory</span></h1><p class="muted">Explore, plan, practice, restore. Offline personal sandbox.</p></div><div class="row"><button id="save">Save locally</button><button id="export">Export life</button><button id="import">Import life</button><input id="lifeFile" type="file" accept=".json,application/json" hidden></div></header><div class="status" id="status" role="status" aria-live="polite">Opening reconstructed sandbox…</div><div class="shell"><aside class="panel stack"><div class="eyebrow">Personal life</div><h2 id="lifeName">No life selected</h2><div id="lifeMeta" class="muted"></div><label>Saved lives<select id="lives" style="width:100%;margin-top:5px"></select></label><nav class="stack nav" aria-label="Workspace"><button data-page="world" aria-current="true">Explore world</button><button data-page="goals">Goals & activities</button><button data-page="character">Character & practice</button><button data-page="inventory">Inventory & storage</button><button data-page="journal">Journal & receipts</button><button data-page="assets">Assets & performance</button></nav><details><summary>Begin a new life</summary><form id="newLife" class="fields"><label>Name<input id="name" required maxlength="80" value="Wayfarer"></label><label>Species<select id="species"></select></label><label>Starting location<select id="start"><option value="lighthouse">Haunted Lighthouse</option><option value="lantern">Lantern Post</option><option value="kestrel">Kestrel Courier</option></select></label><button class="primary" type="submit">Create independent life</button></form></details><p class="muted" style="font-size:12px">Local fixtures are illustrative, not canon mechanics. No GM switch or campaign reward migration.</p></aside><main class="stack"><section class="panel"><div class="eyebrow" id="placeType">Setting</div><h2 id="place">—</h2><div id="weather" class="muted"></div><div class="metrics" id="metrics"></div></section><section class="panel" id="world"><div class="row split"><h2>Exploration</h2><span id="coordinates" class="pill"></span></div><div class="row" style="margin-bottom:8px"><label><input id="fog" type="checkbox" checked> Fog</label><label><input id="motion" type="checkbox"> Reduced motion</label><button id="audio">Enable ambience</button><button id="pause">Pause movement</button></div><div class="mapwrap"><canvas id="scene" width="864" height="576" tabindex="0" aria-label="Interactive map. Arrow keys or WASD move; click a visible cell; E interacts."></canvas><div id="mapHint" class="muted">Click a visible tile or focus the map and use WASD or arrow keys. E interacts with the selected feature.</div></div><div class="row split" style="margin-top:10px"><div class="pad" aria-label="Directional controls"><button class="up" data-move="0,-1" aria-label="North">↑</button><button class="left" data-move="-1,0" aria-label="West">←</button><button data-move="0,1" aria-label="South">↓</button><button data-move="1,0" aria-label="East">→</button></div><div class="stack"><label>Zoom <input id="zoom" type="range" min="1" max="2" step=".25" value="1"></label><button id="cancel">Cancel visual route</button><button id="interact">Interact (E)</button></div></div><p id="selection" class="muted"></p><details><summary>Map and accessibility reference</summary><div id="mapRef"></div><p>Reference view reveals public test geometry. This offline file does not enforce authenticated secrecy.</p></details></section><section class="panel" id="goals" hidden><h2>Personal restoration project</h2><p>Survey the area twice, then restore one fixture. Costs and progress are explicit, sandbox-only.</p><div class="bar" role="progressbar" aria-label="Project progress" aria-valuemin="0" aria-valuemax="3" id="goalBar"><span></span></div><p id="progress"></p><div class="list" id="activities"></div></section><section class="panel" id="character" hidden><h2>Character profile</h2><div id="characterInfo"></div><h3>Appearance preview</h3><form id="appearance" class="fields"><div class="row"><label>Skin tone<input type="color" id="tone"></label><label>Hair<input type="color" id="hair"></label><label>Clothing<input type="color" id="clothing"></label></div><label>Cosmetic equipment<select id="cosmetic"><option value="none">None</option><option value="pack">Pack preview</option><option value="hat">Hat preview</option></select></label><button>Save appearance</button></form><h3 style="margin-top:16px">Fixture training & checks</h3><div id="training" class="list"></div><p class="muted">Full canonical attributes, knowledge, ability-tree eligibility and equipment ownership were not recovered. Unsupported mechanics stay blocked.</p></section><section class="panel" id="inventory" hidden><div class="eyebrow">Personal custody / CSHT-17</div><h2>Inventory & equipment</h2><p class="muted">Authored sandbox stock. Equipped and reserved units remain owned but cannot be transferred or spent until released. Credits remain in your existing wallet. Storage requires visible nearby access.</p><div id="invSummary" class="row"></div><h3>Carried stock</h3><div id="invCarried" class="stack"></div><h3>Equipment slots</h3><div id="invEquip" class="stack"></div><h3>Nearby storage</h3><div id="invStorage" class="stack"></div><h3>Transfer or reserve</h3><form id="invForm" class="fields"><label>Item<select id="invItem"></select></label><label>From / reservation location<select id="invFrom"></select></label><label>To (transfer only)<select id="invTo"></select></label><label>Whole units<input id="invQty" type="number" min="1" step="1" max="30" value="1" required></label><label>Reservation purpose<input id="invPurpose" maxlength="80" placeholder="e.g. repair project"></label><div class="row"><button type="submit" class="primary" value="transfer">Transfer</button><button type="submit" value="reserve">Reserve</button></div></form><h3>Active reservations</h3><div id="invReserved" class="stack"></div><h3>Custody history</h3><div id="invHistory" class="stack"></div><p class="muted">Fixture capacities: 30 carried units; 20 per chest. No commerce, harvesting, nested containers, item sharing or campaign transfer in this cycle.</p></section><section class="panel" id="journal" hidden><h2>Journal & event history</h2><form id="noteForm" class="fields"><label>Personal note<textarea id="note" maxlength="500" required></textarea></label><button>Add note</button></form><div id="notes" class="list"></div><h3 style="margin-top:14px">Accepted operation receipts</h3><div id="receipts" class="list"></div></section><section class="panel" id="assets" hidden><h2>Graphical asset pipeline</h2><p>Existing CSHT-16 manifest verifier and frame-safe cache integrated into the actual scene renderer. Asset packs change presentation only.</p><div class="row"><button id="packImport">Import PNG pack JSON</button><button id="packReset">Restore built-in pack</button><button id="packExport">Export pack</button><input id="packFile" type="file" accept=".json,application/json" hidden></div><label>Decoded cache budget <select id="budget"><option value="8388608">8 MiB</option><option value="65536">64 KiB</option><option value="4096">4 KiB</option><option value="1024">1 KiB (fallback)</option></select></label><p id="assetInfo"></p><button id="bench">Measure 60 render frames</button><pre id="performance" style="white-space:pre-wrap"></pre><div id="assetList" class="list"></div><p class="muted">Import verifies declared rights metadata, actual SHA-256 and atlas bounds, not legal ownership. Imported packs are session-scoped; export separately.</p></section></main><aside class="right stack"><section class="panel"><h2>Contextual actions</h2><p class="muted" id="nearHint">Visible nearby features</p><div class="list" id="features"></div></section><section class="panel"><h2>Local schedules</h2><div id="npcList" class="list"></div><h3 style="margin-top:12px">Opening resources</h3><div id="resources"></div><p class="muted">Storage, resource patches, workshops and NPC inspections are read-only pending their owner cycles.</p></section><section class="panel"><h2>Recovery scope</h2><p>This is a newly reconstructed cumulative candidate, not the original CSHT-15 binary or a byte-for-byte restoration. Five authored maps, current roster, limited appearance and activity fixtures. Full canonical source mappings remain gaps.</p><button id="exportManifest">Export recovery coverage</button></section></aside></div><script>
+// CSHT-16 candidate: offline, public sandbox asset data only. No gameplay or permission authority.
+const HEX=/^[a-f0-9]{64}$/;
+const kinds=new Set(['map','actor','prop','animation']);
+const valid=(v,msg)=>{if(!v)throw new Error(msg)};
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const integer=v=>Number.isSafeInteger(v);
+const nonempty=v=>typeof v==='string'&&v.trim().length>0;
+// FIPS 180-4 SHA-256 portable fallback for local/insecure contexts; native WebCrypto preferred.
+function portableSha256(input){
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);const n=input.length,size=Math.ceil((n+9)/64)*64,p=new Uint8Array(size);p.set(input);p[n]=128;const view=new DataView(p.buffer);view.setUint32(size-8,Math.floor(n*8/2**32));view.setUint32(size-4,n*8>>>0);const w=new Uint32Array(64),r=(v,s)=>(v>>>s)|(v<<(32-s));
+ for(let off=0;off<size;off+=64){for(let i=0;i<16;i++)w[i]=view.getUint32(off+4*i);for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(b,17)^r(b,19)^(b>>>10)))>>>0;}let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){let t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}[a,b,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)>>>0);}
+ return Array.from(H,v=>v.toString(16).padStart(8,'0')).join('');
+}
+const digestOf=async b=>globalThis.crypto?.subtle?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join(''):portableSha256(b);
+function pngBytes(b){
+ valid(typeof b.data==='string'&&b.data.length<=Math.ceil(4*1024*1024/3)*4,'blob size limit');
+ valid(/^[A-Za-z0-9+/]*={0,2}$/.test(b.data)&&b.data.length%4===0,'invalid base64');
+ const bytes=Uint8Array.from(atob(b.data),c=>c.charCodeAt(0));
+ valid(bytes.length===b.bytes&&bytes.length>=33,'blob byte size mismatch');
+ valid([137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v),'PNG signature');
+ const d=new DataView(bytes.buffer);valid(d.getUint32(8)===13&&d.getUint32(12)===0x49484452,'PNG IHDR');
+ valid(d.getUint32(16)===b.width&&d.getUint32(20)===b.height,'PNG dimensions mismatch');return bytes;
+}
+async function verifyPack(input){
+ valid(input&&input.schema==='csht-asset-pack/1'&&nonempty(input.id),'invalid pack header');
+ valid(Array.isArray(input.assets)&&Array.isArray(input.blobs)&&input.assets.length<=2048&&input.blobs.length<=2048,'pack count limit');
+ const p=structuredClone(input), blobs=new Map(), ids=new Set();let total=0;
+ for(const b of p.blobs){
+  valid(b&&HEX.test(b.digest)&&!blobs.has(b.digest)&&b.mime==='image/png','invalid or duplicate digest');
+  valid(integer(b.width)&&integer(b.height)&&b.width>0&&b.height>0&&b.width<=2048&&b.height<=2048,'dimension limit');
+  valid(integer(b.bytes)&&b.bytes>0&&b.bytes<=4*1024*1024,'blob size limit');total+=b.bytes;valid(total<=16*1024*1024,'pack size limit');
+  const bytes=pngBytes(b);valid(await digestOf(bytes)===b.digest,'digest mismatch');blobs.set(b.digest,b);
+ }
+ for(const a of p.assets){
+  valid(a&&nonempty(a.id)&&!ids.has(a.id)&&kinds.has(a.kind),'asset identity');ids.add(a.id);
+  valid(nonempty(a.origin)&&nonempty(a.rights?.license)&&['internal-test-only','owner-private'].includes(a.rights?.distribution),'missing provenance or unsupported distribution declaration');
+  valid(blobs.has(a.digest)&&blobs.has(a.sourceDigest),'missing dependency');const b=blobs.get(a.digest);
+  valid(finite(a.anchor?.x)&&finite(a.anchor?.y)&&a.anchor.x>=0&&a.anchor.x<=1&&a.anchor.y>=0&&a.anchor.y<=1,'anchor');
+  valid(finite(a.footprint?.w)&&finite(a.footprint?.h)&&a.footprint.w>0&&a.footprint.h>0&&finite(a.scale)&&a.scale>0&&nonempty(a.layer),'spatial presentation metadata');
+  valid(Array.isArray(a.frames)&&a.frames.length>0&&a.frames.length<=256,'frame count');
+  for(const f of a.frames)valid([f.x,f.y,f.w,f.h,f.durationMs].every(integer)&&f.x>=0&&f.y>=0&&f.w>0&&f.h>0&&f.x+f.w<=b.width&&f.y+f.h<=b.height&&f.durationMs>=0&&nonempty(f.direction)&&(a.kind!=='animation'||f.durationMs>0),'frame bounds or timing');
+ }
+ // immutable data avoids mutation after verification; reverify serialized imports.
+ const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x};return freeze(p);
+}
+function exportSubset(pack,ids){const requested=new Set(ids),assets=pack.assets.filter(a=>requested.has(a.id));valid(assets.length===requested.size,'unknown asset');const deps=new Set(assets.flatMap(a=>[a.digest,a.sourceDigest]));return structuredClone({...pack,assets,blobs:pack.blobs.filter(b=>deps.has(b.digest))});}
+async function decodePNG(blob){const bytes=pngBytes(blob);const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));if(bitmap.width!==blob.width||bitmap.height!==blob.height){bitmap.close();throw new Error('decoded dimensions mismatch')}return bitmap;}
+class AssetCache{
+ #pack;#items=new Map();#bytes=0;#max;#decode;#dispose;#queue=Promise.resolve();#generation=0;
+ constructor(pack,{maxBytes=8*1024*1024,decode=decodePNG,dispose=x=>x.close?.()}={}){valid(integer(maxBytes)&&maxBytes>0,'cache budget');this.#pack=pack;this.#max=maxBytes;this.#decode=decode;this.#dispose=dispose;}
+ #enqueue(work){const generation=this.#generation;const pending=this.#queue.then(()=>{valid(generation===this.#generation,'cache cleared');return work(generation);});this.#queue=pending.catch(()=>{});return pending;}
+ #asset(id,visibleIds){valid(visibleIds?.has(id),'asset not visible');const a=this.#pack.assets.find(x=>x.id===id);valid(a,'unknown asset');return a;}
+ #blob(digest){return this.#pack.blobs.find(x=>x.digest===digest);}
+ async #load(a,visibleIds,generation,pinned=new Set()){
+  valid(generation===this.#generation,'cache cleared');this.#asset(a.id,visibleIds);
+  const existing=this.#items.get(a.digest);if(existing){this.#items.delete(a.digest);this.#items.set(a.digest,existing);return existing.value;}
+  const b=this.#blob(a.digest),bytes=b.width*b.height*4;valid(bytes<=this.#max,'asset exceeds decoded cache budget');
+  while(this.#bytes+bytes>this.#max){const next=[...this.#items].find(([key])=>!pinned.has(key));valid(next,'frame exceeds decoded cache budget');const [key,entry]=next;this.#items.delete(key);this.#bytes-=entry.bytes;this.#dispose(entry.value);}
+  const value=await this.#decode(b);if(generation!==this.#generation||!visibleIds.has(a.id)){this.#dispose(value);throw new Error('cache cleared or asset not visible');}this.#items.set(a.digest,{value,bytes});this.#bytes+=bytes;return value;
+ }
+ get(id,visibleIds){return this.#enqueue(generation=>this.#load(this.#asset(id,visibleIds),visibleIds,generation));}
+ // Trusted renderer only: handles are valid for this synchronous callback, not for retention.
+ withFrame(ids,visibleIds,draw){return this.#enqueue(async generation=>{
+  valid(Array.isArray(ids)&&typeof draw==='function','invalid frame request');
+  const assets=[...new Set(ids)].map(id=>this.#asset(id,visibleIds));const pinned=new Set(assets.map(a=>a.digest));
+  let bytes=0;for(const d of pinned){const b=this.#blob(d);bytes+=b.width*b.height*4;}valid(bytes<=this.#max,'frame exceeds decoded cache budget');
+  const handles=new Map();for(const a of assets)handles.set(a.id,await this.#load(a,visibleIds,generation,pinned));
+  valid(generation===this.#generation,'cache cleared');for(const a of assets)this.#asset(a.id,visibleIds);
+  const result=draw(handles);valid(!result||typeof result.then!=='function','frame callback must be synchronous');return result;
+ });}
+ stats(){return {entries:this.#items.size,bytes:this.#bytes,maxBytes:this.#max};}
+ clear(){this.#generation++;for(const e of this.#items.values())this.#dispose(e.value);this.#items.clear();this.#bytes=0;}
+}
+
+// Reconstructed standalone sandbox; authored fixtures, not universal rules or original CSHT-15 bytes.
+const SPECIES=['Human','Elf','Dwarf','Goblin','Orc','Giantkin','Stygian','Sharr','Gray','The Free','Ratman','Furashin','Rog','Rohai','Moravi','Vespin','Rakuuta','Traiga','Kola-Ha','Toba-Madra','Arborae','Mythragara','Suula','Morganthyr','ManyToms','Akwi'];
+const check=(v,m)=>{if(!v)throw Error(m)};const clone=structuredClone;const cell=(x,y)=>`${x},${y}`;const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const feature=(id,label,x,y,type,extra={})=>({id,label,x,y,type,...extra});
+const layout=(id,title,theme,link,back,door,features)=>({id,title,theme,w:18,h:12,wall:Array.from({length:6},(_,i)=>[6,i+2]).filter(([x,y])=>y!==5),features:[feature(door,'Interior door',6,5,'door'),feature('chest-'+id,'Supply chest',3,4,'storage'),feature(id==='lighthouse'?'workbench':'bench-'+id,'Workbench',9,4,'workstation'),feature('rest-'+id,'Quiet seat',4,8,'rest'),feature('gather-'+id,'Resource patch',10,9,'gather'),feature('npc-'+id,'Local contact',3,7,'npc'),feature(link,back==='annex'?'Enter annex':back==='lighthouse'?'Return to lighthouse':back==='shaft'?'Enter utility shaft':back==='kestrel'?'Return to courier':'Visit outpost',15,8,'link',{to:back,arrival:[2,2]}),...features],terrain:[[9,8],[10,8],[11,8],[12,8],[9,9],[10,9],[11,9]],routes:[[[2,6],[3,6],[4,6],[3,6]],[[11,3],[12,3],[13,3],[12,3]]]});
+const MAPS={lighthouse:layout('lighthouse','Haunted Lighthouse','coast','link-annex','annex','door-lighthouse',[]),annex:layout('annex','Lighthouse Annex','coast','link-lighthouse','lighthouse','door-annex',[]),lantern:layout('lantern','Lantern Post','woodland','link-lantern','lantern','door-lantern',[]),kestrel:layout('kestrel','Kestrel Courier','ship','link-shaft','shaft','door-kestrel',[]),shaft:layout('shaft','Utility Shaft','ship','link-kestrel','kestrel','door-shaft',[])};MAPS.lantern.features=MAPS.lantern.features.filter(f=>f.type!=='link');
+const ACTIVITIES={survey:{name:'Survey surroundings',duration:30,energy:1,progress:1},restore:{name:'Restore a fixture',duration:60,energy:2,progress:1,supplies:1,requires:2},study:{name:'Study field notes',duration:30,energy:1,xp:25},rest:{name:'Rest for one hour',duration:60,energy:-4},wait:{name:'Wait 15 minutes',duration:15,energy:0}};
+function newLife(name,species,map,id){check(typeof name==='string'&&name.trim().length>0&&name.length<=80,'name');check(SPECIES.includes(species),'species');check(['lighthouse','lantern','kestrel'].includes(map),'start');check(typeof id==='string'&&id.length>0&&id.length<=100,'id');return {id,name:name.trim(),species,start:map,map,x:2,y:2,time:480,rev:0,xp:200,energy:8,stock:{supplies:3,credits:100,fieldpack:1,hat:1,ration:2},inventory:{storage:Object.fromEntries(Object.values(MAPS).flatMap(m=>m.features.filter(f=>f.type==='storage').map(f=>[f.id,{supplies:0,fieldpack:0,hat:0,ration:0}]))),equipment:{back:null,head:null},reservations:[]},skills:{craft:0,explore:0,study:0},progress:0,doors:{},appearance:{tone:'#d3a17a',hair:'#523c2e',clothing:'#4b8fa9',equipment:'none'},notes:[],receipts:[]};}
+function blocked(s,x,y){const m=MAPS[s.map];return !Number.isInteger(x)||!Number.isInteger(y)||x<1||y<1||x>=m.w-1||y>=m.h-1||m.wall.some(p=>p[0]===x&&p[1]===y)||m.features.some(f=>f.type==='door'&&f.x===x&&f.y===y&&!s.doors[f.id]);}
+function route(s,x,y){check(!blocked(s,x,y),'Destination blocked');let q=[[s.x,s.y]],seen=new Map([[cell(s.x,s.y),null]]);for(let i=0;i<q.length;i++){const [a,b]=q[i];if(a===x&&b===y){const p=[];let k=cell(a,b);while(seen.get(k)!==null){p.push(k.split(',').map(Number));k=seen.get(k)}return p.reverse()}for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){const u=a+dx,v=b+dy,k=cell(u,v);if(!seen.has(k)&&!blocked(s,u,v)){seen.set(k,cell(a,b));q.push([u,v])}}}throw Error('No route');}
+function visible(s,x,y){if(Math.hypot(x-s.x,y-s.y)>12)return false;const dx=x-s.x,dy=y-s.y,steps=Math.max(Math.abs(dx),Math.abs(dy))*4;let last=cell(s.x,s.y);for(let i=1;i<steps;i++){const u=Math.round(s.x+dx*i/steps),v=Math.round(s.y+dy*i/steps),k=cell(u,v);if(k!==last&&k!==cell(x,y)&&blocked(s,u,v))return false;last=k}return true;}
+function visibleCells(s){const m=MAPS[s.map],out=[];for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(visible(s,x,y))out.push(cell(x,y));return out;}
+function npcs(s){return MAPS[s.map].routes.map((path,i)=>{const [x,y]=path[(Math.floor(s.time/15)+i)%path.length];return {id:`npc:${s.map}:${i}`,label:i?'Caretaker':'Traveler',x,y}});}
+function nearby(s,f){return Math.hypot(s.x-f.x,s.y-f.y)<=3&&visible(s,f.x,f.y)}
+// CSHT-17 authored personal sandbox inventory; stock remains the carried ledger.
+const ITEMS=Object.freeze({supplies:{name:'Repair supplies',unit:'unit'},fieldpack:{name:'Field pack',unit:'piece',slot:'back'},hat:{name:'Travel hat',unit:'piece',slot:'head'},ration:{name:'Trail ration',unit:'portion',energy:2}});
+const ownedItem=id=>typeof id==='string'&&Object.hasOwn(ITEMS,id);
+function accessibleStorage(s){return MAPS[s.map].features.filter(f=>f.type==='storage'&&nearby(s,f));}
+function ledger(s,location){if(location==='carried')return s.stock;check(typeof location==='string'&&Object.hasOwn(s.inventory.storage,location),'Unknown storage');return s.inventory.storage[location];}
+function access(s,location){ledger(s,location);check(location==='carried'||accessibleStorage(s).some(f=>f.id===location),'Storage requires visible nearby custody');}
+function available(s,item,location='carried'){check(ownedItem(item),'Unknown item');const reserved=s.inventory.reservations.filter(r=>r.item===item&&r.location===location).reduce((n,r)=>n+r.qty,0);const equipped=location==='carried'?Object.values(s.inventory.equipment).filter(v=>v===item).length:0;return ledger(s,location)[item]-reserved-equipped;}
+const quantity=q=>check(Number.isSafeInteger(q)&&q>0,'Quantity must be a positive whole unit');
+function inventoryMutate(s,a,op){const {action,item,qty,location,from,to}=op;let detail={action};const free=(id,loc,n)=>{check(ownedItem(id),'Unknown item or currency');quantity(n);access(s,loc);check(available(s,id,loc)>=n,'Insufficient unreserved, unequipped units');};switch(action){
+case 'transfer':free(item,from,qty);access(s,to);check(from!==to&&(from==='carried'||to==='carried'),'Transfer through carried custody');check(Object.keys(ITEMS).reduce((n,id)=>n+ledger(s,to)[id],0)+qty<=(to==='carried'?30:20),'Fixture capacity exceeded');ledger(a,from)[item]-=qty;ledger(a,to)[item]+=qty;detail={action,item,qty,from,to};break;
+case 'reserve':free(item,location,qty);check(typeof op.purpose==='string'&&op.purpose.trim()&&op.purpose.length<=80,'Reservation purpose required');a.inventory.reservations.push({id:op.id,item,location,qty,purpose:op.purpose.trim()});detail={action,item,location,qty,reservation:op.id};break;
+case 'release':{const r=s.inventory.reservations.find(r=>r.id===op.reservation);check(r,'Unknown or released reservation');access(s,r.location);a.inventory.reservations=a.inventory.reservations.filter(v=>v.id!==r.id);detail={action,item:r.item,location:r.location,qty:r.qty,reservation:r.id};break;}
+case 'equip':free(item,'carried',1);check(ITEMS[item].slot&&s.inventory.equipment[ITEMS[item].slot]===null,'Compatible empty equipment slot required');a.inventory.equipment[ITEMS[item].slot]=item;detail={action,item,slot:ITEMS[item].slot,qty:1};break;
+case 'unequip':check(['back','head'].includes(op.slot)&&s.inventory.equipment[op.slot],'Empty or unknown slot');detail={action,item:s.inventory.equipment[op.slot],slot:op.slot,qty:1};a.inventory.equipment[op.slot]=null;break;
+case 'use':free(item,'carried',qty);check(ITEMS[item].energy&&qty===1,'Only one authored consumable at a time');check(s.energy<8,'Energy already full');a.stock[item]-=qty;a.energy=Math.min(8,s.energy+ITEMS[item].energy);detail={action,item,qty,energyRestored:a.energy-s.energy};break;
+default:throw Error('Unsupported inventory operation');}return detail;}
+
+function mutate(s,op){const a=clone(s);delete a.receipts;const meta={};switch(op.kind){case 'inventory':meta.inventory=inventoryMutate(s,a,op);break;case 'move':{const p=route(s,op.x,op.y);check(p.length>0,'Already there');const feet=p.reduce((n,[x,y])=>n+2.5*(MAPS[s.map].terrain.some(t=>t[0]===x&&t[1]===y)?2:1),0);a.x=op.x;a.y=op.y;a.time+=Math.ceil(feet/100);meta.path=p;meta.feet=feet;break;}case 'interact':{const f=MAPS[s.map].features.find(f=>f.id===op.target);check(f&&nearby(s,f),'Not within visible interaction reach');if(f.type==='door'){check(!(s.x===f.x&&s.y===f.y),'Cannot close occupied door');a.doors[f.id]=!s.doors[f.id];}else if(f.type==='link'){check(s.x===f.x&&s.y===f.y,'Stand at link endpoint');a.map=f.to;[a.x,a.y]=f.arrival;check(!blocked(a,a.x,a.y),'Unsafe arrival');a.time+=2;}else throw Error('Inspection only; no authorized owner operation');break;}case 'activity':{const t=ACTIVITIES[op.activity];check(t,'Unknown activity');check(a.energy>=Math.max(0,t.energy),'Not enough energy');check(a.progress>=(t.requires||0),'Project prerequisite');check(available(a,'supplies')>=(t.supplies||0),'Missing supplies');check(!(t.progress&&a.progress>=3),'Project already complete');a.energy=Math.min(8,a.energy-t.energy);a.progress=Math.min(3,a.progress+(t.progress||0));a.stock.supplies-=t.supplies||0;a.xp+=t.xp||0;a.time+=t.duration;break;}case 'train':check(['craft','explore','study'].includes(op.skill)&&a.xp>=100&&a.skills[op.skill]<5,'Training eligibility');a.skills[op.skill]++;a.xp-=100;a.time+=60;break;case 'check':{check(['craft','explore','study'].includes(op.skill),'Unsupported check');check(a.energy>=1,'Energy');let h=2166136261;for(const c of `${s.id}:${s.rev}:${op.skill}`)h=Math.imul(h^c.charCodeAt(0),16777619);const roll=(h>>>0)%20+1;meta.roll=roll;meta.total=roll+a.skills[op.skill];meta.success=meta.total>=12;a.energy--;a.time+=5;break;}case 'note':check(typeof op.text==='string'&&op.text.trim().length>0&&op.text.length<=500,'Note length');a.notes.push(op.text.trim());break;case 'appearance':{for(const k of ['tone','hair','clothing'])check(/^#[a-f0-9]{6}$/i.test(op[k]),'Color');check(['none','pack','hat'].includes(op.equipment),'Cosmetic preview');a.appearance={tone:op.tone,hair:op.hair,clothing:op.clothing,equipment:op.equipment};break;}default:throw Error('GM review or unsupported action');}a.rev++;return [a,meta];}
+function apply(s,op){check(s&&op&&op.rev===s.rev&&typeof op.id==='string'&&op.id.length>0&&op.id.length<=100&&!s.receipts.some(r=>r.op.id===op.id),'Stale or duplicate operation');check(s.receipts.length<2048,'Receipt limit; export and retain this life');const [a,meta]=mutate(s,op);a.receipts=[...s.receipts,{op:clone(op),meta,before:{map:s.map,x:s.x,y:s.y,time:s.time},after:{map:a.map,x:a.x,y:a.y,time:a.time}}];return a;}
+function exportLife(s){const {receipts,...projection}=clone(s);return {schema:'csht-recovery/2',origin:{id:s.id,name:s.name,species:s.species,map:s.start},receipts,projection};}
+function restore(p){check(p&&['csht-recovery/1','csht-recovery/2'].includes(p.schema)&&Array.isArray(p.receipts)&&p.receipts.length<=2048,'Unsupported save schema');let s=newLife(p.origin.name,p.origin.species,p.origin.map,p.origin.id);for(const r of p.receipts){check(p.schema!=='csht-recovery/1'||r.op.kind!=='inventory','Legacy save cannot contain inventory events');s=apply(s,r.op);check(eq(s.receipts.at(-1),r),'Receipt mismatch');}const projection=exportLife(s).projection;if(p.schema==='csht-recovery/1'){delete projection.inventory;for(const key of ['fieldpack','hat','ration'])delete projection.stock[key];}check(eq(projection,p.projection),'Projection mismatch');return s;}
+function memory(s){let r=newLife(s.name,s.species,s.start,s.id),sets={};const add=(v)=>{(sets[v.map]??=new Set());for(const k of visibleCells(v))sets[v.map].add(k)};add(r);for(const rec of s.receipts){if(rec.op.kind==='move')for(const [x,y] of rec.meta.path)add({...r,x,y});r=apply(r,rec.op);add(r)}return Object.fromEntries(Object.entries(sets).map(([k,v])=>[k,[...v]]));}
+function environment(s){let hour=Math.floor(s.time%1440/60),day=Math.floor(s.time/1440)+1;return {day,hour,minute:s.time%60,season:['Spring','Summer','Autumn','Winter'][Math.floor((day-1)/30)%4],weather:MAPS[s.map].theme==='ship'?'Climate controlled':['Clear','Overcast','Rain','Clear'][Math.floor((day-1)%4)],daypart:hour<6?'Night':hour<12?'Morning':hour<18?'Afternoon':hour<21?'Evening':'Night'};}
+
+const BUILTIN={
+  "schema": "csht-asset-pack/1",
+  "id": "csht16-fixtures",
+  "assets": [
+    {
+      "id": "map.ground",
+      "kind": "map",
+      "digest": "5622d121df04b858cd571ec2c59083daa5e4ab5e1d1344cae0f13631ed95b64c",
+      "sourceDigest": "5622d121df04b858cd571ec2c59083daa5e4ab5e1d1344cae0f13631ed95b64c",
+      "origin": "CSHT-16 programmatic synthetic test fixture; not canonical artwork",
+      "rights": {
+        "license": "test-fixture-only",
+        "distribution": "internal-test-only"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "scale": 1,
+      "layer": "ground",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "durationMs": 0,
+          "direction": "south"
+        }
+      ]
+    },
+    {
+      "id": "actor.idle",
+      "kind": "actor",
+      "digest": "e0e1a4c2eb23d05ed09fd3f8690210e6df3e124efd676ba696edcf3e9482048d",
+      "sourceDigest": "e0e1a4c2eb23d05ed09fd3f8690210e6df3e124efd676ba696edcf3e9482048d",
+      "origin": "CSHT-16 programmatic synthetic test fixture; not canonical artwork",
+      "rights": {
+        "license": "test-fixture-only",
+        "distribution": "internal-test-only"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "scale": 1,
+      "layer": "actors",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "durationMs": 0,
+          "direction": "south"
+        }
+      ]
+    },
+    {
+      "id": "prop.crate",
+      "kind": "prop",
+      "digest": "ed65f4c3b3388fabada94369f9268c8bff05e28588c649c5fef32a768e761504",
+      "sourceDigest": "ed65f4c3b3388fabada94369f9268c8bff05e28588c649c5fef32a768e761504",
+      "origin": "CSHT-16 programmatic synthetic test fixture; not canonical artwork",
+      "rights": {
+        "license": "test-fixture-only",
+        "distribution": "internal-test-only"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "scale": 1,
+      "layer": "props",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 32,
+          "durationMs": 0,
+          "direction": "south"
+        }
+      ]
+    },
+    {
+      "id": "actor.walk",
+      "kind": "animation",
+      "digest": "e0e1a4c2eb23d05ed09fd3f8690210e6df3e124efd676ba696edcf3e9482048d",
+      "sourceDigest": "e0e1a4c2eb23d05ed09fd3f8690210e6df3e124efd676ba696edcf3e9482048d",
+      "origin": "CSHT-16 programmatic synthetic test fixture; not canonical artwork",
+      "rights": {
+        "license": "test-fixture-only",
+        "distribution": "internal-test-only"
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "scale": 1,
+      "layer": "actors",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "durationMs": 150,
+          "direction": "south"
+        },
+        {
+          "x": 16,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "durationMs": 150,
+          "direction": "south"
+        }
+      ]
+    }
+  ],
+  "blobs": [
+    {
+      "digest": "5622d121df04b858cd571ec2c59083daa5e4ab5e1d1344cae0f13631ed95b64c",
+      "mime": "image/png",
+      "bytes": 161,
+      "width": 16,
+      "height": 16,
+      "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nKXNuw2AMAwE0OOGiJQii9FnEGalQGIJqCJFIR+fcXNnF89bPvYnxYDzuuEZphgAACVloP7sQQgAfxCW4kVYLx6E7UFFPoCKdAEFGQJWZApYkCWwQkzADDEDI0QCeogMtMgL6Egvq1ga8z4AAAAASUVORK5CYII="
+    },
+    {
+      "digest": "e0e1a4c2eb23d05ed09fd3f8690210e6df3e124efd676ba696edcf3e9482048d",
+      "mime": "image/png",
+      "bytes": 218,
+      "width": 32,
+      "height": 16,
+      "data": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAAoUlEQVR4nGNgGAV4wLM9ff+f7en7T0v9TPg0Y2OTYjkx+rE6AJsGUhxBin6cIUAvgNUBUi5FjMSI4QKU6ocDeiRCrK5yje7Gqmn30lKifEGK/sGZBgaFA948OTpwDoBZjuwIUh305slRFHNw6cdwgKF9ADwBnT+4gXH30lJGmGZkOXwAObERSrgokuiWEyuHCxCjByUEYIqwKUYWIzYkiAEAG711Sz4sYCIAAAAASUVORK5CYII="
+    },
+    {
+      "digest": "ed65f4c3b3388fabada94369f9268c8bff05e28588c649c5fef32a768e761504",
+      "mime": "image/png",
+      "bytes": 276,
+      "width": 32,
+      "height": 32,
+      "data": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA20lEQVR4nMXXvQ3CMBAF4HPEGkyAoI2EWIIFUrJBpsgOFCxATU9DhQRiAiTWgCrWYX7in3svr7Kuuc929URGjhMRWa9mzzGW7483V+lB29R0xCRc3ja1XK536NLD+eHP/gW63ckPF/MpFKDz9gX65ixEFQ7YiA8AG/EVwET8BLAQfwEMxCAAjYgCIBHRABQiCYBAJAOsEVkAS0Q2wApRBLBAFANKESaAEoQZIBdhCshBmANSERBACgIGiEVAATEIOGAIQQGECN3A6N1QL19uto72An36Bqab2Kh5Aa99Xz3uNFqxAAAAAElFTkSuQmCC"
+    }
+  ]
+};
+const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>globalThis.crypto?.randomUUID?.()||`life-${Date.now()}-${Math.random().toString(36).slice(2)}`;const storageKey='multiversal.csht.recovery/1';let lives={},s,selected=null,paused=false,anim=null,memoryCache={},currentPage='world',pack,cache,packEpoch=0,rendering=false,assetError='',audioContext,noiseSource,frameTimes=[],lastFrame,ready=false,loadStart=performance.now();const ctx=$('scene').getContext('2d');ctx.imageSmoothingEnabled=false;
+const status=t=>$('status').textContent=t;function download(data,name){const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({active:s.id,lives:Object.values(lives).map(exportLife)}));return true}catch(e){status('Local storage unavailable. Export your life to preserve it.');return false}}
+function rebuild(){memoryCache=memory(s);selected=null;anim=null;refresh();}
+function commit(op){try{const prev=s,next=apply(s,{...op,id:uid(),rev:s.rev});s=next;lives[s.id]=s;const rec=s.receipts.at(-1);if(op.kind==='move'&&!$('motion').checked){anim={start:performance.now(),path:[[prev.x,prev.y],...rec.meta.path],duration:Math.min(700,rec.meta.path.length*80),map:s.map};}else anim=null;memoryCache=memory(s);refresh();save();status(op.kind==='check'?`Practice roll ${rec.meta.roll}; total ${rec.meta.total}; ${rec.meta.success?'success':'not successful'} (fixture DC 12).`:`Accepted ${op.kind} · revision ${s.rev}`);return true}catch(e){status(e.message);return false}}
+function refresh(){const m=MAPS[s.map],e=environment(s);$('lifeName').textContent=s.name;$('lifeMeta').textContent=`${s.species} · revision ${s.rev}`;$('lives').innerHTML=Object.values(lives).map(l=>`<option value="${esc(l.id)}">${esc(l.name)} — ${esc(l.species)}</option>`).join('');$('lives').value=s.id;$('place').textContent=m.title;$('placeType').textContent=m.theme;$('weather').textContent=`Day ${e.day} • ${String(e.hour).padStart(2,'0')}:${String(e.minute).padStart(2,'0')} • ${e.daypart} • ${e.season} • ${e.weather}`;$('metrics').innerHTML=[['Energy',`${s.energy}/8`],['Credits',s.stock.credits],['Fixture XP',s.xp],['Project',`${s.progress}/3`]].map(([k,v])=>`<div class="metric"><small>${k}</small><strong>${v}</strong></div>`).join('');$('coordinates').textContent=`Cell ${s.x}, ${s.y} · 2.5 ft grid`;$('resources').textContent=`${s.stock.supplies} supply units · ${s.stock.credits} credits`;
+$('goalBar').setAttribute('aria-valuenow',s.progress);$('goalBar').firstElementChild.style.width=s.progress/3*100+'%';$('progress').textContent=s.progress===3?'Project complete.':`${s.progress}/3 steps accepted`;$('activities').innerHTML=Object.entries(ACTIVITIES).map(([k,a])=>`<div class="entry"><b>${a.name}</b><small>${a.duration} min · ${a.energy<0?'restore '+(-a.energy):'energy cost '+a.energy}${a.supplies?' · 1 supply':''}${a.requires?' · requires 2 surveys':''}</small><button data-activity="${k}" ${s.energy<Math.max(0,a.energy)||s.progress<(a.requires||0)||available(s,'supplies')<(a.supplies||0)||a.progress&&s.progress>=3?'disabled':''}>Perform</button></div>`).join('');$('characterInfo').innerHTML=`<p>${esc(s.name)} · ${esc(s.species)}</p><p>${['Human','Elf'].includes(s.species)?'Partial authored sprite preview':'Labeled token fallback; no certified sprite rig'}.</p>`;for(const k of ['tone','hair','clothing'])$(k).value=s.appearance[k];$('cosmetic').value=s.appearance.equipment;$('training').innerHTML=Object.entries(s.skills).map(([k,v])=>`<div class="entry"><b>${k} · ${v}/5 (fixture)</b><button data-train="${k}" ${s.xp<100||v>=5?'disabled':''}>Train · 100 XP / 1h</button> <button data-check="${k}" ${s.energy<1?'disabled':''}>Practice check</button></div>`).join('');$('notes').innerHTML=s.notes.map(n=>`<div class="entry">${esc(n)}</div>`).join('');$('receipts').innerHTML=s.receipts.slice(-30).reverse().map(r=>`<div class="entry"><b>${esc(r.op.kind)} · r${r.op.rev+1}</b><small>${r.after.time-r.before.time} min · ${esc(r.after.map)} · ${r.after.x}, ${r.after.y}${r.meta.roll?' · roll '+r.meta.roll:''}</small></div>`).join('');refreshFeatures();refreshInventory();}
+function fogged(x,y){return $('fog').checked&&!visible(s,x,y)}
+function refreshFeatures(){const m=MAPS[s.map];const near=m.features.filter(f=>!fogged(f.x,f.y)&&Math.hypot(s.x-f.x,s.y-f.y)<=3);if(!near.some(f=>f.id===selected))selected=near[0]?.id||null;$('features').innerHTML=near.map(f=>`<div class="entry"><b>${esc(f.label)}${f.type==='door'?(s.doors[f.id]?' · open':' · closed'):''}</b><small>${f.type==='link'?'Stand on endpoint to travel':f.type==='door'?'Toggle door':f.type==='storage'?'Open personal storage':'Inspection only'} · ${(Math.hypot(s.x-f.x,s.y-f.y)*2.5).toFixed(1)} ft</small><button data-feature="${esc(f.id)}" ${selected===f.id?'aria-pressed="true"':''}>${selected===f.id?'Selected':'Select'}</button></div>`).join('')||'<p class="muted">No nearby visible features.</p>';$('selection').textContent=selected?'Selected: '+m.features.find(f=>f.id===selected)?.label:'Move nearer to an interactable.';$('npcList').innerHTML=npcs(s).filter(n=>!fogged(n.x,n.y)).map(n=>`<div class="entry"><b>${esc(n.label)}</b><small>Authored schedule · ${n.x}, ${n.y}</small></div>`).join('')||'<p class="muted">No visible scheduled NPCs.</p>';$('mapRef').textContent=m.features.filter(f=>!fogged(f.x,f.y)).map(f=>`${f.label} (${f.x}, ${f.y})`).join(' • ');}
+function interact(){const f=MAPS[s.map].features.find(x=>x.id===selected);if(!f||!nearby(s,f)){status('No visible nearby interaction selected.');return}if(f.type==='storage'){document.querySelector('[data-page=inventory]').click();$('invTo').value=f.id;status(f.label+' — personal custody opened.');return}if(['door','link'].includes(f.type)){commit({kind:'interact',target:f.id});return}status(`${f.label}: ${f.type==='storage'?'preview of opening supplies; no transfer':f.type==='gather'?'resource site; no harvest yet':f.type==='workstation'?'workshop inspection; no crafting transaction':f.type==='rest'?'use Goals & activities for explicit rest':'contact inspection; no relationship mutation'}.`)}
+function go(x,y){if(paused){status('Movement paused.');return false}if(fogged(x,y)){status('Destination not currently visible; use directional exploration.');return false}return commit({kind:'move',x,y})}function step(dx,dy){return go(s.x+dx,s.y+dy)}
+const themes={coast:['#37574e','#43665b','#283e42'],woodland:['#344d3a','#45633c','#2d4134'],ship:['#384950','#495b62','#263944']};function transform(){let z=Number($('zoom').value),unit=Math.min(ctx.canvas.width/18,ctx.canvas.height/12)*z;let ox=z===1?0:Math.min(0,Math.max(ctx.canvas.width-18*unit,ctx.canvas.width/2-(s.x+.5)*unit)),oy=z===1?0:Math.min(0,Math.max(ctx.canvas.height-12*unit,ctx.canvas.height/2-(s.y+.5)*unit));return {unit,ox,oy}};
+function drawScene(handles,now){const m=MAPS[s.map],{unit:u,ox,oy}=transform(),vset=new Set(visibleCells(s)),known=new Set(memoryCache[s.map]||[]),fog=$('fog').checked,theme=themes[m.theme];ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#101c24';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.translate(ox,oy);ctx.scale(u,u);ctx.imageSmoothingEnabled=false;const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};const sprite=(id,x,y,w,h,index=0)=>{const a=pack?.assets.find(a=>a.id===id),b=handles?.get(id);if(!a||!b)return false;const f=a.frames[index%a.frames.length];ctx.drawImage(b,f.x,f.y,f.w,f.h,x,y,w,h);return true};
+for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const k=cell(x,y),vis=!fog||vset.has(k);if(!vis&&!known.has(k)){rect(x,y,1,1,'#111b25');continue}rect(x,y,1,1,(x+y)%2?theme[0]:theme[1]);if(vis&&m.theme==='coast')sprite('map.ground',x,y,1,1);if(m.terrain.some(t=>t[0]===x&&t[1]===y))rect(x+.07,y+.07,.86,.86,'#846e49');if(m.wall.some(p=>p[0]===x&&p[1]===y)||x===0||y===0||x===m.w-1||y===m.h-1){rect(x,y,1,1,theme[2]);rect(x+.04,y+.06,.92,.12,'#82918a')}if(!vis)rect(x,y,1,1,'#101a26b9');ctx.strokeStyle='#18282e33';ctx.lineWidth=.015;ctx.strokeRect(x,y,1,1)}
+for(const f of m.features){if(fog&&!vset.has(cell(f.x,f.y)))continue;const x=f.x,y=f.y;if(f.type==='door'){rect(x+.12,y+.1,s.doors[f.id]?.15:.76,.8,s.doors[f.id]?'#c9af72':'#96734b')}else if(f.type==='storage'){if(!sprite('prop.crate',x+.12,y+.12,.76,.76))rect(x+.18,y+.2,.64,.6,'#ad8958')}else if(f.type==='gather'){rect(x+.12,y+.12,.76,.76,'#496e42');rect(x+.3,y+.2,.4,.55,'#9eb85c')}else if(f.type==='link'){rect(x+.1,y+.1,.8,.8,'#427688');ctx.fillStyle='#e3fcff';ctx.font='.6px system-ui';ctx.fillText('↗',x+.2,y+.7)}else{rect(x+.16,y+.2,.68,.6,f.type==='rest'?'#7d9a92':f.type==='npc'?'#675777':'#9b8261')}if(selected===f.id){ctx.strokeStyle='#d7eebc';ctx.lineWidth=.06;ctx.strokeRect(x+.06,y+.06,.88,.88)}}
+function actor(x,y,label,player=false,walking=false,direction=1){ctx.fillStyle='#11192388';ctx.beginPath();ctx.ellipse(x+.5,y+.83,.32,.15,0,0,Math.PI*2);ctx.fill();const canSprite=!player||['Human','Elf'].includes(s.species);if(canSprite){ctx.save();if(direction<0){ctx.translate(x+.5,0);ctx.scale(-1,1);ctx.translate(-x-.5,0)}const ok=sprite(walking?'actor.walk':'actor.idle',x+.08,y-.15,.84,1.04,walking?Math.floor(now/150):0);ctx.restore();if(!ok){rect(x+.26,y+.22,.48,.55,player?s.appearance.clothing:'#b29c77');rect(x+.32,y+.04,.36,.32,player?s.appearance.tone:'#c5aa87')}if(player){rect(x+.33,y+.02,.34,.13,s.appearance.hair);rect(x+.34,y+.44,.32,.26,s.appearance.clothing);if(s.species==='Elf'){rect(x+.24,y+.17,.1,.12,s.appearance.tone);rect(x+.66,y+.17,.1,.12,s.appearance.tone)}if(s.inventory.equipment.head==='hat'||s.appearance.equipment==='hat')rect(x+.25,y-.02,.5,.13,'#d3ac6d');if(s.inventory.equipment.back==='fieldpack'||s.appearance.equipment==='pack')rect(x+.17,y+.42,.16,.34,'#bd9067')}}else{ctx.fillStyle='#587d90';ctx.beginPath();ctx.arc(x+.5,y+.47,.36,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold .28px system-ui';ctx.textAlign='center';ctx.fillText(label.slice(0,3),x+.5,y+.55);ctx.textAlign='left'}if(player){ctx.strokeStyle='#9deed1';ctx.lineWidth=.06;ctx.strokeRect(x+.04,y+.04,.92,.92)}ctx.fillStyle='#edf7ef';ctx.font='.22px system-ui';ctx.textAlign='center';ctx.fillText(label.slice(0,15),x+.5,y+.98);ctx.textAlign='left'}
+for(const n of npcs(s))if(!fog||vset.has(cell(n.x,n.y)))actor(n.x,n.y,n.label);let x=s.x,y=s.y,walking=false,direction=1;if(anim&&anim.map===s.map){const t=Math.min(1,(now-anim.start)/anim.duration),q=t*(anim.path.length-1),i=Math.min(anim.path.length-2,Math.floor(q)),f=q-i;let [a,b]=anim.path[i],[c,d]=anim.path[i+1];x=a+(c-a)*f;y=b+(d-b)*f;walking=t<1;direction=c<a?-1:1;if(t>=1)anim=null;if(fog&&!vset.has(cell(Math.round(x),Math.round(y)))){x=s.x;y=s.y;walking=false}}actor(x,y,s.name,true,walking,direction);ctx.setTransform(1,0,0,1,0,0);const env=environment(s);if(env.daypart==='Night')rect(0,0,ctx.canvas.width,ctx.canvas.height,'#141b4a55');else if(env.daypart==='Evening')rect(0,0,ctx.canvas.width,ctx.canvas.height,'#bc5b3129');if(env.weather==='Rain'){ctx.strokeStyle='#c9e4f222';ctx.lineWidth=1;for(let i=0;i<40;i++){const x=(i*83)%ctx.canvas.width,y=(i*59)%ctx.canvas.height;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+18);ctx.stroke()}}}
+async function render(now){if(rendering||!s)return;rendering=true;const epoch=packEpoch,life=s,visibility=new Set(['map.ground','actor.idle','actor.walk']);if(MAPS[s.map].features.some(f=>f.type==='storage'&&!fogged(f.x,f.y)))visibility.add('prop.crate');const ids=[...visibility].filter(id=>pack?.assets.some(a=>a.id===id));try{if(!cache||!ids.length)drawScene(null,now);else await cache.withFrame(ids,visibility,handles=>{if(epoch===packEpoch&&life===s)drawScene(handles,now)});assetError=''}catch(e){if(epoch===packEpoch&&life===s){drawScene(null,now);assetError=e.message}}finally{rendering=false}if(lastFrame!=null){frameTimes.push(now-lastFrame);if(frameTimes.length>120)frameTimes.shift()}lastFrame=now;}
+function loop(now){if(currentPage==='world'||currentPage==='assets')render(now);requestAnimationFrame(loop)}
+async function installPack(input){const candidate=await verifyPack(input);for(const b of candidate.blobs){const bitmap=await decodePNG(b);bitmap.close()}cache?.clear();packEpoch++;pack=candidate;cache=new AssetCache(pack,{maxBytes:Number($('budget').value)});assetSummary();return candidate;}
+function assetSummary(){if(!pack)return;$('assetList').innerHTML=pack.assets.map(a=>`<div class="entry"><b>${esc(a.id)} · ${esc(a.kind)}</b><small>${esc(a.rights.license)} · ${esc(a.origin)}<br>${esc(a.digest.slice(0,16))}… · ${a.frames.length} frame(s)</small><button data-asset="${esc(a.id)}">Export dependency subset</button></div>`).join('');$('assetInfo').textContent=`${pack.assets.length} assets · ${pack.blobs.length} unique PNG digests · ${pack.blobs.reduce((n,b)=>n+b.bytes,0)} encoded PNG bytes.`}
+async function init(){try{const raw=JSON.parse(localStorage.getItem(storageKey)||'null');if(raw&&Array.isArray(raw.lives)){for(const p of raw.lives){const l=restore(p);lives[l.id]=l} s=lives[raw.active]}}catch(e){status('Stored life rejected: '+e.message)}if(!s){s=newLife('Wayfarer','Human','lighthouse',uid());lives[s.id]=s} $('species').innerHTML=SPECIES.map(n=>`<option>${esc(n)}</option>`).join('');$('motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;rebuild();try{await installPack(BUILTIN);status('Ready · reconstructed offline sandbox.')}catch(e){status('Sprite pack unavailable; semantic rendering active: '+e.message)}ready=true;window.CSHT.ready=true;window.CSHT.loadMs=performance.now()-loadStart;requestAnimationFrame(loop)}
+$('newLife').onsubmit=e=>{e.preventDefault();try{s=newLife($('name').value,$('species').value,$('start').value,uid());lives[s.id]=s;rebuild();save();status('Independent life created.')}catch(e){status(e.message)}};$('lives').onchange=()=>{s=lives[$('lives').value];rebuild();save()};$('save').onclick=()=>{if(save())status('Saved locally. Export a portable copy as backup.')};$('export').onclick=()=>download(exportLife(s),`CSHT_${s.id}_save.json`);$('import').onclick=()=>$('lifeFile').click();$('lifeFile').onchange=async()=>{try{const file=$('lifeFile').files[0];if(!file)return;if(file.size>8e6)throw Error('Save size limit');const l=restore(JSON.parse(await file.text()));if(lives[l.id]&&JSON.stringify(exportLife(lives[l.id]))!==JSON.stringify(exportLife(l))&&!confirm('Replace local copy of this same life?'))return;lives[l.id]=l;s=l;rebuild();save();status('Portable life replay validated and restored.')}catch(e){status('Import rejected: '+e.message)}finally{$('lifeFile').value=''}};
+$('fog').onchange=refreshFeatures;$('motion').onchange=()=>{if($('motion').checked)anim=null};$('pause').onclick=()=>{paused=!paused;anim=null;$('pause').textContent=paused?'Resume movement':'Pause movement';status(paused?'Movement paused.':'Movement resumed.')};$('cancel').onclick=()=>{anim=null;status('Visual route cancelled; accepted position retained.')};$('interact').onclick=interact;$('scene').onclick=e=>{const b=e.currentTarget.getBoundingClientRect(),{unit,ox,oy}=transform(),x=Math.floor(((e.clientX-b.left)*ctx.canvas.width/b.width-ox)/unit),y=Math.floor(((e.clientY-b.top)*ctx.canvas.height/b.height-oy)/unit);const f=MAPS[s.map].features.find(f=>f.x===x&&f.y===y&&nearby(s,f));if(f){selected=f.id;refreshFeatures();status(f.label+' selected.');return}go(x,y)};$('scene').onkeydown=e=>{const k=e.key.toLowerCase(),d={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(d){e.preventDefault();if(!e.repeat)step(...d)}else if(k==='e'){e.preventDefault();interact()}else if(k==='escape'){anim=null}};
+$('appearance').onsubmit=e=>{e.preventDefault();commit({kind:'appearance',tone:$('tone').value,hair:$('hair').value,clothing:$('clothing').value,equipment:$('cosmetic').value})};$('noteForm').onsubmit=e=>{e.preventDefault();if(commit({kind:'note',text:$('note').value}))$('note').value=''};document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.page){currentPage=d.page;for(const name of ['world','goals','character','inventory','journal','assets'])$(name).hidden=name!==d.page;document.querySelectorAll('[data-page]').forEach(x=>x.setAttribute('aria-current',String(x===b)));if(d.page!=='world')stopAudio()}if(d.move)step(...d.move.split(',').map(Number));if(d.feature){selected=d.feature;refreshFeatures()}if(d.activity)commit({kind:'activity',activity:d.activity});if(d.train)commit({kind:'train',skill:d.train});if(d.check)commit({kind:'check',skill:d.check});if(d.asset&&pack)download(exportSubset(pack,[d.asset]),'CSHT_asset_subset.json')});
+function stopAudio(){if(audioContext){audioContext.close().catch(()=>{});audioContext=null;noiseSource=null}$('audio').textContent='Enable ambience'}$('audio').onclick=async()=>{if(audioContext){stopAudio();return}try{audioContext=new AudioContext();await audioContext.resume();const b=audioContext.createBuffer(1,audioContext.sampleRate*2,audioContext.sampleRate),d=b.getChannelData(0);let prev=0;for(let i=0;i<d.length;i++){prev=.96*prev+.04*(Math.random()*2-1);d[i]=prev}noiseSource=audioContext.createBufferSource();noiseSource.buffer=b;noiseSource.loop=true;const gain=audioContext.createGain();gain.gain.value=.12;noiseSource.connect(gain).connect(audioContext.destination);noiseSource.start();$('audio').textContent='Mute ambience'}catch(e){stopAudio();status('Audio unavailable: '+e.message)}};document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
+$('packImport').onclick=()=>$('packFile').click();$('packFile').onchange=async()=>{try{const f=$('packFile').files[0];if(!f)return;if(f.size>24e6)throw Error('Pack file size limit');await installPack(JSON.parse(await f.text()));status('Pack verified and loaded. Gameplay unchanged.')}catch(e){status('Pack rejected; existing pack retained: '+e.message)}finally{$('packFile').value=''}};$('packReset').onclick=async()=>{try{await installPack(BUILTIN);status('Built-in pack restored.')}catch(e){status(e.message)}};$('packExport').onclick=()=>{if(pack)download(pack,'CSHT_asset_pack.json')};$('budget').onchange=()=>{if(pack){cache.clear();packEpoch++;cache=new AssetCache(pack,{maxBytes:Number($('budget').value)});status('Cache budget changed.')}};$('bench').onclick=async()=>{const b=$('bench');b.disabled=true;frameTimes=[];lastFrame=null;const t=performance.now();while(frameTimes.length<60&&performance.now()-t<4000)await new Promise(r=>setTimeout(r,50));const values=frameTimes.slice(0,60),mean=values.reduce((a,b)=>a+b,0)/(values.length||1);$('performance').textContent=`Observed intervals: ${values.length}\nMean interval: ${mean.toFixed(2)} ms\nApproximate rate: ${mean?(1000/mean).toFixed(1):'n/a'} FPS\nDecoded cache: ${JSON.stringify(cache?.stats()||{})}\nFallback reason: ${assetError||'none'}\nStartup: ${window.CSHT.loadMs.toFixed(1)} ms\nActual process memory not measured.`;b.disabled=false};$('exportManifest').onclick=()=>download({schema:'csht-recovery-coverage/1',roster:SPECIES,maps:Object.keys(MAPS),originalBaseline:'not recovered',sourceAuthority:'CORE26-CURRENT-01',fixtureRules:true,assetPack:pack?.id},'CSHT_16_recovery_coverage.json');
+function refreshInventory(){const options=accessibleStorage(s);const locationLabel=id=>id==='carried'?'Carried':options.find(f=>f.id===id)?.label+' ('+MAPS[s.map].title+')';const list=[['carried','Carried'],...options.map(f=>[f.id,locationLabel(f.id)])];const fill=(id,entries)=>{const e=$(id),old=e.value;e.innerHTML=entries.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');if(entries.some(([v])=>v===old))e.value=old;};fill('invItem',Object.entries(ITEMS).map(([id,i])=>[id,i.name]));for(const id of ['invFrom','invTo'])fill(id,list);if($('invFrom').value===$('invTo').value&&list.length>1)$('invTo').value=list.find(([v])=>v!==$('invFrom').value)[0];const qty=Object.keys(ITEMS).reduce((n,id)=>n+s.stock[id],0);$('invSummary').textContent=`${qty}/30 carried units · ${s.stock.credits} credits · ${s.inventory.reservations.length} active reservations`;const btn=(action,id,label,disabled=false)=>`<button data-inv-action="${action}" data-inv-id="${esc(id)}" ${disabled?'disabled':''}>${label}</button>`;$('invCarried').innerHTML=Object.entries(ITEMS).map(([id,item])=>{const free=available(s,id);return `<div class="entry"><b>${esc(item.name)}</b><small>${s.stock[id]} total · ${free} available · ${esc(item.unit)}${item.slot?' · '+item.slot+' slot':''}</small><div class="row">${item.slot?btn('equip',id,'Equip',free<1||!!s.inventory.equipment[item.slot]):item.energy?btn('use',id,'Use one',free<1||s.energy===8):''}</div></div>`}).join('');$('invEquip').innerHTML=Object.entries(s.inventory.equipment).map(([slot,id])=>`<div class="entry"><b>${esc(slot)} · ${id?esc(ITEMS[id].name):'Empty'}</b>${id?btn('unequip',slot,'Unequip'):''}</div>`).join('');$('invStorage').innerHTML=options.map(f=>`<div class="entry"><b>${esc(locationLabel(f.id))}</b><small>${Object.keys(ITEMS).reduce((n,id)=>n+s.inventory.storage[f.id][id],0)}/20 units</small>${Object.entries(ITEMS).map(([id,i])=>`<div>${esc(i.name)}: ${s.inventory.storage[f.id][id]} total · ${available(s,id,f.id)} free</div>`).join('')}</div>`).join('')||'<p class="muted">Move within visible reach of a supply chest to transfer or reserve stored goods.</p>';$('invReserved').innerHTML=s.inventory.reservations.map(r=>{const access=list.some(([v])=>v===r.location);return `<div class="entry"><b>${esc(ITEMS[r.item].name)} × ${r.qty}</b><small>${esc(r.purpose)} · ${r.location==='carried'?'Carried':access?esc(locationLabel(r.location)):'Remote personal storage'}</small>${btn('release',r.id,'Release',!access)}</div>`}).join('')||'<p class="muted">No active reservations.</p>';$('invHistory').innerHTML=s.receipts.filter(r=>r.meta.inventory).slice(-20).reverse().map(r=>{const m=r.meta.inventory;return `<div class="entry"><b>r${r.op.rev+1} · ${esc(m.action)} · ${esc(ITEMS[m.item].name)} × ${m.qty}</b><small>${esc(m.from||m.location||m.slot||'carried')}${m.to?' → '+esc(m.to):''}</small></div>`}).join('')||'<p class="muted">No custody operations recorded.</p>';}
+$('invForm').onsubmit=e=>{e.preventDefault();const action=e.submitter?.value||'transfer',item=$('invItem').value,qty=Number($('invQty').value),from=$('invFrom').value,to=$('invTo').value,purpose=$('invPurpose').value;commit({kind:'inventory',action,item,qty,...(action==='reserve'?{location:from,purpose}:{from,to})});};
+$('inventory').addEventListener('click',e=>{const b=e.target.closest('[data-inv-action]');if(!b)return;const action=b.dataset.invAction,id=b.dataset.invId;commit({kind:'inventory',action,...(action==='release'?{reservation:id}:action==='unequip'?{slot:id}:{item:id,qty:1})});});
+
+window.CSHT={ready:false,get state(){return structuredClone(s)},get pack(){return pack},get cache(){return cache?.stats()},get fallback(){return assetError},exportLife:()=>exportLife(s),restore,route:(x,y)=>route(s,x,y),visible:(x,y)=>visible(s,x,y),memory:()=>memory(s)};init();
+
+</script></body></html>
