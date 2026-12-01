@@ -1,0 +1,690 @@
+{
+  "schema": "csht-recovery/18",
+  "origin": {
+    "id": "courier",
+    "name": "Path Review",
+    "species": "Human",
+    "map": "kestrel"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "life-path",
+        "path": "courier",
+        "token": "[\"courier\",0,null]",
+        "consent": true,
+        "id": "select-courier",
+        "rev": 0
+      },
+      "meta": {
+        "lifePath": {
+          "path": "courier",
+          "previous": null,
+          "source": "CEL-01 explicit authored goal; CSHT-33 local template",
+          "awards": false,
+          "automatic": false
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 3,
+        "y": 4,
+        "id": "courier-1",
+        "rev": 1
+      },
+      "meta": {
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "feet": 7.5
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 3,
+        "y": 4,
+        "time": 481
+      }
+    },
+    {
+      "op": {
+        "kind": "inventory",
+        "action": "transfer",
+        "item": "ration",
+        "qty": 1,
+        "from": "carried",
+        "to": "chest-kestrel",
+        "id": "courier-2",
+        "rev": 2
+      },
+      "meta": {
+        "inventory": {
+          "action": "transfer",
+          "item": "ration",
+          "qty": 1,
+          "from": "carried",
+          "to": "chest-kestrel"
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 3,
+        "y": 4,
+        "time": 481
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 3,
+        "y": 4,
+        "time": 481
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 9,
+        "y": 4,
+        "id": "courier-3",
+        "rev": 3
+      },
+      "meta": {
+        "path": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "feet": 30
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 3,
+        "y": 4,
+        "time": 481
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 482
+      }
+    },
+    {
+      "op": {
+        "kind": "vehicle",
+        "action": "assign",
+        "token": "[\"courier\",4,\"kestrel\",9,4,\"csht:asset:courier:kestrel\",null,\"uninspected\",1]",
+        "station": "engineer",
+        "consent": true,
+        "id": "courier-4",
+        "rev": 4
+      },
+      "meta": {
+        "vehicle": {
+          "action": "assign",
+          "assetId": "csht:asset:courier:kestrel",
+          "source": "SMB-06 / A8 / D17 / MERA-07 bounded local practice",
+          "from": "kestrel",
+          "to": "kestrel",
+          "minutes": 0,
+          "energy": 0,
+          "inputs": {},
+          "grant": {
+            "id": "courier-4:station",
+            "assetId": "csht:asset:courier:kestrel",
+            "station": "engineer",
+            "subject": "courier",
+            "version": 1,
+            "state": "active",
+            "authority": "local-practice-grant"
+          },
+          "maintenanceBefore": "uninspected",
+          "maintenanceAfter": "uninspected",
+          "canonicalRepairApplied": false,
+          "travelSettlementApplied": false
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 482
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 482
+      }
+    },
+    {
+      "op": {
+        "kind": "vehicle",
+        "action": "inspect",
+        "token": "[\"courier\",5,\"kestrel\",9,4,\"csht:asset:courier:kestrel\",\"engineer\",\"uninspected\",1]",
+        "id": "courier-5",
+        "rev": 5
+      },
+      "meta": {
+        "vehicle": {
+          "action": "inspect",
+          "assetId": "csht:asset:courier:kestrel",
+          "source": "SMB-06 / A8 / D17 / MERA-07 bounded local practice",
+          "from": "kestrel",
+          "to": "kestrel",
+          "minutes": 15,
+          "energy": 1,
+          "inputs": {},
+          "grant": null,
+          "maintenanceBefore": "uninspected",
+          "maintenanceAfter": "inspection-recorded",
+          "canonicalRepairApplied": false,
+          "travelSettlementApplied": false
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 482
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 497
+      }
+    },
+    {
+      "op": {
+        "kind": "vehicle",
+        "action": "maintain",
+        "token": "[\"courier\",6,\"kestrel\",9,4,\"csht:asset:courier:kestrel\",\"engineer\",\"inspection-recorded\",1]",
+        "id": "courier-6",
+        "rev": 6
+      },
+      "meta": {
+        "vehicle": {
+          "action": "maintain",
+          "assetId": "csht:asset:courier:kestrel",
+          "source": "SMB-06 / A8 / D17 / MERA-07 bounded local practice",
+          "from": "kestrel",
+          "to": "kestrel",
+          "minutes": 30,
+          "energy": 1,
+          "inputs": {
+            "supplies": 1
+          },
+          "grant": null,
+          "maintenanceBefore": "inspection-recorded",
+          "maintenanceAfter": "practice-service-complete",
+          "canonicalRepairApplied": false,
+          "travelSettlementApplied": false
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 497
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 527
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 15,
+        "y": 8,
+        "id": "courier-7",
+        "rev": 7
+      },
+      "meta": {
+        "path": [
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ]
+        ],
+        "feet": 25
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 9,
+        "y": 4,
+        "time": 527
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 15,
+        "y": 8,
+        "time": 528
+      }
+    },
+    {
+      "op": {
+        "kind": "interact",
+        "target": "link-shaft",
+        "id": "courier-8",
+        "rev": 8
+      },
+      "meta": {},
+      "before": {
+        "map": "kestrel",
+        "x": 15,
+        "y": 8,
+        "time": 528
+      },
+      "after": {
+        "map": "shaft",
+        "x": 2,
+        "y": 2,
+        "time": 530
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 15,
+        "y": 8,
+        "id": "courier-9",
+        "rev": 9
+      },
+      "meta": {
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ]
+        ],
+        "feet": 57.5
+      },
+      "before": {
+        "map": "shaft",
+        "x": 2,
+        "y": 2,
+        "time": 530
+      },
+      "after": {
+        "map": "shaft",
+        "x": 15,
+        "y": 8,
+        "time": 531
+      }
+    },
+    {
+      "op": {
+        "kind": "interact",
+        "target": "link-kestrel",
+        "id": "courier-10",
+        "rev": 10
+      },
+      "meta": {},
+      "before": {
+        "map": "shaft",
+        "x": 15,
+        "y": 8,
+        "time": 531
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 2,
+        "time": 533
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 2,
+        "y": 3,
+        "id": "courier-11",
+        "rev": 11
+      },
+      "meta": {
+        "path": [
+          [
+            2,
+            3
+          ]
+        ],
+        "feet": 2.5
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 2,
+        "time": 533
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 3,
+        "time": 534
+      }
+    },
+    {
+      "op": {
+        "kind": "profession",
+        "action": "science",
+        "token": "fnv1a32:ca08c428",
+        "id": "courier-12",
+        "rev": 12
+      },
+      "meta": {
+        "profession": {
+          "action": "science",
+          "domain": "scientific",
+          "source": "DPL-03:scientific research vocabulary; local notebook exercise",
+          "minutes": 60,
+          "energy": 1,
+          "roll": null,
+          "dc": null,
+          "success": true,
+          "skillCandidate": 0,
+          "knowledgeCandidate": 0,
+          "learnerKnowledgeCandidate": 0,
+          "learner": null,
+          "consent": null,
+          "observation": "Local inert sample: observation recorded; no general scientific conclusion.",
+          "awarded": false,
+          "discoveryAwarded": false,
+          "authority": "Progression-Abilities / APW-D26",
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 3,
+        "time": 534
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 3,
+        "time": 594
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "rest",
+        "id": "courier-13",
+        "rev": 13
+      },
+      "meta": {},
+      "before": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 3,
+        "time": 594
+      },
+      "after": {
+        "map": "kestrel",
+        "x": 2,
+        "y": 3,
+        "time": 654
+      }
+    }
+  ],
+  "projection": {
+    "id": "courier",
+    "name": "Path Review",
+    "species": "Human",
+    "start": "kestrel",
+    "map": "kestrel",
+    "x": 2,
+    "y": 3,
+    "time": 654,
+    "rev": 14,
+    "xp": 200,
+    "energy": 8,
+    "stock": {
+      "supplies": 2,
+      "credits": 100,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 1
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 1
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": []
+  }
+}

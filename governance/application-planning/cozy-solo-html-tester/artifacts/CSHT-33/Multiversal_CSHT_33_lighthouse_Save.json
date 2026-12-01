@@ -1,0 +1,1065 @@
+{
+  "schema": "csht-recovery/18",
+  "origin": {
+    "id": "light",
+    "name": "Path Review",
+    "species": "Human",
+    "map": "lighthouse",
+    "profile": "cel02"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "life-path",
+        "path": "lighthouse",
+        "token": "[\"light\",0,null]",
+        "consent": true,
+        "id": "select-light",
+        "rev": 0
+      },
+      "meta": {
+        "lifePath": {
+          "path": "lighthouse",
+          "previous": null,
+          "source": "CEL-01 explicit authored goal; CSHT-33 local template",
+          "awards": false,
+          "automatic": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "survey",
+        "id": "light-1",
+        "rev": 1
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "survey",
+        "id": "light-2",
+        "rev": 2
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 510
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 540
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "budget",
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500,
+        "id": "light-3",
+        "rev": 3
+      },
+      "meta": {
+        "economy": {
+          "action": "budget",
+          "before": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          },
+          "after": {
+            "reserve": 1000,
+            "ceiling": 1500,
+            "target": 2500
+          }
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 540
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 540
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 10,
+        "y": 9,
+        "id": "light-4",
+        "rev": 4
+      },
+      "meta": {
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "feet": 45
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 2,
+        "y": 2,
+        "time": 540
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 541
+      }
+    },
+    {
+      "op": {
+        "kind": "resource",
+        "action": "claim-tool",
+        "site": "gather-lighthouse",
+        "token": "[\"light\",5,\"lighthouse\",\"gather-lighthouse\",3,false]",
+        "id": "light-5",
+        "rev": 5
+      },
+      "meta": {
+        "resource": {
+          "site": "gather-lighthouse",
+          "scene": "lighthouse",
+          "action": "claim-tool",
+          "item": "fish",
+          "yield": 0,
+          "grantedTool": "fishingrod",
+          "requiredTool": "fishingrod",
+          "remainingBefore": 3,
+          "remainingAfter": 3,
+          "minutes": 0,
+          "energy": 0,
+          "checks": [],
+          "hazardApplied": false,
+          "source": "fixture:csht20:shore-fishing; DPL-10 personal hobbies (fishing reference only)",
+          "fixturePolicy": "fixture:csht20:finite-single-unit-no-regeneration; mining failure no yield/depletion; unresolved native loss and hazards not applied",
+          "worldAuthority": "World-Hazard-Action (local fixture)",
+          "assetAuthority": "D17-Asset (local fixture)",
+          "outputsCreatedByPreview": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 541
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 541
+      }
+    },
+    {
+      "op": {
+        "kind": "resource",
+        "action": "harvest",
+        "site": "gather-lighthouse",
+        "token": "[\"light\",6,\"lighthouse\",\"gather-lighthouse\",3,true]",
+        "id": "light-6",
+        "rev": 6
+      },
+      "meta": {
+        "resource": {
+          "site": "gather-lighthouse",
+          "scene": "lighthouse",
+          "action": "harvest",
+          "item": "fish",
+          "yield": 1,
+          "grantedTool": null,
+          "requiredTool": "fishingrod",
+          "remainingBefore": 3,
+          "remainingAfter": 2,
+          "minutes": 30,
+          "energy": 1,
+          "checks": [],
+          "hazardApplied": false,
+          "source": "fixture:csht20:shore-fishing; DPL-10 personal hobbies (fishing reference only)",
+          "fixturePolicy": "fixture:csht20:finite-single-unit-no-regeneration; mining failure no yield/depletion; unresolved native loss and hazards not applied",
+          "worldAuthority": "World-Hazard-Action (local fixture)",
+          "assetAuthority": "D17-Asset (local fixture)",
+          "outputsCreatedByPreview": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 541
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 571
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 9,
+        "y": 4,
+        "id": "light-7",
+        "rev": 7
+      },
+      "meta": {
+        "path": [
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "feet": 20
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 10,
+        "y": 9,
+        "time": 571
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 572
+      }
+    },
+    {
+      "op": {
+        "kind": "workshop",
+        "recipe": "cook-fish",
+        "token": "[\"light\",8,\"lighthouse\",\"workbench\",\"cook-fish\"]",
+        "id": "light-8",
+        "rev": 8
+      },
+      "meta": {
+        "workshop": {
+          "recipe": "cook-fish",
+          "station": "workbench",
+          "scene": "lighthouse",
+          "scope": "practice",
+          "inputs": [
+            {
+              "item": "fish",
+              "qty": 1,
+              "unit": "fish",
+              "definition": "fixture:csht20:fish"
+            }
+          ],
+          "output": {
+            "item": "practicemeal",
+            "qty": 1,
+            "unit": "portion",
+            "definition": "fixture:csht23:meal"
+          },
+          "minutes": 15,
+          "energy": 1,
+          "source": "fixture:csht23:cook-fish; ICF-12 outcome authority",
+          "quality": null,
+          "shelfLife": null,
+          "canonicalEffectApplied": false,
+          "atomic": true,
+          "lineage": [
+            "fixture:csht20:fish"
+          ],
+          "assetAuthority": "D17 local receipt adapter",
+          "policy": "Explicit local time/energy; bracket counted brass unit maps to one piece only in CEL-02; no live native service or spoilage model"
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 572
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 587
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "restore",
+        "id": "light-9",
+        "rev": 9
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 587
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 647
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 3,
+        "y": 3,
+        "id": "light-10",
+        "rev": 10
+      },
+      "meta": {
+        "path": [
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "feet": 27.5
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 9,
+        "y": 4,
+        "time": 647
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 648
+      }
+    },
+    {
+      "op": {
+        "kind": "activity",
+        "activity": "rest",
+        "id": "light-11",
+        "rev": 11
+      },
+      "meta": {},
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 648
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 708
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "claim",
+        "token": "[\"light\",12,\"lighthouse\",false,true,{}]",
+        "id": "light-12",
+        "rev": 12
+      },
+      "meta": {
+        "base": {
+          "action": "claim",
+          "socket": null,
+          "item": null,
+          "placementId": null,
+          "definition": null,
+          "owner": "light",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 0,
+          "minutes": 0,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 708
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 708
+      }
+    },
+    {
+      "op": {
+        "kind": "base",
+        "action": "install",
+        "token": "[\"light\",13,\"lighthouse\",true,true,{}]",
+        "socket": "home-a",
+        "item": "decor",
+        "id": "light-13",
+        "rev": 13
+      },
+      "meta": {
+        "base": {
+          "action": "install",
+          "socket": "home-a",
+          "item": "decor",
+          "placementId": "light:light-13",
+          "definition": "fixture:csht25:decorative-rug",
+          "owner": "light",
+          "host": "base:workshop-outpost-standard",
+          "source": "SMB-05/CEL-03 local practice",
+          "supplyCost": 1,
+          "minutes": 30,
+          "atomic": true,
+          "powerBefore": true,
+          "powerAfter": true,
+          "mechanicalDecorEffect": false
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 708
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 738
+      }
+    },
+    {
+      "op": {
+        "kind": "story",
+        "action": "accept",
+        "token": "fnv1a32:c24bb407",
+        "id": "light-14",
+        "rev": 14
+      },
+      "meta": {
+        "story": {
+          "action": "accept",
+          "source": "CEL-05:cel05-hook:harbor-lantern-request; local request",
+          "minutes": 5,
+          "energy": 0,
+          "supply": 0,
+          "request": "active",
+          "pressure": "unresolved",
+          "communityProgress": 0,
+          "festival": "undecided",
+          "tea": false,
+          "choice": null,
+          "consent": null,
+          "ownerAward": false,
+          "automatic": false,
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 738
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      }
+    },
+    {
+      "op": {
+        "kind": "economy",
+        "action": "settle",
+        "offer": "cel02-order:buy-brass-scrap",
+        "quote": "fnv1a32:e4666a22",
+        "id": "light-15",
+        "rev": 15
+      },
+      "meta": {
+        "economy": {
+          "action": "settle",
+          "offer": "cel02-order:buy-brass-scrap",
+          "quote": {
+            "quoteId": "quote:cel02:blackglass-brass",
+            "priceId": "price:blackglass-brass-scrap",
+            "priceVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "marketReference": "market:blackglass-harbor-supply",
+            "currencyId": "currency:storm-coast-mark",
+            "baseAmountMinor": 300,
+            "finalAmountMinor": 330,
+            "stages": [
+              {
+                "stage": "base",
+                "beforeMinor": 300,
+                "afterMinor": 300,
+                "appliedModifierIds": [],
+                "sourceReferences": [
+                  "prov:mib13:price:brass-scrap"
+                ]
+              },
+              {
+                "stage": "scarcity-demand",
+                "beforeMinor": 300,
+                "afterMinor": 330,
+                "appliedModifierIds": [
+                  "market:blackglass-storm-scarcity"
+                ],
+                "sourceReferences": [
+                  "fixture:mib13:blackglass-storm-market"
+                ]
+              }
+            ],
+            "provenanceReferences": [
+              "fixture:mib13:blackglass-storm-market",
+              "prov:mib13:price:brass-scrap"
+            ],
+            "checksum": "fnv1a32:25ba5e6d"
+          },
+          "availability": {
+            "marketId": "market:blackglass-harbor-supply",
+            "marketVersion": "1.0.0",
+            "subjectReference": "material:lighthouse-brass-scrap",
+            "currencyId": "currency:storm-coast-mark",
+            "available": true,
+            "reasons": [],
+            "checksum": "fnv1a32:9f3e2414"
+          },
+          "token": "fnv1a32:e4666a22",
+          "legs": [
+            {
+              "kind": "currency",
+              "currencyId": "currency:storm-coast-mark",
+              "amountMinor": 660,
+              "from": "light",
+              "to": "blackglass"
+            },
+            {
+              "kind": "asset",
+              "definitionStableId": "material:lighthouse-brass-scrap",
+              "quantity": 2,
+              "from": "blackglass",
+              "to": "light"
+            }
+          ],
+          "before": {
+            "wallet": 4000,
+            "brass": 1,
+            "merchant": {
+              "cash": 10000,
+              "brass": 10,
+              "version": 0
+            }
+          },
+          "after": {
+            "wallet": 3340,
+            "brass": 3,
+            "merchant": {
+              "cash": 10660,
+              "brass": 8,
+              "version": 1
+            }
+          },
+          "authority": "local-MIB13-D17-fixture-adapter",
+          "projectIntent": null
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "grant",
+        "steps": [
+          "wait"
+        ],
+        "pace": "one-step-at-a-time",
+        "limits": {
+          "minutes": 15,
+          "energy": 0,
+          "currency": 0
+        },
+        "consent": true,
+        "token": "fnv1a32:6586575f",
+        "id": "light-16",
+        "rev": 16
+      },
+      "meta": {
+        "routine": {
+          "action": "grant",
+          "runId": "light-16",
+          "plan": {
+            "scope": {
+              "life": "light",
+              "map": "lighthouse",
+              "x": 3,
+              "y": 3
+            },
+            "pace": "one-step-at-a-time",
+            "steps": [
+              {
+                "id": "wait",
+                "label": "Wait 15 minutes",
+                "minutes": 15,
+                "energy": 0,
+                "resources": {},
+                "currency": 0,
+                "source": "Existing activity:wait",
+                "target": null
+              }
+            ],
+            "limits": {
+              "minutes": 15,
+              "energy": 0,
+              "currency": 0
+            },
+            "resources": {},
+            "token": "fnv1a32:6586575f",
+            "maximumSteps": 1,
+            "realMoneySpentCents": 0,
+            "source": "CEL-04 / APM scoped local foreground delegation"
+          },
+          "foregroundOnly": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      }
+    },
+    {
+      "op": {
+        "kind": "routine",
+        "action": "step",
+        "token": "fnv1a32:7f9d7c80",
+        "id": "light-routine:0",
+        "rev": 17,
+        "retry": false
+      },
+      "meta": {
+        "routine": {
+          "action": "step",
+          "runId": "light-16",
+          "step": "wait",
+          "index": 0,
+          "outcome": "accepted",
+          "child": {
+            "kind": "activity",
+            "activity": "wait"
+          },
+          "authorization": "fnv1a32:7f9d7c80",
+          "cost": {
+            "minutes": 15,
+            "energy": 0,
+            "currency": 0,
+            "resources": {}
+          },
+          "stopReason": null,
+          "source": "Existing activity:wait",
+          "manualFallbackAvailable": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 743
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 758
+      }
+    },
+    {
+      "op": {
+        "kind": "profession",
+        "action": "study",
+        "token": "fnv1a32:89023a64",
+        "id": "light-18",
+        "rev": 18
+      },
+      "meta": {
+        "profession": {
+          "action": "study",
+          "domain": "education",
+          "source": "DPL-09:training-activity:source:basic-study",
+          "minutes": 240,
+          "energy": 1,
+          "roll": 2,
+          "dc": 12,
+          "success": false,
+          "skillCandidate": 0,
+          "knowledgeCandidate": 0,
+          "learnerKnowledgeCandidate": 0,
+          "learner": null,
+          "consent": null,
+          "observation": null,
+          "awarded": false,
+          "discoveryAwarded": false,
+          "authority": "Progression-Abilities / APW-D26",
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 758
+      },
+      "after": {
+        "map": "lighthouse",
+        "x": 3,
+        "y": 3,
+        "time": 998
+      }
+    }
+  ],
+  "projection": {
+    "id": "light",
+    "name": "Path Review",
+    "species": "Human",
+    "start": "lighthouse",
+    "map": "lighthouse",
+    "x": 3,
+    "y": 3,
+    "time": 998,
+    "rev": 19,
+    "xp": 200,
+    "energy": 5,
+    "stock": {
+      "supplies": 1,
+      "credits": 3340,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "brass": 3,
+      "herbs": 0,
+      "fish": 0,
+      "crystal": 0,
+      "fishingrod": 1,
+      "pickaxe": 0,
+      "bracket": 0,
+      "practicemeal": 1,
+      "driedherbs": 0,
+      "practiceextract": 0,
+      "practiceflour": 0
+    },
+    "economy": {
+      "profile": "cel02",
+      "currencyId": "currency:storm-coast-mark",
+      "budget": {
+        "reserve": 1000,
+        "ceiling": 1500,
+        "target": 2500
+      },
+      "markets": {
+        "blackglass": {
+          "cash": 10660,
+          "brass": 8,
+          "version": 1
+        },
+        "northshore": {
+          "cash": 10000,
+          "brass": 0,
+          "version": 0
+        }
+      },
+      "fulfilled": [
+        "buy"
+      ]
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "brass": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 3,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": []
+  }
+}

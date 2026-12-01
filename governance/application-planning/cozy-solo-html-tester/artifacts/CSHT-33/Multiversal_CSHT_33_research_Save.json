@@ -1,0 +1,648 @@
+{
+  "schema": "csht-recovery/18",
+  "origin": {
+    "id": "research",
+    "name": "Path Review",
+    "species": "Human",
+    "map": "lantern"
+  },
+  "receipts": [
+    {
+      "op": {
+        "kind": "life-path",
+        "path": "research",
+        "token": "[\"research\",0,null]",
+        "consent": true,
+        "id": "select-research",
+        "rev": 0
+      },
+      "meta": {
+        "lifePath": {
+          "path": "research",
+          "previous": null,
+          "source": "CEL-01 explicit authored goal; CSHT-33 local template",
+          "awards": false,
+          "automatic": false
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lantern",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 10,
+        "y": 9,
+        "id": "research-1",
+        "rev": 1
+      },
+      "meta": {
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "feet": 45
+      },
+      "before": {
+        "map": "lantern",
+        "x": 2,
+        "y": 2,
+        "time": 480
+      },
+      "after": {
+        "map": "lantern",
+        "x": 10,
+        "y": 9,
+        "time": 481
+      }
+    },
+    {
+      "op": {
+        "kind": "resource",
+        "action": "harvest",
+        "site": "gather-lantern",
+        "token": "[\"research\",2,\"lantern\",\"gather-lantern\",3,false]",
+        "id": "research-2",
+        "rev": 2
+      },
+      "meta": {
+        "resource": {
+          "site": "gather-lantern",
+          "scene": "lantern",
+          "action": "harvest",
+          "item": "herbs",
+          "yield": 1,
+          "grantedTool": null,
+          "requiredTool": "fieldpack",
+          "remainingBefore": 3,
+          "remainingAfter": 2,
+          "minutes": 15,
+          "energy": 1,
+          "checks": [],
+          "hazardApplied": false,
+          "source": "fixture:csht20:woodland-herbs; LSS-05 ICF/foraging handoff; CEL-03 activity kind foraging",
+          "fixturePolicy": "fixture:csht20:finite-single-unit-no-regeneration; mining failure no yield/depletion; unresolved native loss and hazards not applied",
+          "worldAuthority": "World-Hazard-Action (local fixture)",
+          "assetAuthority": "D17-Asset (local fixture)",
+          "outputsCreatedByPreview": false
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 10,
+        "y": 9,
+        "time": 481
+      },
+      "after": {
+        "map": "lantern",
+        "x": 10,
+        "y": 9,
+        "time": 496
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 9,
+        "y": 4,
+        "id": "research-3",
+        "rev": 3
+      },
+      "meta": {
+        "path": [
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "feet": 20
+      },
+      "before": {
+        "map": "lantern",
+        "x": 10,
+        "y": 9,
+        "time": 496
+      },
+      "after": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 497
+      }
+    },
+    {
+      "op": {
+        "kind": "workshop",
+        "recipe": "dry-herbs",
+        "token": "[\"research\",4,\"lantern\",\"bench-lantern\",\"dry-herbs\"]",
+        "id": "research-4",
+        "rev": 4
+      },
+      "meta": {
+        "workshop": {
+          "recipe": "dry-herbs",
+          "station": "bench-lantern",
+          "scene": "lantern",
+          "scope": "practice",
+          "inputs": [
+            {
+              "item": "herbs",
+              "qty": 1,
+              "unit": "bundle",
+              "definition": "fixture:csht20:herbs"
+            }
+          ],
+          "output": {
+            "item": "driedherbs",
+            "qty": 1,
+            "unit": "bundle",
+            "definition": "fixture:csht23:dried-herbs"
+          },
+          "minutes": 30,
+          "energy": 1,
+          "source": "fixture:csht23:dry-herbs; ICF-10 drying; ICF-13 raw preservation scope",
+          "quality": null,
+          "shelfLife": null,
+          "canonicalEffectApplied": false,
+          "atomic": true,
+          "lineage": [
+            "fixture:csht20:herbs"
+          ],
+          "assetAuthority": "D17 local receipt adapter",
+          "policy": "Explicit local time/energy; bracket counted brass unit maps to one piece only in CEL-02; no live native service or spoilage model"
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 497
+      },
+      "after": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 527
+      }
+    },
+    {
+      "op": {
+        "kind": "workshop",
+        "recipe": "extract",
+        "token": "[\"research\",5,\"lantern\",\"bench-lantern\",\"extract\"]",
+        "id": "research-5",
+        "rev": 5
+      },
+      "meta": {
+        "workshop": {
+          "recipe": "extract",
+          "station": "bench-lantern",
+          "scene": "lantern",
+          "scope": "practice",
+          "inputs": [
+            {
+              "item": "driedherbs",
+              "qty": 1,
+              "unit": "bundle",
+              "definition": "fixture:csht23:dried-herbs"
+            }
+          ],
+          "output": {
+            "item": "practiceextract",
+            "qty": 1,
+            "unit": "vial",
+            "definition": "fixture:csht23:neutral-extract"
+          },
+          "minutes": 30,
+          "energy": 1,
+          "source": "fixture:csht23:extract; ICF-10 neutral extraction; ICF-11 formula authority",
+          "quality": null,
+          "shelfLife": null,
+          "canonicalEffectApplied": false,
+          "atomic": true,
+          "lineage": [
+            "fixture:csht23:dried-herbs"
+          ],
+          "assetAuthority": "D17 local receipt adapter",
+          "policy": "Explicit local time/energy; bracket counted brass unit maps to one piece only in CEL-02; no live native service or spoilage model"
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 527
+      },
+      "after": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 557
+      }
+    },
+    {
+      "op": {
+        "kind": "move",
+        "x": 2,
+        "y": 3,
+        "id": "research-6",
+        "rev": 6
+      },
+      "meta": {
+        "path": [
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "feet": 30
+      },
+      "before": {
+        "map": "lantern",
+        "x": 9,
+        "y": 4,
+        "time": 557
+      },
+      "after": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 558
+      }
+    },
+    {
+      "op": {
+        "kind": "profession",
+        "action": "study",
+        "token": "fnv1a32:07737127",
+        "id": "research-7",
+        "rev": 7
+      },
+      "meta": {
+        "profession": {
+          "action": "study",
+          "domain": "education",
+          "source": "DPL-09:training-activity:source:basic-study",
+          "minutes": 240,
+          "energy": 1,
+          "roll": 7,
+          "dc": 12,
+          "success": false,
+          "skillCandidate": 0,
+          "knowledgeCandidate": 0,
+          "learnerKnowledgeCandidate": 0,
+          "learner": null,
+          "consent": null,
+          "observation": null,
+          "awarded": false,
+          "discoveryAwarded": false,
+          "authority": "Progression-Abilities / APW-D26",
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 558
+      },
+      "after": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 798
+      }
+    },
+    {
+      "op": {
+        "kind": "profession",
+        "action": "art",
+        "token": "fnv1a32:09cefe56",
+        "id": "research-8",
+        "rev": 8
+      },
+      "meta": {
+        "profession": {
+          "action": "art",
+          "domain": "arts",
+          "source": "DPL-10:art-practice:visual; local practice duration",
+          "minutes": 60,
+          "energy": 1,
+          "roll": null,
+          "dc": null,
+          "success": true,
+          "skillCandidate": 0,
+          "knowledgeCandidate": 0,
+          "learnerKnowledgeCandidate": 0,
+          "learner": null,
+          "consent": null,
+          "observation": null,
+          "awarded": false,
+          "discoveryAwarded": false,
+          "authority": "Progression-Abilities / APW-D26",
+          "atomic": true
+        }
+      },
+      "before": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 798
+      },
+      "after": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 858
+      }
+    },
+    {
+      "op": {
+        "kind": "note",
+        "text": "Inert sample noted; no discovery claim.",
+        "id": "research-9",
+        "rev": 9
+      },
+      "meta": {},
+      "before": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 858
+      },
+      "after": {
+        "map": "lantern",
+        "x": 2,
+        "y": 3,
+        "time": 858
+      }
+    }
+  ],
+  "projection": {
+    "id": "research",
+    "name": "Path Review",
+    "species": "Human",
+    "start": "lantern",
+    "map": "lantern",
+    "x": 2,
+    "y": 3,
+    "time": 858,
+    "rev": 10,
+    "xp": 200,
+    "energy": 3,
+    "stock": {
+      "supplies": 3,
+      "credits": 100,
+      "fieldpack": 1,
+      "hat": 1,
+      "ration": 2,
+      "herbs": 0,
+      "fish": 0,
+      "crystal": 0,
+      "fishingrod": 0,
+      "pickaxe": 0,
+      "bracket": 0,
+      "practicemeal": 0,
+      "driedherbs": 0,
+      "practiceextract": 1,
+      "practiceflour": 0
+    },
+    "inventory": {
+      "storage": {
+        "chest-lighthouse": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-annex": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-lantern": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-kestrel": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        },
+        "chest-shaft": {
+          "supplies": 0,
+          "fieldpack": 0,
+          "hat": 0,
+          "ration": 0,
+          "herbs": 0,
+          "fish": 0,
+          "crystal": 0,
+          "fishingrod": 0,
+          "pickaxe": 0,
+          "bracket": 0,
+          "practicemeal": 0,
+          "driedherbs": 0,
+          "practiceextract": 0,
+          "practiceflour": 0
+        }
+      },
+      "equipment": {
+        "back": null,
+        "head": null
+      },
+      "reservations": []
+    },
+    "skills": {
+      "craft": 0,
+      "explore": 0,
+      "study": 0
+    },
+    "progress": 0,
+    "doors": {},
+    "appearance": {
+      "tone": "#d3a17a",
+      "hair": "#523c2e",
+      "clothing": "#4b8fa9",
+      "equipment": "none"
+    },
+    "notes": [
+      "Inert sample noted; no discovery claim."
+    ]
+  }
+}
