@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R17",
+  "attempt_id": "SSB-R17-attempt-001",
+  "title": "Multiple-star systems research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R17 HTML",
+      "Binary relative and barycentric orbits, Keplerian phase, circumstellar and circumbinary empirical screens, hierarchical triple screen, combined bolometric irradiation",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "No long-term N-body integration, stability certification, eclipses, spectral weighting or climate modeling",
+      "Conservative empirical fit domain and symbolic phase plot; no native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R17_Multiple_Star_Systems_Tester.html",
+    "html_sha256": "dd1915611a77cefbff0219490653835eeffc1cea535a2f089180a13ddf3798c4",
+    "bytes": 256917,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused binary contract RED on R16 missing msBinary, GREEN on R17; system Chromium document loading 629/629 checks (593 predecessor + 36 new), 102 populated outputs, unique IDs, invalid fit domain rejected/restored, phase plot, prior navigation, original legacy payload byte-identical, 37 rows and Falling Mother 31.00°, zero page errors. Direct file navigation and physical devices not tested; red-first evidence limited to focused binary contract.",
+    "sources": [
+      "https://arxiv.org/abs/astro-ph/9809315",
+      "https://academic.oup.com/mnras/article/512/1/602/6509505",
+      "https://doi.org/10.1051/0004-6361/202347179",
+      "https://doi.org/10.1088/0004-637x/777/2/165"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R18 compact objects; preserve R01–R17 and Dominix.",
+  "planned_successor": "SSB-R18",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "629/629 numerical checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

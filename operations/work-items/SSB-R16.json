@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R16",
+  "attempt_id": "SSB-R16-attempt-001",
+  "title": "Stellar radiation, winds and flares research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R16 HTML",
+      "Prescribed spectral-band irradiation, steady spherical wind continuity, isotropic flare fluence, stationary identical-event Poisson recurrence, parameterized X-ray rotation-activity relation, integrated saturation/decay history",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Illustrative prescribed inputs, no observed spectrum, empirical universal calibration, MHD, CME model, atmospheric escape or habitability assessment",
+      "Nonrelativistic wind speed guard is heuristic; fixed distance and luminosity in history; no physical dose",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R16_Stellar_Activity_Tester.html",
+    "html_sha256": "b29cfd80cd6f9404ac9e78c3b18663498d8046434df4d068cffd900af6d9e409",
+    "bytes": 241840,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused band contract RED on R15 missing actBand after correcting test extraction setup, GREEN on R16. Actual system Chromium document loading: 593/593 checks (555 predecessor + 38 new), 96 populated outputs, unique IDs, invalid band fraction and excessive wind speed rejected/restored, R15 navigation, embedded legacy payload byte-identical to R15 and original astrodom.html, 37 placements and Falling Mother 31.00°, zero page errors. Direct local-file navigation and physical devices not tested; red-first proof limited to focused band contract.",
+    "sources": [
+      "https://doi.org/10.1051/0004-6361/201425300",
+      "https://doi.org/10.1051/0004-6361/201937107",
+      "https://doi.org/10.1051/0004-6361/202243436",
+      "https://doi.org/10.1029/2019JA027639",
+      "https://academic.oup.com/mnrasl/article/501/1/L28/6006273"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R17 multiple-star systems; preserve R01–R16 and Dominix.",
+  "planned_successor": "SSB-R17",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "593/593 numerical checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

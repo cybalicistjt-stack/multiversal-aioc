@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R10",
+  "attempt_id": "SSB-R10-attempt-001",
+  "title": "Nuclear physics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R10 standalone HTML",
+      "Normalized decay, closed-system age inversion, selected reference binding energies, geological deposited-heat contributions, integrated heat, stellar fuel-budget estimate",
+      "Preserve Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Fixed geological half-lives, prescribed heat contributions, secular equilibrium approximation; no isotope abundance inference or planetary cooling model",
+      "Constant total luminosity and assumed processed hydrogen fraction; no stellar structure or lifetime prediction",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R10_Nuclear_Physics_Tester.html",
+    "html_sha256": "6f63003c685f1a6f78e2e6b9da6a7de80282728da84b613e53b6c15fb65f3b38",
+    "bytes": 161635,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused decay contract RED on R09 missing function, GREEN on R10; actual system Chromium document loading 368/368 numerical checks (328 predecessor + 40 new), 60 populated outputs, unique IDs, invalid half-life rejection and restoration, prior chemistry navigation, embedded payload byte-identical to R09 and original astrodom.html, 37 legacy rows and Falling Mother 31.00°, zero page errors. Default Playwright Chromium missing; system Chromium worked. Direct local-file/device acceptance not tested; red-first evidence only for focused decay contract.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+      "https://openstax.org/books/university-physics-volume-3/pages/10-2-nuclear-binding-energy",
+      "https://doi.org/10.1029/2019GC008865",
+      "https://doi.org/10.1002/2017GC006997",
+      "https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R11 material physics: material density, mixtures, compressibility, elastic response, pressure-dependent properties and equations of state; preserve R01–R10 and Dominix.",
+  "planned_successor": "SSB-R11",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "368/368 numerical checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R06",
+  "attempt_id": "SSB-R06-attempt-001",
+  "title": "Fluid dynamics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R06 standalone HTML",
+      "Hydrostatic liquid pressure, isothermal ideal-gas scale height, buoyancy, continuity and Bernoulli, Poiseuille flow and Reynolds screening, local Coriolis and Rossby numbers",
+      "Preserve original Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Fixed density/gravity or isothermal ideal-gas assumptions; no general fluid, climate or atmospheric chemistry solver",
+      "Pipe Reynolds threshold specific to pipe flow, not universal turbulence criterion; thin-atmosphere 5% radius screen is heuristic",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R06_Fluid_Dynamics_Tester.html",
+    "html_sha256": "e67021d5d757b73327d6ad045e9b50e84fb872d088ffd4caeb7bafa86457ce9f",
+    "bytes": 107959,
+    "artifact_location": "Conversation attachment",
+    "validation": "Chromium document loading: 201/201 checks (161 predecessor + 40 new), six populated outputs, invalid depth rejected, high Reynolds flow prediction withheld, prior thermodynamics navigation, unchanged legacy payload, 37 legacy rows and Falling Mother 31.00°, zero page errors. Direct local-file navigation and physical-device acceptance not tested.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-1/pages/14-key-equations",
+      "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation",
+      "https://www.grc.nasa.gov/www/k-12/Numbers/Math/Mathematical_Thinking/ideal_gases_under_constant.htm",
+      "https://web.ics.purdue.edu/~dchavas/teaching/scale-height.html",
+      "https://climate.ucdavis.edu/AOSSReference.pdf"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R07 electromagnetism: electric and magnetic fields, charged particles, Lorentz force and dipole approximations; preserve R01–R06 and Dominix.",
+  "planned_successor": "SSB-R07",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "201/201 checks and Chromium UI and legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

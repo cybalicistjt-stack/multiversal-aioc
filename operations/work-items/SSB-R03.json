@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R03",
+  "attempt_id": "SSB-R03-attempt-001",
+  "title": "Gravitation research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R03 standalone HTML",
+      "Spherical exterior fields, mutual force, potential and escape energy, rotational shedding screen, compactness screening, uniform-density interior",
+      "Preserve original Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Isolated spherical and point-mass Newtonian approximations; interior uniform and incompressible",
+      "Compactness threshold is an engineering guard, not universal physical boundary; no GR trajectories, N-body integration, material equilibrium or physical ephemeris",
+      "No product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R03_Gravitation_Tester.html",
+    "html_sha256": "ec01589a51e9043cd89206af60d7f863814a668898b31498d832e434657e79f3",
+    "bytes": 63661,
+    "artifact_location": "Conversation attachment",
+    "validation": "Chromium document loading: 87/87 numerical checks (51 predecessor + 36 new), all six new panels, invalid overlap rejection, Moon reference selection, 37 legacy placements and Falling Mother 31.00°; original embedded data unchanged; zero page errors. Direct local-file navigation and physical-device owner acceptance not tested.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+      "https://openstax.org/books/university-physics-volume-1/pages/13-3-gravitational-potential-energy-and-total-energy",
+      "https://openstax.org/books/university-physics-volume-1/pages/13-7-einsteins-theory-of-gravity",
+      "https://physics.nist.gov/cuu/Constants/",
+      "https://ssd.jpl.nasa.gov/astro_par.html",
+      "https://ssd.jpl.nasa.gov/sats/phys_par/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R04 orbital mechanics: Keplerian two-body elements, periods, velocities, orbit propagation and coordinate transforms; preserve R01–R03 and legacy calculator.",
+  "planned_successor": "SSB-R04",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "87/87 numerical checks and legacy epoch preserved in Chromium"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

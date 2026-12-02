@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R11",
+  "attempt_id": "SSB-R11-attempt-001",
+  "title": "Material physics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R11 standalone HTML",
+      "Additive-volume reference mixture and porosity, binary reverse density, bounded linear elasticity, Murnaghan compression, elastic waves, constant-density layered sphere",
+      "Preserve Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Reference densities and supplied elastic/EOS parameters not validated material tables; no phase transitions, self-consistent hydrostatics, thermal corrections or composition uniqueness",
+      "Pressure ratio and strain guards are conservative software limits, not certified physical domains",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R11_Material_Physics_Tester.html",
+    "html_sha256": "7ffb0d6a072db149e72f34bb5d12c05cd89077f628e400ce9bed0b678172bc90",
+    "bytes": 174360,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused mixture contract RED on R10 missing function, GREEN on R11; system Chromium document loading 408/408 numerical checks (368 predecessor + 40 new), 66 populated outputs, unique IDs, invalid mixture and out-of-domain EOS rejected and restored, prior nuclear navigation, embedded legacy payload byte-identical to R10 and original astrodom.html, 37 legacy rows and Falling Mother 31.00°, zero page errors. Direct local-file/device acceptance not tested; red-first evidence only for focused mixture contract.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+      "https://serc.carleton.edu/NAGTWorkshops/mineralogy/mineral_physics/eos.html",
+      "https://burnman.readthedocs.io/en/latest/materials_02_mineral_03_equations_of_state.html",
+      "https://www.epa.gov/environmental-geophysics/seismic-velocities",
+      "https://academic.oup.com/gji/article/241/2/934/8052001"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R12 computational physics: numerical integration, convergence, conservation, stability and reproducibility; preserve R01–R11 and Dominix.",
+  "planned_successor": "SSB-R12",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "408/408 checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R02",
+  "attempt_id": "SSB-R02-attempt-001",
+  "title": "Classical mechanics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01 and R02 standalone offline HTML",
+      "Constant-force kinematics, impulse, work-energy, barycentric coordinates, one-dimensional restitution, angular momentum and rigid spin",
+      "Preserve Dominix reference and its original model"
+    ],
+    "boundaries": [
+      "Newtonian inertial frame, fixed masses, point particles or assumed rigid axisymmetric body",
+      "No gravity or orbital integration yet; no impact fragmentation or physical astrological positions",
+      "No native product mutation or publication authority"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R02_Classical_Mechanics_Tester.html",
+    "html_sha256": "c6517ff459641621867486d4f4e923959cc2f920759e7cf8fdb60d96e4a8d8b5",
+    "bytes": 50331,
+    "artifact_location": "Conversation attachment",
+    "validation": "Actual Chromium document loading: 51/51 cumulative numerical checks (20 R01 + 31 R02), six new lab outputs, invalid restitution UI rejection, original R01 root output, 37 legacy rows and Falling Mother 31.00° at original epoch, zero page errors. Direct file navigation and physical-device owner acceptance not tested.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-1/pages/9-key-equations",
+      "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass",
+      "https://openstax.org/books/university-physics-volume-1/pages/11-key-equations",
+      "https://openstax.org/books/university-physics-volume-1/pages/10-summary"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R03 gravitation: pair force symmetry, gravitational potential, escape velocity, spherical approximations, compact-object limitations; preserve R01/R02 labs and legacy calculator.",
+  "planned_successor": "SSB-R03",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "51/51 numerical checks and preserved legacy epoch in actual Chromium"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded research tester delivered; OPS5 main registration remains separately pending."
+    }
+  }
+}

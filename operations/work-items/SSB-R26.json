@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R26",
+  "attempt_id": "SSB-R26-attempt-001",
+  "title": "Atmospheric chemistry and learning",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone research tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R26 HTML",
+      "Net CH4 oxidation inventory, local single-band photolysis, fixed oxidant pseudo-first-order loss, closed water-gas shift equilibrium with supplied K, prescribed local ozone source/loss, chemistry versus mixing timescales",
+      "156 learning panels and 105 dedicated guides, six new and six retrofits",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "No ignition or actual reaction network, no spectral radiative transfer, no coupled Chapman chemistry, no ozone column, no climate or atmospheric viability inference",
+      "Rates, equilibrium constant and local reactant inventories supplied; dilute ozone guard is a software approximation",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R26_Atmospheric_Chemistry_Learning_Tester.html",
+    "html_sha256": "7337eea8b83aea02f0caa3832e1b1c267e7ac17d2e823d308b3535f493605848",
+    "bytes": 402943,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused oxidation contract RED on R25 absent acOxidation, GREEN on R26 oxygen-limited and invalid inventory. Actual Chromium document load 955/955 checks (919 prior +36 new), 156 populated non-error outputs and learning panels, 105 dedicated guide keys resolving, unique IDs, 36 R26 labels, natural Tab commit and changed-result comparison, negative input rejection and direct-click reset, R25 navigation, original legacy bytes verified and 37 rows rendered; zero page errors. Direct file navigation and physical-device acceptance not tested; red-first evidence limited to focused oxidation contract.",
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+      "https://openstax.org/books/chemistry-atoms-first-2e/pages/17-1-chemical-reaction-rates",
+      "https://gml.noaa.gov/ccgg/carbontracker-ch4/documentation_chem.html",
+      "https://doi.org/10.1051/0004-6361/202244164",
+      "https://science.nasa.gov/earth/earth-observatory/chemistry-in-the-sunlight/"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R27 atmospheric escape; preserve cumulative labs and learning layer, add guides and retrofit older labs.",
+  "planned_successor": "SSB-R27",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "955/955 checks, 156 panels, 105 guides and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

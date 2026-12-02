@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R14",
+  "attempt_id": "SSB-R14-attempt-001",
+  "title": "Stellar classification research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R14 HTML",
+      "Stellar physical properties, inverse Stefan-Boltzmann, approximate spectral temperature bins, bolometric photometry, abundance conventions, HR reference interpolation and plot",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Temperature bins and reference curve are illustrative, not spectroscopic classification or evolutionary feasibility",
+      "No actual spectrum synthesis, stellar evolutionary tracks, extinction or passband correction",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R14_Stellar_Classification_Tester.html",
+    "html_sha256": "2bfb355e1ace3e5c03e4ed3943576ac00eeaa869e0e88903af555571e20baac4",
+    "bytes": 214499,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused stellar physical contract RED on R13 missing stPhysical, GREEN on R14; system Chromium document loading 519/519 numerical checks (479 predecessor + 40 new), 84 populated outputs, unique IDs, invalid radius rejected/restored, HR plot and below-reference result, R13 navigation, embedded legacy payload byte-identical to original astrodom.html, 37 placements and Falling Mother 31.00°, zero page errors. Initial legacy row assertion raced iframe load; added explicit wait for row 37 and reran successfully. Direct local-file/device acceptance not tested; red-first proof limited to focused contract.",
+    "sources": [
+      "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs",
+      "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram",
+      "https://arxiv.org/abs/1510.06262",
+      "https://arxiv.org/abs/1605.09788"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R15 stellar evolution; preserve R01–R14 and Dominix.",
+  "planned_successor": "SSB-R15",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "519/519 numerical checks and Chromium UI/legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

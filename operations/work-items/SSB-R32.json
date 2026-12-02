@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R32",
+  "attempt_id": "SSB-R32-attempt-001",
+  "title": "Natural satellites and learning",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone research tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R32 HTML",
+      "Two-body satellite orbit and collision screen, classical fluid Roche limit, circular coplanar Hill stability screen, synodic phase cycle, apparent angular disk overlap, mutual Hill spacing and period commensurability",
+      "192 learning panels and 177 dedicated guides; six new and six retrofits",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "No formation simulation, actual long-term stability, eclipse timing or geographic track, resonance confirmation, coupled tidal evolution",
+      "Circular restricted Hill factors 0.4895/0.9309 only, conservative planet/star mass ratio ≤0.01; combined moon mass ≤1% primary for mutual Hill diagnostic; fluid Roche model does not account for strength",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R32_Natural_Satellites_Learning_Tester.html",
+    "html_sha256": "12e1db037cfd0897eab09a0467d5c95169f7d5e58a05504168fc73dbbaba2492",
+    "bytes": 499306,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused moonOrbit contract RED on R31 missing function, GREEN on R32 Earth-Moon orbital period and collision rejection. Chromium document loading (set_content) 1171/1171 checks (1135 prior +36 new), 192 learning panels, all outputs populated/non-error, 177 dedicated guide keys resolving, no duplicate IDs, changed orbit output, invalid axis rejection and direct-click reset, prior R31 navigation, legacy payload byte-identical to original astrodom.html, zero page errors. Direct file navigation blocked by browser administrator policy; physical-device acceptance and legacy rendered placements not retested this cycle. Red-first evidence limited to focused orbit contract.",
+    "sources": [
+      "https://science.nasa.gov/moon/formation/",
+      "https://doi.org/10.1146/annurev.astro.41.082201.113457",
+      "https://doi.org/10.1111/j.1365-2966.2006.11104.x",
+      "https://doi.org/10.1088/2041-8205/773/1/L15"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R33 rings and debris; preserve cumulative labs and learning layer, add guides and retrofit older labs.",
+  "planned_successor": "SSB-R33",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "1171/1171 checks, 192 panels, 177 guides and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

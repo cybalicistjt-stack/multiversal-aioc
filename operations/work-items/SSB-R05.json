@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R05",
+  "attempt_id": "SSB-R05-attempt-001",
+  "title": "Thermodynamics research laboratory",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone research tester scope.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R05 standalone HTML",
+      "Constant heat capacity, first law and separate reservoir entropy, slab conduction, prescribed film convection, grey radiative equilibrium, fixed-pressure solid-liquid latent heat",
+      "Preserve original Dominix compatibility calculator"
+    ],
+    "boundaries": [
+      "Reduced models with fixed coefficients and prescribed redistribution; no coupled atmosphere, climate, fluid flow, pressure-dependent phase diagrams or full thermal evolution",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R05_Thermodynamics_Tester.html",
+    "html_sha256": "823e93adb79f0e28564473d60e90b31807f98e4a0da79539a49c09f2cf62f633",
+    "bytes": 93923,
+    "artifact_location": "Conversation attachment",
+    "validation": "Chromium document loading: 161/161 numerical checks (125 predecessor + 36 new), six new outputs, invalid albedo rejected and restored, Earth-like equilibrium within 1 K of 255 K, orbital navigation, unchanged embedded legacy data, 37 legacy rows and Falling Mother 31.00°, zero page errors. Initial UI assertion expected substring 255 instead of tolerance around 255; corrected test, then reran successfully. Direct file navigation and physical-device acceptance not tested.",
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-2/pages/1-key-equations",
+      "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics",
+      "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer",
+      "https://atmos.nmsu.edu/jsdap/encyclopediawork.html"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R06 fluid dynamics: density, pressure, buoyancy, continuity, viscosity, Reynolds number, hydrostatic and flow approximations; preserve R01–R05 and Dominix.",
+  "planned_successor": "SSB-R06",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "161/161 numerical checks plus Chromium UI and legacy regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

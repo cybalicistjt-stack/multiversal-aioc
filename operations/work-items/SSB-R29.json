@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R29",
+  "attempt_id": "SSB-R29-attempt-001",
+  "title": "Planetary hydrology and learning",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established standalone research tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R29 HTML",
+      "Global equivalent water layer, FAO saturation and dew point, isobaric parcel condensation, energy/inventory-limited evaporation, finite storage watershed budget, idealized conductive ice growth",
+      "174 learning panels and 141 dedicated guides, six new and six retrofits",
+      "Preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Independent reduced models; no terrain-dependent ocean coverage, geographic rainfall, actual evapotranspiration, salinity, groundwater dynamics or coupled climate",
+      "0–50 Celsius liquid-water saturation guard; thin water-layer guard; prescribed temperature and coverage are inputs, not inferred outputs",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R29_Planetary_Hydrology_Learning_Tester.html",
+    "html_sha256": "2895260ea37140e59beed9eb85475e12f28768211a5908337abeee4f2f1e1d95",
+    "bytes": 451320,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused global water inventory reference, area scaling and invalid coverage contract RED on R28 absent hydInventory, GREEN on R29. Chromium document loading 1063/1063 checks (1027 prior +36 new), 174 populated non-error outputs and learning panels, 141 valid guide keys, unique IDs, 36 passing R29 labels, changed humidity comparison, invalid input rejection, direct-click reset while field focused, previous R28 navigation, legacy payload byte-identical to original astrodom.html, 37 placements and epoch 31.00, zero page errors. Initial reference unit/mass discrepancy and two precision assertions corrected before final passing run. Direct file navigation and physical devices not tested; red-first evidence limited to focused inventory contract.",
+    "sources": [
+      "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
+      "https://www.fao.org/4/X0490e/x0490e07.htm",
+      "https://doi.org/10.1029/2023JE008159",
+      "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R30 planetary rotation and axial tilt; preserve cumulative labs and learning layer, add guides and retrofit older labs.",
+  "planned_successor": "SSB-R30",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "1063/1063 checks, 174 panels, 141 guides and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}

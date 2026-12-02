@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ssb",
+  "program_id": "SSB",
+  "work_item_id": "SSB-R22",
+  "attempt_id": "SSB-R22-attempt-001",
+  "title": "Planetary interiors and learning",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue in established SSB standalone tester scope and educational requirement.",
+  "authority_type": "owner_scoped_standalone_research_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "source_program": "governance/application-planning/solar-system-builder/SSB_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Cumulative R01–R22 HTML",
+      "Three-layer constant-density spherical hydrostatics, radial profiles, constant-property adiabat, conductive shell, global heat budget, ideal plane-layer Rayleigh diagnostic",
+      "132 learning panels and 57 dedicated guides, six new and six retrofits",
+      "Restore distinct R13 and R20 regression suites; preserve original Dominix calculator"
+    ],
+    "boundaries": [
+      "Prescribed densities, no coupled EOS, phase transitions, actual convection or dynamo simulation; numerical applicability guards are not physical certification",
+      "No native product mutation or protected-main publication"
+    ]
+  },
+  "evidence": {
+    "html_filename": "SSB_R22_Planetary_Interiors_Learning_Tester.html",
+    "html_sha256": "e73d242e20ed579e15a16b3533d83526e27c2dd44a10eecb8ff11bb5af380e60",
+    "bytes": 340771,
+    "artifact_location": "Conversation attachment",
+    "validation": "Focused uniform-sphere pressure contract failed on R21 and passed on R22. Restored R13 stellarFormationTests distinct from R20 formationTests; R13 35 and R20 37 checks each now run once. Corrected prior distinct count 775 (not displayed 777); R22 adds 36 for 811/811. Chromium document-loading regression passed: 132 populated outputs and panels, 57 valid guide keys, unique IDs, live core-radius comparison, invalid input/reset, radial plot, R21 navigation and learning, legacy payload byte-identical to original, 37 rows and Falling Mother 31.00 degrees, zero page errors. Direct local-file and physical-device acceptance not tested; focused red-first test only.",
+    "sources": [
+      "https://doi.org/10.1007/s11214-025-01248-5",
+      "https://academic.oup.com/mnras/article/505/3/3414/6302002",
+      "https://doi.org/10.1093/mnras/stag1076",
+      "https://www.scholarpedia.org/article/Rayleigh-B%C3%A9nard_convection",
+      "https://ctp.smilelab.dev/heat-transport/steady-conduction/"
+    ]
+  },
+  "active_substep": "standalone_research_tester_delivered",
+  "next_action": "SSB-R23 planetary geology; retain cumulative laboratories and educational layer, add new and retrofit guides.",
+  "planned_successor": "SSB-R23",
+  "successor_rule": "Explicit owner continuation; no product authority",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_research_tester",
+      "evidence": "811/811 checks, 132 learning panels, 57 guides, repaired test runner and browser regression"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded standalone experiment delivered; main registration pending separately."
+    }
+  }
+}
