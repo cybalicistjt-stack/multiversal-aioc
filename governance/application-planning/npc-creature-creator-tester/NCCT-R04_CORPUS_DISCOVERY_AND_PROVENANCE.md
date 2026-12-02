@@ -1,0 +1,49 @@
+# NCCT-R04 — Corpus discovery and provenance
+2026-12-02. Research only; no source, canonical content, production, consolidated tester or CURRENT mutation. R04 bounded source inventory, embedded crosswalk and authority reconciliation; not a complete re-read of every original PDF or byte comparison of all original CSV packages.
+## Evidence pins
+- Owner upload ZIP SHA256 a5c6c05caf3bb5720229f066a61afe178451d947e8adbf09eafef0e48a6b39fe, HTML 4fb4727bdee3546ef4e50f821fe0f3e1963652c17b09141c1eae7da0a13bdccf, independently rechecked.
+- Project 8E-008G audit ZIP SHA256 4a98058b03d3ced252f01dac3026997de2dfd0b064be6a691debb93a0c485fff, opened completion report and domain/structural/foundational coverage CSVs.
+- AIOC main governance/application-planning/creature-ecology-wildlife/CEW-01_CREATURE_SOURCE_CENSUS_v1.0.0.json blob 6377fe8baac4241dc3c30b8fdeb186de21eb6f50; CEW-01_IDENTITY_LEDGER_v1.0.0.json blob d6267b7994cb25153637a44fae02a88f664dc60b; CEW-01_IDENTITY_LEDGER_CONTRACT.md blob 3f60f2534b3f1a486ebf77f6e61af347e81e628d.
+- AIOC governance/application-planning/parallel-preimplementation/PPIA-01_COMPLETION_REPORT.md blob c8417ece9d981d466506eac0f1e856ca1256e710; PPIA-02_CREATURE_NPC_EXPERIENCE_SPEC_v1.0.0.md blob b174f657468911c6ed08b1a643a1b369bde8eca9; PPIA-02_R1_DEFERRED_CREATURE_CANDIDATES.csv blob 62404d4b90ab56856656a72bb88bf41beb3817f7 (93 candidates by ledger; file has 95 newline-split lines including header/trailing line).
+- AIOC governance/application-planning/consolidated-html-tester/UHT01_DELIVERY_AND_COVERAGE.json blob 4d09ca09425073f307fc1c82233aaaf330e7bc34; source pin 5715a8f03de237a53264e91b1e43e8612d649c3a. Its corpus_audit is also embedded in supplied HTML. Historical Library IDs are locators, not proof of current access.
+## Reproducible extraction
+Read original ZIP member, regex-match script id and body, decode base64 then gzip. Parse payload-corpus-audit and payload-corpus-originalEntities/entities/canonical/gear/sourceViews/referenceItems as JSON; table-* entries are raw CSV text, not JSON. Decode UTF-8-sig, count csv.DictReader rows against audit.tables[].rows. All 100 matched, total 530441 rows; 26 sources recorded. Classification tables/rows: entity 20/3049, legacy-roster 1/499, features 18/14936, properties 18/36116, field-provenance 18/453905, equipment 18/16726, support 7/5210. Count checks prove internal transport coverage, not original source-byte identity, mechanical correctness or completeness. Preserve original payloads.
+## Source identity crosswalk
+Original 1427 unique IDs, expanded 3053 unique IDs, intersection exactly 27 (all expanded kind Canonical source object, names equal), union 4453. 4480 profile rows including 27 overlapping IDs. Expanded category counts creature 1650, NPC 1303, conversion template 100. Embedded canonical payload 80 rows (27 creature, 9 NPC, 44 item). Historical embedded audit reports 3635 distinct entity names; exact case-sensitive raw union name set independently yields 3647. Difference 12 is not yet explained; do not conflate raw/display-normalized names or use names as identity. 32 stable-ID mirrors reported between aberrations.csv and aberrations_expanded_100.csv; not independently adjudicated as equal content. 3049 raw entity table rows are not 3053 expanded profile rows (distinct scopes incl canonical refs). R03 running GM 4453 IDs agrees with union. No new identity merges performed.
+Entity table inventory: aberrations_expanded_100 100; aberrations 32; akwi_npc_suite_400 400; chaos_creatures_expanded_60 60; constructs_expanded_100 100; creature_templates_expanded_100 100; demonic_creatures_expanded_100 100; digital_creatures_expanded_50 50; divine_creatures_expanded_50 50; dragons 125; elemental_creatures_expanded_100_by_element 100; expanded_beasts_and_animals 458; incorporeal_creatures_expanded_40 40; npcs_expanded_multigenre 822; plant_creatures_expanded_120_by_biome 120; fell_creatures_expanded_60 60; fey_creatures_expanded_100 100; toon_creatures_expanded_60 60; undead_creatures_expanded_100 100; wardens_npcs_expanded 72. All table names, hashes, source IDs and payload IDs in embedded audit.tables. 
+## Retained PDF census versus original tester profiles
+Columns: source | CEW candidate starts | CEW ICF-09 statblock crosswalk | embedded original sourceGroup profiles (different extraction scopes; no subtraction as missing unique creatures).
+| PDF | Starts | Crosswalk | Tester profiles |
+|---|---:|---:|---:|
+| Aberrations.PDF |25|25|33|
+| Beast Creatures 1.PDF |119|119|120|
+| Beasts 2.PDF |81|80|81|
+| Chaos Creatures.PDF |31|30|31|
+| Constructs.PDF |49|49|51|
+| Creature types.PDF |0|0|6|
+| Demonic Creatures.PDF |44|44|44|
+| Digital Creatures(1).PDF |22|22|25|
+| Divine Creatures.PDF |23|23|27|
+| Dragons(1).PDF |128|123|125|
+| Elementals.PDF |39|39|43|
+| Ghosts 11-16-24.PDF |9|1|8|
+| Havalaea Creatures.PDF |47|46|46|
+| Incorporeal Creatures.PDF |29|29|29|
+| Plant Creatures.PDF |26|26|27|
+| Skoaltarran Creatures.PDF |39|39|39|
+| The Fell.PDF |17|17|20|
+| The Fey.PDF |29|29|29|
+| Toon Creatures.PDF |43|43|43|
+| Undead Creatures.PDF |40|40|40|
+| Vampirism&Lycanthropy.PDF |15|0|13|
+| Zombies 11-16-24.PDF |23|2|21|
+| animals 11-16-24.PDF |0|0|0|
+CEW records 878 candidate starts, 826 statblock evidence, 324 signature candidates, 23 dedicated PDFs with source SHA256. Tester sourceGroup profiles for 22 of 23 PDFs total 901 (853 source statblocks +48 conversion templates; sourceGroup classification not same as canonical role). animals PDF absent as named sourceGroup; CEW no safe statblock extraction, not proof of missing animals. Other original profiles: legacy roster 499, playtest reference 15, Lost Key 7, Havalaea 5. Player Creatures.PDF separate conversion procedure; Havalaea.PDF and Animal training.PDF supporting contexts. Library title search located Player Creatures.PDF and Dragons(1).PDF, did not return Csv.zip or MultiversalCreaturesStats.csv; discovery miss not deletion proof. Original PDF bytes and individual source-pack bytes not reopened here, hashes from census/manifest only. Carry exact source and field verification into R05–R18. 
+## Historical closure and canon boundaries
+8E-008G attached report is BLOCKED historically: 2766 of 7144 source-section candidates unbound, including 180 creatures/NPC/hazards/encounters, 166 ability/progression/powers, 104 items, 30 species, 105 conditions/resources, 142 settings and 2039 unclassified. Later merged PPIA-01 report records recovered R1 PASS: 7144/7144 accounted, zero unbound, 1671 formal deferrals retained; not all converted to executable content. 93 creature candidates explicitly deferred under PPIA-02 R1 row ledger. CEW-ID-1.0: 27 governed definitions at census, recoverable 826 evidence and 324 signatures (not additive unique count), formal deferrals 93, unresolved direct review 18/pending semantic 9/GPT packets 3; rejected obsolete 487-object semantic database; no independent Evernote creature identity set asserted. Only exact stable-ID or explicit supported equivalence collapses identity; near-name Rift-Touched Animals vs rift-touched-animal remains unresolved. No new canon promotion. PPIA-01 8E-009 CSV-first 20 datasets/19199 governed rows excludes dedicated creature catalog per PPIA-02; distinguish later tester expansion sources. PPIA-01 distinguishes source facts, delegated authored estimates, and unresolved material; no mass source rewrite.
+## Cross-domain inventory for subsequent stages
+Embedded support table rows: magic/arcane/faction ability trees 118, profession/crafting 221, prestige/environment/special 1018, species/elementalist/innate 2203, ability trees/abilities 1256, completed magic spells 385 (total 5201 across these six; seventh support table not asserted here). Gear family 572 Symbiotes & cybernetics, 532 Magitech, 1501 Living spellbooks & charge holders, 465 concoctions & charge items, 263 armor/shields, 761 general gear, 1000 melee and 1000 ranged. 13325 gear IDs have sourceViews; 943 supplemental references (not additional equipped items). These counts are candidate pools, not all usable modifications. No separate mutation/enchantment picker or complete rule implementation proven by table names. R11–R13 must locate exact source rules and eligible rows, preserve mixed families and conditional effects. 
+## NCCT corpus ingestion requirements
+C01 preserve raw rows, source ID/hash/table/row/PDF page, field provenance, versions, alias/variant relations and stable record identity; no name-only merges. C02 maintain separate source profile, governed definition, local draft, runtime instance and evidence-only state; no automatic canonical promotion. C03 source-backed searchable advanced options and feature/property/provenance joins; don't count evidence rows as objects or turn unknowns into zero. C04 verify each selected source package before ingestion when available; missing originals remain open, not presumed deleted or complete. C05 preserve 93 deferred candidates as review-only evidence, not executable default options. C06 reproduce 4453 union, 100 table counts and canonical intersection, reconcile name metric; preserve all verified content through D02/D03/D27. C07 lazy-load provenance and feature tables, avoid duplicating whole unrelated workspaces. C08 keep original/stat-derived/author-approved/local override distinctions for CR and all mechanics.
+## Resume
+R04 inventory/crosswalk complete within accessible evidence, original-source content/byte coverage still open, no full-corpus completeness claim. Next R05 — Creature taxonomy, classification and type layers (CEW-02 onward), including modifier versus base identity. No HTML development before R30.
