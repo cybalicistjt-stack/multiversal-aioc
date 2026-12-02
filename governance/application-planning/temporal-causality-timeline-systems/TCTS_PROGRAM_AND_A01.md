@@ -1,6 +1,6 @@
 # TCTS — Temporal, Causality & Timeline Systems
 
-Status: owner-approved research program; Phase A documentary research complete (8/116 cycles, bounded evidence). Resume TCTS-B01 — The Vanguard Protocol. See [A08 consolidated baseline and open decisions](TCTS_A08_PHASE_A_BASELINE.md). Pre-New Tokyo release boundary applies. This progress note supersedes historical A01 resume text, not its source evidence.
+Status: owner-approved research program; Phase A complete (8/8), Phase B B01–B10 complete (10/18), 18/116 cycles (15.52%, bounded documentary evidence). B10-R closed using owner-supplied published Evolved core rulebook; see [reconciliation](TCTS_B10R_EVOLVED_PUBLISHED_RULEBOOK_RECONCILIATION.md). Resume TCTS-B11 — TimeWatch. [A08 baseline](TCTS_A08_PHASE_A_BASELINE.md) preserved. Pre-New Tokyo release boundary applies. This status supersedes prior resume pointers and historical missing-source notes, not source evidence.
 Approval: 2026-12-02, owner response “I approve log this into ops5 and continue” to the 116-cycle proposal.
 OPS5 lane: content-design (on-demand); external comparisons are supporting evidence. CURRENT revision 684 observed; no freeze; no modification of CURRENT, LANES, persistent implementation lanes, canon, product code, releases or commercial commitments.
 This record is evidence and a resumable research plan, not a second operational selector. Bootstrap from operations/BOOTSTRAP.md on current main before resuming. The owner's explicit TCTS request selects this scope.
