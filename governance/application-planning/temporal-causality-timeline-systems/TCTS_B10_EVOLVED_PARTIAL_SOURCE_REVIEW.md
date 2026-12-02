@@ -1,4 +1,6 @@
-# TCTS-B10 — Evolved: Super Heroic Time Travel RPG (partial source review)
+# TCTS-B10 — Evolved: Super Heroic Time Travel RPG (historical partial source review)
+
+**Status update:** B10-R completed after the owner supplied the published 484-page core PDF. See [published rulebook reconciliation and B10 closeout](TCTS_B10R_EVOLVED_PUBLISHED_RULEBOOK_RECONCILIATION.md). The former acquisition blocker and progress statement below are historical, not current. Published rules take precedence. B10 is complete; next B11. No extra cycle.
 2026-12-02. OPS5 content-design on-demand, CURRENT revision 684, freeze false. B09 verified blob e33337ef406633fb3c38276bf24f141dbcad080f. A08 and owner-directed pre-New Tokyo release boundary apply. No withheld official future content or post-event Chronospire changes. Research only.
 
 ## Evidence and acquisition
