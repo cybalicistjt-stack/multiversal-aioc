@@ -20,7 +20,7 @@ Owner-provided Multiversal_Convergence_24_CSHT37_Integration_Candidate(1).zip co
 These are design evidence, not Multiversal rules or asset licensing.
 ## Product principles
 One shared entity composition engine; persona is a role/overlay, not restricted to humanoids; distinction between reusable definition, variant, NPC persona, placement and runtime. Scratch without campaign. Quick/guided/expert progressively expose complexity. Library search, filters, source inspection, direct edit of local records and non-destructive fork of canon. Persistent anatomy, stat block, balance summary with reasoned warnings. Corpus-sourced modifications and stable references, explicit unknowns, no fabricated rule/effect/CR. Manual override visibly distinct. Preserve user choices on errors. No backend, no CDN, no paid services required for standalone; optimize payload with shared data, lazy indexing, no duplicate art. No consolidated or production changes in this program.
-## Research (31 stages: original 30 plus R10A)
+## Research (32 stages: original 30 plus R10A and R10B)
 | ID | Stage | Deliverable |
 |---|---|---|
 | NCCT-R01 | Baseline freeze and reproducible audit | Hash CV24/CSHT37 ZIP and HTML, extract component/payload manifest; inspect NPC and creature workflows in a real browser; record coverage and failures. |
@@ -34,6 +34,7 @@ One shared entity composition engine; persona is a role/overlay, not restricted 
 | NCCT-R09 | Environmental ecology and adaptation | Recover habitats, climate, atmosphere, gravity, aquatic/subterranean/space, ecological roles, survival/adaptation mechanics and CEW ecology. |
 | NCCT-R10 | Natural anatomy and capabilities | Audit natural weapons, armor, glands, respiration, organs, appendages, physical traits, innate grants and source-backed mechanical links. |
 | NCCT-R10A | Comprehensive cross-species anatomical options | Owner-requested insertion after R10: preserve CHU-02.1 baseline; research and register expanded comparative anatomy and explicitly fictional structural proposals; integrate catalog into D02/D03/D08/D09/D13. |
+| NCCT-R10B | Anatomical mechanics and synonym reconciliation | Owner-directed prototype profiles for all retained options, alias redirects and provenance, conditional numeric defaults, shared-system stacking and calibration; use NCCT-R10B_ANATOMICAL_MECHANICS_v1.0.0.json as the picker projection. |
 | NCCT-R11 | Mutation and transformation | Recover mutations, forms, stages, lycanthropy, vampirism, templates, stacking, prerequisites and reversibility. |
 | NCCT-R12 | Cybernetics and synthetic construction | Recover MSWI/DPL-13 and item augmentation records, replacement/installation slots, compatibility, power, costs, restrictions and grants. |
 | NCCT-R13 | Magic, enchantments and supernatural modification | Recover spells, item enchantment vs innate enchantment, magic templates, costs, duration, stacking, curses and source constraints. |
@@ -58,7 +59,7 @@ One shared entity composition engine; persona is a role/overlay, not restricted 
 | ID | Cycle | Deliverable |
 |---|---|---|
 | NCCT-D01 | Standalone foundation | Single offline HTML with home, library, drafts, navigation, theme, shared model and test diagnostics. |
-| NCCT-D02 | Data ingestion | Embed or import source-backed deduplicated catalog with provenance, counts, coverage and version manifest; preserve original data; ingest NCCT-R10A anatomy supplement and original CHU-02.1 records without destructive merges. |
+| NCCT-D02 | Data ingestion | Embed or import source-backed deduplicated catalog with provenance, counts, coverage and version manifest; preserve original data; ingest NCCT-R10A anatomy supplement and original CHU-02.1 records without destructive merges; apply R10B active-picker projection and alias redirects. |
 | NCCT-D03 | Search and inspect | Unified NPC/creature library, saved drafts, facets, pagination, source dossier, quick preview. |
 | NCCT-D04 | Starting flows | Scratch, existing creature, Core 26 species, NPC/cast, saved build, template; edit local drafts or fork source safely. |
 | NCCT-D05 | Draft and identity lifecycle | Stable IDs, revisions, auto-save/recovery, undo/redo, copy, delete confirmation, non-destructive migration. |
@@ -69,7 +70,7 @@ One shared entity composition engine; persona is a role/overlay, not restricted 
 | NCCT-D10 | Scale and appearance | Size/scale adapter, visual proportions, coverings, descriptive colors, portraits/token references; separate cosmetic and mechanical edits. |
 | NCCT-D11 | Movement and senses | Movement modes, terrain, reach and sensory profile from approved owners; show unmet prerequisites. |
 | NCCT-D12 | Environment and ecology | Habitat, environmental conditions, tolerances, adaptations, diet, behavior and ecological niche with explanations. |
-| NCCT-D13 | Natural capabilities | Natural weapons/armor and physiology-linked grants, sourced stats and constraints; no duplicate grants. |
+| NCCT-D13 | Natural capabilities | Natural weapons/armor and physiology-linked grants, sourced stats and constraints; integrate R10B provisional effect profiles via shared-owner adapter, preserve source precedence, validate functional-system requirements and prevent duplicate grants. |
 | NCCT-D14 | Base statistics and derived values | Attributes, saves, skills, proficiencies, HP/defenses, resources and rules-profile calculations. |
 | NCCT-D15 | NPC identity and role | Names, pronouns, role, motives, personality, goals, biography, GM secrets and visibility; fast noncombat NPC route. |
 | NCCT-D16 | Social and investigation links | Relationships, factions, reputation, testimony, knowledge, schedules and locations as portable refs. |
@@ -79,7 +80,7 @@ One shared entity composition engine; persona is a role/overlay, not restricted 
 | NCCT-D20 | Cybernetics | Body-part-aware installation/replacement, power/resources, stacking, costs, mechanical effects and removal. |
 | NCCT-D21 | Enchantments and supernatural templates | Differentiate item/innate modifications, source rules, duration, prerequisites, compatibility and effects. |
 | NCCT-D22 | Hybrid builds and interaction rules | Handle mixed modifications, stacking order, conditional grants, dependency invalidation and GM overrides with receipts. |
-| NCCT-D23 | Balance adapter and live estimated CR | Reuse recovered approved existing balance code; show base vs estimated vs GM-assigned CR and uncertainty; unavailable rather than fake values. |
+| NCCT-D23 | Balance adapter and live estimated CR | Reuse recovered approved existing balance code; calibrate R10B provisional effects; show base vs estimated vs GM-assigned CR and uncertainty; unavailable rather than fake values. |
 | NCCT-D24 | Balance breakdown and target guidance | Show offense, defense, control, action economy and applicable recovered dimensions, contribution/delta, missing evidence and target guidance. |
 | NCCT-D25 | Scenario and sensitivity lab | Bounded deterministic comparisons/simulations where supported, party/environment context and regression against canonical fixtures. |
 | NCCT-D26 | Profiles, variants and conversions | Support PPIA-02 creature/persona/hybrid/swarm/summon/stage/modifier/playable-conversion presentation and safe source lineage. |
@@ -90,4 +91,4 @@ One shared entity composition engine; persona is a role/overlay, not restricted 
 ## Cycle evidence and delivery
 Research cycles: concise evidence artifact, exact source refs/version, observed vs inferred status, implications, unresolved items, next stage. No HTML until research closure. Every D cycle emits a cumulative self-contained downloadable .html file, e.g. Multiversal_NCCT_D01.html, never an isolated feature demo. Retain all earlier functionality and source data across cycles; automated focused checks plus actual browser workflows as appropriate. Include change log, test evidence, file hash, byte count, known limitations and exact next cycle. Confirm exact file existence before providing download links. Keep source findings and reproducible code durable in repository or authorized artifact store; no giant corpus duplication in every commit. Use compact context, batch related tests, no arbitrary owner confirmations or false completion. Every D cycle must open without network and run core creation/previous workflows; cross-boundary claims require real tests. Research closure before D01; D30 only recommends later integration; owner must separately authorize changes to consolidated tester.
 ## Status
-R01–R10 recorded; R10A owner-requested insertion adds a durable anatomical option catalog, for 31 research stages total. Next R11 after R10A closeout. Development 0/30. Existing main and lanes unchanged. No full corpus coverage, browser acceptance, estimator parity or production readiness claim.
+R01–R10, R10A and R10B recorded; owner-directed anatomical catalog, synonym reconciliation and provisional mechanics additions bring the total to 32 research stages. Next R11. Development 0/30. Existing main and lanes unchanged. No full corpus coverage, browser acceptance, estimator parity or production readiness claim.
