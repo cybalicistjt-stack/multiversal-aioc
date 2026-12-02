@@ -1,0 +1,11 @@
+# TCTS-E01 — Date and duration representations
+2026-12-02. OPS5 content-design on-demand; CURRENT revision 684, freeze false. Owner cumulative standalone HTML mandate. No canon, product code or operational-selector changes.
+
+## Design and evidence
+D10 record and exact artifact inherited. Existing calendar engine cEncode/cDecode, custom local day length, leap rules, and branch-local calendar identifiers reused. RFC 3339 and Temporal specification are comparative references from the preceding cycle; no claim of full compliance. Separate a local civil date from a physical instant and an elapsed interval. E01 exact second coordinates and half-open date-only ranges are qualified by branch and calendar; exact subtraction requires matching frames and second precision. Signed fixed local units seconds/minutes/hours/days/weeks use calendar definitions. Months/years not fixed durations. No clock or trigger mutation. No new source rules. E02 owns deep time; E03–E08 own calendar structures, mapping, relativity, uncertainty, scheduling and data specification.
+
+## Artifact and fresh verification
+Multiversal_TCTS_E01_Cumulative_Tester.html v0.24, 380829 bytes, SHA256 08abe0e5f5db54f5b630cfaa2fb24b7eb171968fb156a1f32af604291eef3a1c; Library copy file_00000000e4f881f684d5e09154bede24, libfile_cb102b3772e0819183443e9b484da8b1. Direct mounted artifact inspected and hash calculated on continuation. Fresh command python /tmp/test_e01.py /mnt/data/Multiversal_TCTS_E01_Cumulative_Tester.html exit0: exact D10 baseline356/356, E01 374/374; actual legacy import equality, leap boundary, date-only/invalid date, nonmutating preview, mobile, JSON export/import and all workspace navigation; zero page errors. Previous turn reported D09/D10 detailed regression success; this closeout reran focused E01 and inherited assertions rather than those detailed scripts. Save schema v1/storage key unchanged, 15 workspaces. No native persistent storage or production certification. Original rules PDF not reopened. Pre-New Tokyo boundary retained.
+
+## Disposition
+E01 cumulative prototype and research closeout complete. 46/116 complete, 49/116 addressed, three partial, 67 unaddressed. Phase E 1/8. Next E02 deep-time precision and approximate dates. Existing draft PR #2072, protected-main publication pending.
