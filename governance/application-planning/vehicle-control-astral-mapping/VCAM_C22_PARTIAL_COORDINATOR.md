@@ -1,0 +1,12 @@
+# VCAM-C22 — detached coordinator partial progress
+2026-12-03. Parent 018cbf95224e2fe1ac3006e90e1b3c4630dc2074. C22 incomplete; C21 remains last recorded completion (41/62). No CURRENT or protected main change.
+
+Exact C21 ZIP still missing from current container, prior conversation lookup and accessible archive search. Do not replace the cumulative tester. Implemented independent single-step rehearsal coordinator with injectable source snapshot and synthetic preview-arrival receipt, without assuming C17/C21 native API names. Seven activity labels, explicit review/resume, route/grant/source revision checks, foreground/condition/encounter/pending gates, unknown/unapproved cost stop, bounded leg count, duplicate receipt idempotency and conflicting receipt rejection, pause with pending reconciliation, explicit review at service/delivery-like stops. No motion engine, native owner operations, resource/time/currency ledger, or timer. The 256-leg ceiling and schema are provisional. No UI, batch/next-choice pacing, crew transfer, validated persistence or secure role projection. Internal plan is not player-safe export. The synthetic receipt must not be treated as proof of arrival in the actual adapter.
+
+Node v22.16.0, node --test cozy.test.cjs: stub red 0/22, first assertion failed on not-implemented status; other red failures may cascade from stub. Green 22/22, exit 0; syntax checks passed. No existing 1202 regression assertions run. ZIP CRC passed; exact 8098-byte ZIP uploaded to personal Library root and raw materialized back; SHA256 and cmp verified identical.
+Artifact: Multiversal_VCAM_C22_Partial_Cozy_Coordinator.zip
+SHA256 aed37c9ad808567224f8a623908214ba1a10636382d7bc6ad6618946d61b6388
+Library file ID file_000000006d2481fdbd5001ac7d0a881c, library ID libfile_920358f5aebc8191975cfcd3c89f8041. Contains cozy.cjs, cozy.test.cjs, README.md, red.log, green.log, SHA256SUMS.txt.
+cozy.cjs SHA256 ee46406883972884c41fa7cba76fcc04e98536960de9d98b9d9d54612e4243de; cozy.test.cjs bc1910a40a40e63e5998417e6be58babb0c2728121f616b0c3deadd910f109ac.
+
+Next: recover original C21 ZIP (512510 bytes SHA256 f6a448f3a6f7be65cd5da8035a5f2c5072d7fd6c232703802dca6acf4afa2aff), verify manifest and CRC, run full baseline and inspect actual seams. Integrate or revise this detached proposal as needed, implement remaining C22 requirements, test cumulative HTML and preserve M I04 unchanged. No claim of C22 completion or native CEL recovery proof.
