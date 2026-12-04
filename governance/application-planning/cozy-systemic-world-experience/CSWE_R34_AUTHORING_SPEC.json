@@ -1,0 +1,812 @@
+{
+  "schema_version": "0.1.0",
+  "cycle": "CSWE-R34",
+  "status": "proposed_data_contract_not_native_api",
+  "matrix_blob": "1a0a6790854152b7df08c4ab1a95c1e5a7bd21a1",
+  "field_contracts": {
+    "pack": {
+      "required": [
+        "id",
+        "version",
+        "schema_version",
+        "source_refs",
+        "rights_status",
+        "dependency_refs",
+        "compatibility",
+        "scope",
+        "templates",
+        "dialogue",
+        "asset_refs"
+      ],
+      "rules": "stable source namespace; no name-based merges; exact version/checksum; rights and audience required; no executable imported code; no duplicate catalog"
+    },
+    "reference": {
+      "required": [
+        "domain",
+        "definition_id",
+        "version",
+        "scope",
+        "source_ref"
+      ],
+      "rules": "exact typed owning domain reference; live state separately has instance id, expected revision, scope, permission; unknown explicit, never null-as-zero"
+    },
+    "template": {
+      "required": [
+        "id",
+        "version",
+        "activity_refs",
+        "archetype",
+        "role_slots",
+        "eligibility_predicate_ref",
+        "choice_graph_ref",
+        "tone_tags",
+        "content_tags",
+        "repeat_policy",
+        "budget_profile_ref",
+        "outcome_bindings",
+        "asset_refs",
+        "provenance"
+      ],
+      "rules": "finite bounded authored module; no direct owner mutation; explicit entry and at least one meaningful choice, decline/defer and legal terminal; mechanical outputs only as typed owner proposals"
+    },
+    "dialogue": {
+      "required": [
+        "id",
+        "version",
+        "entry_node",
+        "nodes",
+        "speaker_slot",
+        "locale",
+        "line_keys"
+      ],
+      "rules": "node id, typed speaker, text key, visible choices, eligibility predicate, next node, optional owner proposal; terminal reason; no scripted side effects; no knowledge leakage; text-only complete path; bounded expansion and traversal"
+    },
+    "asset": {
+      "required": [
+        "asset_id",
+        "version",
+        "media_kind",
+        "source_ref",
+        "rights_status",
+        "content_hash",
+        "semantic_role",
+        "accessible_description"
+      ],
+      "rules": "reference existing registered media; lazy local resolution; exact-byte dedup separate from semantic identity; permitted fallback text/icon; no CDN or copied proprietary art"
+    },
+    "instance": {
+      "required": [
+        "instance_id",
+        "template_ref",
+        "scope",
+        "bound_refs",
+        "generation_seed",
+        "algorithm_version",
+        "draw_ordinal",
+        "revision",
+        "current_node",
+        "status",
+        "receipt_refs"
+      ],
+      "rules": "candidate vs approved instance vs owner event separate; persist actual bindings and accepted deltas; no regenerated accepted history"
+    },
+    "outcome": {
+      "required": [
+        "choice_id",
+        "owner_operation_ref",
+        "expected_versions",
+        "required_consent",
+        "result_branches",
+        "receipt_policy"
+      ],
+      "rules": "preview/accept/deny/recovery; receipt required for mutation, no reward declared as actual until owner commits; read-only actions do not mutate"
+    },
+    "coverage": {
+      "required": [
+        "activity_id",
+        "profile_ref",
+        "source_eligibility",
+        "entry_case",
+        "choice_case",
+        "outcome_case",
+        "setback_case",
+        "progression_case",
+        "interaction_case",
+        "asset_case",
+        "negative_case",
+        "evidence_status"
+      ],
+      "rules": "separate specified, bound, validated, fixture_playable, native_verified, hold; never count menus, generated variants or unexecuted tests as playable"
+    }
+  },
+  "archetypes": [
+    "identity",
+    "learning",
+    "work",
+    "conflict",
+    "magic",
+    "care",
+    "social",
+    "production",
+    "property",
+    "commerce",
+    "investigation",
+    "travel",
+    "world",
+    "leisure",
+    "connected",
+    "support",
+    "recovery"
+  ],
+  "profiles": [
+    {
+      "id": "P01",
+      "mode": "authored",
+      "setting": "fantasy settlement",
+      "goal": "Restore a workshop and establish a voluntary trade",
+      "activity_refs": [
+        "R11-A01",
+        "R11-A02",
+        "R11-A04",
+        "R11-A06",
+        "R11-A07",
+        "R11-A19",
+        "R11-A27",
+        "R11-A28",
+        "R11-A32",
+        "R11-A33",
+        "R11-A34",
+        "R11-A35",
+        "R11-A36",
+        "R11-A37",
+        "R11-A38",
+        "R11-A39",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "character",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "site-right",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "facility",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "recipe",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "crop-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "market-quote",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "work-order",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "actor",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Choose existing eligible character or new draft",
+        "Inspect site and actual budget",
+        "Choose repair or other paid work",
+        "Acquire inputs through settled quote; repair/craft through owner",
+        "Fulfill commission or decline",
+        "Reinvest only on explicit choice; pause/resume"
+      ],
+      "negative": "No title or recipe binding: hold that action; choose legal alternative without fabricated stock",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    },
+    {
+      "id": "P02",
+      "mode": "generated",
+      "setting": "orbital science-fiction station",
+      "goal": "Operate a repair and freight service",
+      "activity_refs": [
+        "R11-A04",
+        "R11-A07",
+        "R11-A14",
+        "R11-A18",
+        "R11-A30",
+        "R11-A31",
+        "R11-A33",
+        "R11-A35",
+        "R11-A36",
+        "R11-A37",
+        "R11-A38",
+        "R11-A40",
+        "R11-A44",
+        "R11-A45",
+        "R11-A48",
+        "R11-A49",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "seed-recipe-version",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "world-frame-epoch",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "vehicle",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "crew",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "route",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "fuel-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "facility",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "salvage-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "cargo",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "quote",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Generate constrained candidate site; accept only scoped placement",
+        "Inspect route/ship condition and job",
+        "Choose salvage or purchase",
+        "Repair and load under owner custody",
+        "Travel actual permitted leg; settle authorized delivery",
+        "Revisit retained station delta"
+      ],
+      "negative": "Missing docking or return authorization prevents journey; failed salvage not free materials",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    },
+    {
+      "id": "P03",
+      "mode": "authored",
+      "setting": "modern investigation",
+      "goal": "Resolve a missing shipment through evidence and negotiation",
+      "activity_refs": [
+        "R11-A03",
+        "R11-A08",
+        "R11-A09",
+        "R11-A11",
+        "R11-A12",
+        "R11-A13",
+        "R11-A19",
+        "R11-A20",
+        "R11-A21",
+        "R11-A40",
+        "R11-A41",
+        "R11-A42",
+        "R11-A43",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "actor",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "investigation-graph",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clue-visibility",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "language",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "route",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "action-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "faction",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Choose investigation or defer",
+        "Inspect permitted records",
+        "Interview known contact or follow alternate clue",
+        "Choose lawful access request or eligible specialized action",
+        "Submit supported conclusion; review owner decision",
+        "Record known facts and unresolved hypotheses"
+      ],
+      "negative": "Hidden clue or unknown language stays unknown; no universal lock or restraint rule",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    },
+    {
+      "id": "P04",
+      "mode": "generated",
+      "setting": "post-apocalyptic outpost",
+      "goal": "Build a resilient habitat with optional companions",
+      "activity_refs": [
+        "R11-A16",
+        "R11-A18",
+        "R11-A22",
+        "R11-A23",
+        "R11-A24",
+        "R11-A25",
+        "R11-A26",
+        "R11-A27",
+        "R11-A28",
+        "R11-A29",
+        "R11-A30",
+        "R11-A31",
+        "R11-A34",
+        "R11-A35",
+        "R11-A49",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "seed-recipe-version",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "site-right",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "environment",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "resource-deposit",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "biology-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "companion-consent",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "care-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "condition",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "utility-capacity",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Select constrained generated site",
+        "Inspect real presence and habitable capacity",
+        "Choose permitted prospecting/care or building",
+        "Reserve materials; apply owner construction",
+        "Respond to bounded hazard or stop",
+        "Review welfare and retained site changes"
+      ],
+      "negative": "Suitability not presence; unsupported welfare or treatment remains blocked; no forced bond",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    },
+    {
+      "id": "P05",
+      "mode": "authored",
+      "setting": "cross-reality adventure",
+      "goal": "Investigate a portal and choose whether to explore",
+      "activity_refs": [
+        "R11-A03",
+        "R11-A10",
+        "R11-A11",
+        "R11-A12",
+        "R11-A13",
+        "R11-A14",
+        "R11-A15",
+        "R11-A18",
+        "R11-A19",
+        "R11-A21",
+        "R11-A42",
+        "R11-A43",
+        "R11-A45",
+        "R11-A46",
+        "R11-A47",
+        "R11-A48",
+        "R11-A50",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "character",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "ability-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "encounter",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "directed-route",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "return-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "realm",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "time-anchor",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "branch",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "hazard",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "adjudication-policy",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Review route and source-bound capability",
+        "Investigate known clues; negotiate or decline",
+        "Choose legal action or retreat",
+        "Request authorized transit; keep return explicit",
+        "Resolve optional encounter and salvage through owners",
+        "Stop at temporal rule hold or unresolved GM decision"
+      ],
+      "negative": "Unknown time profile/return or absent adjudication never becomes success; no mandatory combat",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    },
+    {
+      "id": "P06",
+      "mode": "generated",
+      "setting": "setting-neutral personal life",
+      "goal": "Learn, socialize and pursue leisure without a career requirement",
+      "activity_refs": [
+        "R11-A01",
+        "R11-A02",
+        "R11-A03",
+        "R11-A05",
+        "R11-A06",
+        "R11-A08",
+        "R11-A09",
+        "R11-A19",
+        "R11-A20",
+        "R11-A22",
+        "R11-A23",
+        "R11-A24",
+        "R11-A41",
+        "R11-A49",
+        "R11-A51",
+        "R11-A54"
+      ],
+      "binding_slots": [
+        {
+          "slot": "seed-recipe-version",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "eligible-character",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "actor-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "dialogue",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "learning-profile",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "microgame",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        },
+        {
+          "slot": "clock",
+          "required": true,
+          "binding": null,
+          "status": "UNBOUND_REQUIRES_OWNER_REF"
+        }
+      ],
+      "journey": [
+        "Choose start and optional goals",
+        "Generate eligible NPC roles from known context",
+        "Practice safely, choose social invitation or decline",
+        "Choose leisure or study; no pressure to optimize",
+        "Review milestones and return later"
+      ],
+      "negative": "Practice does not grant XP; refusal does not trigger punitive progression; no AI required",
+      "scope": "synthetic design example, not canon",
+      "execution_status": "BLOCKED_UNTIL_BOUND_AND_VERIFIED"
+    }
+  ],
+  "representative_coverage": {
+    "solo_cluster_count": 51,
+    "linked_solo_clusters": 51,
+    "missing": [],
+    "meaning": "links are intended journeys and requirements, not executable coverage; all slots unbound; no minimum or ceiling on actual content"
+  },
+  "content_gate": {
+    "stages": [
+      "specified",
+      "source_bound",
+      "schema_validated",
+      "fixture_playable",
+      "native_verified"
+    ],
+    "separate": [
+      "blocked",
+      "excluded",
+      "connected_only",
+      "authoring_support"
+    ],
+    "invariants": [
+      "No executable import",
+      "No source/canon promotion",
+      "No invented owner rule or reward",
+      "Fail closed on missing/hidden/ambiguous/stale",
+      "No forced AI or multiplayer",
+      "No wall-clock progression by default",
+      "Preserve accessible alternatives and actual receipt evidence"
+    ],
+    "scope_rule": "for each eligible source profile, establish explicit disposition; reuse a parameterized template only after compatibility and behavioral equivalence tests, not one full duplicate per item"
+  },
+  "toy_checks": {
+    "scope": "in-session structural toy only; simplified acyclic graph not a universal restriction on bounded repeat templates",
+    "passed": 12,
+    "total": 12,
+    "cases": [
+      {
+        "name": "valid",
+        "expected": "structural_pass_not_executable",
+        "actual": "structural_pass_not_executable",
+        "pass": true
+      },
+      {
+        "name": "unbound",
+        "expected": "hold",
+        "actual": "hold",
+        "pass": true
+      },
+      {
+        "name": "rights",
+        "expected": "hold",
+        "actual": "hold",
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "missing target",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "cycle",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "disconnected cycle",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "dead end",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "no decline",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "executable",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "unknown entry",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      },
+      {
+        "name": "unreachable terminal",
+        "expected": "invalid",
+        "actual": "invalid",
+        "pass": true
+      }
+    ]
+  }
+}
