@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright,expect
 root=Path(__file__).resolve().parent
 html=root/'Multiversal_SES_01B_Tester.html'
 sha=hashlib.sha256(html.read_bytes()).hexdigest()
-assert sha=='32f362b559b5b18758f97d84d17f157f0e885f7f065b0cb4162a210ba9441bb4' and html.stat().st_size==12745
+assert sha=='3ae4bfd987a760cc7705cc77fc064c04370cf39429471e7dc87e90bdd7e4da02' and html.stat().st_size==12972
 checks=[]
 def check(name,cond):
     assert cond,name

@@ -1,0 +1,1 @@
+Revision 2: CI run 47580537567 reproduced the initial artifact exactly, then failed 320px home reflow. Add natural wrapping for provenance footer, bounded control widths, and zero-minimum mobile grid tracks. Same behavioral checks; no hidden horizontal overflow. Candidate acceptance requires exact-hash build and unchanged full browser suite.
