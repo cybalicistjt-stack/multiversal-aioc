@@ -8,8 +8,8 @@
   "ops5_current_mutated": false,
   "production_authority": false,
   "total_cycles": 107,
-  "completed_cycles": 93,
-  "proposed_next": "CSWE-P08",
+  "completed_cycles": 94,
+  "proposed_next": "CSWE-N10",
   "stages": [
     {
       "id": "R",
@@ -1521,7 +1521,15 @@
         "receipt": "governance/application-planning/cozy-systemic-world-experience/CSWE_N10_PRIVATE_PROGRESSION_SEQUENCE_AMENDMENT.md",
         "receipt_commit": "4b935dfdc8e14c3ca69281ef01b3a56bb98d1091",
         "scope": "P01–P08 private construction only; original N10 acceptance and all holds remain mandatory",
-        "return_gate": "Reassess N10 at P08 exit before C01; no implicit C/Q exception or native promotion"
+        "return_gate": "Reassess N10 at P08 exit before C01; no implicit C/Q exception or native promotion",
+        "exit_checkpoint": {
+          "status": "P_stage_delivered_with_holds_return_required",
+          "receipt": "governance/application-planning/cozy-systemic-world-experience/CSWE_P08_MULTI_SESSION_EXPERIENCE_BALANCE.md",
+          "receipt_commit": "3e903aa3878553e1984b9673e15acebab97ee54d",
+          "authorized_through": "CSWE-P08",
+          "next": "CSWE-N10",
+          "no_C_or_Q_exception": true
+        }
       }
     },
     {
@@ -1827,7 +1835,42 @@
       "stage": "P",
       "name": "Multi-session experience and balance",
       "acceptance": "Test distinct rural, urban, fantasy and space starts, existing-character start, changing careers and mixed play; assess choice diversity, resource balance, meaningful setbacks, repetition, recoverability and actual user play review.",
-      "status": "planned"
+      "status": "fixture_delivered_with_verification_holds",
+      "dependency_exception": "governance/application-planning/cozy-systemic-world-experience/CSWE_N10_PRIVATE_PROGRESSION_SEQUENCE_AMENDMENT.md",
+      "receipt": "governance/application-planning/cozy-systemic-world-experience/CSWE_P08_MULTI_SESSION_EXPERIENCE_BALANCE.md",
+      "receipt_commit": "3e903aa3878553e1984b9673e15acebab97ee54d",
+      "artifact": {
+        "filename": "Multiversal_CSWE_P08.html",
+        "sha256": "e1cfa05a9960e1617e4ae8643364b428cc53c2758d07292f6c3c03a73838bfff",
+        "file_id": "file_00000000f42481f69c2166a871ac8ae9",
+        "drive_file_id": "1M2CGYiN_xhS86ttXq1rSFHBGQgXlLsCW",
+        "drive_url": "https://drive.google.com/file/d/1M2CGYiN_xhS86ttXq1rSFHBGQgXlLsCW/view",
+        "verified_drive_readback": true
+      },
+      "source_archive": {
+        "filename": "Multiversal_CSWE_P08_Source_Delta.zip",
+        "sha256": "31e2724fcc4670b2d02e57b12be51febfe570242f471a7758728b4d9020586f6",
+        "file_id": "file_00000000b460820d936e037b76bfa9d1",
+        "drive_file_id": "1XFL8O4W8hA8lftI5qZpV7RBFlD2IgTqL",
+        "drive_url": "https://drive.google.com/file/d/1XFL8O4W8hA8lftI5qZpV7RBFlD2IgTqL/view",
+        "format": "cumulative_overlay",
+        "base_file_id": "file_00000000037481f692fd7612721aca50",
+        "base_sha256": "72f31f74f3dffb5fbe1acca8d76d8b38e2dbe0d8c6ef9ef675124524f126953b",
+        "verified_html_reconstruction": true,
+        "verified_drive_readback": true
+      },
+      "verification": {
+        "node": 322,
+        "vcam": 29,
+        "browser": 65,
+        "inherited_browser": 102,
+        "native_verified": 0
+      },
+      "holds": [
+        "actual user play review",
+        "deep setting-specific content and long-horizon balance",
+        "all N10 and prior verification holds"
+      ]
     },
     {
       "id": "CSWE-C01",
