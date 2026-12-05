@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-01A",
   "attempt_id": "SES-DEV-01A-attempt-001",
   "title": "Source baseline and extraction boundary",
-  "status": "in_progress",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner explicitly approved separate on-demand standalone SES development lane and SES-DEV-01A with cumulative downloadable HTML after every programming cycle, 2026-12-05.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -46,7 +46,7 @@
       "rights": "PENDING_ITEM_REVIEW",
       "fallback": "original synthetic shell"
     },
-    "artifact_status": "DELIVERED_FOR_REVIEW_ACCEPTANCE_PENDING",
+    "artifact_status": "DELIVERED_AND_01A_FOCUSED_ACCEPTANCE_VERIFIED",
     "standalone_01a": {
       "version": "01A",
       "filename": "Multiversal_SES_01A_Tester.html",
@@ -75,35 +75,70 @@
       "verification": {
         "red": "node verify.cjs exit 1, assertion initial decision blocks extraction",
         "green": "node verify.cjs exit 0, 18/18 checks against actual inline JS, DOM/download adapter and native Node WebCrypto",
-        "file_origin": "BLOCKED_BY_ADMINISTRATOR: Chromium policy URLBlocklist *, actual file:// navigation net::ERR_BLOCKED_BY_ADMINISTRATOR",
+        "file_origin": "PASS: independent exact-file offline browser proof; prior local managed-browser blocker remains environmental",
         "physical_device": "NOT_RUN",
         "actual_d30": "NOT_ACQUIRED: two library raw-byte materialization attempts failed",
         "source_rights": "PENDING_ITEM_REVIEW",
         "actual_L08_gates": "NOT_CERTIFIED",
-        "notes": "No browser opening claim. Exact byte count and SHA-256 measured; archive ZIP integrity verified; initial artifact only. Matching SHA-256 logic tested synthetically, no actual D30 file hash measured."
+        "notes": "No browser opening claim. Exact byte count and SHA-256 measured; archive ZIP integrity verified; initial artifact only. Matching SHA-256 logic tested synthetically, no actual D30 file hash measured.",
+        "independent_browser": {
+          "checks": [
+            "initial extraction explicitly blocked",
+            "initial source not verified",
+            "hash mismatch blocks extraction",
+            "actual byte count",
+            "SHA-256 actual selected bytes",
+            "expected baseline pinned",
+            "receipt accurately represents mismatch",
+            "receipt blocks all reuse",
+            "receipt no raw payload",
+            "reset clears observed source",
+            "no source execution or runtime errors",
+            "offline no HTTP requests",
+            "mobile-width no horizontal overflow",
+            "file-origin navigation",
+            "matching digest still rights-blocked",
+            "matching hash wrong size blocks"
+          ],
+          "passed": 16,
+          "browser": "158.0.8127.88",
+          "origin": "file://",
+          "offline": true,
+          "physicalDevice": "NOT_RUN",
+          "sourceBytes": "NOT_ACQUIRED",
+          "matchedFileCase": "decision-function test only",
+          "sha256": "c4c8b0bd20902ee4012afacd94ec18a0e2d5a634606aa0dc899c996ef26b386b",
+          "bytes": 8447,
+          "run_id": 47579721589,
+          "job_id": 145861160056,
+          "test_commit": "1b4ae080a342efbfa7c9186ec2aba4bbc961da23",
+          "artifact_id": 15957424853,
+          "artifact_sha256": "2806708b49a110c3c454a9e510b24fb63bdde41069a48d1c91380c23cbcfcc0c",
+          "scope": "independent CI headless Chromium desktop and 390px viewport; not physical mobile or full L08 gate approval"
+        }
       }
     }
   },
-  "active_substep": "external_file_origin_acceptance",
-  "next_action": "Run actual offline file-origin smoke on a capable authorized browser using exact HTML SHA; exercise mismatch receipt and no network; record outcome, then close out 01A and select 01B. Baseline raw-byte/rights blocker handled by approved original shell fallback.",
+  "active_substep": "verified_offline_artifact_delivered",
+  "next_action": "Advance to SES-DEV-01B after canonical closeout",
   "planned_successor": "SES-DEV-01B",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
     "continue_turns": 1,
     "stall_nudges": 0,
-    "material_progress_seq": 1,
-    "progress_at_last_owner_command": 0,
+    "material_progress_seq": 2,
+    "progress_at_last_owner_command": 1,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 1,
-      "kind": "standalone_artifact_delivered",
-      "evidence": "Exact HTML and source/test archive persisted in Library; SHA-256 and 18 focused checks; real file-origin test blocked by administered browser."
+      "seq": 2,
+      "kind": "independent_file_origin_acceptance",
+      "evidence": "Exact 8447-byte HTML passed 16 actual offline Chromium checks in CI run 47579721589; focused Node checks reran 18/18."
     },
     "active_stall": false,
     "terminal_response_allowed": true,
     "stop_reason": {
-      "kind": "external_blocker",
-      "evidence": "Chromium file:// navigation returned net::ERR_BLOCKED_BY_ADMINISTRATOR under managed policy; actual file-origin smoke remains required and no independent capable browser is available in this executor. Artifact delivered without certifying 01A."
+      "kind": "completed",
+      "evidence": "Original-shell fallback delivered, source extraction blocked, exact file digest and 16 offline browser checks plus 18 focused Node checks verified. D30 acquisition and rights, physical devices and broader L08 gates remain open."
     }
   }
 }
