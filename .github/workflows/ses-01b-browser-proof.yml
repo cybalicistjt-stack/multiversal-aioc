@@ -1,0 +1,35 @@
+name: SES 01B exact cumulative offline proof
+on:
+  push:
+    branches: [work/ses-01b-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact delivered artifact twice
+        run: |
+          python evidence/ses/01b-browser-proof/build.py
+          python evidence/ses/01b-browser-proof/build.py /tmp/ses-repeat.html
+          cmp evidence/ses/01b-browser-proof/Multiversal_SES_01B_Tester.html /tmp/ses-repeat.html
+      - name: Install test-only dependency
+        run: pip install playwright==1.57.0
+      - name: Run exact delivered artifact offline
+        run: python evidence/ses/01b-browser-proof/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-01b-browser-evidence
+          path: |
+            evidence/ses/01b-browser-proof/BROWSER.json
+            evidence/ses/01b-browser-proof/Multiversal_SES_01B_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
