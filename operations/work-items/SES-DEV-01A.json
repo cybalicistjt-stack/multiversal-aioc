@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-01A",
   "attempt_id": "SES-DEV-01A-attempt-001",
   "title": "Source baseline and extraction boundary",
-  "status": "selected_not_started",
+  "status": "in_progress",
   "owner_selected": true,
   "selected_by_owner": "Owner explicitly approved separate on-demand standalone SES development lane and SES-DEV-01A with cumulative downloadable HTML after every programming cycle, 2026-12-05.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -46,20 +46,64 @@
       "rights": "PENDING_ITEM_REVIEW",
       "fallback": "original synthetic shell"
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "DELIVERED_FOR_REVIEW_ACCEPTANCE_PENDING",
+    "standalone_01a": {
+      "version": "01A",
+      "filename": "Multiversal_SES_01A_Tester.html",
+      "bytes": 8447,
+      "sha256": "c4c8b0bd20902ee4012afacd94ec18a0e2d5a634606aa0dc899c996ef26b386b",
+      "library_file_id": "libfile_4682c374fe0081919a7d67b1e7f384e5",
+      "library_path": "/Multiversal app/SES/Multiversal_SES_01A_Tester.html",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_01A_Source_and_Tests.zip",
+        "bytes": 10819,
+        "sha256": "d77291604affd2a131acaa4b5edc0556bd8bdae67a3200c76e3223c6986014b7",
+        "library_file_id": "libfile_7c06a1892c60819189b42d9713f9d57d"
+      },
+      "research_revision": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+      "registration": {
+        "pr": 2076,
+        "merge": "ccd47221734db1fde5c8dbc4101f307a7fb43938",
+        "validation_run": 47577952438,
+        "queue_reconcile": "f9fa97a03de54c91ad4692006726fc8ed83f5503"
+      },
+      "changes": [
+        "Original standalone local audit shell; no external code or assets",
+        "Read user-selected file bytes only, SHA-256 native WebCrypto, exact byte/hash decision; mismatch and matching identity both extraction-blocked pending rights",
+        "Bound 100 MB input, reset and local JSON provenance receipt; no import or scientific simulation"
+      ],
+      "verification": {
+        "red": "node verify.cjs exit 1, assertion initial decision blocks extraction",
+        "green": "node verify.cjs exit 0, 18/18 checks against actual inline JS, DOM/download adapter and native Node WebCrypto",
+        "file_origin": "BLOCKED_BY_ADMINISTRATOR: Chromium policy URLBlocklist *, actual file:// navigation net::ERR_BLOCKED_BY_ADMINISTRATOR",
+        "physical_device": "NOT_RUN",
+        "actual_d30": "NOT_ACQUIRED: two library raw-byte materialization attempts failed",
+        "source_rights": "PENDING_ITEM_REVIEW",
+        "actual_L08_gates": "NOT_CERTIFIED",
+        "notes": "No browser opening claim. Exact byte count and SHA-256 measured; archive ZIP integrity verified; initial artifact only. Matching SHA-256 logic tested synthetically, no actual D30 file hash measured."
+      }
+    }
   },
-  "active_substep": "register_selected_standalone_cycle",
-  "next_action": "After durable canonical registration, execute 01A using original synthetic shell if source bytes/rights inaccessible; verify offline artifact and record completion; next 01B after governed cycle closeout.",
+  "active_substep": "external_file_origin_acceptance",
+  "next_action": "Run actual offline file-origin smoke on a capable authorized browser using exact HTML SHA; exercise mismatch receipt and no network; record outcome, then close out 01A and select 01B. Baseline raw-byte/rights blocker handled by approved original shell fallback.",
   "planned_successor": "SES-DEV-01B",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 0,
+    "continue_turns": 1,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "standalone_artifact_delivered",
+      "evidence": "Exact HTML and source/test archive persisted in Library; SHA-256 and 18 focused checks; real file-origin test blocked by administered browser."
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "external_blocker",
+      "evidence": "Chromium file:// navigation returned net::ERR_BLOCKED_BY_ADMINISTRATOR under managed policy; actual file-origin smoke remains required and no independent capable browser is available in this executor. Artifact delivered without certifying 01A."
+    }
   }
 }
