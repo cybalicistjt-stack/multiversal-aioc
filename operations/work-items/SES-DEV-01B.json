@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-01B",
   "attempt_id": "SES-DEV-01B-attempt-001",
   "title": "Build harness and versioned shell",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner-approved SES standalone cumulative roadmap; Continue advances after verified 01A.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -108,20 +108,123 @@
         }
       }
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "DELIVERED_AND_01B_FOCUSED_ACCEPTANCE_VERIFIED",
+    "standalone_01b": {
+      "version": "01B-r2",
+      "filename": "Multiversal_SES_01B_r2_Tester.html",
+      "bytes": 12972,
+      "sha256": "3ae4bfd987a760cc7705cc77fc064c04370cf39429471e7dc87e90bdd7e4da02",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_01B_r2_Source_and_Tests.zip",
+        "bytes": 24926,
+        "sha256": "35d0573ef9558f5dbea812ea85813a0251fcf028940dd499d476e3532f28e2e6",
+        "delivery": "direct conversation download; Library upload of initial version failed storage quota; no Library persistence claim"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "1a8da4ab532568205adb12b22151bc9f8f1c9b0c",
+        "path": "evidence/ses/01b-browser-proof/",
+        "baseline_commit": "1b4ae080a342efbfa7c9186ec2aba4bbc961da23",
+        "method": "reconstruct pinned 01A exact bytes, overlay original shell files, verify exact revised SHA-256, compare two builds"
+      },
+      "prior_artifact_sha256": "c4c8b0bd20902ee4012afacd94ec18a0e2d5a634606aa0dc899c996ef26b386b",
+      "research_revision": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+      "changes": [
+        "Three functional workspace views and accessible navigation/focus",
+        "Versioned shell, disabled unavailable science controls, roadmap",
+        "Unchanged 01A inline audit behavior and receipt schema",
+        "Reflow correction following failed 320px test"
+      ],
+      "verification": {
+        "local_focused": 15,
+        "legacy_regressions": 18,
+        "initial_red": "Missing versioned workspace API; shell test exit 1 against actual 01A",
+        "deterministic_build": "PASS local two identical builds; independent CI two identical builds and cmp",
+        "archive_integrity": "PASS exact HTML in ZIP",
+        "independent_browser": {
+          "passed": 27,
+          "checks": [
+            "file origin",
+            "home visible",
+            "01B title",
+            "home current",
+            "unimplemented controls disabled",
+            "keyboard opens audit",
+            "focus on audit heading",
+            "audit current",
+            "initial extraction blocked",
+            "byte count",
+            "actual SHA-256",
+            "roadmap visible exclusively",
+            "roadmap heading focus",
+            "home shortcut preserves audit",
+            "receipt original format and hash",
+            "receipt no reuse",
+            "reset",
+            "matched identity not rights",
+            "wrong size mismatch",
+            "390px home reflow",
+            "390px source reflow",
+            "390px plan reflow",
+            "320px home reflow",
+            "320px source reflow",
+            "320px plan reflow",
+            "no HTTP requests",
+            "no page errors"
+          ],
+          "browser": "158.0.8127.88",
+          "origin": "file://",
+          "offline": true,
+          "sha256": "3ae4bfd987a760cc7705cc77fc064c04370cf39429471e7dc87e90bdd7e4da02",
+          "bytes": 12972,
+          "physicalDevice": "NOT_RUN",
+          "AT": "NOT_RUN",
+          "actualD30": "NOT_ACQUIRED",
+          "run_id": 47580697264,
+          "job_id": 145864219376,
+          "test_commit": "1a8da4ab532568205adb12b22151bc9f8f1c9b0c",
+          "artifact_id": 15957508995,
+          "artifact_sha256": "618d1fb88b7dba7148d0b5b10e798fa924c7f1dfdf7e28302bbb3dfb38123e49",
+          "initial_failure": {
+            "run_id": 47580537567,
+            "job_id": 145863718895,
+            "head": "a65fe0ece394389363447dcb7f01fbf1e750bbd1",
+            "sha256": "32f362b559b5b18758f97d84d17f157f0e885f7f065b0cb4162a210ba9441bb4",
+            "bytes": 12745,
+            "assertion": "320px home reflow",
+            "correction": "natural provenance wrapping, bounded controls, zero-minimum mobile grid tracks"
+          },
+          "scope": "Independent headless Chromium file-origin, no network; keyboard/focus and viewport reflow only, not physical mobile or full accessibility certification."
+        },
+        "local_browser": "BLOCKED_BY_ADMINISTRATOR; independent CI passed",
+        "physical_device": "NOT_RUN",
+        "assistive_technology": "NOT_RUN",
+        "actual_d30": "NOT_ACQUIRED",
+        "source_rights": "PENDING_ITEM_REVIEW",
+        "science_and_release_acceptance": "NOT_RUN"
+      }
+    }
   },
-  "active_substep": "build_harness_and_versioned_shell",
-  "next_action": "Use verified 01A HTML/source pack as exact cumulative input; implement deterministic build and accessible shell navigation; verify and deliver actual 01B.",
+  "active_substep": "verified_cumulative_shell_delivered",
+  "next_action": "Advance to SES-DEV-01C after canonical closeout",
   "planned_successor": "SES-DEV-01C",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 0,
+    "continue_turns": 1,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "cumulative_tester_and_browser_acceptance",
+      "evidence": "01B-r2 exact 12972-byte HTML, local 15+18 checks and independent 27 browser checks; first reflow failure corrected and rerun. Direct HTML and source/test archive delivered."
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded 01B shell and reproducible build accepted; exact cumulative artifact offline; no full device, AT, scientific, rights or release approval. Library quota prevented persistence."
+    }
   }
 }
