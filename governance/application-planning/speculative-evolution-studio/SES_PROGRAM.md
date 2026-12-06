@@ -103,3 +103,7 @@ HTML `Multiversal_SES_08A_Tester.html`, 222,901 bytes, SHA-256 `75891310ae048155
 ### SES-DEV-08B — verified ecological interactions and trophic budgets
 
 HTML `Multiversal_SES_08B_Tester.html`, 232,617 bytes, SHA-256 `693df400f7047a4f860a60b17e7d3faddf5b353abe7f65d052f8a5fbcdf1f2f3`; source ZIP SHA-256 `6876217f19279a074746ea94ebc0816b654c65fa02343b5f0bdbf43dcf46bb90`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/e0316f3f14993137bdd55852aea9f9afcccf0509/evidence/ses/08b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47657874954): 43 new and 598 prior browser checks; 9 new and 139 prior focused groups. Old-stock trophic flow, renewal and matched refinement. Next 08C.
+
+### SES-DEV-08C — verified environmental change and counterfactual scenarios
+
+HTML `Multiversal_SES_08C_Tester.html`, 244,435 bytes, SHA-256 `48d576c88fa796fde95d000d92d6953f74aba70997f71cd798293668a04f48bf`; source ZIP SHA-256 `98ea1870366765381a3c55c71a1a72211d9a9f525a776017ef99a886681326db`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/18d2cfc728b996973fe0aff67c6e1ae6937fe8ce/evidence/ses/08c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47659267114): 41 new and 641 prior browser checks; 9 new and 148 prior focused groups. Matched conditional scenarios with explicit environmental feedback, refugia and retained censored/failed outcomes. Next 09A.
