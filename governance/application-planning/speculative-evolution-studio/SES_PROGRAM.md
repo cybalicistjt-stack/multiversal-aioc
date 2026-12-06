@@ -91,3 +91,7 @@ HTML `Multiversal_SES_07A_Tester.html`, 190,541 bytes, SHA-256 `5b8e62f180becf6b
 ### SES-DEV-07B — verified local loss, extinction and recolonization
 
 HTML `Multiversal_SES_07B_Tester.html`, 202,512 bytes, SHA-256 `9ae5fd3cd0af4f28ad5561100c1c94e7addbbe5fa96713c23ccae2e258b5bb4f`; source ZIP SHA-256 `fbf3208bcf620609de216c2781275c8408891dd10d13182c25256be5df9ef721`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/268853c2e928c1388d33452bd98d2cc1b1080e7f/evidence/ses/07b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47652891279): 38 new and 483 prior browser checks; 10 new and 111 prior focused groups. Integer scoped census, declared recovery and distinct failure/censoring, read-only fork checkpoint assessment. Next 07C.
+
+### SES-DEV-07C — verified divergence and hybridization evidence
+
+HTML `Multiversal_SES_07C_Tester.html`, 213,163 bytes, SHA-256 `d54688f254e9f0d6e4a600241d89e9906f01a73c80920c60d94b7d17925e1bd7`; source ZIP SHA-256 `64788713ba6ad2a098c702f5d26ca1a06ead5a0600a73b7327f139eb01bd13ee`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/25c9db6afe0a67c0a6f0b7e71ba1d10396ee4d53/evidence/ses/07c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47653821164): 40 new and 521 prior browser checks; 9 new and 121 prior focused groups. Conditional directional barriers, separate lineage divergence and marker transmission evidence, no automatic species inference. Next 08A.
