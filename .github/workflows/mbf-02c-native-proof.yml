@@ -1,0 +1,34 @@
+name: MBF 02C exact native acceptance
+on:
+  push:
+    branches: [work/mbf-02c-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/02c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Verify exact candidate and native-file behavior
+        run: |
+          echo 'e2cd44ad5648094ef5d7282af4cc5dcbcb850c033225d7775421b35b54633c69  Multiversal_MBF_02C_Tester.html' | sha256sum -c -
+          python test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-02c-native-proof
+          path: |
+            evidence/mbf/02c-native-proof/Multiversal_MBF_02C_Tester.html
+            evidence/mbf/02c-native-proof/browser_receipt.json
+            evidence/mbf/02c-native-proof/MBF_02C_Technology_*.png
+          retention-days: 14
