@@ -1,0 +1,39 @@
+name: MBF 04C exact native acceptance
+on:
+  push:
+    branches: [work/mbf-04c-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          echo '24e1261878b31f7b49ee30148122f7b67cb06b09e388832b0cb6a2eef7014650  Multiversal_MBF_04B_Tester.html' | sha256sum -c -
+          python mbf04c_work/build.py
+          echo '66f6e67b068cac463aba7dc6663d99d324f5caeeb2ff0a698a0848acdddbbb03  Multiversal_MBF_04C_Tester.html' | sha256sum -c -
+      - name: Native file roster disclosure and save acceptance
+        run: MBF_NATIVE=1 python mbf04c_work/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-04c-native-proof
+          path: |
+            evidence/mbf/04c-native-proof/Multiversal_MBF_04C_Tester.html
+            evidence/mbf/04c-native-proof/mbf04c_work/native_receipt.json
+            evidence/mbf/04c-native-proof/mbf04c_work/local_receipt.json
+            evidence/mbf/04c-native-proof/mbf04c_work/roster.json
+            evidence/mbf/04c-native-proof/mbf04c_work/MBF_04C_*.png
+          retention-days: 14
