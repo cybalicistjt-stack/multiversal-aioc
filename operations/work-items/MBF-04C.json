@@ -6,7 +6,7 @@
   "work_item_id": "MBF-04C",
   "attempt_id": "MBF-04C-attempt-001",
   "title": "All 16 pathways, 8–12 activity definitions each; progressive disclosure",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -47,20 +47,48 @@
         "Provisional audience and care values; dedicated art pending GFX11."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-04C",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_04C_Tester.html",
+        "sha256": "66f6e67b068cac463aba7dc6663d99d324f5caeeb2ff0a698a0848acdddbbb03"
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "a6c52f0656f7d06d0d54cf5797772851770a5d23",
+      "path": "evidence/mbf/04c-native-proof",
+      "operations": 128,
+      "pathways": 16,
+      "save_version": 12,
+      "verification": {
+        "run_id": 47702249922,
+        "artifact_id": 16009203814,
+        "artifact_digest": "sha256:c1f20e5b0108da8a486777ee7001c75c4dd57390975ac7bda503f93576d9ef9e",
+        "native_file": true,
+        "result": "PASS"
+      },
+      "limitations": [
+        "Provisional arcade balance; art alignment pending GFX11."
+      ]
+    }
   },
-  "active_substep": "roster_and_disclosure",
-  "next_action": "Build and verify cumulative 04C tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-04D",
   "planned_successor": "MBF-04D",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Exact 04C native acceptance passed",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Native acceptance run 47702249922 passed."
+    }
   }
 }
