@@ -1,0 +1,59 @@
+{
+  "version": "14D",
+  "filename": "Multiversal_SES_14D_Candidate.html",
+  "bytes": 507582,
+  "sha256": "7da29835badab8fc8b13c72229ff7a3a41b2edfd90d7874e1dbdfc517c7ea091",
+  "source_and_tests": {
+    "filename": "Multiversal_SES_14D_Candidate_Source_and_Test_Package.zip",
+    "bytes": 296545,
+    "sha256": "c8b166c9e087d1e1544f42472a144d81237719f85c2a188dd1d67622d0f243a5"
+  },
+  "durable_reconstruction": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "0effbbe926bc67bb1e58dad7b47bafab9578a806",
+    "path": "evidence/ses/14d-browser-proof/",
+    "method": "python evidence/ses/14d-browser-proof/prepare.py",
+    "note": "Original source ZIP unchanged; exact repaired cumulative browser harness preserved in this reconstruction commit."
+  },
+  "verification": {
+    "deterministic_build": "PASS",
+    "focused": "8/8 plus cumulative hosted focused",
+    "failed_run": {
+      "run_id": 47710123532,
+      "reason": "Inherited quota harness used string evaluation incompatible with strengthened CSP. Replaced polling with equivalent locator assertions, no application change."
+    },
+    "independent_browser": {
+      "run_id": 47711091872,
+      "test_commit": "0effbbe926bc67bb1e58dad7b47bafab9578a806",
+      "artifact_id": 16013099898,
+      "artifact_bytes": 184437,
+      "artifact_sha256": "9b912a08b9bb38ae3c783cd54bb0fbcbbc0d869b0c57f38f3e68d477747aa350",
+      "passed": 11,
+      "prior_passed": 1268,
+      "prior_groups": 40,
+      "all_receipts_match_exact_html": true,
+      "origin": "file://",
+      "browser": "158.0.8127.0",
+      "checks": [
+        "file title",
+        "full export preview matches exact downloaded bytes; labels rendered as text",
+        "metadata omits source; permission change invalidates exact preview and download",
+        "malformed, oversized, deep and invalid UTF-8 imports cannot mutate draft",
+        "scope-specific deletion confirmation required",
+        "stale deletion preview fails atomically",
+        "actual scoped deletion removes all selected revisions, retains other slot and live state",
+        "saved draft deletion stale guard and live-field preservation",
+        "CSP and offline policy prevent network probe",
+        "320px reflow",
+        "no external network or page errors"
+      ],
+      "privacy_scope": "LOCAL_SCOPED_DELETION_NOT_SECURE_ERASURE",
+      "independent_security_review": "NOT_RUN",
+      "physical_device": "NOT_RUN"
+    }
+  },
+  "limitations": [
+    "Exact export preview displays permitted payload only on explicit request; local permissions not authentication. Deletion restricted to selected saved checkpoint slot or saved draft key; live fields/history retained; other tabs may resave. Slot deletion transactional, draft deletion not cross-tab atomic. Inspection capped at 512 revisions and 32 MiB; corrupt or oversized inventory blocked. Logical deletion not secure disk erasure.",
+    "Independent human security review, authenticated rights, actual device testing and production qualification NOT_RUN."
+  ]
+}
