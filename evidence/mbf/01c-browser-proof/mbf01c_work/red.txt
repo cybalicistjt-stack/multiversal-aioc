@@ -1,0 +1,161 @@
+TAP version 13
+# Subtest: hire only owned and affordable, exact one-time debit, starts immediately
+not ok 1 - hire only owned and affordable, exact one-time debit, starts immediately
+  ---
+  duration_ms: 1.196193
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'M.managerQuote is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:3:115)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: parallel timers, exact boundaries, no duplicate rewards
+not ok 2 - parallel timers, exact boundaries, no duplicate rewards
+  ---
+  duration_ms: 0.184382
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:4:109)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: purchase while auto runs preserves frozen reward and uses new level next cycle
+not ok 3 - purchase while auto runs preserves frozen reward and uses new level next cycle
+  ---
+  duration_ms: 0.174287
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:5:132)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pause finishes current job, resume without paying again, manual still works
+not ok 4 - pause finishes current job, resume without paying again, manual still works
+  ---
+  duration_ms: 0.282707
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:6:129)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hire during a manual job retains original completion and does not restart
+not ok 5 - hire during a manual job retains original completion and does not restart
+  ---
+  duration_ms: 0.382433
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:7:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:7:157)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: elapsed-time batch agrees with small ticks, all four managers independent
+not ok 6 - elapsed-time batch agrees with small ticks, all four managers independent
+  ---
+  duration_ms: 0.403354
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:8:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    setup (/mnt/data/mbf01c_work/test_manager.cjs:8:208)
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:8:243)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: huge elapsed times and safe integer cap keep reserved jobs valid
+not ok 7 - huge elapsed times and safe integer cap keep reserved jobs valid
+  ---
+  duration_ms: 0.332029
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:9:157)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: bad IDs, invalid automation, unowned managers and clock input never mutate purchase ledger
+not ok 8 - bad IDs, invalid automation, unowned managers and clock input never mutate purchase ledger
+  ---
+  duration_ms: 0.181237
+  type: 'test'
+  location: '/mnt/data/mbf01c_work/test_manager.cjs:10:1'
+  failureType: 'testCodeFailure'
+  error: 'M.hire is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01c_work/test_manager.cjs:10:145)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.989387

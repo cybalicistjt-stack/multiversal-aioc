@@ -1,0 +1,45 @@
+name: MBF 01C exact cumulative offline proof
+on:
+  push:
+    branches: [work/mbf-01c-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/01c-browser-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact baseline and rebuild
+        run: |
+          echo '257ca958f5f9b7cb3af5ef4ef5095ba49a26152319605c216f7063e4f26e776e  Multiversal_MBF_01B_Tester.html' | sha256sum -c -
+          echo 'ebd5ec621af1cc795cc6df396a2135b7092f39a437a88a061a469abf372ff278  Multiversal_MBF_01C_Tester.html' | sha256sum -c -
+          python mbf01c_work/extend_engine.py
+          python mbf01c_work/build.py
+          echo 'ebd5ec621af1cc795cc6df396a2135b7092f39a437a88a061a469abf372ff278  Multiversal_MBF_01C_Tester.html' | sha256sum -c -
+          node mbf01c_work/test_manager.cjs Multiversal_MBF_01C_Tester.html
+          node mbf01c_work/test_prior_engine.cjs Multiversal_MBF_01C_Tester.html
+      - run: pip install playwright==1.57.0
+      - name: Exact offline file-origin acceptance and prior regression
+        run: |
+          MBF_FILE_ORIGIN=1 python mbf01c_work/test_browser.py
+          MBF_FILE_ORIGIN=1 python mbf01c_work/test_prior_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-01c-exact-offline-proof
+          path: |
+            evidence/mbf/01c-browser-proof/Multiversal_MBF_01C_Tester.html
+            evidence/mbf/01c-browser-proof/MBF_01C_Browser_Evidence.json
+            evidence/mbf/01c-browser-proof/MBF_01C_Prior_Browser_Evidence.json
+            evidence/mbf/01c-browser-proof/MBF_01C_1440.png
+            evidence/mbf/01c-browser-proof/MBF_01C_390.png
+          retention-days: 14

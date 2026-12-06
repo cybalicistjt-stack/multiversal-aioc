@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: hire only owned and affordable, exact one-time debit, starts immediately
+ok 1 - hire only owned and affordable, exact one-time debit, starts immediately
+  ---
+  duration_ms: 1.167359
+  type: 'test'
+  ...
+# Subtest: parallel timers, exact boundaries, no duplicate rewards
+ok 2 - parallel timers, exact boundaries, no duplicate rewards
+  ---
+  duration_ms: 0.372369
+  type: 'test'
+  ...
+# Subtest: purchase while auto runs preserves frozen reward and uses new level next cycle
+ok 3 - purchase while auto runs preserves frozen reward and uses new level next cycle
+  ---
+  duration_ms: 0.279382
+  type: 'test'
+  ...
+# Subtest: pause finishes current job, resume without paying again, manual still works
+ok 4 - pause finishes current job, resume without paying again, manual still works
+  ---
+  duration_ms: 0.25789
+  type: 'test'
+  ...
+# Subtest: hire during a manual job retains original completion and does not restart
+ok 5 - hire during a manual job retains original completion and does not restart
+  ---
+  duration_ms: 0.151413
+  type: 'test'
+  ...
+# Subtest: elapsed-time batch agrees with small ticks, all four managers independent
+ok 6 - elapsed-time batch agrees with small ticks, all four managers independent
+  ---
+  duration_ms: 247.107915
+  type: 'test'
+  ...
+# Subtest: huge elapsed times and safe integer cap keep reserved jobs valid
+ok 7 - huge elapsed times and safe integer cap keep reserved jobs valid
+  ---
+  duration_ms: 0.763103
+  type: 'test'
+  ...
+# Subtest: bad IDs, invalid automation, unowned managers and clock input never mutate purchase ledger
+ok 8 - bad IDs, invalid automation, unowned managers and clock input never mutate purchase ledger
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.718703
