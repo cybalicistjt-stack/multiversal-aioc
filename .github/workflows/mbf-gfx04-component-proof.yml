@@ -1,0 +1,41 @@
+name: MBF GFX-04 exact component preview acceptance
+on:
+  push:
+    branches: [work/mbf-gfx04-component-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx04-component-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Verify exact preserved runtime artwork and unchanged game
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo 'e7495b20f30c13cd1706da1fb3dffe87dd8b38ce657dc02a9718c06a4696c9a1  Multiversal_MBF_GFX04_Component_Lab.html' | sha256sum -c -
+          python -m unittest -v verify_runtime
+      - name: Native offline file component acceptance
+        run: MBF_FILE_ORIGIN=1 python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx04-exact-component-proof
+          path: |
+            evidence/mbf/gfx04-component-proof/Multiversal_MBF_GFX04_Component_Lab.html
+            evidence/mbf/gfx04-component-proof/manifest.json
+            evidence/mbf/gfx04-component-proof/runtime_assets.json
+            evidence/mbf/gfx04-component-proof/local_receipt.json
+            evidence/mbf/gfx04-component-proof/browser_receipt.json
+            evidence/mbf/gfx04-component-proof/GFX04_1440.png
+            evidence/mbf/gfx04-component-proof/GFX04_390.png
+          retention-days: 14

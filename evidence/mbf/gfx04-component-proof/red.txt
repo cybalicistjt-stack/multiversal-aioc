@@ -1,0 +1,44 @@
+test_atlas_and_art (test_frames.Frames.test_atlas_and_art) ... FAIL
+test_build_budget_and_repeatability (test_frames.Frames.test_build_budget_and_repeatability) ... ERROR
+test_provenance_and_candidate_boundary (test_frames.Frames.test_provenance_and_candidate_boundary) ... FAIL
+
+======================================================================
+ERROR: test_build_budget_and_repeatability (test_frames.Frames.test_build_budget_and_repeatability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx04/test_frames.py", line 15, in test_build_budget_and_repeatability
+    rec=build.build(); first=(R/rec['lab']).read_bytes(); self.assertEqual(rec['combined_material_frame_bytes'],len((R/'materials.css').read_bytes())+len((R/'frames.css').read_bytes())+len((R/'components.css').read_bytes()))
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/mbf_gfx04/not_built.html'
+
+======================================================================
+FAIL: test_atlas_and_art (test_frames.Frames.test_atlas_and_art)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx04/test_frames.py", line 8, in test_atlas_and_art
+    self.assertEqual(rec['reference_crops'],12)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 12
+
+======================================================================
+FAIL: test_provenance_and_candidate_boundary (test_frames.Frames.test_provenance_and_candidate_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx04/test_frames.py", line 19, in test_provenance_and_candidate_boundary
+    rec=build.build();self.assertEqual(rec['status'],'candidate_preview_only');self.assertTrue(all(a['generation_id']=='2df3ea89-23f5-41b6-b3af-0553bf71bc15' and a['rights']=='pending_review' for a in rec['assets']));self.assertEqual(rec['atlas_sha256'],hashlib.sha256((R/'frame_atlas.png').read_bytes()).hexdigest())
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_built' != 'candidate_preview_only'
+- not_built
++ candidate_preview_only
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (failures=2, errors=1)
