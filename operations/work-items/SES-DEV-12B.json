@@ -88,10 +88,11 @@
       },
       "proof": {
         "branch": "work/ses-12b-browser-proof",
-        "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
+        "head": "886526baabe3bc6494100a9832be7d532135a658",
         "path": "evidence/ses/12b-browser-proof/",
-        "run_id": 47689642114,
-        "observed_status": "in_progress"
+        "run_id": 47689951432,
+        "observed_status": "in_progress",
+        "repair": "Pin ubuntu-24.04; unchanged HTML and test payload"
       },
       "verification": {
         "exact_baseline": "PASS",
@@ -99,23 +100,32 @@
         "inline_syntax": "7/7",
         "local_real_browser": "UNAVAILABLE: net::ERR_BLOCKED_BY_ADMINISTRATOR on file and served origin in previous attempt",
         "remote_acceptance": "PENDING"
+      },
+      "prior_failed_proof": {
+        "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
+        "run_id": 47689642114,
+        "classification": "runner_configuration",
+        "first_failure": "Playwright 1.57.0 does not support ubuntu26.04-x64; install step failed before browser checks",
+        "focused_reconstruction": "PASS",
+        "artifact_id": 16004601420,
+        "artifact_sha256": "569768ec508bee010fc28d13fc207d03a8f23ffcfcd0b529e16964015f840724"
       }
     }
   },
   "active_substep": "exact_candidate_hosted_storage_acceptance",
-  "next_action": "Inspect run 47689642114 at exact head f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b; diagnose terminal failure or verify exact artifact and regression receipts before selecting 12C.",
+  "next_action": "Inspect exact run 47689951432 at head 886526baabe3bc6494100a9832be7d532135a658; diagnose first terminal failure or verify browser evidence and artifact before selecting 12C. Reconcile control-plane branch through PR-only publication.",
   "planned_successor": "SES-DEV-12C",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 2,
+    "continue_turns": 3,
     "stall_nudges": 0,
-    "material_progress_seq": 2,
-    "progress_at_last_owner_command": 1,
+    "material_progress_seq": 3,
+    "progress_at_last_owner_command": 2,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 2,
-      "kind": "exact_candidate_reconstruction_and_remote_admission",
-      "evidence": "Exact candidate rebuilt locally; seven inline syntax checks; proof branch head f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b; run 47689642114 in progress"
+      "seq": 3,
+      "kind": "causal_runner_configuration_repair",
+      "evidence": "Run 47689642114 failed on unsupported Ubuntu 26.04; exact reconstruction passed. New head 886526baabe3bc6494100a9832be7d532135a658 pins Ubuntu 24.04, run 47689951432 in progress; unchanged candidate HTML SHA-256."
     },
     "active_stall": false,
     "terminal_response_allowed": false
