@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: pip install playwright==1.57.0
-      - run: python -m playwright install --with-deps chromium
+      - run: test -x /usr/bin/chromium
       - name: Exact baseline and deterministic rebuild
         run: |
           python mbf04c_work/build.py
@@ -31,7 +31,7 @@ jobs:
           echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
           node mbf04d_work/test.cjs Multiversal_MBF_04D_Tester.html
       - name: Native file synergy and save acceptance
-        run: python mbf04d_work/browser.py Multiversal_MBF_04D_Tester.html
+        run: MBF_CHROMIUM=/usr/bin/chromium python mbf04d_work/browser.py Multiversal_MBF_04D_Tester.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
