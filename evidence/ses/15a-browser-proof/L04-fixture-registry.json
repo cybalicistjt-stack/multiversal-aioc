@@ -1,0 +1,2161 @@
+{
+  "schemaVersion": 1,
+  "cycle": "SES-L04",
+  "status": "REFERENCE_FIXTURES_ONLY",
+  "sourceParent": "2beec3116559e1206f26a908858d98f6906c9afa",
+  "sourcePins": [
+    {
+      "path": "docs/studies/ses/benchmarks/L01-data-dictionary.json",
+      "blob": "151a3f87dad099b6da669bab88db31aa4e79a4a7"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/L02-model-equations.json",
+      "blob": "66ac5045f68b638098e31db9a0098e0ab9c2e933"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/L03-parameter-calibration.json",
+      "blob": "76bc9343611824c454b9c481a800190a16ac0e1c"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/I10-registry.json",
+      "blob": "96d77f7e39c33a5a6b7a85c9e60026aec7fda460"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/J10-model-registry.json",
+      "blob": "58ac812ae6cc4fed9176666d40b330583955149b"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K03-graph-contract.json",
+      "blob": "480c7a421c30d2338be8821c7f77333b0b70b0e1"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K04-trait-registry.json",
+      "blob": "fa6b38ee31542338ee3d4404b366fc450e2d06d4"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K07-rig-contract.json",
+      "blob": "64900714672bc3ebbb06081cd6a570d21f9dfc05"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K08-renderer-contract.json",
+      "blob": "73ac4a7cc34448fb1a799beed524ff7f9eac8e55"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K09-mobile-resource-contract.json",
+      "blob": "2499ac468542b20be224a1439fde0485ebcdfad5"
+    },
+    {
+      "path": "docs/studies/ses/benchmarks/K10-lineage-inspection-contract.json",
+      "blob": "91d22e0376bdcf2a8ceb3c51e8af990f7f11ef5d"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "L04-B001",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E01"
+      ],
+      "op": "binomial",
+      "input": {
+        "n": 4,
+        "p": 0.25
+      },
+      "expected": [
+        0.31640625,
+        0.421875,
+        0.2109375,
+        0.046875,
+        0.00390625
+      ],
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B002",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E01"
+      ],
+      "op": "binomial",
+      "input": {
+        "n": 4,
+        "p": 0
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B003",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E01"
+      ],
+      "op": "binomial",
+      "input": {
+        "n": 0,
+        "p": 0.5
+      },
+      "expected": "COPY_POOL_EMPTY",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B004",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E01"
+      ],
+      "op": "binomial",
+      "input": {
+        "n": 4,
+        "p": 1.2
+      },
+      "expected": "PROBABILITY",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B005",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E02"
+      ],
+      "op": "selection",
+      "input": {
+        "p": 0.5,
+        "wa": 2,
+        "wb": 1,
+        "u": 0.1,
+        "v": 0.05,
+        "m": 0.2,
+        "source": 0.25
+      },
+      "expected": 0.5433333333333333,
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B006",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E02"
+      ],
+      "op": "selection",
+      "input": {
+        "p": 0.5,
+        "wa": 0,
+        "wb": 0,
+        "u": 0,
+        "v": 0,
+        "m": 0,
+        "source": 0
+      },
+      "expected": "ZERO_WEIGHT",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B007",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E03"
+      ],
+      "op": "moran",
+      "input": {
+        "p": 0.4,
+        "ps": 0.4
+      },
+      "expected": [
+        0.24,
+        0.24,
+        0.52
+      ],
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B008",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E03"
+      ],
+      "op": "moran",
+      "input": {
+        "p": 0,
+        "ps": 0
+      },
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B009",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E04"
+      ],
+      "op": "inherit",
+      "input": {
+        "a": [
+          2,
+          4
+        ],
+        "b": [
+          4,
+          8
+        ],
+        "seg": [
+          1,
+          -1
+        ],
+        "mut": [
+          0.5,
+          0
+        ]
+      },
+      "expected": [
+        4.5,
+        5
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B010",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E04"
+      ],
+      "op": "inherit",
+      "input": {
+        "a": [
+          2
+        ],
+        "b": [
+          4,
+          8
+        ],
+        "seg": [
+          1
+        ],
+        "mut": [
+          0
+        ]
+      },
+      "expected": "TRAIT_SHAPE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B011",
+      "family": "development",
+      "equationIds": [
+        "L02-E05"
+      ],
+      "op": "express",
+      "input": {
+        "b": [
+          2,
+          4
+        ],
+        "response": [
+          3,
+          -1
+        ],
+        "dev": [
+          0.5,
+          0
+        ]
+      },
+      "expected": {
+        "inherited": [
+          2,
+          4
+        ],
+        "expressed": [
+          5.5,
+          3
+        ]
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B012",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E06"
+      ],
+      "op": "heritability",
+      "input": {
+        "g": 2,
+        "e": 3
+      },
+      "expected": 0.4,
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B013",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E06"
+      ],
+      "op": "heritability",
+      "input": {
+        "g": 0,
+        "e": 0
+      },
+      "expected": "UNDEFINED_VARIANCE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B014",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E04",
+        "L02-E06"
+      ],
+      "op": "covariance",
+      "input": {
+        "a": 1,
+        "b": 1,
+        "d": 1
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B015",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E04",
+        "L02-E06"
+      ],
+      "op": "covariance",
+      "input": {
+        "a": 1,
+        "b": 2,
+        "d": 1
+      },
+      "expected": "NON_PSD",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B016",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E07"
+      ],
+      "op": "gametes",
+      "input": {
+        "r": 0.2
+      },
+      "expected": [
+        0.4,
+        0.4,
+        0.1,
+        0.1
+      ],
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B017",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E07"
+      ],
+      "op": "gametes",
+      "input": {
+        "r": 0.6
+      },
+      "expected": "RECOMBINATION_RANGE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B018",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E08"
+      ],
+      "op": "zygote",
+      "input": {
+        "mode": "diploid",
+        "parentA": [
+          "A",
+          "a"
+        ],
+        "parentB": [
+          "B",
+          "b"
+        ],
+        "draw": [
+          1,
+          0
+        ],
+        "mutation": null
+      },
+      "expected": [
+        "a",
+        "B"
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B019",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E08"
+      ],
+      "op": "zygote",
+      "input": {
+        "mode": "clone",
+        "parentA": [
+          "A",
+          "a"
+        ],
+        "mutation": {
+          "index": 1,
+          "value": "c"
+        }
+      },
+      "expected": [
+        "A",
+        "c"
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B020",
+      "family": "genetics",
+      "equationIds": [
+        "L02-E08"
+      ],
+      "op": "zygote",
+      "input": {
+        "mode": "unknown",
+        "parentA": [
+          "A"
+        ]
+      },
+      "expected": "PROFILE_UNKNOWN",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B021",
+      "family": "resource",
+      "equationIds": [
+        "L02-E09"
+      ],
+      "op": "allocate",
+      "input": {
+        "stock": 10,
+        "request": [
+          8,
+          12
+        ],
+        "eta": [
+          0.5,
+          0.75
+        ]
+      },
+      "expected": {
+        "allocated": [
+          4,
+          6
+        ],
+        "gain": [
+          2,
+          4.5
+        ],
+        "waste": 3.5,
+        "left": 0
+      },
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B022",
+      "family": "resource",
+      "equationIds": [
+        "L02-E09"
+      ],
+      "op": "allocate",
+      "input": {
+        "stock": 5,
+        "request": [
+          0,
+          0
+        ],
+        "eta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "allocated": [
+          0,
+          0
+        ],
+        "gain": [
+          0,
+          0
+        ],
+        "waste": 0,
+        "left": 5
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B023",
+      "family": "resource",
+      "equationIds": [
+        "L02-E09"
+      ],
+      "op": "allocate",
+      "input": {
+        "stock": 5,
+        "request": [
+          -1
+        ],
+        "eta": [
+          1
+        ]
+      },
+      "expected": "NONNEGATIVE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B024",
+      "family": "resource",
+      "equationIds": [
+        "L02-E10"
+      ],
+      "op": "budget",
+      "input": {
+        "start": 10,
+        "input": 2,
+        "maintenance": 3,
+        "growth": 2,
+        "investment": 4
+      },
+      "expected": {
+        "parent": 3,
+        "child": 4,
+        "sinks": 5,
+        "total": 12
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B025",
+      "family": "resource",
+      "equationIds": [
+        "L02-E10"
+      ],
+      "op": "budget",
+      "input": {
+        "start": 2,
+        "input": 0,
+        "maintenance": 3,
+        "growth": 0,
+        "investment": 0
+      },
+      "expected": "OVERALLOCATION",
+      "kind": "reject",
+      "note": "Reject invalid committed allocation; later runtime must expose unmet demand before commitment.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B026",
+      "family": "demography",
+      "equationIds": [
+        "L02-E11"
+      ],
+      "op": "survival",
+      "input": {
+        "hazard": 0.2,
+        "dt": 5
+      },
+      "expected": 0.36787944117144233,
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B027",
+      "family": "demography",
+      "equationIds": [
+        "L02-E11"
+      ],
+      "op": "survival",
+      "input": {
+        "hazard": 0,
+        "dt": 0
+      },
+      "expected": 1,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B028",
+      "family": "demography",
+      "equationIds": [
+        "L02-E11"
+      ],
+      "op": "survival",
+      "input": {
+        "hazard": -0.2,
+        "dt": 5
+      },
+      "expected": "NONNEGATIVE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B029",
+      "family": "demography",
+      "equationIds": [
+        "L02-E12"
+      ],
+      "op": "census",
+      "input": {
+        "n": 8,
+        "b": 3,
+        "d": 2,
+        "i": 1,
+        "o": 4
+      },
+      "expected": 6,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B030",
+      "family": "demography",
+      "equationIds": [
+        "L02-E12"
+      ],
+      "op": "census",
+      "input": {
+        "n": 1,
+        "b": 0,
+        "d": 2,
+        "i": 0,
+        "o": 0
+      },
+      "expected": "NEGATIVE_CENSUS",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B031",
+      "family": "demography",
+      "equationIds": [
+        "L02-E13"
+      ],
+      "op": "birthcap",
+      "input": {
+        "planned": 7,
+        "eligible": 3,
+        "available": 10,
+        "cost": 4
+      },
+      "expected": 2,
+      "kind": "exact",
+      "note": "Pre-drawn count fixture; Poisson sampler distribution not tested.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B032",
+      "family": "demography",
+      "equationIds": [
+        "L02-E13"
+      ],
+      "op": "birthcap",
+      "input": {
+        "planned": 7,
+        "eligible": 0,
+        "available": 10,
+        "cost": 4
+      },
+      "expected": 0,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B033",
+      "family": "demography",
+      "equationIds": [
+        "L02-E13"
+      ],
+      "op": "birthcap",
+      "input": {
+        "planned": 7,
+        "eligible": 3,
+        "available": 10,
+        "cost": 0
+      },
+      "expected": "COST_PROFILE",
+      "kind": "reject",
+      "note": "Zero provisioning requires an explicit distinct profile, not division by zero.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B034",
+      "family": "demography",
+      "equationIds": [
+        "L02-E14"
+      ],
+      "op": "matrix",
+      "input": {
+        "u": [
+          [
+            0,
+            0
+          ],
+          [
+            0.6,
+            0.5
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1.2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "n": [
+          10,
+          5
+        ]
+      },
+      "expected": [
+        6,
+        8.5
+      ],
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B035",
+      "family": "demography",
+      "equationIds": [
+        "L02-E14"
+      ],
+      "op": "matrix",
+      "input": {
+        "u": [
+          [
+            0.8,
+            0
+          ],
+          [
+            0.6,
+            0.5
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1.2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "n": [
+          10,
+          5
+        ]
+      },
+      "expected": "SURVIVAL_COLUMN",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B036",
+      "family": "spatial",
+      "equationIds": [
+        "L02-E15"
+      ],
+      "op": "move",
+      "input": {
+        "n": [
+          8,
+          2
+        ],
+        "p": [
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "expected": {
+        "arrived": [
+          4.2,
+          3.8
+        ],
+        "lost": 2
+      },
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B037",
+      "family": "spatial",
+      "equationIds": [
+        "L02-E15"
+      ],
+      "op": "move",
+      "input": {
+        "n": [
+          8,
+          2
+        ],
+        "p": [
+          [
+            0.8,
+            0.7
+          ],
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "expected": "MOVEMENT_ROW",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B038",
+      "family": "spatial",
+      "equationIds": [
+        "L02-E16"
+      ],
+      "op": "occupancy",
+      "input": {
+        "old": [
+          1,
+          0
+        ],
+        "kernel": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.7,
+            0
+          ]
+        ],
+        "ext": [
+          0.2,
+          0.2
+        ]
+      },
+      "expected": [
+        0.8,
+        0.5034146962085905
+      ],
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B039",
+      "family": "spatial",
+      "equationIds": [
+        "L02-E16"
+      ],
+      "op": "occupancy",
+      "input": {
+        "old": [
+          0,
+          0
+        ],
+        "kernel": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.7,
+            0
+          ]
+        ],
+        "ext": [
+          0.2,
+          0.2
+        ]
+      },
+      "expected": [
+        0,
+        0
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B040",
+      "family": "ecology",
+      "equationIds": [
+        "L02-E17"
+      ],
+      "op": "holling",
+      "input": {
+        "a": 2,
+        "b": 3,
+        "h": 0.5
+      },
+      "expected": 1.5,
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B041",
+      "family": "ecology",
+      "equationIds": [
+        "L02-E17"
+      ],
+      "op": "holling",
+      "input": {
+        "a": 2,
+        "b": 0,
+        "h": 0.5
+      },
+      "expected": 0,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B042",
+      "family": "diagnostic",
+      "equationIds": [
+        "L02-E18"
+      ],
+      "op": "invasion",
+      "input": {
+        "resident": 2,
+        "mutant": 3,
+        "equilibrium": true,
+        "rare": true
+      },
+      "expected": -1,
+      "kind": "exact",
+      "note": "Synthetic s=-(mutant-resident)^2; no fitted ecological model.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B043",
+      "family": "diagnostic",
+      "equationIds": [
+        "L02-E18"
+      ],
+      "op": "invasion",
+      "input": {
+        "resident": 2,
+        "mutant": 3,
+        "equilibrium": false,
+        "rare": true
+      },
+      "expected": "INVASION_DOMAIN",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B044",
+      "family": "physics",
+      "equationIds": [
+        "L02-E19"
+      ],
+      "op": "physical",
+      "input": {
+        "fraction": 0.21,
+        "pressure": 100000,
+        "mass": 5,
+        "g": 2,
+        "rho": 1000,
+        "depth": 2
+      },
+      "expected": {
+        "partial": 21000,
+        "weight": 10,
+        "depthPressure": 104000
+      },
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B045",
+      "family": "physics",
+      "equationIds": [
+        "L02-E19"
+      ],
+      "op": "physical",
+      "input": {
+        "fraction": 1.1,
+        "pressure": 100000,
+        "mass": 5,
+        "g": 2,
+        "rho": 1000,
+        "depth": 2
+      },
+      "expected": "PROBABILITY",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B046",
+      "family": "physics",
+      "equationIds": [
+        "L02-E20"
+      ],
+      "op": "drag",
+      "input": {
+        "rho": 2,
+        "cd": 0.5,
+        "area": 3,
+        "v": 4,
+        "load": 12
+      },
+      "expected": {
+        "drag": 24,
+        "power": 96,
+        "stress": 4
+      },
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B047",
+      "family": "physics",
+      "equationIds": [
+        "L02-E20"
+      ],
+      "op": "drag",
+      "input": {
+        "rho": 2,
+        "cd": 0.5,
+        "area": 0,
+        "v": 4,
+        "load": 12
+      },
+      "expected": "AREA_ZERO",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B048",
+      "family": "physiology",
+      "equationIds": [
+        "L02-E21"
+      ],
+      "op": "phys",
+      "input": {
+        "dt": 2,
+        "metabolic": 8,
+        "external": 3,
+        "loss": 5,
+        "q": 0.02,
+        "cin": 5,
+        "cout": 3
+      },
+      "expected": {
+        "heat": 12,
+        "oxygen": 0.04
+      },
+      "kind": "numeric",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B049",
+      "family": "physiology",
+      "equationIds": [
+        "L02-E21"
+      ],
+      "op": "phys",
+      "input": {
+        "dt": 2,
+        "metabolic": 8,
+        "external": 3,
+        "loss": 5,
+        "q": 0.02,
+        "cin": 2,
+        "cout": 3
+      },
+      "expected": {
+        "heat": 12,
+        "oxygen": -0.02
+      },
+      "kind": "numeric",
+      "note": "Signed net flux, not automatically consumption.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B050",
+      "family": "history",
+      "equationIds": [
+        "L02-E22"
+      ],
+      "op": "ancestry",
+      "input": {
+        "parentTime": 1,
+        "childTime": 2,
+        "left": 0,
+        "right": 10
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B051",
+      "family": "history",
+      "equationIds": [
+        "L02-E22"
+      ],
+      "op": "ancestry",
+      "input": {
+        "parentTime": 2,
+        "childTime": 1,
+        "left": 0,
+        "right": 10
+      },
+      "expected": "TIME_ORDER",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B052",
+      "family": "history",
+      "equationIds": [
+        "L02-E22"
+      ],
+      "op": "ancestry",
+      "input": {
+        "parentTime": 1,
+        "childTime": 1,
+        "left": 0,
+        "right": 10
+      },
+      "expected": "TIE_UNRESOLVED",
+      "kind": "reject",
+      "note": "L05 to determine ordered same-time event semantics.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B053",
+      "family": "history",
+      "equationIds": [
+        "L02-E22"
+      ],
+      "op": "ancestry",
+      "input": {
+        "parentTime": 1,
+        "childTime": 2,
+        "left": 10,
+        "right": 10
+      },
+      "expected": "INTERVAL",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B054",
+      "family": "history",
+      "equationIds": [
+        "L02-E23"
+      ],
+      "op": "extinction",
+      "input": {
+        "counts": [
+          0,
+          2
+        ],
+        "closed": true,
+        "failed": false,
+        "kind": "realized"
+      },
+      "expected": {
+        "local": [
+          true,
+          false
+        ],
+        "global": false
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B055",
+      "family": "history",
+      "equationIds": [
+        "L02-E23"
+      ],
+      "op": "extinction",
+      "input": {
+        "counts": [
+          0,
+          0
+        ],
+        "closed": true,
+        "failed": false,
+        "kind": "realized"
+      },
+      "expected": {
+        "local": [
+          true,
+          true
+        ],
+        "global": true
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B056",
+      "family": "history",
+      "equationIds": [
+        "L02-E23"
+      ],
+      "op": "extinction",
+      "input": {
+        "counts": [
+          0,
+          0
+        ],
+        "closed": false,
+        "failed": false,
+        "kind": "realized"
+      },
+      "expected": {
+        "local": [
+          true,
+          true
+        ],
+        "global": null
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B057",
+      "family": "history",
+      "equationIds": [
+        "L02-E23"
+      ],
+      "op": "extinction",
+      "input": {
+        "counts": [
+          0,
+          0
+        ],
+        "closed": true,
+        "failed": true,
+        "kind": "realized"
+      },
+      "expected": "CENSORED",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B058",
+      "family": "history",
+      "equationIds": [
+        "L02-E23"
+      ],
+      "op": "extinction",
+      "input": {
+        "counts": [
+          0.01
+        ],
+        "closed": true,
+        "failed": false,
+        "kind": "expected"
+      },
+      "expected": "NOT_REALIZED",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B059",
+      "family": "deferred-field",
+      "equationIds": [
+        "L02-E24"
+      ],
+      "op": "diffuse",
+      "input": {
+        "x": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.25
+      },
+      "expected": [
+        0.5,
+        0.25,
+        0,
+        0.25
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B060",
+      "family": "deferred-field",
+      "equationIds": [
+        "L02-E24"
+      ],
+      "op": "diffuse",
+      "input": {
+        "x": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.6
+      },
+      "expected": "UNSTABLE_STEP",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B061",
+      "family": "provenance",
+      "equationIds": [],
+      "op": "measurement",
+      "input": {
+        "id": "mass",
+        "unit": "kg",
+        "state": "KNOWN",
+        "value": 0,
+        "source": "synthetic"
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B062",
+      "family": "provenance",
+      "equationIds": [],
+      "op": "measurement",
+      "input": {
+        "id": "mass",
+        "unit": "N",
+        "state": "KNOWN",
+        "value": 3,
+        "source": "synthetic"
+      },
+      "expected": "UNIT",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B063",
+      "family": "provenance",
+      "equationIds": [],
+      "op": "measurement",
+      "input": {
+        "id": "mass",
+        "unit": "kg",
+        "state": "UNKNOWN",
+        "value": 0,
+        "source": "synthetic",
+        "reason": "unobserved"
+      },
+      "expected": "MISSINGNESS",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B064",
+      "family": "provenance",
+      "equationIds": [],
+      "op": "measurement",
+      "input": {
+        "id": "mass",
+        "unit": "kg",
+        "state": "UNKNOWN",
+        "value": null,
+        "source": "synthetic",
+        "reason": "unobserved"
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B065",
+      "family": "provenance",
+      "equationIds": [],
+      "op": "measurement",
+      "input": {
+        "id": "mass",
+        "unit": "kg",
+        "state": "KNOWN",
+        "value": 3,
+        "source": null
+      },
+      "expected": "SOURCE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B066",
+      "family": "calibration",
+      "equationIds": [],
+      "op": "eligible",
+      "input": {
+        "source": "PASS",
+        "rights": "PENDING",
+        "data": "PASS",
+        "split": "PASS",
+        "fit": "PASS",
+        "holdout": "PASS",
+        "uncertainty": "PASS"
+      },
+      "expected": false,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B067",
+      "family": "calibration",
+      "equationIds": [],
+      "op": "eligible",
+      "input": {
+        "source": "PASS",
+        "rights": "PASS",
+        "data": "PASS",
+        "split": "PASS",
+        "fit": "PASS",
+        "holdout": "CONTAMINATED",
+        "uncertainty": "PASS"
+      },
+      "expected": false,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B068",
+      "family": "calibration",
+      "equationIds": [],
+      "op": "eligible",
+      "input": {
+        "source": "PASS",
+        "rights": "PASS",
+        "data": "PASS",
+        "split": "PASS",
+        "fit": "PASS",
+        "holdout": "PASS",
+        "uncertainty": "PASS"
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "Mock gate only; no case currently eligible.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B069",
+      "family": "calibration",
+      "equationIds": [],
+      "op": "split",
+      "input": {
+        "train": [
+          "family-A",
+          "family-B"
+        ],
+        "test": [
+          "family-A"
+        ]
+      },
+      "expected": false,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B070",
+      "family": "calibration",
+      "equationIds": [],
+      "op": "split",
+      "input": {
+        "train": [
+          "family-A",
+          "family-B"
+        ],
+        "test": [
+          "family-C"
+        ]
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B071",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "tree",
+      "input": {
+        "nodes": [
+          "root",
+          "limb",
+          "tip"
+        ],
+        "edges": [
+          [
+            "root",
+            "limb"
+          ],
+          [
+            "limb",
+            "tip"
+          ]
+        ]
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B072",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "tree",
+      "input": {
+        "nodes": [
+          "root",
+          "limb",
+          "tip"
+        ],
+        "edges": [
+          [
+            "root",
+            "limb"
+          ],
+          [
+            "limb",
+            "root"
+          ]
+        ]
+      },
+      "expected": "CONTAINMENT",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B073",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "tree",
+      "input": {
+        "nodes": [
+          "root",
+          "limb",
+          "tip"
+        ],
+        "edges": [
+          [
+            "root",
+            "tip"
+          ],
+          [
+            "limb",
+            "tip"
+          ]
+        ]
+      },
+      "expected": "CONTAINMENT",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B074",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "tree",
+      "input": {
+        "nodes": [
+          "root",
+          "limb"
+        ],
+        "edges": [
+          [
+            "root",
+            "ghost"
+          ]
+        ]
+      },
+      "expected": "CONTAINMENT",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B075",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "binding",
+      "input": {
+        "before": [
+          "root",
+          "limb"
+        ],
+        "after": [
+          "root"
+        ],
+        "bindings": [
+          "limb"
+        ]
+      },
+      "expected": "INVALIDATE",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B076",
+      "family": "morphology",
+      "equationIds": [],
+      "op": "binding",
+      "input": {
+        "before": [
+          "root",
+          "limb"
+        ],
+        "after": [
+          "root",
+          "limb"
+        ],
+        "bindings": [
+          "limb"
+        ]
+      },
+      "expected": "ENDPOINTS_PRESENT",
+      "kind": "exact",
+      "note": "Endpoint-only; changed geometry/version checks remain pending.",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B077",
+      "family": "renderer",
+      "equationIds": [],
+      "op": "backend",
+      "input": {
+        "requested": [
+          "webgpu",
+          "webgl2",
+          "2d"
+        ],
+        "qualified": [
+          "webgl2",
+          "2d"
+        ]
+      },
+      "expected": "webgl2",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B078",
+      "family": "renderer",
+      "equationIds": [],
+      "op": "backend",
+      "input": {
+        "requested": [
+          "webgpu",
+          "webgl2",
+          "2d"
+        ],
+        "qualified": []
+      },
+      "expected": "text",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B079",
+      "family": "storage",
+      "equationIds": [],
+      "op": "evict",
+      "input": {
+        "records": [
+          {
+            "id": "ancestor",
+            "kind": "canonical",
+            "pinned": false
+          },
+          {
+            "id": "cacheA",
+            "kind": "derived",
+            "pinned": false
+          },
+          {
+            "id": "cacheB",
+            "kind": "derived",
+            "pinned": true
+          }
+        ]
+      },
+      "expected": [
+        "cacheA"
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B080",
+      "family": "lineage",
+      "equationIds": [],
+      "op": "parents",
+      "input": {
+        "edges": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "child": "c"
+      },
+      "expected": [
+        "a",
+        "b"
+      ],
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B081",
+      "family": "lineage",
+      "equationIds": [],
+      "op": "project",
+      "input": {
+        "biological": {
+          "count": 3,
+          "seed": "s"
+        },
+        "hidden": [
+          "b"
+        ]
+      },
+      "expected": {
+        "biological": {
+          "count": 3,
+          "seed": "s"
+        },
+        "hiddenCount": 1
+      },
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B082",
+      "family": "modes",
+      "equationIds": [],
+      "op": "label",
+      "input": {
+        "mode": "fictional",
+        "calibrated": true
+      },
+      "expected": "FICTIONAL",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B083",
+      "family": "modes",
+      "equationIds": [],
+      "op": "label",
+      "input": {
+        "mode": "earth",
+        "calibrated": false
+      },
+      "expected": "BLOCKED",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B084",
+      "family": "modes",
+      "equationIds": [],
+      "op": "label",
+      "input": {
+        "mode": "hypothetical",
+        "calibrated": false
+      },
+      "expected": "HYPOTHETICAL",
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B085",
+      "family": "modes",
+      "equationIds": [],
+      "op": "human",
+      "input": {
+        "synthetic": true,
+        "ranking": false,
+        "personal": false
+      },
+      "expected": true,
+      "kind": "exact",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    },
+    {
+      "id": "L04-B086",
+      "family": "modes",
+      "equationIds": [],
+      "op": "human",
+      "input": {
+        "synthetic": true,
+        "ranking": true,
+        "personal": false
+      },
+      "expected": "HUMAN_SCOPE",
+      "kind": "reject",
+      "note": "",
+      "evidence": "SYNTHETIC_REFERENCE_ONLY",
+      "productionStatus": "NOT_RUN"
+    }
+  ],
+  "pending": [
+    {
+      "id": "L04-P01",
+      "name": "Full individual transition and conservation",
+      "requirement": "Coupled tick with fixed environment, migration, death, provisioning, inheritance, recruitment, ledger; compare independently constructed expected or exhaustive microstate oracle",
+      "source": "L02 E08–E15",
+      "stage": "L05 + development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P02",
+      "name": "Stochastic sampler distributions",
+      "requirement": "Predeclare seed suite, sample size, error power and multiplicity; compare exact binomial, Moran, categorical, Poisson pre/post cap and extinction tails",
+      "source": "L02 E01–E03 E13 E15",
+      "stage": "L05 + L08",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P03",
+      "name": "Quantitative covariance and response",
+      "requirement": "Compare multivariate segregation mean/covariance and selected response in ensembles; PSD/rank and non-Gaussian failures",
+      "source": "L02 E04–E06",
+      "stage": "L08",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P04",
+      "name": "Time refinement and cross-model",
+      "requirement": "Match assumptions/clock/census, compare WF/agent restricted cases, expected matrix vs finite agent distribution, resource convergence",
+      "source": "J10 gates",
+      "stage": "L08",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P05",
+      "name": "Deterministic replay and corruption",
+      "requirement": "Cross reload, branch, checkpoint, same-time event tie, interrupted write, invalid RNG version, observer independence",
+      "source": "L05",
+      "stage": "L05",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P06",
+      "name": "Biological development and morphology",
+      "requirement": "Host/port/stage/geometry/functional viability, meshes, coverings, rigs; no inference of viability from structural pass",
+      "source": "K03–K07",
+      "stage": "development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P07",
+      "name": "GPU/browser/device",
+      "requirement": "Actual initialization, context loss, offline file origin, storage quota, memory/thermal/size, cross-render scientific replay",
+      "source": "K08–K09",
+      "stage": "L08 + development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P08",
+      "name": "Accessibility",
+      "requirement": "Real DOM keyboard, screen readers, contrast, zoom/reflow, touch, reduced motion, graph/table parity, large lineage",
+      "source": "K10",
+      "stage": "L06/L08 + development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P09",
+      "name": "Import/export privacy and rights",
+      "requirement": "Roundtrip portable schema; corrupted/malicious records, wrong version, item rights, user personal data; no partial commit",
+      "source": "K01/L01",
+      "stage": "L07",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P10",
+      "name": "Empirical holdouts",
+      "requirement": "All nine I10 cases with verified rights and data, frozen grouping, predefined tolerance, failures and uncertainty",
+      "source": "I10/L03",
+      "stage": "L08 + calibration",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P11",
+      "name": "Human and scenario mode end-to-end",
+      "requirement": "No rank/diagnosis; explicit hypothetical mode, unknown parameters block affected results; fictional labels survive export",
+      "source": "CHARTER/L03",
+      "stage": "L06/L07 + development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P12",
+      "name": "Species and catastrophe boundaries",
+      "requirement": "Hybridization, local loss/recolonization, inferred vs recorded history, failure vs extinction, no automatic speciation",
+      "source": "H02 H03 H08 K10",
+      "stage": "development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    },
+    {
+      "id": "L04-P13",
+      "name": "Complex ecological coupling",
+      "requirement": "Multiple resource currencies and trophic loops, timestep convergence, no duplicate flux/selection, resource failure vs ecological zero",
+      "source": "D01–D10 J06",
+      "stage": "development",
+      "status": "NOT_RUN",
+      "threshold": "TO_PREDECLARE_BEFORE_INDEPENDENT_EVALUATION"
+    }
+  ],
+  "fixturePolicy": {
+    "absoluteTolerance": 1e-10,
+    "comparison": "exact structured equality or recursive finite numeric absolute tolerance only for these small synthetic arithmetic fixtures; not universal scientific tolerance",
+    "reject": "exact named failure code, never silent coercion; reference function only",
+    "seed": "all fixtures deterministic or pre-drawn; no stochastic sampler certified; L05 defines seed contract",
+    "evidence": "synthetic reference pass is not integrated production, empirical or performance pass",
+    "mutation": "test oracle and subject remain distinct in later implementation; this probe is a reference implementation, not an independent test of production code"
+  },
+  "gates": {
+    "empirical": "NOT_RUN",
+    "crossModel": "NOT_RUN",
+    "production": "NOT_RUN",
+    "device": "NOT_RUN",
+    "rights": "PENDING",
+    "stochasticEnsemble": "NOT_RUN"
+  }
+}
