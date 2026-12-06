@@ -1,0 +1,78 @@
+{
+  "version": "14B",
+  "filename": "Multiversal_SES_14B_Candidate.html",
+  "bytes": 487034,
+  "sha256": "ff6dd10b0ce144a6fe55bf3a7b77359cf90b75febca99f592c40dc245e82730e",
+  "source_and_tests": {
+    "filename": "Multiversal_SES_14B_Revised_Source_and_Test_Package.zip",
+    "bytes": 145451,
+    "sha256": "0f07a20487d931b71fc28bac748cd5f9c0d05fcccb9b8db95316b3230562d9e6"
+  },
+  "durable_reconstruction": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "64f5f8627b1259bd2899773badbbb84799f0b926",
+    "path": "evidence/ses/14b-browser-proof/",
+    "method": "python evidence/ses/14b-browser-proof/prepare.py"
+  },
+  "verification": {
+    "deterministic_build": "PASS",
+    "focused": "8/8 static plus cumulative hosted focused",
+    "failed_runs": [
+      {
+        "run_id": 47707054833,
+        "reason": "Unbound reference mesh fixture lacks specimen source hash. Corrected fixture; unchanged HTML."
+      },
+      {
+        "run_id": 47707482318,
+        "reason": "CDP zero quota override did not induce rejection; actual write committed. Record observed outcome and verify both revisions; unchanged HTML."
+      }
+    ],
+    "independent_browser": {
+      "run_id": 47707977424,
+      "test_commit": "64f5f8627b1259bd2899773badbbb84799f0b926",
+      "artifact_id": 16012421142,
+      "artifact_bytes": 173231,
+      "artifact_sha256": "e71bccbc28913240a18299b979de55544b1f9cf0d4802ad900f3e460cb7ec515",
+      "passed": 12,
+      "prior_passed": 1247,
+      "prior_groups": 38,
+      "all_receipts_match_exact_html": true,
+      "origins": [
+        "file://",
+        "http://127.0.0.1"
+      ],
+      "browser": "158.0.8127.0",
+      "checks": [
+        "actual offline file cold open",
+        "actual offline isolated transaction and selected file hash",
+        "actual diagnostic download; no physical qualification",
+        "offline canonical committed checkpoint",
+        "interruption and reload retain old head offline",
+        "actual offline portable restoration",
+        "browser WebGL context-loss fallback retains source",
+        "text fallback does not mutate committed tick",
+        "no external runtime requests or page errors offline",
+        "injected storage-denial fails closed",
+        "portable backup remains available when storage denied",
+        "quota override attempt recorded; committed revision and original revision verified"
+      ],
+      "gpu_context_loss": "ACTUAL_BROWSER_WEBGL_LOSS_FALLBACK",
+      "quota_override": "NOT_INDUCED_OVERRIDE_WRITE_COMMITTED",
+      "quota_estimate_after_override": {
+        "quota": 10737491968,
+        "usage": 73728,
+        "usageDetails": {
+          "indexedDB": 73728
+        }
+      },
+      "quota_attempt_status": "Manual checkpoint transaction committed · revision 2 · tick 2.",
+      "physical_device": "NOT_RUN",
+      "thermal": "NOT_RUN",
+      "manual_at": "NOT_RUN"
+    }
+  },
+  "limitations": [
+    "Actual offline hosted Chromium checks, not physical device qualification. Storage-denial injection not real private mode; quota override did not induce exhaustion. Original and new revisions verified.",
+    "No physical Android/iOS/desktop sustained measurements or manual AT; no device/empirical qualification."
+  ]
+}
