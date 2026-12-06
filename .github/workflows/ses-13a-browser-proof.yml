@@ -1,0 +1,55 @@
+name: SES 13A exact cumulative dataset preparation proof
+on:
+  push:
+    branches: [work/ses-13a-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and verify exact cumulative candidate
+        run: python evidence/ses/13a-browser-proof/prepare.py
+      - name: Bounded CC0 source acquisition (separate evidence, not bundled)
+        run: python evidence/ses/13a-browser-proof/acquire_i04.py /tmp/ses13a-acquisition
+      - name: Install test-only browser dependency
+        run: |
+          pip install playwright==1.57.0
+          command -v chromium || command -v google-chrome || command -v chromium-browser
+      - name: Real offline dataset preparation acceptance
+        shell: bash
+        run: |
+          set -e -o pipefail
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          python evidence/ses/13a-browser-proof/test_browser.py evidence/ses/13a-browser-proof/dist/Multiversal_SES_13A_Tester.html | tee /tmp/ses13a-browser.json
+      - name: Cumulative browser regression
+        shell: bash
+        run: |
+          set -e -o pipefail
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          for p in evidence/ses/13a-browser-proof/prior*.py; do
+            python "$p" evidence/ses/13a-browser-proof/dist/Multiversal_SES_13A_Tester.html | tee "/tmp/ses13a-$(basename "$p" .py).json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-13a-browser-evidence
+          path: |
+            /tmp/ses13a-*.json
+            evidence/ses/13a-browser-proof/dist/Multiversal_SES_13A_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-13a-source-acquisition
+          path: /tmp/ses13a-acquisition/
+          if-no-files-found: warn
+          retention-days: 14
