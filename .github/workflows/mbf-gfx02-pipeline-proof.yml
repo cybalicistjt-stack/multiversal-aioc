@@ -22,10 +22,10 @@ jobs:
       - name: Verify unchanged game, pipeline tests and rebuild exact lab
         run: |
           echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
-          echo 'a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
+          echo 'f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
           python -m unittest -v test_pipeline
           python build_lab.py
-          echo 'a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
+          echo 'f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
       - name: Native offline file lab acceptance
         run: MBF_FILE_ORIGIN=1 python test_browser.py
       - uses: actions/upload-artifact@v4

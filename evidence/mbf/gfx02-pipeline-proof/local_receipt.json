@@ -2,13 +2,14 @@
   "cycle": "MBF-GFX-02",
   "lab": {
     "filename": "Multiversal_MBF_GFX02_Asset_Lab.html",
-    "bytes": 6679,
-    "sha256": "a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294"
+    "bytes": 6752,
+    "sha256": "f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef"
   },
   "source_kit": {
     "filename": "Multiversal_MBF_GFX02_Pipeline_and_Tests.zip",
     "bytes": 269820,
-    "sha256": "5464b160533f16f31775574547e26e668802f7238886ea169d86bd4016afd014"
+    "sha256": "5464b160533f16f31775574547e26e668802f7238886ea169d86bd4016afd014",
+    "note": "Original pre-repair package; revised exact build and tests preserved here."
   },
   "baseline": {
     "bytes": 42678,
@@ -16,7 +17,7 @@
   },
   "pipeline_tests": "14/14 PASS",
   "browser_tests": {
-    "sha256": "a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294",
+    "sha256": "f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef",
     "mode": "offline_set_content",
     "checks": [
       {
@@ -59,5 +60,13 @@
   "baseline_plus_asset_css_bytes": 44043,
   "fixture_only": true,
   "final_art_integration": "NOT_RUN",
-  "independent_file_origin": "pending"
+  "independent_file_origin": "pending",
+  "repair": {
+    "failed_run": 47651070796,
+    "reason": "Hosted browser at 200% text had horizontal overflow",
+    "fix": "Wrap long text, zero min-width, wrap buttons; use rem-based body text and strengthen test to assert 32px body text.",
+    "local_pipeline": "14/14 PASS",
+    "local_browser": "1440,390,320 PASS at 200% actual body text",
+    "native_file": "pending"
+  }
 }
