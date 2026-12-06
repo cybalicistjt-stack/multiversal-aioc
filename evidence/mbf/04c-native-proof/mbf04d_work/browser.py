@@ -1,0 +1,22 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,sys,hashlib,os
+p=Path(sys.argv[1]).resolve();out=Path(__file__).parent
+results=[]
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':os.environ['MBF_CHROMIUM']} if os.getenv('MBF_CHROMIUM') else {}))
+ for width in [1440,1024,768,390,320]:
+  ctx=browser.new_context(viewport={'width':width,'height':900},accept_downloads=True);page=ctx.new_page();errors=[];network=[]
+  page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
+  page.goto(p.as_uri());page.wait_for_selector('#topBalance');page.locator('nav [data-view="enterprises"]:visible').first.click();page.locator('#synergy-panel summary').click();page.locator('#synergy-domain').select_option('Mining');assert 'Technology → Mining' in page.locator('#synergy-links').inner_text();assert 'Mercenary → Mining' in page.locator('#synergy-links').inner_text();assert '+0% income' in page.locator('#synergy-links').inner_text();assert page.locator('#synergy-domain option').count()==16
+  assert page.evaluate('MBF.ids.length')==128
+  page.locator('#roster-toggle').click();page.wait_for_timeout(150);assert '128 / 128' in page.locator('#roster-summary').inner_text()
+  page.locator('#roster-toggle').click();page.locator('#synergy-domain').select_option('Commerce');assert 'Transportation → Commerce' in page.locator('#synergy-links').inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,page.evaluate('document.documentElement.scrollWidth'))
+  if width in [1440,390]:page.screenshot(path=str(out/f'MBF_04D_Synergy_{width}.png'),full_page=False)
+  page.evaluate("document.documentElement.style.fontSize='200%'");page.wait_for_timeout(150);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,'200% overflow',page.evaluate('document.documentElement.scrollWidth'))
+  assert not errors,errors;assert not network,network;results.append({'width':width,'16_path_inspector':'PASS','128_roster':'PASS','200_percent_no_overflow':'PASS','network_requests':len(network),'errors':errors});ctx.close()
+ ctx=browser.new_context(viewport={'width':1200,'height':900});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(p.as_uri());fixture=page.evaluate('''()=>{const s=MBF.create();let t=0;while(s.credits<MBF.definitions.commerce.managerCost){MBF.start(s,'commerce',t);t=s.jobs.commerce.ends;MBF.advance(s,t);}if(!MBF.hire(s,'commerce',t))throw Error('hire');for(let i=0;i<1000&&s.levels.courier<10;i++){t+=3600000;MBF.advance(s,t);while(s.levels.commerce<50&&MBF.quote(s,'commerce').affordable)MBF.buy(s,'commerce',t);while(s.levels.courier<10&&MBF.quote(s,'courier').affordable)MBF.buy(s,'courier',t);}if(s.levels.courier<10)throw Error('fixture insufficient');return MBFSaves.encode(s,Date.now());}''')
+ page.locator('nav [data-view="roadmap"]:visible').first.click();page.locator('#save-text').fill(fixture);page.once('dialog',lambda d:d.accept());page.locator('#import-save').click();assert 'Save imported' in page.locator('#save-message').inner_text();page.locator('nav [data-view="enterprises"]:visible').first.click();page.locator('#synergy-panel summary').click();page.locator('#synergy-domain').select_option('Commerce');assert '+5% income' in page.locator('#synergy-links').inner_text();assert '10 units · +5%' in page.locator('#synergy-links').inner_text();page.screenshot(path=str(out/'MBF_04D_Active_Synergy.png'),full_page=False)
+ page.locator('nav [data-view="roadmap"]:visible').first.click();page.locator('#save-now').click();assert 'Progress saved' in page.locator('#save-message').inner_text();page.reload();page.locator('nav [data-view="enterprises"]:visible').first.click();page.locator('#synergy-panel summary').click();page.locator('#synergy-domain').select_option('Commerce');assert '+5% income' in page.locator('#synergy-links').inner_text();assert not errors,errors;results.append({'actual_purchase_and_import':'PASS','bonus_after_reload':'PASS','native_local_storage':'PASS','errors':errors});ctx.close();browser.close()
+receipt={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'native_file':True,'storage_shim':False,'results':results};(out/'native_receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt,indent=2))

@@ -1,0 +1,42 @@
+name: MBF 04D exact native acceptance
+on:
+  push:
+    branches: [work/mbf-04d-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          python mbf04c_work/build.py
+          echo '66f6e67b068cac463aba7dc6663d99d324f5caeeb2ff0a698a0848acdddbbb03  Multiversal_MBF_04C_Tester.html' | sha256sum -c -
+          python mbf04d_work/build.py Multiversal_MBF_04C_Tester.html Multiversal_MBF_04D_Tester.html
+          echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
+          node mbf04d_work/test.cjs Multiversal_MBF_04D_Tester.html
+      - name: Native file synergy and save acceptance
+        run: python mbf04d_work/browser.py Multiversal_MBF_04D_Tester.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-04d-native-proof
+          path: |
+            evidence/mbf/04c-native-proof/Multiversal_MBF_04D_Tester.html
+            evidence/mbf/04c-native-proof/mbf04d_work/
+          retention-days: 14
