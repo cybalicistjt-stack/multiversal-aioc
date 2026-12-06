@@ -5,6 +5,12 @@ overlay=(r/'overlay.gz.b64').read_text().strip()
 assert hashlib.sha256(overlay.encode()).hexdigest()=='3653c5a1bb73d39c484b84f41072323087fbae23c820065b05e1251c5be77403'
 for name,data in json.loads(gzip.decompress(base64.b64decode(overlay))).items():
  (r/name).write_text(data,encoding='utf-8')
+# Correct the acceptance fixture: bind a real captured specimen before asserting provenance.
+t=r/'test_browser.py'
+s=t.read_text()
+old=" click('mesh-build');l('renderer-mode').select_option('webgl2');"
+assert s.count(old)==1
+t.write_text(s.replace(old," click('specimen-capture');status('specimen-status','Captured validated committed history');click('mesh-capture');status('mesh-status','Captured committed specimen');click('mesh-build');l('renderer-mode').select_option('webgl2');"))
 p=r.parent/'14a-browser-proof'
 subprocess.run([sys.executable,str(p/'prepare.py')],check=True)
 shutil.copyfile(p/'dist'/'Multiversal_SES_14A_Tester.html',r/'baseline.html')
