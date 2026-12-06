@@ -1,5 +1,5 @@
 from pathlib import Path
-import hashlib,json,os
+import hashlib,json,os,shutil
 from playwright.sync_api import sync_playwright,expect
 root=Path(__file__).resolve().parent
 html=root/'Multiversal_MBF_01A_Tester.html'
@@ -7,7 +7,11 @@ expected='45ceb8105a581890cad5e8172f6d98b8c46823d40e8654e63e0166e4d9cc8c5f'
 assert hashlib.sha256(html.read_bytes()).hexdigest()==expected
 report={'sha256':expected,'bytes':len(html.read_bytes()),'file_origin':True,'checks':[]}
 with sync_playwright() as p:
- browser=p.chromium.launch(args=['--no-sandbox'])
+ executable=next((p for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if (p:=shutil.which(n))),None)
+ assert executable, 'No preinstalled Chromium-compatible browser'
+ browser=p.chromium.launch(executable_path=executable,args=['--no-sandbox'])
+ report['browser']=browser.version
+ report['executable']=executable
  for width,height in [(1440,900),(390,844),(320,780)]:
   ctx=browser.new_context(viewport={'width':width,'height':height},offline=True,reduced_motion='reduce')
   page=ctx.new_page(); errors=[];requests=[]
