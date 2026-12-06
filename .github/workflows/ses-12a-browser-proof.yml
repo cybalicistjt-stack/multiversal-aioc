@@ -1,0 +1,39 @@
+name: SES 12A exact cumulative offline proof
+on:
+  push:
+    branches: [work/ses-12a-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and test exact candidate
+        run: python evidence/ses/12a-browser-proof/prepare.py
+      - name: Install test-only dependency
+        run: pip install playwright==1.57.0
+      - name: Offline browser checks
+        run: |
+          set -e -o pipefail
+          python evidence/ses/12a-browser-proof/tests/browser.py evidence/ses/12a-browser-proof/dist/Multiversal_SES_12A_Tester.html | tee /tmp/ses12a-browser.json
+          for p in 11d 11c 11b 11a 10c 10b 10a 09c 09b 09a 08c 08b 08a 07c 07b 07a 06c 06b 06a 05c 05b 05a 04c 04b 04a 03c 03b 03a 02c; do
+            python evidence/ses/12a-browser-proof/prior$p.py evidence/ses/12a-browser-proof/dist/Multiversal_SES_12A_Tester.html | tee /tmp/ses12a-regression$p.json
+          done
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-12a-browser-evidence
+          path: |
+            /tmp/ses12a-browser.json
+            /tmp/ses12a-regression*.json
+            evidence/ses/12a-browser-proof/dist/Multiversal_SES_12A_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
