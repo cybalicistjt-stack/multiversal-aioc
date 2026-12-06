@@ -1,0 +1,38 @@
+name: MBF 04B exact native acceptance
+on:
+  push:
+    branches: [work/mbf-04b-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04b-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          echo 'e2e8b4b42bfe8ebcbe684b1463c6ea40410fab72f5832166076dcd4e49e12c0d  Multiversal_MBF_04A_Tester.html' | sha256sum -c -
+          python mbf04b_work/build.py
+          echo '24e1261878b31f7b49ee30148122f7b67cb06b09e388832b0cb6a2eef7014650  Multiversal_MBF_04B_Tester.html' | sha256sum -c -
+      - name: Native file entertainment and creature care acceptance
+        run: MBF_NATIVE=1 python mbf04b_work/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-04b-native-proof
+          path: |
+            evidence/mbf/04b-native-proof/Multiversal_MBF_04B_Tester.html
+            evidence/mbf/04b-native-proof/mbf04b_work/native_receipt.json
+            evidence/mbf/04b-native-proof/mbf04b_work/receipt.json
+            evidence/mbf/04b-native-proof/mbf04b_work/MBF_04B_*.png
+          retention-days: 14
