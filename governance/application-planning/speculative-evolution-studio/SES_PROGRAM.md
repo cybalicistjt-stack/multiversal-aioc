@@ -99,3 +99,7 @@ HTML `Multiversal_SES_07C_Tester.html`, 213,163 bytes, SHA-256 `d54688f254e9f0d6
 ### SES-DEV-08A — verified patch graph and migration
 
 HTML `Multiversal_SES_08A_Tester.html`, 222,901 bytes, SHA-256 `75891310ae0481556eb3c1ffb61412be382219bf8c8cd16b84c45fc76128f71c`; source ZIP SHA-256 `63648b5d14f7ebf76fb94743b639c01cc2cbf740d132b77d1f2e37cbf561fda9`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/10afc3ff3712a2a7da387f57e8f8cecaa4cebf11/evidence/ses/08a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47656018978): 37 new and 561 prior browser checks; 9 new and 130 prior focused groups. Exclusive movement, transit mortality, exact mass/census/marker accounting and separate occupancy reference. Next 08B.
+
+### SES-DEV-08B — verified ecological interactions and trophic budgets
+
+HTML `Multiversal_SES_08B_Tester.html`, 232,617 bytes, SHA-256 `693df400f7047a4f860a60b17e7d3faddf5b353abe7f65d052f8a5fbcdf1f2f3`; source ZIP SHA-256 `6876217f19279a074746ea94ebc0816b654c65fa02343b5f0bdbf43dcf46bb90`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/e0316f3f14993137bdd55852aea9f9afcccf0509/evidence/ses/08b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47657874954): 43 new and 598 prior browser checks; 9 new and 139 prior focused groups. Old-stock trophic flow, renewal and matched refinement. Next 08C.
