@@ -1,0 +1,44 @@
+name: MBF GFX-08 exact illustrated game native acceptance
+on:
+  push:
+    branches: [work/mbf-gfx08-native-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx08-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Reproduce exact candidate and check source integrity
+        run: |
+          echo 'acb09aafcc1aff10cc0932ee6c5a5540d3645cc527ae1f1ea054ac45894cf51a  mbf08_work/build.py' | sha256sum -c -
+          echo 'f73979a7b9120cf477076f4a596edb581b52222382fca600c0a6eeaaca9108f1  mbf08_work/test_native.py' | sha256sum -c -
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  mbf08_work/Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo '76aa0f07886c98b6f0f7e05d9f2ac88266ee5bf9aec87652e86906d2091b78d6  mbf08_work/Multiversal_MBF_GFX05_Icon_Lab.html' | sha256sum -c -
+          echo '080151f775d1e7a768777afbc03b1b77854e987c7169ceb6cb8295be39880566  mbf08_work/Multiversal_MBF_GFX06_Environment_Lab.html' | sha256sum -c -
+          echo 'ecfc2287d2fbf4d0b2846cfaa903796f68fc97f814797e971b2297720f947436  Multiversal_MBF_GFX07_Starter_Art_Lab.html' | sha256sum -c -
+          python mbf08_work/build.py
+          echo '14b49766aed1b9825d1c514c70e4e4f2b401e29550869feade41ae6b424fe2c9  Multiversal_MBF_GFX08_Illustrated_Game.html' | sha256sum -c -
+      - name: Native file origin, real storage and graphics parity
+        run: python mbf08_work/test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx08-native-proof
+          path: |
+            evidence/mbf/gfx08-native-proof/Multiversal_MBF_GFX08_Illustrated_Game.html
+            evidence/mbf/gfx08-native-proof/mbf08_work/gfx08_manifest.json
+            evidence/mbf/gfx08-native-proof/mbf08_work/gfx08_native_receipt.json
+            evidence/mbf/gfx08-native-proof/MBF_GFX08_1440.png
+            evidence/mbf/gfx08-native-proof/MBF_GFX08_390.png
+          retention-days: 14
