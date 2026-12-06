@@ -131,3 +131,7 @@ HTML `Multiversal_SES_10B_Tester.html`, 303,423 bytes, SHA-256 `364726b0878b7a8e
 ### SES-DEV-10C — verified procedural 2D visualization and lineage navigation
 
 HTML `Multiversal_SES_10C_Tester.html`, 317,554 bytes, SHA-256 `d7dcab7f9dcfae94be75dc1d454f660de4995d0e2f6b6f70126c61a3524c00ef`; source ZIP SHA-256 `b9473bcf2ba97402a69dfeb713d7fa951e74495fd679bb1943b99b93ccecc0d9`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/c71877436ed58e6e7f9b950118d652a73649b8af/evidence/ses/10c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47678620486): 38 new and 898 prior browser checks; 8 new and 204 prior focused groups. Test-only disclosure navigation repaired; HTML unchanged. Next 11A.
+
+### SES-DEV-11A — verified procedural mesh generation
+
+HTML `Multiversal_SES_11A_Tester.html`, 327,929 bytes, SHA-256 `7811b9a45217409a986c656e8c997ee1d22cb24e60f2417c84265f4d2df7f115`; source ZIP SHA-256 `0d2af4f36f991cfc7ba86efd00e59c634b0ef2b718f289cbc59648b4f4eefac4`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/62a81e0dc70b5a81a857bcd7f3cfc2b479d573bc/evidence/ses/11a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47678871555): 26 new and 936 prior browser checks; 7 new and 212 prior focused groups. Bounded convex geometry proxies, validated buffers and read-only specimen association. Next 11B.
