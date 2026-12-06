@@ -20,12 +20,13 @@ jobs:
       - name: Install test-only browser dependency
         run: |
           pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium
+          command -v chromium || command -v google-chrome || command -v chromium-browser
       - name: Real file and served origin storage acceptance
         shell: bash
         run: |
           set -e -o pipefail
-          export SES_CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          "$SES_CHROMIUM" --version
           python evidence/ses/12b-browser-proof/test_browser.py evidence/ses/12b-browser-proof/dist/Multiversal_SES_12B_Tester.html | tee /tmp/ses12b-browser.json
       - name: Cumulative offline browser regression
         shell: bash
