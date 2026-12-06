@@ -1,0 +1,39 @@
+name: SES 05C exact cumulative offline proof
+on:
+  push:
+    branches: [work/ses-05c-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and test exact candidate
+        run: python evidence/ses/05c-browser-proof/prepare.py
+      - name: Install test-only dependency
+        run: pip install playwright==1.57.0
+      - name: Offline browser checks
+        run: |
+          set -e -o pipefail
+          python evidence/ses/05c-browser-proof/tests/browser.py evidence/ses/05c-browser-proof/dist/Multiversal_SES_05C_Tester.html | tee /tmp/ses05c-browser.json
+          for p in 05b 05a 04c 04b 04a 03c 03b 03a 02c; do
+            python evidence/ses/05c-browser-proof/prior$p.py evidence/ses/05c-browser-proof/dist/Multiversal_SES_05C_Tester.html | tee /tmp/ses05c-regression$p.json
+          done
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-05c-browser-evidence
+          path: |
+            /tmp/ses05c-browser.json
+            /tmp/ses05c-regression*.json
+            evidence/ses/05c-browser-proof/dist/Multiversal_SES_05C_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
