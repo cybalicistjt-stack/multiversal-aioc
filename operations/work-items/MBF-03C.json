@@ -6,7 +6,7 @@
   "work_item_id": "MBF-03C",
   "attempt_id": "MBF-03C-attempt-001",
   "title": "Criminal and paranormal: heat and anomaly containment",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -66,20 +66,49 @@
         "result": "PASS"
       }
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-03C",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_03C_Tester.html",
+        "bytes": 450740,
+        "sha256": "90add7559d78db7f538703a4833676cb83824af014339dd7e0f850ae7df223c8"
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "c3f2883e8a5e5e5f3f221f9d0736d002097751fa",
+      "path": "evidence/mbf/03c-native-proof",
+      "operations": 38,
+      "pathways": 12,
+      "save_version": 8,
+      "verification": {
+        "run_id": 47689669658,
+        "artifact_id": 16004855072,
+        "artifact_digest": "sha256:d975cb23c8808659a54aa6d8b9662c4c8335528d2af5ec58babbd0bc14208f01",
+        "native_file": true,
+        "result": "PASS"
+      },
+      "limitations": [
+        "Per-business deterministic risk, provisional balance, artwork pending GFX10."
+      ]
+    }
   },
-  "active_substep": "heat_and_containment",
-  "next_action": "Implement and verify cumulative 03C tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-03D",
   "planned_successor": "MBF-03D",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Exact 03C native acceptance passed",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Native acceptance run 47689669658 passed."
+    }
   }
 }
