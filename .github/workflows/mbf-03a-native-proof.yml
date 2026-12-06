@@ -1,0 +1,41 @@
+name: MBF 03A exact native acceptance
+on:
+  push:
+    branches: [work/mbf-03a-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/03a-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Rebuild exact game and verify engine
+        run: |
+          echo 'cfdc8971694adbf07186b5ecdb44a2864cff7453d3952c4408fbbf4f7d8d8f86  Multiversal_MBF_GFX09_Tester.html' | sha256sum -c -
+          python mbf03a_work/build.py
+          echo '180410b35c6d29fdd5755764bae51bfbb8ceb8924a9b28d512f7a54a82db03f7  Multiversal_MBF_03A_Tester.html' | sha256sum -c -
+          cd mbf03a_work
+          node engine_test.cjs ../Multiversal_MBF_03A_Tester.html
+          node regression.cjs ../Multiversal_MBF_03A_Tester.html
+          node milestone_regression.cjs ../Multiversal_MBF_03A_Tester.html
+      - name: Native offline file navigation and game acceptance
+        run: MBF_NATIVE=1 python mbf03a_work/test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-03a-native-proof
+          path: |
+            evidence/mbf/03a-native-proof/Multiversal_MBF_03A_Tester.html
+            evidence/mbf/03a-native-proof/mbf03a_work/native_receipt.json
+            evidence/mbf/03a-native-proof/mbf03a_work/MBF_03A_*.png
+          retention-days: 14
