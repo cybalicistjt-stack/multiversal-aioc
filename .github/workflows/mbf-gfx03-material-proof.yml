@@ -1,0 +1,42 @@
+name: MBF GFX-03 exact material preview acceptance
+on:
+  push:
+    branches: [work/mbf-gfx03-material-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx03-material-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 numpy==2.3.5 playwright==1.57.0
+      - name: Verify exact preserved runtime derivatives and unchanged game
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo 'f840c36086d54420a35bd980ec5e32e5c8d71defedeb63098c49c5be3e083b42  Multiversal_MBF_GFX03_Material_Lab.html' | sha256sum -c -
+          python -m unittest -v verify_runtime
+      - name: Native offline file material lab acceptance
+        run: MBF_FILE_ORIGIN=1 python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx03-exact-material-proof
+          path: |
+            evidence/mbf/gfx03-material-proof/Multiversal_MBF_GFX03_Material_Lab.html
+            evidence/mbf/gfx03-material-proof/manifest.json
+            evidence/mbf/gfx03-material-proof/runtime_assets.json
+            evidence/mbf/gfx03-material-proof/local_receipt.json
+            evidence/mbf/gfx03-material-proof/browser_receipt.json
+            evidence/mbf/gfx03-material-proof/GFX03_1440.png
+            evidence/mbf/gfx03-material-proof/GFX03_390.png
+            evidence/mbf/gfx03-material-proof/GFX03_Tile_Repeat.png
+          retention-days: 14

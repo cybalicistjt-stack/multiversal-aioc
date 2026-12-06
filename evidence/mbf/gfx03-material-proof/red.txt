@@ -1,0 +1,17 @@
+test_baseline_unchanged (test_materials.Materials.test_baseline_unchanged) ... ok
+test_build_six_tiles (test_materials.Materials.test_build_six_tiles) ... FAIL
+test_fixture_determinism (test_materials.Materials.test_fixture_determinism) ... ok
+
+======================================================================
+FAIL: test_build_six_tiles (test_materials.Materials.test_build_six_tiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx03/test_materials.py", line 9, in test_build_six_tiles
+    self.assertEqual(len(m['assets']),6)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 6
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)
