@@ -87,3 +87,7 @@ HTML `Multiversal_SES_06C_Tester.html`, 173,480 bytes, SHA-256 `5006cb3f703d8d68
 ### SES-DEV-07A — verified checkpoint forks and lineage network
 
 HTML `Multiversal_SES_07A_Tester.html`, 190,541 bytes, SHA-256 `5b8e62f180becf6b387f56c8a2f63aabbbed2e5a8e416b1a975cce3ff71f8aa3`; source ZIP SHA-256 `c19d13ef2bf63a7bc95a1421184df69a9ebb039d1bcc661ab46de019b488e7f6`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/c9cfadc9f9e79cccddf8ca5dcbf8c33895641a43/evidence/ses/07a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47652057313): 42 new and 441 prior browser checks; 11 new and 100 prior focused groups. Immutable checkpoint prefix, typed ancestry and fork seed policies. No calibration, persistent recovery or species inference. Next 07B.
+
+### SES-DEV-07B — verified local loss, extinction and recolonization
+
+HTML `Multiversal_SES_07B_Tester.html`, 202,512 bytes, SHA-256 `9ae5fd3cd0af4f28ad5561100c1c94e7addbbe5fa96713c23ccae2e258b5bb4f`; source ZIP SHA-256 `fbf3208bcf620609de216c2781275c8408891dd10d13182c25256be5df9ef721`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/268853c2e928c1388d33452bd98d2cc1b1080e7f/evidence/ses/07b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47652891279): 38 new and 483 prior browser checks; 10 new and 111 prior focused groups. Integer scoped census, declared recovery and distinct failure/censoring, read-only fork checkpoint assessment. Next 07C.
