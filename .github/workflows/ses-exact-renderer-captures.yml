@@ -1,0 +1,87 @@
+name: SES exact renderer image captures
+on:
+  push:
+    branches: [work/ses-15c-render-captures]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact verified cumulative tester
+        run: python evidence/ses/15b-browser-proof/prepare.py
+      - name: Capture actual application rendering canvas
+        shell: bash
+        run: |
+          set -e
+          pip install playwright==1.57.0
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          mkdir -p /tmp/ses-gpu-captures
+          python - <<'PY'
+          import os,json,hashlib,base64
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root=Path('/tmp/ses-gpu-captures')
+          app=Path('evidence/ses/15b-browser-proof/dist/Multiversal_SES_15B_Tester.html').resolve()
+          digest=hashlib.sha256(app.read_bytes()).hexdigest()
+          assert digest=='0a2c59ef19dfcad3f04353f35bf227e7eab9b8ff98fe82312d30fb6031eb72f3'
+          receipt={'artifact_sha256':digest,'images':[]}
+          def save():
+              (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          with sync_playwright() as p:
+              browser=p.chromium.launch(executable_path=os.environ['SES_CHROMIUM'],headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+              try:
+                  session=browser.new_browser_cdp_session()
+                  receipt['gpu_info']=session.send('SystemInfo.getInfo')['gpu']
+              except Exception as exc: receipt['gpu_info_error']=str(exc)
+              page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1)
+              page.goto(app.as_uri())
+              page.locator('#nav-home').click()
+              def val(id,value):
+                  page.locator('#'+id).evaluate('(e,v)=>{e.value=String(v);e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));}',value)
+              def click(id): page.locator('#'+id).evaluate('e=>e.click()')
+              def capture(name,backend,angle=35):
+                  val('renderer-mode',backend)
+                  val('renderer-angle',angle)
+                  click('renderer-start')
+                  page.wait_for_function("""()=>{try{const r=JSON.parse(document.getElementById('renderer-result').textContent);return ['ready','failed'].includes(r.status)}catch(e){return false}}""",timeout=30000)
+                  r=json.loads(page.locator('#renderer-result').text_content())
+                  item={'name':name,'angle':angle,'report':r}
+                  receipt['images'].append(item);save()
+                  if r['active']!=backend or r['status']!='ready': return
+                  assert r['attempts'][-1]['details']['changedPixels']>0
+                  canvas=page.locator('#renderer-host canvas')
+                  if backend=='webgl2':
+                      raw=canvas.evaluate("c=>c.toDataURL('image/png').split(',')[1]")
+                      (root/(name+'.png')).write_bytes(base64.b64decode(raw))
+                  else:
+                      canvas.screenshot(path=str(root/(name+'.png')))
+                  item['png_sha256']=hashlib.sha256((root/(name+'.png')).read_bytes()).hexdigest()
+                  save()
+              for name,kind,x,y,h,n,angle in [
+                  ('01_webgl2_tapered','frustum',1,.5,2,32,35),
+                  ('02_webgl2_box','box',1,.5,2,16,45),
+                  ('03_webgl2_flat_body','frustum',1.5,1.0,.45,64,75),
+                  ('04_webgl2_tall_column','frustum',.5,.3,3,48,25)]:
+                  val('mesh-kind',kind)
+                  val('mesh-x',x);val('mesh-y',y);val('mesh-h',h);val('mesh-n',n)
+                  click('mesh-build');capture(name,'webgl2',angle)
+              capture('05_webgpu_tall_column','webgpu',25)
+              browser.close()
+          save()
+          assert any(x.get('png_sha256') for x in receipt['images']), 'No actual GPU API capture'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-exact-renderer-captures
+          path: /tmp/ses-gpu-captures/
+          retention-days: 14
+          if-no-files-found: warn
