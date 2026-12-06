@@ -2,7 +2,7 @@ from pathlib import Path
 import base64,gzip,json,hashlib,subprocess,shutil,sys
 r=Path(__file__).resolve().parent
 overlay=(r/'overlay.gz.b64').read_text().strip()
-assert hashlib.sha256(overlay.encode()).hexdigest()=='3c39d2fc03b67a57babdc3f3cea88b32e69fcf513c34aa7a974913ee9b81d742'
+assert hashlib.sha256(overlay.encode()).hexdigest()=='e7c8a6299a2770d495ba27874789c84db6360a9b6e5236012484c5d7b5e6872f'
 for name,data in json.loads(gzip.decompress(base64.b64decode(overlay))).items():
  (r/name).write_text(data,encoding='utf-8')
 p=r.parent/'14d-browser-proof'
@@ -13,8 +13,8 @@ a=r/'dist'/'Multiversal_SES_15A_Tester.html'
 for f in [a,r/'dist'/'repeat.html']:
  subprocess.run([sys.executable,str(r/'build.py'),str(f)],check=True)
 assert a.read_bytes()==(r/'dist'/'repeat.html').read_bytes()
-assert hashlib.sha256(a.read_bytes()).hexdigest()=='d20b2bd30baecf1e21541797a5bccf15afc70b145bbaa486841833fcd972c1e4'
-assert a.stat().st_size==525048
+assert hashlib.sha256(a.read_bytes()).hexdigest()=='438a3a6787d859073148931d538fb3a4acdd2184484cc397668761b1cb916a4d'
+assert a.stat().st_size==526897
 subprocess.run(['node',str(r/'verify_registry.cjs'),str(a),str(r/'L04-fixture-registry.json')],check=True)
 subprocess.run([sys.executable,str(r.parent/'14b-browser-proof'/'test_qualification.py'),str(a)],check=True)
 subprocess.run([sys.executable,str(r.parent/'14a-browser-proof'/'test_accessibility.py'),str(a)],check=True)
@@ -23,5 +23,5 @@ for cycle,test in [('15a','test_regression.cjs'),('14d','test_security.cjs'),('1
 for test in sorted(r.parent.glob('*-browser-proof/tests/*.cjs')):
  subprocess.run(['node',str(test),str(a)],check=True)
 for src,dst in [(p/'test_browser.py','prior14d.py'),*[(x,x.name) for x in sorted(p.glob('prior*.py'))]]:
- s=src.read_text().replace('14D_Tester','15A_Tester').replace("endswith('14D')","endswith('15A')").replace('7da29835badab8fc8b13c72229ff7a3a41b2edfd90d7874e1dbdfc517c7ea091','d20b2bd30baecf1e21541797a5bccf15afc70b145bbaa486841833fcd972c1e4')
+ s=src.read_text().replace('14D_Tester','15A_Tester').replace("endswith('14D')","endswith('15A')").replace('7da29835badab8fc8b13c72229ff7a3a41b2edfd90d7874e1dbdfc517c7ea091','438a3a6787d859073148931d538fb3a4acdd2184484cc397668761b1cb916a4d')
  (r/dst).write_text(s)
