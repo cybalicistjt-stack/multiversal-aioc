@@ -18,3 +18,11 @@ for v,t in [('10c','visualization'),('10b','morphometrics'),('10a','specimen'),(
 for src,dst in [(p/'tests'/'browser.py','prior10b.py'),*[(p/('prior'+v+'.py'),'prior'+v+'.py') for v in ['10a','09c','09b','09a','08c','08b','08a','07c','07b','07a','06c','06b','06a','05c','05b','05a','04c','04b','04a','03c','03b','03a','02c']]]:
  s=src.read_text().replace('10B_Tester','10C_Tester').replace("endswith('10B')","endswith('10C')").replace('364726b0878b7a8eaabc0c7709266efc21b2a604a5dcd14f29d7bd0ea46fb219','d7dcab7f9dcfae94be75dc1d454f660de4995d0e2f6b6f70126c61a3524c00ef')
  (r/dst).write_text(s)
+
+# Repair acceptance navigation: open the existing collapsed pedigree panel by user action.
+f=r/'tests'/'browser.py'
+s=f.read_text()
+a="loc('lineage-input').fill(json.dumps(x));click('viz-declared')"
+b="page.locator('#fork-panel details > summary').click();loc('lineage-input').fill(json.dumps(x));click('viz-declared')"
+assert s.count(a)==1
+f.write_text(s.replace(a,b))
