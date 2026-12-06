@@ -1,0 +1,40 @@
+name: MBF 03D exact native acceptance
+on:
+  push:
+    branches: [work/mbf-03d-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/03d-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          echo '90add7559d78db7f538703a4833676cb83824af014339dd7e0f850ae7df223c8  Multiversal_MBF_03C_Tester.html' | sha256sum -c -
+          python mbf03d_work/build.py
+          echo 'ed35cf7af62be6e3fb7434225dfb872db955abaf6e4b47da6de64618d0347fcb  Multiversal_MBF_03D_Tester.html' | sha256sum -c -
+          node mbf03d_work/test.cjs
+          node mbf03d_work/balance.cjs
+      - name: Native file browser and real local storage acceptance
+        run: MBF_NATIVE=1 python mbf03d_work/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-03d-native-proof
+          path: |
+            evidence/mbf/03d-native-proof/Multiversal_MBF_03D_Tester.html
+            evidence/mbf/03d-native-proof/mbf03d_work/native_receipt.json
+            evidence/mbf/03d-native-proof/mbf03d_work/balance_receipt.json
+            evidence/mbf/03d-native-proof/mbf03d_work/MBF_03D_*.png
+          retention-days: 14
