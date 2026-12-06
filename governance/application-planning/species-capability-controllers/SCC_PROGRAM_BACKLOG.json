@@ -10,9 +10,9 @@
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
   "total_cycles": 37,
-  "delivered_cycles": 31,
+  "delivered_cycles": 32,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-28D",
+  "proposed_next": "SCC-28E",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -255,7 +255,7 @@
       "id": "SCC-28D",
       "name": "Spellbooks, living tomes, bonding and independent book abilities",
       "scope": "Ordinary book instances and spell contents, access/inscription/study/ritual and decoding; Living Spellbooks.PDF base chassis, 8h bonding, one active bond, prior inert book, personality development and refusal DC15, HP/AC/repair/destruction, stored versus known/prepared spells, independent book level, milestones, cantrip reaction, ritual storage, movement, replication, concentration, telepathy, ten high-level ability modules including Chronicle/Soulbound/Arcane Evolution; explicit conflicting capacity/level/slot mechanics held pending owner reconciliation. Review 737 Living Spellbook catalog records, separate 17 source chassis/rule/personality/module rows from 720 expansion rows; avoid stacking host modifiers as separate items. Companion link without duplicate actor identity.",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
     },
     {
@@ -1321,6 +1321,46 @@
     },
     "holds": [
       "Mana source includes competing category/tier pools and reserve wording; reviewed current pool and access maxima required. Cantrip threshold uses at least one available base mana as explicit local fixture interpretation; true reserve semantics unresolved. Reserve cost=spell level and consequence preview are historical source-scoped references, not native-adopted rules; above-ordinary-level overreach held until owner policy reconciled. Numeric catalog range is inferred where completion fields indicate; target/LOS/components/Abjurist offensive restrictions and detailed resolution need reviewed evidence. No independent comparison of all completed spell mechanics against original pages. No universal ritual, concentration check, counterspell, fatigue, recovery or XP engine. Book/item casts held for SCC-28D/E; other caster policies held. Caster identity and grant evidence local, not authoritative profile projection or multiuser permission; no resource mutation, item consumption, action budget, spell resolution, persistence or direct file URL/physical-device proof. Edge test added after implementation. Earlier source/native holds retained."
+    ]
+  },
+  "scc28d_receipt": {
+    "scope": "Ordinary spellbook instances, living tome bonds, spell storage, personality, progression, durability and source-specific ability requests",
+    "source_refs": {
+      "living": {
+        "file": "Living Spellbooks.PDF",
+        "sha256": "1c860f5697f278210b8afd1275e88c544d4bfff5e28db3d84209c4b600d3c1c1",
+        "pages": "All 11 pages locally extracted and embedded"
+      },
+      "implements": {
+        "file": "Magic charge holders.PDF",
+        "sha256": "7db1b047a24037ebfd783c6a25d210546584e90f272f85031bba1f9eb22b745d",
+        "pages": "All 12 pages extracted and embedded; ordinary tomes p.6"
+      },
+      "catalog": {
+        "file": "expanded_living_spellbooks_and_magic_charge_holders_all_genres.csv",
+        "sha256": "9330cb953171667374e7233c9dbf70fcc2261c163006c7832d33a8976d7e353d",
+        "rows_included": 801,
+        "living_rows": 737,
+        "living_source_rows": 17,
+        "living_expansion_rows": 720,
+        "ordinary_tome_rows": 64,
+        "ordinary_source_rows": 4,
+        "ordinary_expansion_rows": 60,
+        "review": "Full record inspection and provenance retained in tester; source/expansion classes separated, not all 720 unique expansion mechanics individually reconciled. Catalog copy-suffix source lineage not established."
+      },
+      "spell_catalog": "SCC-28C 385 spell records; SCCMagic read-only caster proof; SCCNpcController existing actor identity/observations"
+    },
+    "behavior": "Unique ordinary and living book instances, full searchable item records, no independent rule/personality/ability module items; separate contents, known/prepared proof, study at 1h per spell level, verified ritual storage L8+, no automatic repertoire grants. 8-hour single active living-book bond per caster with explicit replacement/inert prior book; L1 capacity 5, L20 25, reviewed intermediate capacity; independent book level, 15+5*level HP reference, AC 13+proficiency, speed 5/20 ft, observed personality plus catalog-derived affinity cues. Destruction at zero HP, repair 8h/100GP and reviewed HP; local repair returns unbonded. Optional existing actor link with uniqueness and matching observed HP/max HP, no additional creature spawn. 24 operation templates including stored spell refusal DC15, reaction sharing by round, Evasion, Emergency Shield, ritual, movement, telepathy and all 10 high-level modules: Chronicle charges, Soulbound hour, replication range/expiry/natural-1 failure preview, distinct dual concentration pair and both saves, Nexus daily level-six cap, Anchor, Sentinel source-only defensive names, Beacon range, Page supplied d10, independent action preview. Conservative later disputed milestone gates plus reviewed conflict evidence; owner-scoped intent receipts, no canonical spell/resource/action/HP mutation; stale/replay gates, local recharge history, JSON export, read-only SCCSpellbooks seam.",
+    "tester": {
+      "name": "Multiversal_SCC_28D.html",
+      "bytes": 9432971,
+      "sha256": "66303d33c0cf5580fe88854670cd11c765361f7dd5b56dd9e62cd893a9d29010",
+      "prior_sha256": "c0b526da884167b48be24221955aecc64f7678ef7f07acbf61a2fd7e27fa028e",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Focused Chromium Playwright RED on SCC-28C missing book workspace; GREEN on SCC-28D. New edge suite after implementation passed for 801 catalog rows, ordinary study, bond/capacity, all ten high-level module paths, actor link, repair, export and authorization. Fresh three batches on exact final file: 8/8 + 8/8 + 4/4 = all 20 available SCC-23–28D behavioral suites exit 0. Earlier edge structural counts adapted to cumulative length; behavioral assertions unchanged. 31 previous embedded JSON payloads byte-identical, only prior shared navigation/roadmap script changed, 32 preceding tabs accessible, 375px no overflow, no browser JS errors. Exact file SHA256 and byte size verified. Earlier SCC-04–22 scripts unavailable. Test-writing supporting skill file unavailable; new edge suite written after implementation, not independent RED."
+    },
+    "holds": [
+      "Conflicting storage growth wording and 25 endpoint; intermediate reviewed cap required rather than adopting catalog house rule. Replication L12/L18, Dual Concentration L15/L19, Soulbound L17/L20 held to later gate and explicit reviewed evidence. Chronicle caster/allies conflict and slot versus mana semantics not canonically reconciled. Sentinel's Glyph's Shield/Absorb Elements/Sanctuary are absent as exact names in 385-row catalog, represented as source-only requests with no substitution. No universal XP, time, resource-free casting, mastery or personality formula. Affinity counts, round-shared reaction guard, local one-use Soulbound reserve, repair unbonded state, inert rebond hold, L1 actor link matching and reviewed advance/expiry outcomes are conservative fixture decisions. Independent initiative not granted. Expanded unique item effects searchable but not automatically bound to runtime; no native item ownership, live spell, action, resurrection, concentration, HP, persistence, time, inventory or material transactions. Existing linked actor max HP progression held until owner can project matching values. No direct file URL/physical-device verification; earlier source/native holds retained."
     ]
   }
 }
