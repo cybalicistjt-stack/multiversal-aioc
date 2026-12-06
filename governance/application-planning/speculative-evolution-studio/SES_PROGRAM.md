@@ -143,3 +143,7 @@ HTML `Multiversal_SES_11B_Tester.html`, 341,634 bytes, SHA-256 `8bc9337ca8e08fd7
 ### SES-DEV-11C — verified capability-selected GPU and fallback
 
 HTML `Multiversal_SES_11C_Tester.html`, 358,766 bytes, SHA-256 `c8e69cb2f2b410dce133548110d1562bbeac64a30aa14e1faee16b315816469f`; source ZIP SHA-256 `e6beaf0fd299c25bd7ae2498221ac3442e74467d98e8c6b04e146e569265b075`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/9dc0e01851215ae6e912b68f93a464a65d1c8bc3/evidence/ses/11c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47684294788): 47 new and 995 prior browser checks; 7 new and 226 prior focused groups. Actual WebGL2/Canvas2D draw and loss; WebGPU adapter unavailable, fallback verified. Next 11D.
+
+### SES-DEV-11D — verified renderer resource and quality pilot
+
+HTML `Multiversal_SES_11D_Tester.html`, 369,441 bytes, SHA-256 `d38f0a68aed18f9513ea3a510587b30e288dd8931f5300439a73b0864452f690`; source ZIP SHA-256 `bdca4e3afd8ef17c1e237a8e2b9e08e3bb41b6e46a9990ff2d1dc389b9223a00`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/0a525e621527e377d9dac9c130013ce7584473e4/evidence/ses/11d-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47686203135): 40 new and 1042 prior browser checks; 6 new and 233 prior focused groups. Actual hosted Canvas2D 60.0097 s, 3601 redraws, p95 interval 16.8 ms; fixed-view readback, not physical-device qualification. Next 12A.
