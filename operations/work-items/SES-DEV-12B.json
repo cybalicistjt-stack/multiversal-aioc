@@ -88,18 +88,25 @@
       },
       "proof": {
         "branch": "work/ses-12b-browser-proof",
-        "head": "886526baabe3bc6494100a9832be7d532135a658",
+        "head": "498abd4b64800d121eb5382d470da579e011b688",
         "path": "evidence/ses/12b-browser-proof/",
-        "run_id": 47689951432,
+        "run_id": 47689942531,
         "observed_status": "in_progress",
-        "repair": "Pin ubuntu-24.04; unchanged HTML and test payload"
+        "repair": "Pin ubuntu-24.04; unchanged HTML and test payload",
+        "prior_failure": {
+          "run_id": 47689642114,
+          "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
+          "classification": "runner configuration",
+          "evidence": "Exact cumulative reconstruction and focused regression step passed; Playwright 1.57 browser installer rejected Ubuntu 26.04; real-browser tests skipped. Changed workflow to installed system Chromium; HTML unchanged."
+        }
       },
       "verification": {
         "exact_baseline": "PASS",
         "repeat_build": "PASS",
         "inline_syntax": "7/7",
         "local_real_browser": "UNAVAILABLE: net::ERR_BLOCKED_BY_ADMINISTRATOR on file and served origin in previous attempt",
-        "remote_acceptance": "PENDING"
+        "remote_acceptance": "PENDING",
+        "hosted_reconstruction_and_focused_regression": "PASS run 47689642114; exact 404468-byte candidate"
       },
       "prior_failed_proof": {
         "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
@@ -113,7 +120,7 @@
     }
   },
   "active_substep": "exact_candidate_hosted_storage_acceptance",
-  "next_action": "Inspect exact run 47689951432 at head 886526baabe3bc6494100a9832be7d532135a658; diagnose first terminal failure or verify browser evidence and artifact before selecting 12C. Reconcile control-plane branch through PR-only publication.",
+  "next_action": "Inspect run 47689942531 at exact repaired head 498abd4b64800d121eb5382d470da579e011b688; diagnose terminal failure or verify exact artifact and regression receipts before selecting 12C.",
   "planned_successor": "SES-DEV-12C",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
@@ -125,7 +132,7 @@
     "last_material_progress": {
       "seq": 3,
       "kind": "causal_runner_configuration_repair",
-      "evidence": "Run 47689642114 failed on unsupported Ubuntu 26.04; exact reconstruction passed. New head 886526baabe3bc6494100a9832be7d532135a658 pins Ubuntu 24.04, run 47689951432 in progress; unchanged candidate HTML SHA-256."
+      "evidence": "Exact candidate unchanged; focused gate passed; installer compatibility failure diagnosed and changed workflow to runner-provided Chromium."
     },
     "active_stall": false,
     "terminal_response_allowed": false
