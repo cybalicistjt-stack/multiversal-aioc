@@ -1,0 +1,40 @@
+name: MBF GFX-05 exact icon preview acceptance
+on:
+  push:
+    branches: [work/mbf-gfx05-icon-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx05-icon-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Verify exact runtime and unchanged game
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo '76aa0f07886c98b6f0f7e05d9f2ac88266ee5bf9aec87652e86906d2091b78d6  Multiversal_MBF_GFX05_Icon_Lab.html' | sha256sum -c -
+          python verify_runtime.py
+      - name: Native offline file icon acceptance
+        run: MBF_FILE_ORIGIN=1 python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx05-exact-icon-proof
+          path: |
+            evidence/mbf/gfx05-icon-proof/Multiversal_MBF_GFX05_Icon_Lab.html
+            evidence/mbf/gfx05-icon-proof/manifest.json
+            evidence/mbf/gfx05-icon-proof/local_receipt.json
+            evidence/mbf/gfx05-icon-proof/browser_receipt.json
+            evidence/mbf/gfx05-icon-proof/GFX05_1440.png
+            evidence/mbf/gfx05-icon-proof/GFX05_390.png
+          retention-days: 14
