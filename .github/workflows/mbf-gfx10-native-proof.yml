@@ -1,0 +1,39 @@
+name: MBF GFX10 exact native acceptance
+on:
+  push:
+    branches: [work/mbf-gfx10-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx10-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          echo 'ed35cf7af62be6e3fb7434225dfb872db955abaf6e4b47da6de64618d0347fcb  Multiversal_MBF_03D_Tester.html' | sha256sum -c -
+          echo '90add7559d78db7f538703a4833676cb83824af014339dd7e0f850ae7df223c8  Multiversal_MBF_03C_Tester.html' | sha256sum -c -
+          python mbf_gfx10_work/build.py
+          echo '939052a8da72af5a484344c6203a369ec2e4af3ce5a60731807fd69e004bacab  Multiversal_MBF_GFX10_Tester.html' | sha256sum -c -
+      - name: Native file graphics and gameplay acceptance
+        run: MBF_NATIVE=1 python mbf_gfx10_work/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx10-native-proof
+          path: |
+            evidence/mbf/gfx10-native-proof/Multiversal_MBF_GFX10_Tester.html
+            evidence/mbf/gfx10-native-proof/mbf_gfx10_work/native_receipt.json
+            evidence/mbf/gfx10-native-proof/mbf_gfx10_work/manifest.json
+            evidence/mbf/gfx10-native-proof/mbf_gfx10_work/GFX10_*.png
+          retention-days: 14
