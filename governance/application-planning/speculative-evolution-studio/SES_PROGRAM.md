@@ -95,3 +95,7 @@ HTML `Multiversal_SES_07B_Tester.html`, 202,512 bytes, SHA-256 `9ae5fd3cd0af4f28
 ### SES-DEV-07C — verified divergence and hybridization evidence
 
 HTML `Multiversal_SES_07C_Tester.html`, 213,163 bytes, SHA-256 `d54688f254e9f0d6e4a600241d89e9906f01a73c80920c60d94b7d17925e1bd7`; source ZIP SHA-256 `64788713ba6ad2a098c702f5d26ca1a06ead5a0600a73b7327f139eb01bd13ee`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/25c9db6afe0a67c0a6f0b7e71ba1d10396ee4d53/evidence/ses/07c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47653821164): 40 new and 521 prior browser checks; 9 new and 121 prior focused groups. Conditional directional barriers, separate lineage divergence and marker transmission evidence, no automatic species inference. Next 08A.
+
+### SES-DEV-08A — verified patch graph and migration
+
+HTML `Multiversal_SES_08A_Tester.html`, 222,901 bytes, SHA-256 `75891310ae0481556eb3c1ffb61412be382219bf8c8cd16b84c45fc76128f71c`; source ZIP SHA-256 `63648b5d14f7ebf76fb94743b639c01cc2cbf740d132b77d1f2e37cbf561fda9`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/10afc3ff3712a2a7da387f57e8f8cecaa4cebf11/evidence/ses/08a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47656018978): 37 new and 561 prior browser checks; 9 new and 130 prior focused groups. Exclusive movement, transit mortality, exact mass/census/marker accounting and separate occupancy reference. Next 08B.
