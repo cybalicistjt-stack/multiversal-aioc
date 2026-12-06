@@ -107,3 +107,7 @@ HTML `Multiversal_SES_08B_Tester.html`, 232,617 bytes, SHA-256 `693df400f7047a4f
 ### SES-DEV-08C — verified environmental change and counterfactual scenarios
 
 HTML `Multiversal_SES_08C_Tester.html`, 244,435 bytes, SHA-256 `48d576c88fa796fde95d000d92d6953f74aba70997f71cd798293668a04f48bf`; source ZIP SHA-256 `98ea1870366765381a3c55c71a1a72211d9a9f525a776017ef99a886681326db`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/18d2cfc728b996973fe0aff67c6e1ae6937fe8ce/evidence/ses/08c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47659267114): 41 new and 641 prior browser checks; 9 new and 148 prior focused groups. Matched conditional scenarios with explicit environmental feedback, refugia and retained censored/failed outcomes. Next 09A.
+
+### SES-DEV-09A — verified stage-specific reaction norms
+
+HTML `Multiversal_SES_09A_Tester.html`, 252,210 bytes, SHA-256 `d08d9a6a56dd0a1c78a4d20ca0d735f040e77334a54b903abb6d169efbd3adea`; source ZIP SHA-256 `0b41805727ae5385c2fc1311e1462f6a55b7e3dcff0f35e69216cd3c8c806825`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/262edde4753b563f2805a10bdafc9bdd775d81af/evidence/ses/09a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47660305434): 37 new and 682 prior browser checks; 10 new and 157 prior focused groups. Latent trait preservation, reversible acclimation, persistent developmental commitments and separate observation error. Next 09B.
