@@ -71,3 +71,7 @@ HTML `Multiversal_SES_05B_Tester.html`, 129,797 bytes, SHA-256 `7e5fc2fa38a3d85e
 ### SES-DEV-05C — verified conditional survival and physiological constraints
 
 HTML `Multiversal_SES_05C_Tester.html`, 137,929 bytes, SHA-256 `8f28aea7dfc625ff29845bfdeb70d30cc97a7af39afdcd6cf4cfca094e85f0e6`; source ZIP 105,790 bytes, SHA-256 `8247f12cc2f459b5d077a6a752d0739122a00d8fe1fc4f70d947115386f81d68`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/c75de5c1141bec3b642534d41ea96228e29de020/evidence/ses/05c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47599134642): 34 new and 298 prior browser checks; 8 new and 68 prior focused groups. Conditional hazard ledger and diagnostic-only constraints. No live integration or calibration. Next 06A.
+
+### SES-DEV-06A — verified reproductive eligibility and recruitment
+
+HTML `Multiversal_SES_06A_Tester.html`, 148,009 bytes, SHA-256 `ebe7f76cc5c4d5822ccb5ca60725199f0f2d1c867ce59f9a0b8be1a542021354`; source ZIP SHA-256 `303f34a9d9b7aa74583686cc57448e705886db61115e4c3a3c9f4c949dbc897a`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/1d492c0527f93ef799d4c434ceda8a539dcdebd5/evidence/ses/06a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47601583829): 39 new and 332 prior browser checks; 8 new and 76 prior focused groups. Bounded count, provisioning, recruitment and newborn timing reference. No integrated biology or calibration. Next 06B.
