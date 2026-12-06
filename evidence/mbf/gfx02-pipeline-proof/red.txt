@@ -1,0 +1,115 @@
+test_bad_crop (test_pipeline.PipelineTests.test_bad_crop) ... FAIL
+test_bad_hash (test_pipeline.PipelineTests.test_bad_hash) ... FAIL
+test_bad_metadata (test_pipeline.PipelineTests.test_bad_metadata) ... FAIL
+test_budget (test_pipeline.PipelineTests.test_budget) ... FAIL
+test_deterministic_dedup (test_pipeline.PipelineTests.test_deterministic_dedup) ... FAIL
+test_duplicate_id (test_pipeline.PipelineTests.test_duplicate_id) ... FAIL
+test_missing_fallback (test_pipeline.PipelineTests.test_missing_fallback) ... FAIL
+test_path_escape (test_pipeline.PipelineTests.test_path_escape) ... FAIL
+test_svg_external_rejected (test_pipeline.PipelineTests.test_svg_external_rejected) ... FAIL
+test_svg_simple (test_pipeline.PipelineTests.test_svg_simple) ... FAIL
+test_unapproved_blocked (test_pipeline.PipelineTests.test_unapproved_blocked) ... FAIL
+
+======================================================================
+FAIL: test_bad_crop (test_pipeline.PipelineTests.test_bad_crop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 23, in test_bad_crop
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_hash (test_pipeline.PipelineTests.test_bad_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 20, in test_bad_hash
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_metadata (test_pipeline.PipelineTests.test_bad_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 29, in test_bad_metadata
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_budget (test_pipeline.PipelineTests.test_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 34, in test_budget
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True,total_limit=10)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_deterministic_dedup (test_pipeline.PipelineTests.test_deterministic_dedup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 15, in test_deterministic_dedup
+    self.assertEqual(css,compile_assets(self.man,self.p,fixture=True)[0]);self.assertEqual(css.count('data:image/webp;base64,'),1);self.assertEqual(receipt['unique_derivatives'],1);self.assertEqual(receipt['css_bytes'],len(css.encode()));self.assertEqual(receipt['assets'][0]['dimensions'],[64,64]);self.assertIn('#050710',css)
+                                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_duplicate_id (test_pipeline.PipelineTests.test_duplicate_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 32, in test_duplicate_id
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_fallback (test_pipeline.PipelineTests.test_missing_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 42, in test_missing_fallback
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_path_escape (test_pipeline.PipelineTests.test_path_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 26, in test_path_escape
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_svg_external_rejected (test_pipeline.PipelineTests.test_svg_external_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 37, in test_svg_external_rejected
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p,fixture=True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_svg_simple (test_pipeline.PipelineTests.test_svg_simple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 39, in test_svg_simple
+    self.a.update(kind='svg',master='good.svg',size=[24,24],bucket='icons_svg');(self.p/'good.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2L22 22" stroke="#ffffff"/></svg>');self.a['master_sha256']=hashlib.sha256((self.p/'good.svg').read_bytes()).hexdigest();css,r=compile_assets(self.man,self.p,fixture=True);self.assertIn('data:image/svg+xml;base64,',css)
+                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'data:image/svg+xml;base64,' not found in ''
+
+======================================================================
+FAIL: test_unapproved_blocked (test_pipeline.PipelineTests.test_unapproved_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/mbf_gfx02/test_pipeline.py", line 17, in test_unapproved_blocked
+    with self.assertRaises(ValueError):compile_assets(self.man,self.p)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.021s
+
+FAILED (failures=11)

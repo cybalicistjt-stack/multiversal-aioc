@@ -1,0 +1,41 @@
+name: MBF GFX-02 deterministic asset pipeline
+on:
+  push:
+    branches: [work/mbf-gfx02-pipeline-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx02-pipeline-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Verify unchanged game, pipeline tests and rebuild exact lab
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo 'a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
+          python -m unittest -v test_pipeline
+          python build_lab.py
+          echo 'a22dd5faaae3fded0119cecbd485be923a0455be5206007ef11f88307318c294  Multiversal_MBF_GFX02_Asset_Lab.html' | sha256sum -c -
+      - name: Native offline file lab acceptance
+        run: MBF_FILE_ORIGIN=1 python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx02-exact-pipeline-proof
+          path: |
+            evidence/mbf/gfx02-pipeline-proof/Multiversal_MBF_GFX02_Asset_Lab.html
+            evidence/mbf/gfx02-pipeline-proof/receipt.json
+            evidence/mbf/gfx02-pipeline-proof/browser_receipt.json
+            evidence/mbf/gfx02-pipeline-proof/GFX02_1440.png
+            evidence/mbf/gfx02-pipeline-proof/GFX02_390.png
+          retention-days: 14
