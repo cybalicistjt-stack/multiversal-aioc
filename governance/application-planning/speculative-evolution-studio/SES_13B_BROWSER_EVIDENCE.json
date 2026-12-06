@@ -1,0 +1,50 @@
+{
+  "version": "13B",
+  "filename": "Multiversal_SES_13B_Candidate.html",
+  "bytes": 452616,
+  "sha256": "1e6a3dbf934f345b6d3c2e8532ce214e4f14e3f116c84ebc0aa772c41235ed19",
+  "source_and_tests": {
+    "filename": "Multiversal_SES_13B_Candidate_Source_and_Test_Package.zip",
+    "bytes": 264141,
+    "sha256": "77c444f370eae86da302bb3ad0de2a0560e464bc0ed75df3b18b8ba04a9544a4"
+  },
+  "durable_reconstruction": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "6840a18af903d313f2c8469b2a07a811e169d755",
+    "path": "evidence/ses/13b-browser-proof/",
+    "method": "python evidence/ses/13b-browser-proof/prepare.py"
+  },
+  "verification": {
+    "deterministic_build": "PASS",
+    "focused": "10/10 plus cumulative hosted focused",
+    "independent_browser": {
+      "run_id": 47702928963,
+      "test_commit": "6840a18af903d313f2c8469b2a07a811e169d755",
+      "artifact_id": 16010850334,
+      "artifact_bytes": 161446,
+      "artifact_sha256": "c83b6296a8d289dfd7679eef4a1626ac22372cbde580d3b6c7764d1f865468f2",
+      "passed": 11,
+      "prior_passed": 1201,
+      "prior_groups": 34,
+      "all_receipts_match_exact_html": true,
+      "origin": "file://",
+      "checks": [
+        "file title",
+        "unfrozen partition blocked",
+        "analytic synthetic fit",
+        "actual metadata fit receipt download",
+        "holdout edit invalidates receipt but does not influence refit",
+        "invalid prior rejected",
+        "synthetic recovery with no empirical claim",
+        "empirical fit blocked",
+        "clear removes receipt",
+        "320px reflow",
+        "no page errors or external requests"
+      ]
+    }
+  },
+  "limitations": [
+    "Bounded normal-location synthetic reference with known common observation noise, analytic posterior, direct draws, 128 prior-generated recovery trials. No MCMC or empirical fit.",
+    "All nine empirical cases blocked; no structural/environmental/demographic uncertainty estimation, biological parameter defaults, independent empirical holdout or device qualification."
+  ]
+}
