@@ -1,0 +1,40 @@
+name: MBF 02D exact native acceptance
+on:
+  push:
+    branches: [work/mbf-02d-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/02d-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact build and economy regression
+        run: |
+          python mbf02d_work/build.py
+          echo '82919057c549177c88cd36ac8c94b3da22fa35416dd5b4d6645688004ab39354  Multiversal_MBF_02D_Tester.html' | sha256sum -c -
+          cd mbf02d_work
+          node engine_test.cjs
+          node regression.cjs ../Multiversal_MBF_02D_Tester.html
+          node pacing.cjs > pacing_receipt.json
+      - run: python mbf02d_work/test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-02d-native-proof
+          path: |
+            evidence/mbf/02d-native-proof/Multiversal_MBF_02D_Tester.html
+            evidence/mbf/02d-native-proof/mbf02d_work/native_browser_receipt.json
+            evidence/mbf/02d-native-proof/mbf02d_work/pacing_receipt.json
+            evidence/mbf/02d-native-proof/mbf02d_work/MBF_02D_Milestones_*.png
+          retention-days: 14
