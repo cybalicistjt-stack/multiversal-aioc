@@ -7,7 +7,7 @@ expected='45ceb8105a581890cad5e8172f6d98b8c46823d40e8654e63e0166e4d9cc8c5f'
 assert hashlib.sha256(html.read_bytes()).hexdigest()==expected
 report={'sha256':expected,'bytes':len(html.read_bytes()),'file_origin':True,'checks':[]}
 with sync_playwright() as p:
- executable=next((p for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if (p:=shutil.which(n))),None)
+ executable=next((candidate for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if (candidate:=shutil.which(n))),None)
  assert executable, 'No preinstalled Chromium-compatible browser'
  browser=p.chromium.launch(executable_path=executable,args=['--no-sandbox'])
  report['browser']=browser.version
