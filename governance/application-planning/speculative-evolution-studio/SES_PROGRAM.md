@@ -67,3 +67,7 @@ HTML `Multiversal_SES_05A_Tester.html`, 121,064 bytes, SHA-256 `8fa7d040631efc4c
 ### SES-DEV-05B — verified conservative resource and reserve budgets
 
 HTML `Multiversal_SES_05B_Tester.html`, 129,797 bytes, SHA-256 `7e5fc2fa38a3d85ef48f0ff33d6cbf296cb4c23b4146f4f734be4870a4e2489f`; source ZIP 87,093 bytes, SHA-256 `30979781ca7ea7c3175f4f81e6314724c0ce265704157a3ec2a82ba6fddeb87d`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/99574883c5b0bb55147b7d7a6dfac5e49deabcac/evidence/ses/05b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47595787567): 32 new and 266 prior browser checks; 8 new and 60 prior focused groups. Exact allocation, energy ledger, no duplicated investment; no live integration or calibration. Next 05C.
+
+### SES-DEV-05C — verified conditional survival and physiological constraints
+
+HTML `Multiversal_SES_05C_Tester.html`, 137,929 bytes, SHA-256 `8f28aea7dfc625ff29845bfdeb70d30cc97a7af39afdcd6cf4cfca094e85f0e6`; source ZIP 105,790 bytes, SHA-256 `8247f12cc2f459b5d077a6a752d0739122a00d8fe1fc4f70d947115386f81d68`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/c75de5c1141bec3b642534d41ea96228e29de020/evidence/ses/05c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47599134642): 34 new and 298 prior browser checks; 8 new and 68 prior focused groups. Conditional hazard ledger and diagnostic-only constraints. No live integration or calibration. Next 06A.
