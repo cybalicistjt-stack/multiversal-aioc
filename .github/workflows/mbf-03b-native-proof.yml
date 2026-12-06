@@ -1,0 +1,36 @@
+name: MBF 03B exact native acceptance
+on:
+  push:
+    branches: [work/mbf-03b-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/03b-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Exact candidate and baseline
+        run: |
+          echo '95c979be063fcdf89d15b1e9df079ca53c4e695f9a0b1bf430163a97e1315355  Multiversal_MBF_03B_Tester.html' | sha256sum -c -
+          echo '180410b35c6d29fdd5755764bae51bfbb8ceb8924a9b28d512f7a54a82db03f7  Multiversal_MBF_03A_Tester.html' | sha256sum -c -
+      - run: python test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-03b-native-proof
+          path: |
+            evidence/mbf/03b-native-proof/Multiversal_MBF_03B_Tester.html
+            evidence/mbf/03b-native-proof/native_receipt.json
+            evidence/mbf/03b-native-proof/local_receipt.json
+            evidence/mbf/03b-native-proof/MBF_03B_*.png
+          retention-days: 14
