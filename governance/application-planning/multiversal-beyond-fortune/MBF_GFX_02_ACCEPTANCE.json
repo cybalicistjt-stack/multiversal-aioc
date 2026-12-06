@@ -1,0 +1,99 @@
+{
+  "cycle": "MBF-GFX-02",
+  "lab": {
+    "filename": "Multiversal_MBF_GFX02_Asset_Lab.html",
+    "bytes": 6752,
+    "sha256": "f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef"
+  },
+  "source_kit": {
+    "filename": "Multiversal_MBF_GFX02_Pipeline_and_Tests.zip",
+    "bytes": 269820,
+    "sha256": "5464b160533f16f31775574547e26e668802f7238886ea169d86bd4016afd014",
+    "note": "Original pre-repair package; revised exact build and tests preserved here."
+  },
+  "baseline": {
+    "bytes": 42678,
+    "sha256": "c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c"
+  },
+  "pipeline_tests": "14/14 PASS",
+  "browser_tests": {
+    "sha256": "f99c82ba59ba493b9f5df5ab4cc8f78ae6a1c14b089a1f6d1bd7144b1df9f1ef",
+    "mode": "offline_set_content",
+    "checks": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "decode_dedup_modes_keyboard_fallback": "PASS",
+        "200_percent_no_horizontal_overflow": "PASS",
+        "external_requests": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "decode_dedup_modes_keyboard_fallback": "PASS",
+        "200_percent_no_horizontal_overflow": "PASS",
+        "external_requests": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": [
+          320,
+          780
+        ],
+        "decode_dedup_modes_keyboard_fallback": "PASS",
+        "200_percent_no_horizontal_overflow": "PASS",
+        "external_requests": 0,
+        "page_errors": 0
+      }
+    ],
+    "browser": "144.0.7559.96",
+    "result": "PASS"
+  },
+  "asset_count": 3,
+  "unique_derivatives": 2,
+  "asset_css_bytes": 1365,
+  "baseline_plus_asset_css_bytes": 44043,
+  "fixture_only": true,
+  "final_art_integration": "NOT_RUN",
+  "independent_file_origin": "PASS",
+  "repair": {
+    "failed_run": 47651070796,
+    "reason": "Hosted browser at 200% text had horizontal overflow",
+    "fix": "Wrap long text, zero min-width, wrap buttons; use rem-based body text and strengthen test to assert 32px body text.",
+    "local_pipeline": "14/14 PASS",
+    "local_browser": "1440,390,320 PASS at 200% actual body text",
+    "native_file": "PASS"
+  },
+  "repository": "cybalicistjt-stack/multiversal-aioc",
+  "commit": "f2398e8dfc2ef0bf7c8680869200e4cac806396e",
+  "path": "evidence/mbf/gfx02-pipeline-proof",
+  "verification": {
+    "pipeline": "14/14 PASS",
+    "rebuild": "PASS",
+    "baseline_unchanged": true,
+    "independent_browser": {
+      "run_id": 47651367340,
+      "artifact_id": 15988332033,
+      "artifact_sha256": "b88489727e9fdbc72d239d7ce38cda725d1a6ab90c7ed00cc6534ce5a9e17d61",
+      "viewports": [
+        1440,
+        390,
+        320
+      ],
+      "native_file": true,
+      "actual_200_percent_body_text": "PASS",
+      "external_requests": 0,
+      "page_errors": 0,
+      "result": "PASS"
+    }
+  },
+  "limitations": [
+    "Fixture assets only; no production art integration",
+    "No physical device, human or assistive-technology testing"
+  ]
+}
