@@ -73,20 +73,22 @@
         }
       }
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "REFERENCE_COMPARISON_DELIVERED",
+    "comparison_receipt": "governance/application-planning/multiversal-beyond-fortune/MBF_GFX_01_REFERENCE_RECEIPT.json",
+    "owner_direction": "pending explicit confirmation"
   },
-  "active_substep": "visual_direction_comparison",
-  "next_action": "Generate reference boards and present comparison to owner; record chosen direction before production.",
+  "active_substep": "owner_direction_confirmation",
+  "next_action": "Confirm B+A working hybrid or another direction; then close GFX-01 and select GFX-02. Reference board and lab delivered; no gameplay change.",
   "planned_successor": "MBF-GFX-02",
   "successor_rule": "Advance only after prior cumulative artifact verified and current scope reconciled; preserve other lanes.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Generated three-way board, reconstructed responsive reference lab, delivered source kit; owner direction gate",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true
   }
 }
