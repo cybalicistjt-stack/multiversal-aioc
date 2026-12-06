@@ -1,0 +1,32 @@
+{
+  "cycle": "MBF-03B",
+  "owner_feedback": "Progression way too fast; compare similar games",
+  "artifact": {
+    "filename": "Multiversal_MBF_03B_Tester.html",
+    "bytes": 445048,
+    "sha256": "95c979be063fcdf89d15b1e9df079ca53c4e695f9a0b1bf430163a97e1315355"
+  },
+  "baseline_sha256": "180410b35c6d29fdd5755764bae51bfbb8ceb8924a9b28d512f7a54a82db03f7",
+  "operations": 32,
+  "pathways": 10,
+  "save_version": 7,
+  "local_tests": "8/8 engine; 5 widths 320–1440; all modes 200%; v6 import, gates, magic/science, automation reload; local file URL blocked by policy, storage shim",
+  "pacing": {
+    "benchmark": "AdVenture Capitalist Steam data analysis: lemonade manager $1000, initial $1/0.6s, base payback 600s; MBF market manager 1200 CR, 8/4s, same initial payback. Reference values, not benchmarked player times.",
+    "sources": [
+      "https://teemo.dev/game-design/adventure-capitalist/systems/purchase-and-cycle-rules/",
+      "https://teemo.dev/game-design/adventure-capitalist/systems/unlocks-and-milestones/",
+      "https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i",
+      "https://egg-inc.fandom.com/wiki/Research",
+      "https://kolibri-games.helpshift.com/hc/en/3-idle-miner-tycoon/faq/48-how-does-the-prestige-system-work/?l=en&p=web"
+    ],
+    "changes": "market 4s and 1200 CR manager; other existing duration x3 and manager price x6; milestones 25/50/100, expansion gates 25/50/75 within same pathway; retain legacy jobs and actual previous manager costs",
+    "simulation": "1s deterministic policy; no offline; first milestone reinvest-first seconds: 140,452,378,360,464,442,482,482,526,556; manager-first: 684,978,774,765,968,930,914,914,1066,1096. Order commerce/mining/transport/agriculture/manufacturing/technology/mercenary/exploration/magic/science. Third-business unlock in 49–75 minutes for 3-business paths under expansion-focused policy. Fourth business in commerce/mining not reached at four-hour cap. Not human or optimal-play results."
+  },
+  "limitations": [
+    "Dedicated new pathway art pending GFX10",
+    "Global research tree later; current science research branches are operation specializations",
+    "Balance values provisional, human and long-horizon tests still required",
+    "Native acceptance pending at submission"
+  ]
+}
