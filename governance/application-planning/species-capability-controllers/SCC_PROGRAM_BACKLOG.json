@@ -10,9 +10,9 @@
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
   "total_cycles": 32,
-  "delivered_cycles": 3,
+  "delivered_cycles": 4,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-04",
+  "proposed_next": "SCC-05",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -83,7 +83,7 @@
     {
       "id": "SCC-04",
       "name": "Character-sheet and live-play integration",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
     },
     {
@@ -396,6 +396,39 @@
       "Existing SCC-01 manuscript reconciliation and SCC-02 native/tester adapter holds retained.",
       "Shared architecture module registry and sample compositions are design decisions; no source canon promoted.",
       "Native device and file URL navigation not tested; Chromium loaded exact HTML content."
+    ]
+  },
+  "scc04_receipt": {
+    "scope": "Shared character creation, sheet, combat, downtime and GM controller surfaces; private fixture only",
+    "surfaces": [
+      "creation",
+      "sheet",
+      "combat",
+      "downtime",
+      "gm"
+    ],
+    "composition_count": 27,
+    "architecture": "Single preview subject selection and retained surface context; isolated creation draft; capability-filtered operations; role, subject and context checks; SCC-03 validator reused through local fixture bridge; no independent rule engine. Responsive rule inspector with source and owner references, modal keyboard escape and focus restoration.",
+    "source_refs": {
+      "cswe_backlog_blob": "f61046eeaaf77ada8b83153d5cd4f757f522b523",
+      "cswe_transition_blob": "96bdaaaeaf7843b23dc4c7db2ddbc539d443b7a5",
+      "cswe_status": "94/107; next N10; separate Q06 → UXR-I0 rebaseline/approval → I1–I7",
+      "ui_design_bible": "local supplied UI_DESIGN_BIBLE.md §8, §14.3"
+    },
+    "tester": {
+      "name": "Multiversal_SCC_04.html",
+      "bytes": 1394009,
+      "sha256": "1813daeb503d790d51e77eb53f87bd541366bb6766563e83fe47d1b6f8cd1cb1",
+      "prior_sha256": "9c01a35ea536ea47da8809d7c0414a2319838d9e00bf9981d114ef78732c4c67",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Chromium Playwright set_content: focused RED on SCC-03 missing playTab, GREEN on SCC-04. 27 profiles, draft isolation and preview promotion, combat session gate, shared SCC-03 receipt, surface continuity, observer/GM/subject restrictions, inspector escape/focus, unresolved/stale/refresh, JSON export, three exact prior JSON payloads, 26 species, 32-cycle plan, 28 inventory entries and 18 contract filter, 375px responsive layout, no JS errors. Regression harness corrected inventory option label to actual Contract."
+    },
+    "holds": [
+      "No actual native character sheet or live-play integration, GM authentication, campaign state, owner actions, persistence or timing legality proved.",
+      "Surface context and role selectors are synthetic; operation preview is not execution. No real grant, XP, or character mutation.",
+      "Creation draft use affects only preview subject, not canonical character.",
+      "Inspector is responsive modal; actual host pinning and persistent panel behavior deferred.",
+      "SCC-01 manuscript and SCC-02/03 adapter and native execution holds retained; browser file navigation and physical-device tests not run."
     ]
   }
 }
