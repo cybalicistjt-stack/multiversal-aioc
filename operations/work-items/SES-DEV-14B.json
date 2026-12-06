@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ses",
+  "program_id": "SES",
+  "work_item_id": "SES-DEV-14B",
+  "attempt_id": "SES-DEV-14B-attempt-001",
+  "title": "Offline and actual device qualification",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 14A.",
+  "authority_type": "owner_scoped_standalone_ses_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_ses_tester",
+  "source_program": "governance/application-planning/speculative-evolution-studio/SES_PROGRAM.md",
+  "research_receipt": {
+    "repo": "cybalicistjt-stack/NCG",
+    "ref": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+    "study": "docs/studies/ses/",
+    "handoff": "docs/studies/ses/OPS5_HANDOFF.md",
+    "roadmap": "docs/studies/ses/DEVELOPMENT_PLAN.md",
+    "registry": "docs/studies/ses/benchmarks/L09-development-roadmap.json",
+    "audit": "docs/studies/ses/benchmarks/L10-final-audit.json"
+  },
+  "scope": {
+    "in_scope": [
+      "Actual offline file-origin cold open, no external runtime dependency, actual browser storage transaction/rollback and portable recovery.",
+      "Record browser capability fallback/context loss and storage denial/quota as actually exercised; physical device qualification only with actual hardware receipt; report unavailable devices.",
+      "Cumulative standalone HTML and exact focused/cumulative acceptance."
+    ],
+    "boundaries": [
+      "No native product integration, product authority, spending, release or unrelated lane mutation.",
+      "No claim of physical-device performance, manual AT, OS storage exhaustion or empirical qualification from hosted browser/emulation."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "version": "14A",
+      "filename": "Multiversal_SES_14A_Candidate.html",
+      "bytes": 480721,
+      "sha256": "8dad4708d86b08104100c96153921017206064d7d8020c42c5a670e3184c7d67",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_14A_Candidate_Source_and_Test_Package.zip",
+        "bytes": 142092,
+        "sha256": "4ff6ce6bb8bc0679cc5ed7ec3bf02480de8ab60ccb3dfe71958be02d6bb4cbc2"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "ad1e6e822b158577b3e9fedb23ec24cb3bfc8ffe",
+        "path": "evidence/ses/14a-browser-proof/",
+        "method": "python evidence/ses/14a-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "8/8 plus cumulative hosted focused",
+        "independent_browser": {
+          "run_id": 47706323286,
+          "test_commit": "ad1e6e822b158577b3e9fedb23ec24cb3bfc8ffe",
+          "artifact_id": 16011885363,
+          "artifact_bytes": 170350,
+          "artifact_sha256": "5f6ec1ef66e9c12f05b8f5acc62835d67d9206614eeb76bf334711e72b357327",
+          "passed": 14,
+          "prior_passed": 1233,
+          "prior_groups": 37,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "checks": [
+            "file title",
+            "keyboard skip link focuses main",
+            "guided index includes every laboratory",
+            "keyboard jump focuses exact heading",
+            "keyboard return to index",
+            "guided and expert share exact draft schema and state",
+            "all tables captioned and keyboard scrollable",
+            "static interactive form labels",
+            "reduced motion preference and described graph regions",
+            "graph text-only toggle preserves parent table",
+            "visible keyboard focus style",
+            "responsive reflow and target height at four widths",
+            "existing workspace navigation preserved",
+            "no page errors or external requests"
+          ]
+        }
+      },
+      "limitations": [
+        "Guided/expert are navigation presentations over the same schema. Manual screen reader and physical touchscreen tests NOT_RUN. Actual hosted DOM and keyboard results do not certify accessibility or physical devices."
+      ]
+    },
+    "artifact_status": "PROVISIONAL_OFFLINE_DIAGNOSTIC_CANDIDATE_HOSTED_ACCEPTANCE_PENDING",
+    "candidate": {
+      "filename": "Multiversal_SES_14B_Candidate.html",
+      "bytes": 487034,
+      "sha256": "ff6dd10b0ce144a6fe55bf3a7b77359cf90b75febca99f592c40dc245e82730e",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_14B_Candidate_Source_and_Test_Package.zip",
+        "bytes": 144723,
+        "sha256": "769e41c1da376a8b077974c038fe26c2c8638c75fbc57e2c972d49a6d7046983"
+      },
+      "proof": {
+        "commit": "59ab6bbe2b439f74ad069da675338976f50c5dc5",
+        "branch": "work/ses-14b-browser-proof",
+        "run_id": 47707054833,
+        "status": "in_progress"
+      },
+      "verification": {
+        "focused_static": 8,
+        "local_prior_focused": 49,
+        "inline_syntax": "7/7",
+        "deterministic_build": "PASS",
+        "prior_static_dom_ids": 608,
+        "new_dom_ids": 7,
+        "hosted_browser": "PENDING"
+      },
+      "limitations": [
+        "Probe uses isolated temporary database and does not access canonical storage. Fingerprint identifies selected file only. Network hint is not offline proof. Real WebGL loss conditional on supported backend; browser quota override is not OS storage exhaustion; API denial fault injection not real private mode. All physical device, thermal, manual AT and sustained measurements NOT_RUN."
+      ]
+    }
+  },
+  "active_substep": "offline_browser_acceptance",
+  "next_action": "Inspect exact run 47707054833 at 59ab6bbe2b439f74ad069da675338976f50c5dc5; diagnose failure or verify exact receipts including browser quota and context loss outcome; record physical-device gaps before selecting 14C.",
+  "planned_successor": "SES-DEV-14C",
+  "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
