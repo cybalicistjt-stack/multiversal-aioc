@@ -1,0 +1,64 @@
+{
+  "version": "14C",
+  "filename": "Multiversal_SES_14C_Candidate.html",
+  "bytes": 496944,
+  "sha256": "5e20ba53ce64aa160e3bf47a21872acce98781a207428db657992b51ce8d1a4e",
+  "source_and_tests": {
+    "filename": "Multiversal_SES_14C_Candidate_Source_and_Test_Package.zip",
+    "bytes": 294322,
+    "sha256": "bf10362bd3afcadb84330ad10d7ed223c7edb649618a1ddcf6869ed4deb4d9e1"
+  },
+  "durable_reconstruction": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+    "path": "evidence/ses/14c-browser-proof/",
+    "method": "python evidence/ses/14c-browser-proof/prepare.py"
+  },
+  "verification": {
+    "deterministic_build": "PASS",
+    "focused": "9/9 plus cumulative focused",
+    "independent_browser": {
+      "run_id": 47709082197,
+      "test_commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+      "artifact_id": 16012532082,
+      "artifact_bytes": 180392,
+      "artifact_sha256": "f133bc245a153fc7df4e20a4e5ab1be48df762d012ed42b74092c479445de0f5",
+      "passed": 9,
+      "prior_passed": 1259,
+      "prior_groups": 39,
+      "all_receipts_match_exact_html": true,
+      "origin": "file://",
+      "cold_page_p95_ms": 236.45637599997826,
+      "cold_page_scope": "fresh offline pages; warm browser process; includes harness wait",
+      "pilot": {
+        "founders": [
+          8,
+          32,
+          64,
+          128
+        ],
+        "p95_tick_ms": [
+          0.5,
+          0.6000000000349246,
+          1.099999999976717,
+          null
+        ],
+        "completed": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "refused_128_measured": 10
+      },
+      "physical_device": "NOT_RUN",
+      "memory": "NOT_MEASURED",
+      "thermal": "NOT_RUN"
+    }
+  },
+  "limitations": [
+    "Current legacy integrated profile: one patch, one trait, <=32 ticks, <=128 founders; effective recruitment <=64 units; 64-founder no-reproduction pilot is not general capacity.",
+    "W1–W3 exact profile BLOCKED; W4/W5 full workloads NOT_RUN. W0 fresh offline page timing pending. Yield between independent trials; no worker scheduling or interaction paint measurement. Memory, thermal, sustained rendering and physical device NOT_RUN.",
+    "Preflight makes limit explicit; historical model and archived checkpoint replay unchanged. Broader scientific engine capacity requires versioned expansion."
+  ]
+}

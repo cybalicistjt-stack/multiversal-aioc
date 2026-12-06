@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ses",
+  "program_id": "SES",
+  "work_item_id": "SES-DEV-14D",
+  "attempt_id": "SES-DEV-14D-attempt-001",
+  "title": "Privacy and security acceptance",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 14C.",
+  "authority_type": "owner_scoped_standalone_ses_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_ses_tester",
+  "source_program": "governance/application-planning/speculative-evolution-studio/SES_PROGRAM.md",
+  "research_receipt": {
+    "repo": "cybalicistjt-stack/NCG",
+    "ref": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+    "study": "docs/studies/ses/",
+    "handoff": "docs/studies/ses/OPS5_HANDOFF.md",
+    "roadmap": "docs/studies/ses/DEVELOPMENT_PLAN.md",
+    "registry": "docs/studies/ses/benchmarks/L09-development-roadmap.json",
+    "audit": "docs/studies/ses/benchmarks/L10-final-audit.json"
+  },
+  "scope": {
+    "in_scope": [
+      "Actual data-only import and permission-sensitive exact export preview tests; adversarial malformed inputs, no runtime network.",
+      "Explicit scoped local saved-data deletion with stale preview rejection, preserve unrelated slot and live state; independent review gaps block affected claims.",
+      "Cumulative standalone HTML and focused/cumulative acceptance receipts."
+    ],
+    "boundaries": [
+      "No native product integration, product authority, spending, release or unrelated lane mutation.",
+      "No secure erasure, authenticated rights, production security, independent human security review or physical-device certification."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "version": "14C",
+      "filename": "Multiversal_SES_14C_Candidate.html",
+      "bytes": 496944,
+      "sha256": "5e20ba53ce64aa160e3bf47a21872acce98781a207428db657992b51ce8d1a4e",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_14C_Candidate_Source_and_Test_Package.zip",
+        "bytes": 294322,
+        "sha256": "bf10362bd3afcadb84330ad10d7ed223c7edb649618a1ddcf6869ed4deb4d9e1"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+        "path": "evidence/ses/14c-browser-proof/",
+        "method": "python evidence/ses/14c-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "9/9 plus cumulative focused",
+        "independent_browser": {
+          "run_id": 47709082197,
+          "test_commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+          "artifact_id": 16012532082,
+          "artifact_bytes": 180392,
+          "artifact_sha256": "f133bc245a153fc7df4e20a4e5ab1be48df762d012ed42b74092c479445de0f5",
+          "passed": 9,
+          "prior_passed": 1259,
+          "prior_groups": 39,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "cold_page_p95_ms": 236.45637599997826,
+          "cold_page_scope": "fresh offline pages; warm browser process; includes harness wait",
+          "pilot": {
+            "founders": [
+              8,
+              32,
+              64,
+              128
+            ],
+            "p95_tick_ms": [
+              0.5,
+              0.6000000000349246,
+              1.099999999976717,
+              null
+            ],
+            "completed": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "refused_128_measured": 10
+          },
+          "physical_device": "NOT_RUN",
+          "memory": "NOT_MEASURED",
+          "thermal": "NOT_RUN"
+        }
+      },
+      "limitations": [
+        "Current legacy integrated profile: one patch, one trait, <=32 ticks, <=128 founders; effective recruitment <=64 units; 64-founder no-reproduction pilot is not general capacity.",
+        "W1–W3 exact profile BLOCKED; W4/W5 full workloads NOT_RUN. W0 fresh offline page timing pending. Yield between independent trials; no worker scheduling or interaction paint measurement. Memory, thermal, sustained rendering and physical device NOT_RUN.",
+        "Preflight makes limit explicit; historical model and archived checkpoint replay unchanged. Broader scientific engine capacity requires versioned expansion."
+      ]
+    },
+    "artifact_status": "PROVISIONAL_PRIVACY_CANDIDATE_HOSTED_ACCEPTANCE_PENDING",
+    "candidate": {
+      "filename": "Multiversal_SES_14D_Candidate.html",
+      "bytes": 507582,
+      "sha256": "7da29835badab8fc8b13c72229ff7a3a41b2edfd90d7874e1dbdfc517c7ea091",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_14D_Candidate_Source_and_Test_Package.zip",
+        "bytes": 296545,
+        "sha256": "c8b166c9e087d1e1544f42472a144d81237719f85c2a188dd1d67622d0f243a5"
+      },
+      "proof": {
+        "commit": "7b5162f8f3415238017af7b963768b29f5584e64",
+        "branch": "work/ses-14d-browser-proof",
+        "run_id": 47710123532,
+        "status": "in_progress"
+      },
+      "verification": {
+        "focused": 8,
+        "prior_locally_available_focused": 50,
+        "prior_static": 16,
+        "inline_syntax": "7/7",
+        "deterministic_build": "PASS",
+        "prior_static_dom_ids": 624,
+        "new_dom_ids": 14,
+        "hosted_browser": "PENDING"
+      },
+      "limitations": [
+        "Exact export preview displays permitted payload only on explicit request; local permissions not authentication. Deletion restricted to selected saved checkpoint slot or saved draft key; live fields/history retained; other tabs may resave. Slot deletion transactional, draft deletion not cross-tab atomic. Inspection capped at 512 revisions and 32 MiB; corrupt or oversized inventory blocked. Logical deletion not secure disk erasure.",
+        "Independent human security review, authenticated rights, actual device testing and production qualification NOT_RUN."
+      ]
+    }
+  },
+  "active_substep": "bounded_privacy_security_acceptance",
+  "next_action": "Inspect exact run 47710123532 at 7b5162f8f3415238017af7b963768b29f5584e64; diagnose failure or verify exact receipts and retain independent review gaps before 15A.",
+  "planned_successor": "SES-DEV-15A",
+  "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
