@@ -1,0 +1,46 @@
+name: MBF 01D exact cumulative offline proof
+on:
+  push:
+    branches: [work/mbf-01d-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: evidence/mbf/01d-browser-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact baseline and rebuild
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          python mbf01d_work/build.py
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          node mbf01d_work/test_save.cjs Multiversal_MBF_01D_Tester.html
+          node mbf01d_work/test_manager.cjs Multiversal_MBF_01D_Tester.html
+          node mbf01d_work/test_prior_engine.cjs Multiversal_MBF_01D_Tester.html
+      - run: pip install playwright==1.57.0
+      - name: Native file-origin persistence and retained browser regressions
+        run: |
+          MBF_FILE_ORIGIN=1 python mbf01d_work/test_browser.py
+          MBF_FILE_ORIGIN=1 python mbf01d_work/prior_test_browser.py
+          MBF_FILE_ORIGIN=1 python mbf01d_work/prior_test_prior_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-01d-exact-offline-proof
+          path: |
+            evidence/mbf/01d-browser-proof/Multiversal_MBF_01D_Tester.html
+            evidence/mbf/01d-browser-proof/MBF_01D_Browser_Evidence.json
+            evidence/mbf/01d-browser-proof/MBF_01D_Manager_Browser_Evidence.json
+            evidence/mbf/01d-browser-proof/MBF_01D_Prior_Browser_Evidence.json
+            evidence/mbf/01d-browser-proof/MBF_01D_1440.png
+            evidence/mbf/01d-browser-proof/MBF_01D_390.png
+          retention-days: 14
