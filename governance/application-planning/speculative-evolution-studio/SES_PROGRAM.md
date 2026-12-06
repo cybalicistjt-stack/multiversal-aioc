@@ -115,3 +115,7 @@ HTML `Multiversal_SES_09A_Tester.html`, 252,210 bytes, SHA-256 `d08d9a6a56dd0a1c
 ### SES-DEV-09B — verified developmental topology and viable intermediates
 
 HTML `Multiversal_SES_09B_Tester.html`, 264,200 bytes, SHA-256 `3ff5983341b40ca5be41483e63ae17d3680f38cf377f9c6c95abb40dda4ba3a5`; source ZIP SHA-256 `06b3edcd5d22f3dc32131bfc112c2879c93dd64dc40a378a2f27fb7b7e82a003`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/de180e73b6c17585c8cdeb60a75630efa93684ff/evidence/ses/09b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47661477467): 41 new and 719 prior browser checks; 10 new and 167 prior focused groups. Transactional modular topology, explicit intervention and separate structural, geometry and functional evidence. Next 09C.
+
+### SES-DEV-09C — verified functional trait and life-history coupling
+
+HTML `Multiversal_SES_09C_Tester.html`, 275,126 bytes, SHA-256 `ce3a11b7d1949d705bd85669c726feef1652d6381ce7954764769a01390de027`; source ZIP SHA-256 `9cc1582e5b5d285c7651ff5b3aa124103ead723fd2bc2b0e8da42ddeba54bcf5`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/69bd600aa5b660b24308fa87038c24f9d73023d2/evidence/ses/09c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47662197058): 44 new and 760 prior browser checks; 9 new and 177 prior focused groups. Scoped functional diagnostics and conservative resource allocation from committed anatomy. Next 10A.
