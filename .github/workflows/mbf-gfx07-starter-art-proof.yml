@@ -1,0 +1,40 @@
+name: MBF GFX-07 exact starter artwork preview acceptance
+on:
+  push:
+    branches: [work/mbf-gfx07-starter-art-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx07-starter-art-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Verify exact runtime and unchanged game
+        run: |
+          echo 'c9b738ddaec3dd005fc226aaa6a1528e021da77eb34fcbc4acb6943912c6d10c  Multiversal_MBF_01D_Tester.html' | sha256sum -c -
+          echo 'ecfc2287d2fbf4d0b2846cfaa903796f68fc97f814797e971b2297720f947436  Multiversal_MBF_GFX07_Starter_Art_Lab.html' | sha256sum -c -
+          python -m unittest -v verify_runtime
+      - name: Native offline file starter artwork acceptance
+        run: MBF_FILE_ORIGIN=1 python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx07-exact-starter-art-proof
+          path: |
+            evidence/mbf/gfx07-starter-art-proof/Multiversal_MBF_GFX07_Starter_Art_Lab.html
+            evidence/mbf/gfx07-starter-art-proof/manifest.json
+            evidence/mbf/gfx07-starter-art-proof/local_receipt.json
+            evidence/mbf/gfx07-starter-art-proof/browser_receipt.json
+            evidence/mbf/gfx07-starter-art-proof/GFX07_1440.png
+            evidence/mbf/gfx07-starter-art-proof/GFX07_390.png
+          retention-days: 14
