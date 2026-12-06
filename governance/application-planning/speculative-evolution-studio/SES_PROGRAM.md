@@ -75,3 +75,7 @@ HTML `Multiversal_SES_05C_Tester.html`, 137,929 bytes, SHA-256 `8f28aea7dfc625ff
 ### SES-DEV-06A — verified reproductive eligibility and recruitment
 
 HTML `Multiversal_SES_06A_Tester.html`, 148,009 bytes, SHA-256 `ebe7f76cc5c4d5822ccb5ca60725199f0f2d1c867ce59f9a0b8be1a542021354`; source ZIP SHA-256 `303f34a9d9b7aa74583686cc57448e705886db61115e4c3a3c9f4c949dbc897a`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/1d492c0527f93ef799d4c434ceda8a539dcdebd5/evidence/ses/06a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47601583829): 39 new and 332 prior browser checks; 8 new and 76 prior focused groups. Bounded count, provisioning, recruitment and newborn timing reference. No integrated biology or calibration. Next 06B.
+
+### SES-DEV-06B — verified stage transitions and census accounting
+
+HTML `Multiversal_SES_06B_Tester.html`, 156,633 bytes, SHA-256 `ce58c28c53f4deee3c255b2fd2ded279a934044e18df4fab40fde45b91bd3e3d`; source ZIP SHA-256 `9b9fb764081744f738d4d84e6ec89da21304c6a7d01b561095118ffe97ecdc5d`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/60aeafc2782ab891b374cfb99a588dafe6828bd6/evidence/ses/06b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47603203105): 36 new and 371 prior browser checks; 8 new and 84 prior focused groups. Exclusive individual outcomes, integer census, separate fractional expectations. Next 06C.
