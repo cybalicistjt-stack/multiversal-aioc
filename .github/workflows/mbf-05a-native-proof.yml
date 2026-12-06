@@ -1,0 +1,45 @@
+name: MBF 05A exact native acceptance
+on:
+  push:
+    branches: [work/mbf-05a-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.57.0
+      - run: test -x /usr/bin/chromium
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          python mbf04c_work/build.py
+          python mbf04d_work/build.py Multiversal_MBF_04C_Tester.html Multiversal_MBF_04D_Tester.html
+          echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
+          mkdir -p mbf05a_work
+          tar -xzf mbf05a_scripts.tar.gz -C mbf05a_work
+          python mbf05a_work/build.py Multiversal_MBF_04D_Tester.html Multiversal_MBF_05A_Tester.html
+          echo '6211296915bad334f906a84559eca3b4ef9f5a5404fe7920ad0faae46faec400  Multiversal_MBF_05A_Tester.html' | sha256sum -c -
+          node mbf05a_work/test.cjs Multiversal_MBF_05A_Tester.html Multiversal_MBF_04D_Tester.html
+      - name: Native reality and persistence acceptance
+        run: MBF_NATIVE=1 python mbf05a_work/browser.py Multiversal_MBF_05A_Tester.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-05a-native-proof
+          path: |
+            evidence/mbf/04c-native-proof/Multiversal_MBF_05A_Tester.html
+            evidence/mbf/04c-native-proof/mbf05a_work/
+          retention-days: 14
