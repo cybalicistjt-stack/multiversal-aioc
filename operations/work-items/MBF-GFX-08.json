@@ -6,7 +6,7 @@
   "work_item_id": "MBF-GFX-08",
   "attempt_id": "MBF-GFX-08-attempt-001",
   "title": "Visual vertical slice and owner review",
-  "status": "in_progress",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner requested GFX08 and Continue; technical acceptance only, visual decision pending.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -309,10 +309,10 @@
         }
       }
     },
-    "artifact_status": "TECHNICALLY_VERIFIED_CANDIDATE",
+    "artifact_status": "VERIFIED_OWNER_APPROVED_CANDIDATE",
     "acceptance": {
       "cycle": "MBF-GFX-08",
-      "status": "technical_candidate_verified_owner_review_pending",
+      "status": "candidate_verified_owner_approved",
       "artifact": {
         "filename": "Multiversal_MBF_GFX08_Illustrated_Game.html",
         "bytes": 358180,
@@ -354,7 +354,12 @@
           "result": "PASS"
         }
       },
-      "owner_review": "pending explicit acceptance of integrated visual slice; Continue authorized technical closeout, not explicit final visual approval",
+      "owner_review": {
+        "decision": "approved",
+        "evidence": "Owner current conversation: 'Continue, I approve' following GFX08 native acceptance and explicit request for visual approval.",
+        "date": "2026-12-06",
+        "scope": "integrated visual direction and playable candidate; not final asset rights or release approval"
+      },
       "limitations": [
         "No real-device, human, assistive-technology or final rights acceptance.",
         "Formal contrast/performance review remains separate; no claim of complete final release acceptance.",
@@ -362,22 +367,22 @@
       ]
     }
   },
-  "active_substep": "owner_visual_review",
-  "next_action": "Owner accepts the illustrated vertical slice or directs visual corrections; then reconcile GFX08 closeout before MBF-02A.",
+  "active_substep": "verified",
+  "next_action": "MBF-02A",
   "planned_successor": "MBF-02A",
   "successor_rule": "After integrated owner acceptance and verified closeout; preserve other lanes.",
   "execution_guard": {
     "continue_turns": 1,
     "stall_nudges": 0,
-    "material_progress_seq": 1,
+    "material_progress_seq": 2,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": "Exact illustrated candidate native run 47669962976 passed; artifact 15995484992 verified.",
+    "last_material_progress": "Owner explicitly approved GFX08 integrated illustrated game.",
     "active_stall": false,
     "terminal_response_allowed": true,
     "stop_reason": {
-      "kind": "owner_only",
-      "evidence": "MBF_GFX_PROGRAM.md requires owner decision at GFX08. Native technical verification passed, but explicit integrated visual acceptance not recorded."
+      "kind": "completed",
+      "evidence": "Native acceptance run 47669962976 success and owner explicit visual approval."
     }
   }
 }
