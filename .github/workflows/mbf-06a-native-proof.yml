@@ -1,0 +1,65 @@
+name: MBF 06A exact native acceptance
+on:
+  push:
+    branches: [work/mbf-06a-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.57.0
+      - run: test -x /usr/bin/chromium
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          python mbf04c_work/build.py
+          python mbf04d_work/build.py Multiversal_MBF_04C_Tester.html Multiversal_MBF_04D_Tester.html
+          echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
+          mkdir -p mbf05a_work
+          tar -xzf mbf05a_scripts.tar.gz -C mbf05a_work
+          python mbf05a_work/build.py Multiversal_MBF_04D_Tester.html Multiversal_MBF_05A_Tester.html
+          echo '6211296915bad334f906a84559eca3b4ef9f5a5404fe7920ad0faae46faec400  Multiversal_MBF_05A_Tester.html' | sha256sum -c -
+          echo '4d28372a4f45c0d12980631cef877ebe22e46330dd552fec7f30fe6bff6870eb  mbf05b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05b_work
+          tar -xzf mbf05b_scripts.tar.gz -C mbf05b_work
+          python mbf05b_work/build.py Multiversal_MBF_05A_Tester.html Multiversal_MBF_05B_Tester.html
+          echo '315cc83efd2bca0962ef91261b71b0cc0b39fca3959d0be5b1ac9ad4d45dd7b9  Multiversal_MBF_05B_Tester.html' | sha256sum -c -
+          echo 'b3aa7dd46bac3b004a6b244ac0f31dd374f370d3c1bda2e06b6b85e61484af40  mbf05c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05c_work
+          tar -xzf mbf05c_scripts.tar.gz -C mbf05c_work
+          python mbf05c_work/build.py Multiversal_MBF_05B_Tester.html Multiversal_MBF_05C_Tester.html
+          echo '06c7fa4914021ee33b6df457f2d957ad83428ccd440794e4fa8818ae673b5cb3  Multiversal_MBF_05C_Tester.html' | sha256sum -c -
+          echo '1b5cfe9525e32920d062efa0707eeb9760a875226f6c0ea7fe210f4778eb61df  mbf05d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05d_work
+          tar -xzf mbf05d_scripts.tar.gz -C mbf05d_work
+          python mbf05d_work/build.py Multiversal_MBF_05C_Tester.html Multiversal_MBF_05D_Tester.html
+          echo '89e7d7d937e14c574313394ee0255d89695ea04be77df4b0ee41fd1f8367157d  Multiversal_MBF_05D_Tester.html' | sha256sum -c -
+          echo 'fe3c4fbef485e5630ac9479211453414abf0714122841af0a5bb8e88fd1354d7  mbf06a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06a_work
+          tar -xzf mbf06a_scripts.tar.gz -C mbf06a_work
+          python mbf06a_work/build.py Multiversal_MBF_05D_Tester.html Multiversal_MBF_06A_Tester.html
+          echo '714b8e6072a0e68cc3f4f304637c871dfefb979fc3963bf84b3e3448761168d5  Multiversal_MBF_06A_Tester.html' | sha256sum -c -
+          node mbf06a_work/test.cjs Multiversal_MBF_06A_Tester.html Multiversal_MBF_05D_Tester.html
+      - name: Native reality and persistence acceptance
+        run: MBF_NATIVE=1 python mbf06a_work/browser.py Multiversal_MBF_06A_Tester.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-06a-native-proof
+          path: |
+            evidence/mbf/04c-native-proof/Multiversal_MBF_06A_Tester.html
+            evidence/mbf/04c-native-proof/mbf06a_work/
+          retention-days: 14
