@@ -6,7 +6,7 @@
   "work_item_id": "MBF-05B",
   "attempt_id": "MBF-05B-attempt-001",
   "title": "Fantasy, modern, cyberpunk and post-apocalyptic content",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -62,20 +62,66 @@
         "Neutral prototype reality names and unlock costs are provisional arcade design, not lore. Theme content follows 05B–05D; art alignment pending GFX11."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-05B",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_05B_Tester.html",
+        "sha256": "315cc83efd2bca0962ef91261b71b0cc0b39fca3959d0be5b1ac9ad4d45dd7b9",
+        "bytes": 532927
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "f80f69e899d481edce18fd99a4c101b88808dd63",
+      "path": "evidence/mbf/04c-native-proof/mbf05b_scripts.tar.gz",
+      "operations": 128,
+      "pathways": 16,
+      "synergies": 32,
+      "realities": 7,
+      "themed_activities": 512,
+      "activity_instances": 896,
+      "save_version": 15,
+      "verification": {
+        "run_id": 47708064387,
+        "artifact_id": 16012266791,
+        "artifact_digest": "sha256:36863ab382f5fff659a479590396bfb0666ebe0acbc8a517fcc47d47346eba25",
+        "native_file": true,
+        "storage_shim": false,
+        "result": "PASS",
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "four_parallel_earnings": true,
+        "native_save_reload": true,
+        "zero_network_requests": true,
+        "zero_runtime_errors": true,
+        "local_engine_tests": 7
+      },
+      "limitations": [
+        "Theme catalogs and unlock costs are provisional arcade design, not canon. Original economic curves preserved for later balancing; art alignment pending GFX11."
+      ]
+    }
   },
-  "active_substep": "themed_reality_content",
-  "next_action": "Build and verify cumulative 05B tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-05C",
   "planned_successor": "MBF-05C",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Exact 05B native acceptance passed; local SHA and seven focused tests independently verified",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Native acceptance run 47708064387 passed; downloaded archive and HTML SHA verified, seven engine tests passed."
+    }
   }
 }
