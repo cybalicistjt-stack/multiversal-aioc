@@ -1,0 +1,35 @@
+name: MBF 02A exact native acceptance
+on:
+  push:
+    branches: [work/mbf-02a-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/02a-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Verify exact candidate and baseline
+        run: |
+          echo '271336c28fc6469f86904c6a38acb38765eaef71afecd876683ff422ea2c6bc5  Multiversal_MBF_02A_Tester.html' | sha256sum -c -
+          echo '14b49766aed1b9825d1c514c70e4e4f2b401e29550869feade41ae6b424fe2c9  Multiversal_MBF_GFX08_Illustrated_Game.html' | sha256sum -c -
+      - run: python test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-02a-native-proof
+          path: |
+            evidence/mbf/02a-native-proof/Multiversal_MBF_02A_Tester.html
+            evidence/mbf/02a-native-proof/browser_receipt.json
+            evidence/mbf/02a-native-proof/MBF_02A_Transportation_*.png
+          retention-days: 14
