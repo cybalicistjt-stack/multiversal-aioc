@@ -24,3 +24,16 @@ for test in sorted(r.parent.glob('*-browser-proof/tests/*.cjs')):
 for src,dst in [(p/'test_browser.py','prior14c.py'),*[(x,x.name) for x in sorted(p.glob('prior*.py'))]]:
  s=src.read_text().replace('14C_Tester','14D_Tester').replace("endswith('14C')","endswith('14D')").replace('5e20ba53ce64aa160e3bf47a21872acce98781a207428db657992b51ce8d1a4e','7da29835badab8fc8b13c72229ff7a3a41b2edfd90d7874e1dbdfc517c7ea091')
  (r/dst).write_text(s)
+
+# The stricter CSP correctly refuses eval used by Playwright string predicates.
+# Replace old harness polling with locator assertions; preserve the original outcome checks.
+t=r/'prior14b.py'
+s=t.read_text()
+s='import re\n'+s
+old="a.wait_for_function(\"/revision 2 · tick 2|no canonical eviction or successful write claimed/.test(document.getElementById('durable-status').textContent)\",timeout=15000)"
+assert s.count(old)==1
+s=s.replace(old,"expect(l('durable-status')).to_contain_text(re.compile(r'revision 2 · tick 2|no canonical eviction or successful write claimed'),timeout=15000)")
+old='a.wait_for_function(\'JSON.parse(document.getElementById("renderer-result").textContent).active!=="webgl2" && JSON.parse(document.getElementById("renderer-result").textContent).status==="ready"\')'
+assert s.count(old)==1
+s=s.replace(old,'''expect(l('renderer-result')).to_contain_text(re.compile(r'"active"\\s*:\\s*"(?:2d|text)"'),timeout=15000);expect(l('renderer-result')).to_contain_text(re.compile(r'"status"\\s*:\\s*"ready"'),timeout=15000)''')
+t.write_text(s)
