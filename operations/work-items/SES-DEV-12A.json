@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-12A",
   "attempt_id": "SES-DEV-12A-attempt-001",
   "title": "Canonical serialization and digest",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner-approved SES standalone cumulative roadmap; Continue advances after verified 11D.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -1493,20 +1493,67 @@
         "No physical devices, total RAM/GPU memory, thermal/battery, sustained interactive camera or simulation throughput qualification."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "EXACT_HTML_AND_RECONSTRUCTION_VERIFIED",
+    "standalone_12a": {
+      "version": "12A",
+      "filename": "Multiversal_SES_12A_Tester.html",
+      "bytes": 388408,
+      "sha256": "d290c77818edfacd0be7df562ff0c2f9fb7d9d1f82b92781f503119275f94e97",
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "eee46d3a47799155cbf63b901ad19388adc75794",
+        "path": "evidence/ses/12a-browser-proof/",
+        "method": "python evidence/ses/12a-browser-proof/prepare.py"
+      },
+      "source_and_tests": {
+        "availability": "exact repository reconstruction; original conversation source ZIP not recovered",
+        "url": "https://github.com/cybalicistjt-stack/multiversal-aioc/tree/eee46d3a47799155cbf63b901ad19388adc75794/evidence/ses/12a-browser-proof"
+      },
+      "verification": {
+        "deterministic_build": "PASS (exact successful workflow)",
+        "focused_regression": "PASS (exact successful prepare step; group count not independently recovered)",
+        "independent_browser": {
+          "run_id": 47687541961,
+          "test_commit": "eee46d3a47799155cbf63b901ad19388adc75794",
+          "artifact_id": 16003219180,
+          "artifact_sha256": "56c072cc68ce4d125a19b8d35e44d6ba4afedcb29e0e6ceb15bc7088a166bb97",
+          "browser": "158.0.8127.0",
+          "offline": true,
+          "origin": "file://",
+          "passed": 42,
+          "prior_passed": 1082,
+          "all_receipts_match_exact_html": true,
+          "physicalDevice": "NOT_RUN",
+          "AT": "NOT_RUN"
+        }
+      },
+      "limitations": [
+        "12A bounded reference only; no empirical/device/security qualification",
+        "Original source ZIP not recovered; exact source and test reconstruction retained on proof commit",
+        "Historical interaction counts unreconciled; no single-Continue conformance claim"
+      ]
+    }
   },
-  "active_substep": "canonical_serialization_digest",
-  "next_action": "Implement strict canonical UTF-8 and SHA-256 framing, immutable segment manifest and actual committed-state capture; verify exact cumulative offline tester.",
+  "active_substep": "verified_serialization_digest_recovered",
+  "next_action": "12B durable storage acceptance",
   "planned_successor": "SES-DEV-12B",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "recovered_exact_cumulative_tester_and_browser_acceptance",
+      "evidence": "Run 47687541961 success; artifact 16003219180 downloaded; HTML and all 30 receipts exact; 42 new and 1082 prior browser checks"
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded 12A technical acceptance recovered; exact source/test reconstruction available; original ZIP not recovered; interaction history not certified."
+    }
   }
 }
