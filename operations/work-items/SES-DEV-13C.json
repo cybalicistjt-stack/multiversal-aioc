@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-13C",
   "attempt_id": "SES-DEV-13C-attempt-001",
   "title": "Independent benchmark evaluation",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 13B.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -85,7 +85,7 @@
         "All nine empirical cases blocked; no structural/environmental/demographic uncertainty estimation, biological parameter defaults, independent empirical holdout or device qualification."
       ]
     },
-    "artifact_status": "PROVISIONAL_BENCHMARK_CANDIDATE_HOSTED_ACCEPTANCE_PENDING",
+    "artifact_status": "EXACT_SYNTHETIC_BENCHMARK_BROWSER_ACCEPTANCE_VERIFIED",
     "candidate": {
       "filename": "Multiversal_SES_13C_Candidate.html",
       "bytes": 464350,
@@ -134,20 +134,95 @@
       "limitations": [
         "Visible synthetic fixture, not blind holdout; probability bands conditional on independence and trait MC intervals approximate. Rare-tail power, rank deficiency, cross-model time refinement, empirical and device qualification remain open."
       ]
+    },
+    "standalone_13c": {
+      "version": "13C",
+      "filename": "Multiversal_SES_13C_Candidate.html",
+      "bytes": 464350,
+      "sha256": "82dfc93f82b9aab3fbdfe9285fa27092aa2fa6dafe0b742a642fc0824b581b81",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_13C_Candidate_Source_and_Test_Package.zip",
+        "bytes": 274870,
+        "sha256": "88af850c5c55f1fd66eb1de680d23301021b9a3d216838fa6115e9008052f054"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "da396462c91feb5822b7df9fe5e5119ad2417804",
+        "path": "evidence/ses/13c-browser-proof/",
+        "method": "python evidence/ses/13c-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "10/10 plus cumulative hosted focused",
+        "independent_browser": {
+          "run_id": 47703807149,
+          "test_commit": "da396462c91feb5822b7df9fe5e5119ad2417804",
+          "artifact_id": 16011110817,
+          "artifact_bytes": 165912,
+          "artifact_sha256": "f301dfdd29ff788622388cdd5e7d596b3fde0fa46913636b6ffeb5b4dfa598e4",
+          "passed": 10,
+          "prior_passed": 1212,
+          "prior_groups": 35,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "checks": [
+            "file title",
+            "unfitted partition blocked",
+            "pre-evaluation plan and fit locked",
+            "real numerical, stochastic, trait and holdout comparisons retain failing baseline and empirical blocks",
+            "actual receipt download",
+            "partition edit invalidates benchmark",
+            "prior edit invalidates benchmark",
+            "clear removes benchmark only",
+            "320px reflow",
+            "no page errors or external requests"
+          ]
+        }
+      },
+      "reference_result": {
+        "numeric_pass": 13,
+        "probability_indicators_pass": 10,
+        "trait_samples": 4096,
+        "trait_result": "PASS",
+        "seeded_synthetic_suite_pass": 4,
+        "holdout": {
+          "status": "FAIL",
+          "model_rmse": 4.527692569068709,
+          "baseline_rmse": 4.031128874149275,
+          "delta": 0.4965636949194341,
+          "margin": 0.25,
+          "coverage": 0,
+          "n": 2
+        },
+        "empirical_cases_blocked": 9,
+        "cross_model": "BLOCKED"
+      },
+      "limitations": [
+        "Visible synthetic fixture, not sealed independent empirical holdout. Model benchmark FAIL retained; software pass is not scientific performance pass.",
+        "Rare-tail power, rank deficiency, compatible cross-model refinement, independent empirical holdout, cross-runtime and physical-device qualification remain open."
+      ]
     }
   },
-  "active_substep": "synthetic_benchmark_acceptance",
-  "next_action": "Inspect exact run 47703807149 at da396462c91feb5822b7df9fe5e5119ad2417804; diagnose failure or verify exact receipts before selecting 13D.",
+  "active_substep": "verified_bounded_synthetic_benchmark",
+  "next_action": "Select SES-DEV-13D after guarded publication",
   "planned_successor": "SES-DEV-13D",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 0,
+    "continue_turns": 1,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "exact_browser_acceptance",
+      "evidence": "Run 47703807149 success; exact downloaded HTML and 36 receipts verified; 10 new + 1212 prior browser checks; failing synthetic comparison retained."
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded benchmark harness acceptance, no empirical certification."
+    }
   }
 }
