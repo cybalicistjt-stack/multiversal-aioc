@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-14C",
   "attempt_id": "SES-DEV-14C-attempt-001",
   "title": "Capacity and scheduling benchmark",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 14B.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -113,7 +113,7 @@
         "No physical Android/iOS/desktop sustained measurements or manual AT; no device/empirical qualification."
       ]
     },
-    "artifact_status": "PROVISIONAL_BOUNDED_CAPACITY_CANDIDATE_HOSTED_ACCEPTANCE_PENDING",
+    "artifact_status": "EXACT_BOUNDED_CAPACITY_BROWSER_ACCEPTANCE_VERIFIED_FULL_WORKLOADS_BLOCKED",
     "candidate": {
       "filename": "Multiversal_SES_14C_Candidate.html",
       "bytes": 496944,
@@ -177,20 +177,92 @@
         "W1–W3 exact profile BLOCKED; W4/W5 full workloads NOT_RUN. W0 fresh offline page timing pending. Yield between independent trials; no worker scheduling or interaction paint measurement. Memory, thermal, sustained rendering and physical device NOT_RUN.",
         "Preflight makes limit explicit; historical model and archived checkpoint replay unchanged. Broader scientific engine capacity requires versioned expansion."
       ]
+    },
+    "standalone_14c": {
+      "version": "14C",
+      "filename": "Multiversal_SES_14C_Candidate.html",
+      "bytes": 496944,
+      "sha256": "5e20ba53ce64aa160e3bf47a21872acce98781a207428db657992b51ce8d1a4e",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_14C_Candidate_Source_and_Test_Package.zip",
+        "bytes": 294322,
+        "sha256": "bf10362bd3afcadb84330ad10d7ed223c7edb649618a1ddcf6869ed4deb4d9e1"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+        "path": "evidence/ses/14c-browser-proof/",
+        "method": "python evidence/ses/14c-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "9/9 plus cumulative focused",
+        "independent_browser": {
+          "run_id": 47709082197,
+          "test_commit": "7c24c77e8d6a03bd8dbcd88926fc275146809161",
+          "artifact_id": 16012532082,
+          "artifact_bytes": 180392,
+          "artifact_sha256": "f133bc245a153fc7df4e20a4e5ab1be48df762d012ed42b74092c479445de0f5",
+          "passed": 9,
+          "prior_passed": 1259,
+          "prior_groups": 39,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "cold_page_p95_ms": 236.45637599997826,
+          "cold_page_scope": "fresh offline pages; warm browser process; includes harness wait",
+          "pilot": {
+            "founders": [
+              8,
+              32,
+              64,
+              128
+            ],
+            "p95_tick_ms": [
+              0.5,
+              0.6000000000349246,
+              1.099999999976717,
+              null
+            ],
+            "completed": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "refused_128_measured": 10
+          },
+          "physical_device": "NOT_RUN",
+          "memory": "NOT_MEASURED",
+          "thermal": "NOT_RUN"
+        }
+      },
+      "limitations": [
+        "Current legacy integrated profile: one patch, one trait, <=32 ticks, <=128 founders; effective recruitment <=64 units; 64-founder no-reproduction pilot is not general capacity.",
+        "W1–W3 exact profile BLOCKED; W4/W5 full workloads NOT_RUN. W0 fresh offline page timing pending. Yield between independent trials; no worker scheduling or interaction paint measurement. Memory, thermal, sustained rendering and physical device NOT_RUN.",
+        "Preflight makes limit explicit; historical model and archived checkpoint replay unchanged. Broader scientific engine capacity requires versioned expansion."
+      ]
     }
   },
-  "active_substep": "bounded_capacity_benchmark_acceptance",
-  "next_action": "Inspect exact run 47709082197 at 7c24c77e8d6a03bd8dbcd88926fc275146809161; diagnose failure or verify exact receipts and preserve unresolved full workloads before 14D.",
+  "active_substep": "verified_bounded_capacity_pilot",
+  "next_action": "Select SES-DEV-14D after guarded publication",
   "planned_successor": "SES-DEV-14D",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 0,
+    "continue_turns": 2,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
-    "progress_at_last_owner_command": 0,
+    "material_progress_seq": 2,
+    "progress_at_last_owner_command": 1,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 2,
+      "kind": "exact_browser_acceptance",
+      "evidence": "Run 47709082197 success; exact downloaded HTML and 40 receipts verified; 9 new + 1259 prior browser checks. Pilot completed 8/32/64, refused 128 atomically; full workloads remain blocked."
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded capacity pilot accepted; W1–W3 exact profiles blocked, full W4/W5 and physical devices not run."
+    }
   }
 }
