@@ -127,3 +127,7 @@ HTML `Multiversal_SES_10A_Tester.html`, 291,178 bytes, SHA-256 `63b7c8c8dcbe8288
 ### SES-DEV-10B — verified morphometrics and accessible inspection
 
 HTML `Multiversal_SES_10B_Tester.html`, 303,423 bytes, SHA-256 `364726b0878b7a8eaabc0c7709266efc21b2a604a5dcd14f29d7bd0ea46fb219`; source ZIP SHA-256 `c300d2001cc8112405bdc920710ee6f9f0d214288a4197ac864afac1056b38bd`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/4d6c0706b79c916ccd4e81f7116a4c0d8fd1bbe3/evidence/ses/10b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47675126983): 46 new and 852 prior browser checks; 9 new and 195 prior focused groups. Calibrated geometry, distinct observed traits, accessible inspection and unresolved missing measurements. Next 10C.
+
+### SES-DEV-10C — verified procedural 2D visualization and lineage navigation
+
+HTML `Multiversal_SES_10C_Tester.html`, 317,554 bytes, SHA-256 `d7dcab7f9dcfae94be75dc1d454f660de4995d0e2f6b6f70126c61a3524c00ef`; source ZIP SHA-256 `b9473bcf2ba97402a69dfeb713d7fa951e74495fd679bb1943b99b93ccecc0d9`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/c71877436ed58e6e7f9b950118d652a73649b8af/evidence/ses/10c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47678620486): 38 new and 898 prior browser checks; 8 new and 204 prior focused groups. Test-only disclosure navigation repaired; HTML unchanged. Next 11A.
