@@ -51,3 +51,7 @@ HTML `Multiversal_SES_03C_Tester.html`, 89,469 bytes, SHA-256 `96a77b00b84871863
 ### SES-DEV-04A — verified quantitative inherited traits
 
 HTML `Multiversal_SES_04A_Tester.html`, 97,579 bytes, SHA-256 `2581e0edc611301f4c9b0180dae0523f91e6f67c419faf4e4e51b8a6e9f07f6c`; source ZIP 68,287 bytes, SHA-256 `fd3e629bb7fbdb2900edb4d0c8d8f7309fad1f32a2991fd60060b8f19e82f7b7`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/7c5776c4d9216cf3731130464bc3d09b8eb12753/evidence/ses/04a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47591354297): 30 new + 144 prior browser checks. Eight new + 28 prior focused groups. Signed-factor additive covariance and independent mutation mixture; no live biological integration or calibration. Next 04B.
+
+### SES-DEV-04B — verified finite-locus alternative
+
+HTML `Multiversal_SES_04B_Tester.html`, 104,428 bytes, SHA-256 `771348742ddef743daafb0ccdfbd50afafee30f9b59daaab8ac3381f7f544777`; source ZIP 71,685 bytes, SHA-256 `9a4bb7286d8d5b93093f3989b8db37dae5aa894b150fc5c66e3f143040c09d84`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/d5dd1bddaf4f417f9b4256ecbb595e1c7d940b7b/evidence/ses/04b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47592274022): 30 new and 174 prior browser checks; 8 new and 36 prior focused groups. Explicit phase, two loci, linkage and mutation, separate clone. No live reproduction or calibration. Next 04C.
