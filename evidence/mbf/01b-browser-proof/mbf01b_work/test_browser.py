@@ -64,9 +64,12 @@ with sync_playwright() as p:
    assert result['document']<=width and result['small']==0,(v,result)
    dimensions.append({'view':v,**result})
   nav.locator('[data-view="empire"]').click()
-  assert not errors and not requests,(errors,requests)
+  # Direct file navigation is the one expected document request, not an external dependency.
+  allowed=[html.as_uri()] if os.environ.get('MBF_FILE_ORIGIN')=='1' else []
+  assert requests==allowed and not errors,(errors,requests,allowed)
+  external_requests=[u for u in requests if u not in allowed]
   if width in (1440,390):page.screenshot(path=str(base/f'MBF_01B_{width}.png'),full_page=True,animations='disabled')
-  report['checks'].append({'viewport':[width,height],'parallel_jobs_and_navigation':'PASS','purchase_and_frozen_reward':'PASS','no_duplicate_rewards':'PASS','keyboard_quiet_mode':'PASS','bulk_max_unlock_filter':'PASS','view_dimensions':dimensions,'errors':errors,'requests':requests})
+  report['checks'].append({'viewport':[width,height],'parallel_jobs_and_navigation':'PASS','purchase_and_frozen_reward':'PASS','no_duplicate_rewards':'PASS','keyboard_quiet_mode':'PASS','bulk_max_unlock_filter':'PASS','view_dimensions':dimensions,'errors':errors,'document_requests':requests,'external_requests':external_requests})
   ctx.close()
  browser.close()
 report['result']='PASS';report['human_usability']='NOT_RUN';report['physical_device']='NOT_RUN';report['assistive_technology']='NOT_RUN';report['save_offline_catchup']='OUT_OF_SCOPE'

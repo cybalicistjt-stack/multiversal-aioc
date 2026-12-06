@@ -1,0 +1,7 @@
+{
+  "failed_run": 47596100590,
+  "classification": "test harness counted required direct file navigation as external request",
+  "observed": "rebuild and all 8 engine tests passed; desktop gameplay and layout assertions passed; final no-request assertion rejected the exact local HTML file URI",
+  "repair": "Require exactly one document request equal to tested HTML URI for direct-file mode; zero requests in set_content mode; reject any extra request, including additional local resources. Record document and external requests separately. No game changes.",
+  "original_html_sha256": "257ca958f5f9b7cb3af5ef4ef5095ba49a26152319605c216f7063e4f26e776e"
+}
