@@ -1,0 +1,46 @@
+name: SES 14D exact cumulative privacy and security proof
+on:
+  push:
+    branches: [work/ses-14d-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and verify exact cumulative candidate
+        run: python evidence/ses/14d-browser-proof/prepare.py
+      - name: Install test-only browser dependency
+        run: |
+          pip install playwright==1.57.0
+          command -v chromium || command -v google-chrome || command -v chromium-browser
+      - name: Real offline privacy and security acceptance
+        shell: bash
+        run: |
+          set -e -o pipefail
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          python evidence/ses/14d-browser-proof/test_browser.py evidence/ses/14d-browser-proof/dist/Multiversal_SES_14D_Tester.html | tee /tmp/ses14d-browser.json
+      - name: Cumulative browser regression
+        shell: bash
+        run: |
+          set -e -o pipefail
+          export SES_CHROMIUM="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+          for p in evidence/ses/14d-browser-proof/prior*.py; do
+            python "$p" evidence/ses/14d-browser-proof/dist/Multiversal_SES_14D_Tester.html | tee "/tmp/ses14d-$(basename "$p" .py).json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-14d-browser-evidence
+          path: |
+            /tmp/ses14d-*.json
+            evidence/ses/14d-browser-proof/dist/Multiversal_SES_14D_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
