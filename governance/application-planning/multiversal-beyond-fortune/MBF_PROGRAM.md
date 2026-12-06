@@ -76,3 +76,6 @@ Single-file HTML/CSS/JS/SVG, no external dependencies, no backend for initial ga
 - MBF-10B: Content coverage, lore provenance, asset rights and regression sweep
 - MBF-10C: Offline distributable HTML, optional PWA/native packaging feasibility
 - MBF-10D: Owner playtest, acceptance report and release decision; no automatic publishing
+
+## Supplemental graphics track
+Owner requested planning Option A followed by Continue into GFX-01. See [MBF-GFX program](MBF_GFX_PROGRAM.md) and [graphics backlog](MBF_GFX_BACKLOG.json). Early visual foundation after 01D acceptance, content-aligned graphics through stages 02–08, GFX-18 gate before Stage 09. Original gameplay cycle IDs and standalone scope unchanged. GFX-01–08 precede 02A; GFX-18 precedes 09A. Owner visual direction decision remains required.
