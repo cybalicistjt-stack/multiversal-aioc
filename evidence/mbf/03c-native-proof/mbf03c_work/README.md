@@ -1,0 +1,9 @@
+# MBF-03C — heat and anomaly containment
+
+Exact cumulative standalone HTML: Multiversal_MBF_03C_Tester.html, 450740 bytes, SHA256 90add7559d78db7f538703a4833676cb83824af014339dd7e0f850ae7df223c8. Baseline 03B SHA256 95c979be063fcdf89d15b1e9df079ca53c4e695f9a0b1bf430163a97e1315355.
+
+Run `python mbf03c_work/build.py` from the extracted archive, then `node mbf03c_work/test.cjs` and `(cd mbf03c_work && node regression.cjs)`. Browser tests: `python mbf03c_work/browser.py` (Chromium, Python Playwright); `MBF_NATIVE=1` for native file URLs. Local browser tested with storage shim. The prior engine suite has only its expected catalog counts/save version adjusted. The initial red test observed the missing operation catalog; later assertions were tests-after, not individual red-green cycles.
+
+Six new businesses. Heat increases during criminal work and falls during mandatory cooldown; containment reserve decreases during paranormal investigation and regenerates during stabilization. These are deterministic per-operation phases calculated from the immutable job snapshot, not persistent global heat or random accidents. All jobs reserve and settle their full payout only at the end; profile changes do not affect existing jobs. Current selection changes the next cycle, with standard, lower-pressure and longer higher-reward options at 5/15 units. Old manager costs, expansion requirements, milestones and production rates unchanged. Save v8 migrates versions 1–7; older valid active jobs and legacy managers retain terms. Generic pathway icons pending GFX10. Provisional new values and human playtesting pending. Offline cap unchanged.
+
+Local results: 7 new engine tests, 8 prior regression tests, 5 viewport widths, 3 graphics modes, 200% text, 12 filters, no network/page errors; real controls and simulated storage reload passed. Independent native-file proof not yet available at packaging.
