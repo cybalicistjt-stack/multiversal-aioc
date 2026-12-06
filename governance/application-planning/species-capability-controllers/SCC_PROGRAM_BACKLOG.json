@@ -10,9 +10,9 @@
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
   "total_cycles": 37,
-  "delivered_cycles": 29,
+  "delivered_cycles": 30,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-28B",
+  "proposed_next": "SCC-28C",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -241,7 +241,7 @@
       "id": "SCC-28B",
       "name": "Familiars, pet commands, summoning and companion live play",
       "scope": "Audit familiar/summon/animal ability sources and per-source distinctions; acquisition, summon/dismiss, bond, duration, persistent versus temporary entities, command training, permitted actions, independent initiative versus handler action, communication, sensory sharing, travel, mount/service/scout/combat tasks, death/dismissal/recovery, multiple companions, encounter and GM authority. Do not grant generic telepathy, additional turns or control on ownership alone.",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
     },
     {
@@ -1251,6 +1251,31 @@
     },
     "holds": [
       "Reviewed training DC/total, threshold, minimum INT (some suggested based on broad or clipped tables), awarded progress points, handler/bond evidence and session time are scenario inputs, not newly canonical defaults. Detailed versus summary DC/temperament/care frequency and progress rates conflict; no automatic modifier stacking, bond capacity formula, XP purchase, loyalty arithmetic, care elapsed-time schedule or decay. Initial Condition 100 is explicitly a local fixture default and must be observed independently. Bond tiers are externally reviewed, no automatic telepathy, shared senses, resurrection, or turns. Care and hardware events and breeding stages are local recorded owner requests, not actual owner transactions or genetic/gestation/offspring simulation. Mechanical compatibility evidence is descriptive, no actual part service or replacement in this workspace; link shared equipment owners in SCC-31. GM-only fixture consistent with SCC-28; player and multiplayer permissions outstanding. No native damage, healing, inventory, breeding, habitat/base, calendar, skill, progression, session persistence or direct file URL/physical device verification. Earlier source/native holds retained."
+    ]
+  },
+  "scc28b_receipt": {
+    "scope": "Familiar and companion source-specific acquisition, lifecycle, command, sensory and action-policy requests on existing NPC and companion identities",
+    "source_refs": {
+      "animal_training": "Animal training.PDF, previously verified SHA256 917e9e326e50b0f7db8d4ce5c03d191c595342950b54c86a904667392db03287; exact existing extracted pp.9–12,15–17,42–45 reopened; source page excerpts embedded",
+      "tree_familiar": "merged (4).pdf pp.674–675, freshly extracted; Tree Familiar minor bonus unspecified",
+      "stygian": "merged (4).pdf pp.2592–2606, freshly extracted; Infernal Dominion and Summoner's Pact",
+      "actor_source": "SCC-28 NPC and creature roster and SCC-28A companion records"
+    },
+    "catalog": {
+      "acquisition_profiles": 6,
+      "operation_templates": 18
+    },
+    "behavior": "One local live relationship per existing companion actor, no duplicate NPC or HP state. Ordinary persistent, Magical Tether (one per handler, INT 5+, affinity evidence), Tree Familiar (Small), Infernal Dominion Imp (once/long rest, unspecified duration), Summoner's Pact infernal familiar (once/long rest, 60 minutes), other reviewed source. Source and handler-specific shared long-rest summon pools; explicit observed expiry/dismissal, confirmed death distinct from zero HP, owner-observed positive HP recovery; no free resurrection. Conservative unresolved same-source simultaneous summoning gate. Mastered behavior or reviewed source-specific permission, handler command versus independently acting Companion bond or explicit grant, INT 4+ multi-step, +2/additional step reference and Obedience Training reduction, stress adjudication, task/target and action-policy evidence. Familiar-tier telepathy 60ft and saving throw advantage within 10ft references; Companion-tier daily 1-minute sense link, Reinforced Bonds at-will source reference, observed link end. Tactical Whistle once per handler combat early action proposal, Fearless Leadership conscious within 30ft, Command the Wilds daily proposal, Mythic Mount task and Perfect Bond once/arc resurrection request. Unique actor event and handler boundary deduplication, fresh preview bound to actor/companion revisions, context and inputs, source lock, local history and export, read-only SCCFamiliar seam; owner-hint envelopes only, no canonical routing or execution.",
+    "tester": {
+      "name": "Multiversal_SCC_28B.html",
+      "bytes": 3860480,
+      "sha256": "a2962e76c9a601488a99fc190fa735397fd089bf17147068087aa6eb65fef0a4",
+      "prior_sha256": "8569a670accad76dd81b1a3737037cd8ef8bc0890f689d1baa4a3d9a22d27428",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Focused Chromium Playwright RED on SCC-28A missing workspace; corrected test harness to assert disabled Record on expected rejected previews, no weakening of state assertions. GREEN focused and additional edge suite on exact final artifact: identity, Pact 60-minute expiry, reserve, source-specific Imp duration hold, command training, low INT, telepathy/save range, daily sense link, morale, shared reserve, death/recovery, stale input, authorization, export. 14 prior available SCC-23–28A suites exit 0 on exact file (edge structural counts adjusted for cumulative length; earlier behavior assertions preserved); 16/16 available suites. 29 earlier embedded JSON payloads byte-identical, only shared navigation script changed, 30 preceding workspace tabs open, 375px no overflow, no browser JS errors. Verified exact hash and size. Older SCC-04–22 original scripts remain unavailable. New edge test written after implementation; not independently red-tested."
+    },
+    "holds": [
+      "Reviewed source/ability/actor evidence and observed rest/day/combat/arc identities are local scenario inputs. No universal familiar summon or dismissal rule, generic extra turn, mind reading, automatic bond tier inheritance, or assumed duration for Infernal Dominion. Simultaneous same-source summoning held conservatively; Magical Tether capacity/affinity and Tree Familiar size local constraints; exact grant owner eligibility and source-specific death/dismissal/return remain unbound. No complete audit of every familiar/summon spell or item; further item and spell source work SCC-28C–E. Command text and reviewed action policy do not validate all multi-step command components or consume actual turns. Tactical Whistle, Perfect Bond, Mythic Mount and some other templates are implemented but not individually exercised in targeted suites. Sense and life records are previews, not real perception or spawn/despawn, damage, resurrection, movement, spells, inventory, progression, time, multiplayer authorization or persistence. No physical device or direct file navigation verification. Earlier holds retained."
     ]
   }
 }
