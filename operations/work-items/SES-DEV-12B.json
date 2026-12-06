@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ses",
+  "program_id": "SES",
+  "work_item_id": "SES-DEV-12B",
+  "attempt_id": "SES-DEV-12B-attempt-001",
+  "title": "Durable storage and recovery",
+  "status": "completed_verified",
+  "owner_selected": true,
+  "selected_by_owner": "Explicit owner request SES-DEV-12B and Continue; predecessor proof recovered.",
+  "authority_type": "owner_scoped_standalone_ses_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_ses_tester",
+  "source_program": "governance/application-planning/speculative-evolution-studio/SES_PROGRAM.md",
+  "research_receipt": {
+    "repo": "cybalicistjt-stack/NCG",
+    "ref": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+    "study": "docs/studies/ses/",
+    "handoff": "docs/studies/ses/OPS5_HANDOFF.md",
+    "roadmap": "docs/studies/ses/DEVELOPMENT_PLAN.md",
+    "registry": "docs/studies/ses/benchmarks/L09-development-roadmap.json",
+    "audit": "docs/studies/ses/benchmarks/L10-final-audit.json"
+  },
+  "scope": {
+    "in_scope": [
+      "Actual file/served-origin transaction/compare-and-swap storage adapter; interrupted write retains old head; stale writer rejected; no automatic canonical eviction.",
+      "Checkpoint cadence, quota handling and portable recovery of supported reference profiles.",
+      "Preserve 01A–12A; exact cumulative downloadable standalone HTML, source/tests and acceptance evidence."
+    ],
+    "boundaries": [
+      "No product implementation, native app integration, other-lane changes, spending, release or existing tester overwrite.",
+      "No 12C portable package suite, empirical validation, device qualification or external compatibility claim.",
+      "No bypass of managed browser policy; use independent hosted proof."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "version": "12A",
+      "filename": "Multiversal_SES_12A_Tester.html",
+      "bytes": 388408,
+      "sha256": "d290c77818edfacd0be7df562ff0c2f9fb7d9d1f82b92781f503119275f94e97",
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "eee46d3a47799155cbf63b901ad19388adc75794",
+        "path": "evidence/ses/12a-browser-proof/",
+        "method": "python evidence/ses/12a-browser-proof/prepare.py"
+      },
+      "source_and_tests": {
+        "availability": "exact repository reconstruction; original conversation source ZIP not recovered",
+        "url": "https://github.com/cybalicistjt-stack/multiversal-aioc/tree/eee46d3a47799155cbf63b901ad19388adc75794/evidence/ses/12a-browser-proof"
+      },
+      "verification": {
+        "deterministic_build": "PASS (exact successful workflow)",
+        "focused_regression": "PASS (exact successful prepare step; group count not independently recovered)",
+        "independent_browser": {
+          "run_id": 47687541961,
+          "test_commit": "eee46d3a47799155cbf63b901ad19388adc75794",
+          "artifact_id": 16003219180,
+          "artifact_sha256": "56c072cc68ce4d125a19b8d35e44d6ba4afedcb29e0e6ceb15bc7088a166bb97",
+          "browser": "158.0.8127.0",
+          "offline": true,
+          "origin": "file://",
+          "passed": 42,
+          "prior_passed": 1082,
+          "all_receipts_match_exact_html": true,
+          "physicalDevice": "NOT_RUN",
+          "AT": "NOT_RUN"
+        }
+      },
+      "limitations": [
+        "12A bounded reference only; no empirical/device/security qualification",
+        "Original source ZIP not recovered; exact source and test reconstruction retained on proof commit",
+        "Historical interaction counts unreconciled; no single-Continue conformance claim"
+      ]
+    },
+    "artifact_status": "EXACT_HTML_SOURCE_AND_BOUNDED_BROWSER_ACCEPTANCE_VERIFIED",
+    "candidate": {
+      "version": "12B",
+      "filename": "Multiversal_SES_12B_Tester.html",
+      "bytes": 404468,
+      "sha256": "f9fd23ab20378f052f5f834c4e4a14fc80bc698780902f5559a8868fc4e5a102",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_12B_Source_and_Test_Package.zip",
+        "bytes": 235894,
+        "sha256": "97e2807199e95b0b756a3faeeae8759cc3ca8d9e4e296e88c55390d8baf4f955"
+      },
+      "proof": {
+        "branch": "work/ses-12b-browser-proof",
+        "head": "498abd4b64800d121eb5382d470da579e011b688",
+        "path": "evidence/ses/12b-browser-proof/",
+        "run_id": 47689942531,
+        "observed_status": "in_progress",
+        "repair": "Pin ubuntu-24.04; unchanged HTML and test payload",
+        "prior_failure": {
+          "run_id": 47689642114,
+          "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
+          "classification": "runner configuration",
+          "evidence": "Exact cumulative reconstruction and focused regression step passed; Playwright 1.57 browser installer rejected Ubuntu 26.04; real-browser tests skipped. Changed workflow to installed system Chromium; HTML unchanged."
+        }
+      },
+      "verification": {
+        "exact_baseline": "PASS",
+        "repeat_build": "PASS",
+        "inline_syntax": "7/7",
+        "local_real_browser": "UNAVAILABLE: net::ERR_BLOCKED_BY_ADMINISTRATOR on file and served origin in previous attempt",
+        "remote_acceptance": "PENDING",
+        "hosted_reconstruction_and_focused_regression": "PASS run 47689642114; exact 404468-byte candidate"
+      },
+      "prior_failed_proof": {
+        "head": "f4660bd3397d4fe1d7b584dd1d6cd7f72cc3202b",
+        "run_id": 47689642114,
+        "classification": "runner_configuration",
+        "first_failure": "Playwright 1.57.0 does not support ubuntu26.04-x64; install step failed before browser checks",
+        "focused_reconstruction": "PASS",
+        "artifact_id": 16004601420,
+        "artifact_sha256": "569768ec508bee010fc28d13fc207d03a8f23ffcfcd0b529e16964015f840724"
+      }
+    },
+    "standalone_12b": {
+      "version": "12B",
+      "filename": "Multiversal_SES_12B_Tester.html",
+      "bytes": 404468,
+      "sha256": "f9fd23ab20378f052f5f834c4e4a14fc80bc698780902f5559a8868fc4e5a102",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_12B_Source_and_Test_Package.zip",
+        "bytes": 235894,
+        "sha256": "97e2807199e95b0b756a3faeeae8759cc3ca8d9e4e296e88c55390d8baf4f955"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "498abd4b64800d121eb5382d470da579e011b688",
+        "path": "evidence/ses/12b-browser-proof/",
+        "method": "python evidence/ses/12b-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "inline_syntax": "7/7",
+        "cumulative_focused": "PASS hosted prepare step",
+        "independent_browser": {
+          "run_id": 47689942531,
+          "test_commit": "498abd4b64800d121eb5382d470da579e011b688",
+          "artifact_id": 16003644866,
+          "artifact_sha256": "38d22ef418c45e3e5a5dc5b04d3ce4a4cc8af4e43de0f8e2682c319bcf0a9f6c",
+          "passed": 34,
+          "prior_passed": 1124,
+          "prior_groups": 30,
+          "all_receipts_match_exact_html": true,
+          "origins": [
+            "file://",
+            "http://localhost"
+          ],
+          "checks_per_origin": [
+            "title",
+            "actual first transaction",
+            "abort after staged write retains old head",
+            "two-page CAS stale writer",
+            "reload head persistence",
+            "stage not automatic",
+            "portable JSON actual download",
+            "replay restores live state",
+            "stale recovery rejected",
+            "corrupt portable data rejected",
+            "actual file import",
+            "committed tick autosave",
+            "independent integrated slot",
+            "integrated recovery",
+            "12A integrated capture preserved",
+            "320px reflow",
+            "no page errors or external requests"
+          ]
+        }
+      },
+      "limitations": [
+        "Actual quota exhaustion NOT_RUN; quota inspection and exception handling are implemented, not physical capacity proof.",
+        "Physical device, AT, independent security review and empirical gates NOT_RUN.",
+        "Bounded two supported reference profiles, not a general package suite or production integration."
+      ]
+    }
+  },
+  "active_substep": "verified_durable_storage_and_recovery",
+  "next_action": "Select SES-DEV-12C after guarded canonical closeout",
+  "planned_successor": "SES-DEV-12C",
+  "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
+  "execution_guard": {
+    "continue_turns": 3,
+    "stall_nudges": 0,
+    "material_progress_seq": 4,
+    "progress_at_last_owner_command": 3,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 4,
+      "kind": "exact_cumulative_browser_acceptance",
+      "evidence": "Run 47689942531 success; exact artifact verified; 34 new and 1124 prior browser checks"
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded two-origin storage acceptance passed. Quota exhaustion, physical devices and security gates remain unqualified."
+    }
+  }
+}
