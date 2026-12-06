@@ -1,0 +1,39 @@
+name: SES 03B exact cumulative offline proof
+on:
+  push:
+    branches: [work/ses-03b-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and test exact candidate
+        run: python evidence/ses/03b-browser-proof/prepare.py
+      - name: Install test-only dependency
+        run: pip install playwright==1.57.0
+      - name: Offline browser checks
+        run: |
+          set -o pipefail
+          python evidence/ses/03b-browser-proof/tests/browser.py evidence/ses/03b-browser-proof/dist/Multiversal_SES_03B_Tester.html | tee /tmp/ses03b-browser.json
+          python evidence/ses/03b-browser-proof/prior03a.py evidence/ses/03b-browser-proof/dist/Multiversal_SES_03B_Tester.html | tee /tmp/ses03b-regression03a.json
+          python evidence/ses/03b-browser-proof/prior02c.py evidence/ses/03b-browser-proof/dist/Multiversal_SES_03B_Tester.html | tee /tmp/ses03b-regression02c.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-03b-browser-evidence
+          path: |
+            /tmp/ses03b-browser.json
+            /tmp/ses03b-regression03a.json
+            /tmp/ses03b-regression02c.json
+            evidence/ses/03b-browser-proof/dist/Multiversal_SES_03B_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
