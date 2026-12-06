@@ -9,10 +9,10 @@
   "ops5_current_mutated": false,
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
-  "total_cycles": 32,
-  "delivered_cycles": 27,
+  "total_cycles": 37,
+  "delivered_cycles": 28,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-28",
+  "proposed_next": "SCC-28A",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -227,32 +227,67 @@
     {
       "id": "SCC-28",
       "name": "NPC and creature controller integration",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
+    },
+    {
+      "id": "SCC-28A",
+      "name": "Companion roster, bonds, care and training",
+      "scope": "Animal training.PDF and creature corpus: unique companion actor links; separate handler/owner and relationship roles, species/category, size, INT tiers, temperament, bond and loyalty, training actions/DC/progress/prerequisites, care, healing, stress, feeding, housing and upkeep. Breeding/genetics/offspring and kennel/stable/base/world integration as shared owner workflows, not independent rules engines. Living biological and mechanical companions with compatible repair/maintenance, preserving SCC-21/27 amendment.",
+      "status": "planned",
+      "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
+    },
+    {
+      "id": "SCC-28B",
+      "name": "Familiars, pet commands, summoning and companion live play",
+      "scope": "Audit familiar/summon/animal ability sources and per-source distinctions; acquisition, summon/dismiss, bond, duration, persistent versus temporary entities, command training, permitted actions, independent initiative versus handler action, communication, sensory sharing, travel, mount/service/scout/combat tasks, death/dismissal/recovery, multiple companions, encounter and GM authority. Do not grant generic telepathy, additional turns or control on ownership alone.",
+      "status": "planned",
+      "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
+    },
+    {
+      "id": "SCC-28C",
+      "name": "Spell repertoire, preparation, mana and casting source controller",
+      "scope": "Audit current Magic rules, archetypes, spell catalog and native spell owner contracts. Separate accessible/known/learned, prepared/ready-known, cantrips, innate/learned/source grants, spell rank and caster tier, per-archetype caps/XP unlocks, long-rest preparation, mana/base/reserve/overreach, targets/range/action, ritual, concentration, condition, components, casting source and owner receipts. Current owner rules supersede illustrative historical sample costs; no generic imported D&D slot system. Do not independently debit resources or grant spells.",
+      "status": "planned",
+      "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
+    },
+    {
+      "id": "SCC-28D",
+      "name": "Spellbooks, living tomes, bonding and independent book abilities",
+      "scope": "Ordinary book instances and spell contents, access/inscription/study/ritual and decoding; Living Spellbooks.PDF base chassis, 8h bonding, one active bond, prior inert book, personality development and refusal DC15, HP/AC/repair/destruction, stored versus known/prepared spells, independent book level, milestones, cantrip reaction, ritual storage, movement, replication, concentration, telepathy, ten high-level ability modules including Chronicle/Soulbound/Arcane Evolution; explicit conflicting capacity/level/slot mechanics held pending owner reconciliation. Review 737 Living Spellbook catalog records, separate 17 source chassis/rule/personality/module rows from 720 expansion rows; avoid stacking host modifiers as separate items. Companion link without duplicate actor identity.",
+      "status": "planned",
+      "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
+    },
+    {
+      "id": "SCC-28E",
+      "name": "Scrolls, spell orbs, wands, staves, rods, rings and magical implements",
+      "scope": "Magic charge holders.PDF and expanded item catalog: instance-level item identity/ownership, source-specific effects, stored spells, consumable activation/misfire, scroll DC10+level beyond capability, orb DC12+level loading and shatter, charges/cost/recharge/empty/burnout/overcharge, wands/staves/rods, rings total spell levels, tomes, charms/talismans, arcane lenses/reservoirs/sigils and companion implements; attunement, three-major-item resonance references, compatible requirements, crafting/upgrades and risk. Inspect all 764 charge-holder catalog rows (44 source item/upgrade rows; 720 expansion), separate inferred/authored fields, no universal per-item charge/default effect fabrication. Link to SCC-28C/D and native inventory, spell, equipment and action owners.",
+      "status": "planned",
+      "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
     },
     {
       "id": "SCC-29",
       "name": "GM and multiplayer integration",
       "status": "planned",
-      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
+      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed. Include SCC-28A–E companion and magic workflows; preserve unique actor and item identities and cross-system owner boundaries."
     },
     {
       "id": "SCC-30",
       "name": "Mobile, desktop and accessibility testing",
       "status": "planned",
-      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
+      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed. Include SCC-28A–E companion and magic workflows; preserve unique actor and item identities and cross-system owner boundaries."
     },
     {
       "id": "SCC-31",
       "name": "Consolidated tester and cross-system verification",
       "status": "planned",
-      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
+      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed. Include SCC-28A–E companion and magic workflows; preserve unique actor and item identities and cross-system owner boundaries."
     },
     {
       "id": "SCC-32",
       "name": "CSWE/UXR handoff and application integration requirements",
       "status": "planned",
-      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed."
+      "acceptance": "Cumulative standalone tester, targeted behavior and prior-cycle regression proof, source/provenance and owner-boundary receipt; unresolved mechanics remain fail-closed. Include SCC-28A–E companion and magic workflows; preserve unique actor and item identities and cross-system owner boundaries."
     }
   ],
   "scc01_receipt": {
@@ -1102,6 +1137,85 @@
     },
     "holds": [
       "18 patterns are custom authoring templates referencing existing controller patterns, not automatic inherited species grants or full specialized controller execution on custom profiles. Generic intents and authored local counters, not actual ability effects or canonical XP. Host/compatibility validation is conservative fixture policy; approved definition cannot be edited in place, author new local definition instead. Distributed plus modular hardware held pending per-body slot ownership; no arbitrary extra limbs, no inferred biological capability, no canonical compatibility matrix, engineering cost/time/DC or native ownership. Port/asset and condition evidence are local scenario inputs; no cross-character transfer workflow. Shared profile router extended but no authoritative identity/persistence or session sync. No direct file URL/physical device verification. Earlier source/native holds and SCC-31 hardware acceptance obligation retained."
+    ]
+  },
+  "companion_magic_scope_amendment": {
+    "status": "owner_directed",
+    "instruction": "Add controllers for familiars, pets/animal companions, spells and spellbooks (including unique living spellbooks), known/prepared spells, scrolls, spell orbs, wands and related implements.",
+    "total_cycles_before": 32,
+    "total_cycles_after": 37,
+    "added_cycles": [
+      "SCC-28A",
+      "SCC-28B",
+      "SCC-28C",
+      "SCC-28D",
+      "SCC-28E"
+    ],
+    "sequence_decision": "Insert SCC-28A–E after NPC/creature foundation and before SCC-29, preserving original cycle identifiers and completed receipts. SCC-29–32 acceptance extends to these controllers, shared creature identity, inventory and casting/resource owners; SCC-31 tests their interactions and the Free hardware amendment.",
+    "source_review": {
+      "animal_training": "Animal training.PDF pp.1–4 and training excerpts pp.12–21; not full 49-page audit yet",
+      "magic_rules": "Magic rules.PDF pp.1–8 inspected; historical sample XP pricing contradicted by explicit later user correction on p5, resolve current archetype rules SCC-28C",
+      "living_spellbooks": "Living Spellbooks.PDF all 11 pages indexed text inspected: 8h single bond, 5 starting capacity, inconsistent growth wording vs 25 at L20, personality and independent book progression, 10 high-level modules; replication L12 vs L18, dual concentration L15 vs L19, soulbound L20 vs L17 and slots/mana terminology require reconciliation",
+      "magic_charge_holders": "Magic charge holders.PDF all 12 pages inspected",
+      "catalog": {
+        "file": "expanded_living_spellbooks_and_magic_charge_holders_all_genres.csv",
+        "sha256": "9330cb953171667374e7233c9dbf70fcc2261c163006c7832d33a8976d7e353d",
+        "rows": 1501,
+        "living_spellbook": 737,
+        "charge_holders": 764,
+        "source_rows": 61,
+        "expansion_rows": 1440,
+        "categories": {
+          "sentient_tome": 721,
+          "wand": 95,
+          "staff": 95,
+          "rod": 95,
+          "scroll": 95,
+          "spell_orb": 94,
+          "charm_talisman": 67,
+          "tome": 64,
+          "ring": 35,
+          "arcane_lens": 30,
+          "arcane_reservoir": 30,
+          "wearable_sigil": 30,
+          "companion_implement": 30,
+          "high_level_ability": 10,
+          "personality": 5,
+          "upgrade": 4,
+          "progression_rule": 1
+        },
+        "scope": "CSV full-row census and source module names reviewed, not individually reconciled all 1501 effects. Source PDF filenames in CSV differ by copy suffix; compare exact copies before authoritative import."
+      }
+    },
+    "native_boundary": "All new controller screens produce nonauthoritative draft/owner-routing previews until native integration; no duplicate creature, spell, resource, ownership, item, session or action engines."
+  },
+  "scc28_receipt": {
+    "scope": "GM NPC/creature instance roster, source search, custom composition link, encounter placement and observed state with shared router; expanded roadmap for owner-requested companion and magic controllers",
+    "source_refs": {
+      "npc": "npcs_expanded_multigenre.csv",
+      "npc_csv_sha256": "3ea229d784dd906cda6001ca48cca3ea5a4a67cf9871d0894f66c473ce8a3a78",
+      "creature": "Multiversal_CHU_15_Catalog_Population.json, creature subset",
+      "creature_catalog_sha256": "5c0fd025b5551437bca24eda8ef456e81795a6101690d3542ed9c19b5def7270",
+      "creature_types": "Creature types.PDF pp.1–3 (source categories, not automatic grants)",
+      "architecture": "SCC-03 and SCC-27 existing typed modules and custom profile resolver"
+    },
+    "catalog": {
+      "npc_rows": 822,
+      "creature_rows": 3002,
+      "total_reference_rows": 3824,
+      "magic_item_census_rows": 1501
+    },
+    "behavior": "Search source NPC and creature records by stable ID/name/type/species/faction with provenance and bounded results; NPC load supplies source average HP as editable scenario value; creature max HP explicitly supplied, external creature definition refs accepted; approved custom composition link. Independent local actor identity, current/maximum HP and observation, local scene/encounter/team placement, capability projection and shared router, separate history; GM campaign/session and subject/rule gates, no native spawn or action, explicit evidence and stale preview checks, export. Unauthorized local roster concealed; dynamic shared profile option labels restricted and selected capability projection refreshed. Expanded roadmap and item catalog census embedded without changing prior data payloads.",
+    "tester": {
+      "name": "Multiversal_SCC_28.html",
+      "bytes": 3677216,
+      "sha256": "902d6c1749503a2d99f1b0a15ee15fa9c3e021df9759aa88ac5698fdb0f31f57",
+      "prior_sha256": "45c811898fa556b7845b40abaf01ef01ddd877445e99dc547bbb3c6f790d8b2a",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Focused Chromium Playwright RED on SCC-27 missing NPC workspace, GREEN on SCC-28; final focused and new edge suite (after implementation) pass. Fresh full run on exact final artifact: 12/12 available SCC-23–28 focused/edge suites exit zero; previous edge structural expectations adjusted for cumulative length, earlier behavior assertions unchanged. 27 prior JSON payloads identical, only prior scripts 0,2,3 (nav/shared router/shared play resolver) changed, all 28 preceding tabs opened, 375px, no JS errors, export, isolated same-source actor instances, creature source selection, HP bounds, custom capabilities, stale/role/scope gates. Historical SCC-04–22 scripts unavailable; no claim of full behavioral rerun. Exact byte count/hash verified."
+    },
+    "holds": [
+      "822 NPC and 3002 creature source references are scoped corpus rows, not exhaustive canon or automatically approved stats; inferred fields retained; source-row NPC HP editable and creature HP explicitly supplied. No automatic entity spawn, source species inheritance, special controller full state replication, AI, combat, movement, condition application, damage, healing, inventory, canonical ownership, or session persistence. Local GM-only scenario approval and campaign/session context are fixture policies; actual multiuser visibility/permissions require SCC-29. New companion and magic cycles planned, not implemented in SCC-28; source conflicts and item-specific mechanics await detailed review. No direct file URL or physical device proof. Earlier holds retained."
     ]
   }
 }
