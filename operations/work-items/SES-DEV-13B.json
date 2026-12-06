@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "ses",
+  "program_id": "SES",
+  "work_item_id": "SES-DEV-13B",
+  "attempt_id": "SES-DEV-13B-attempt-001",
+  "title": "Calibration and uncertainty harness",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 13A.",
+  "authority_type": "owner_scoped_standalone_ses_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_ses_tester",
+  "source_program": "governance/application-planning/speculative-evolution-studio/SES_PROGRAM.md",
+  "research_receipt": {
+    "repo": "cybalicistjt-stack/NCG",
+    "ref": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+    "study": "docs/studies/ses/",
+    "handoff": "docs/studies/ses/OPS5_HANDOFF.md",
+    "roadmap": "docs/studies/ses/DEVELOPMENT_PLAN.md",
+    "registry": "docs/studies/ses/benchmarks/L09-development-roadmap.json",
+    "audit": "docs/studies/ses/benchmarks/L10-final-audit.json"
+  },
+  "scope": {
+    "in_scope": [
+      "Fit only eligible model domains using versioned priors/likelihoods; training-only preprocessing and synthetic recovery/sampler diagnostics.",
+      "Reject holdout leakage and invalid parameter support; no fitted biological label without evidence.",
+      "Cumulative standalone tester and exact focused/cumulative acceptance receipts."
+    ],
+    "boundaries": [
+      "No native product integration, product authority, spending, release or unrelated lane mutation.",
+      "All empirical domains currently blocked; only original synthetic reference, not Earth calibration. No independent evaluation before 13C."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "version": "13A",
+      "filename": "Multiversal_SES_13A_Candidate.html",
+      "bytes": 444511,
+      "sha256": "50962d468c8ecdc212c31f6ce70ca8e8318aa5e6428b3ded9b3d298a83c454c9",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_13A_Candidate_Source_and_Test_Package.zip",
+        "bytes": 265734,
+        "sha256": "75eb00fcb15089dee407a5be173056d9dd73377f14ff898de0a0c75a26cfff2f"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "b4cfd98a5e2e0e0fac160bc354d4e209768afee2",
+        "path": "evidence/ses/13a-browser-proof/",
+        "method": "python evidence/ses/13a-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "12/12 plus cumulative hosted focused",
+        "independent_browser": {
+          "run_id": 47700903622,
+          "test_commit": "b4cfd98a5e2e0e0fac160bc354d4e209768afee2",
+          "artifact_id": 16009442024,
+          "artifact_bytes": 159764,
+          "artifact_sha256": "728ab22c283c76f13fa3e08a0f11baa920e173c2887f576ca488cdcb04f4a1ca",
+          "passed": 14,
+          "prior_passed": 1187,
+          "prior_groups": 33,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "checks": [
+            "file title",
+            "nine blocked source records and no bundled observations",
+            "item rights distinct from empirical eligibility",
+            "I05 discrepancy retained",
+            "staged disjoint partition without payload",
+            "actual frozen metadata-only download",
+            "edit invalidates frozen receipt and rejects cross-split groups",
+            "overlapping time blocks rejected",
+            "self-declared empirical source cannot enable calibration",
+            "restricted source rejected",
+            "actual local file import reproduces receipt",
+            "clear removes staged and frozen data",
+            "320px reflow",
+            "no page errors or external requests"
+          ]
+        }
+      },
+      "source_acquisition": {
+        "case": "I04",
+        "source_id": "I04-S15",
+        "doi": "10.5061/dryad.1b736",
+        "record": "https://zenodo.org/records/4971570",
+        "version": "v1 / 2013-01-07",
+        "item": "island.csv",
+        "rights": "CC0-1.0 per exact record listing",
+        "url": "https://zenodo.org/records/4971570/files/island.csv?download=1",
+        "artifact_id": 16008879069,
+        "artifact_sha256": "d91f7187b71a19c35d36c72a7d45b78eaed60a2e5e853fe5bbe1355443396e6f",
+        "sha256": "16b85e9d26316c56495560e9c1b274149f32c9c2aa4991bc12490e9d0c27fcea",
+        "md5": "4a77e699fd39e860613e9da9b44051c2",
+        "bytes": 375837,
+        "rows": 721,
+        "duplicate_record_ids": 0,
+        "distinct_original_metric_labels": 22,
+        "body_mass_label_rows": 69,
+        "observation_time_or_study_columns": [],
+        "status": "EXACT_BYTES_ACQUIRED_SCHEMA_REVIEW_PENDING",
+        "source_audit": "INCOMPLETE",
+        "partition": "NOT_FROZEN",
+        "empirical_eligible": false,
+        "blocking_reason": "Mixed original size metrics; named island, shared comparator, independent lineage/study and observation-time provenance not established. Do not equate linear dimensions with body mass or manufacture group/time identifiers.",
+        "bundled_in_html": false
+      },
+      "limitations": [
+        "One of nine sources has verified acquired original bytes and item-level CC0 listing; all nine empirical eligibility blocked; I04 group/time measurement audit unresolved.",
+        "I05 published 0.686 vs computed 0.6870752195194864 mg O2/hour, original tolerance 0.001 failed; retain discrepancy.",
+        "Frozen partitions synthetic rehearsal only; no empirical calibration, physical-device or production security qualification. Source archive is separate and not bundled in tester."
+      ]
+    },
+    "artifact_status": "PROVISIONAL_SYNTHETIC_CANDIDATE_HOSTED_ACCEPTANCE_PENDING",
+    "candidate": {
+      "filename": "Multiversal_SES_13B_Candidate.html",
+      "bytes": 452616,
+      "sha256": "1e6a3dbf934f345b6d3c2e8532ce214e4f14e3f116c84ebc0aa772c41235ed19",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_13B_Candidate_Source_and_Test_Package.zip",
+        "bytes": 264141,
+        "sha256": "77c444f370eae86da302bb3ad0de2a0560e464bc0ed75df3b18b8ba04a9544a4"
+      },
+      "proof": {
+        "commit": "6840a18af903d313f2c8469b2a07a811e169d755",
+        "branch": "work/ses-13b-browser-proof",
+        "status": "workflow_activated"
+      },
+      "verification": {
+        "focused": 10,
+        "prior_dataset": 12,
+        "prior_replay": 9,
+        "prior_packages": 13,
+        "inline_syntax": "7/7",
+        "deterministic_build": "PASS",
+        "prior_dom_ids": 572,
+        "new_dom_ids": 12,
+        "hosted_browser": "PENDING"
+      },
+      "limitations": [
+        "Original synthetic normal location with known noise, analytic posterior and direct draws; no empirical fit or general biological calibration."
+      ]
+    }
+  },
+  "active_substep": "synthetic_calibration_acceptance",
+  "next_action": "Inspect exact workflow at 6840a18af903d313f2c8469b2a07a811e169d755; diagnose terminal failure or verify exact artifact before selecting 13C.",
+  "planned_successor": "SES-DEV-13C",
+  "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
