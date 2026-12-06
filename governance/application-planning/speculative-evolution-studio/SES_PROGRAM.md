@@ -79,3 +79,7 @@ HTML `Multiversal_SES_06A_Tester.html`, 148,009 bytes, SHA-256 `ebe7f76cc5c4d582
 ### SES-DEV-06B — verified stage transitions and census accounting
 
 HTML `Multiversal_SES_06B_Tester.html`, 156,633 bytes, SHA-256 `ce58c28c53f4deee3c255b2fd2ded279a934044e18df4fab40fde45b91bd3e3d`; source ZIP SHA-256 `9b9fb764081744f738d4d84e6ec89da21304c6a7d01b561095118ffe97ecdc5d`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/60aeafc2782ab891b374cfb99a588dafe6828bd6/evidence/ses/06b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47603203105): 36 new and 371 prior browser checks; 8 new and 84 prior focused groups. Exclusive individual outcomes, integer census, separate fractional expectations. Next 06C.
+
+### SES-DEV-06C — verified integrated run controls and observations
+
+HTML `Multiversal_SES_06C_Tester.html`, 173,480 bytes, SHA-256 `5006cb3f703d8d6801f292f41f4c621776e94913cea611a082c356fcaac9b2ee`; source ZIP SHA-256 `d364c022fdb17a539a56eb32be26e5ba7149a9933f014994dc08ed543afa2ebb`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/65fadf62774da37df31bac43b34911e0adad3132/evidence/ses/06c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47651072851): 34 new and 407 prior browser checks; 8 new and 92 prior focused groups. Bounded coupled clonal simulation, committed controls and ledgers; no calibration or measured responsiveness. Next 07A.
