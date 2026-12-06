@@ -1,0 +1,36 @@
+name: MBF GFX09 exact native acceptance
+on:
+  push:
+    branches: [work/mbf-gfx09-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx09-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Verify exact candidate and graphical acceptance
+        run: |
+          echo 'cfdc8971694adbf07186b5ecdb44a2864cff7453d3952c4408fbbf4f7d8d8f86  Multiversal_MBF_GFX09_Tester.html' | sha256sum -c -
+          python test_gfx09.py
+          python test_gameplay_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx09-native-proof
+          path: |
+            evidence/mbf/gfx09-native-proof/Multiversal_MBF_GFX09_Tester.html
+            evidence/mbf/gfx09-native-proof/browser_receipt.json
+            evidence/mbf/gfx09-native-proof/gameplay_native_receipt.json
+            evidence/mbf/gfx09-native-proof/GFX09_*.png
+          retention-days: 14
