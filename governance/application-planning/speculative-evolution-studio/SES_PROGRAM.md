@@ -111,3 +111,7 @@ HTML `Multiversal_SES_08C_Tester.html`, 244,435 bytes, SHA-256 `48d576c88fa796fd
 ### SES-DEV-09A — verified stage-specific reaction norms
 
 HTML `Multiversal_SES_09A_Tester.html`, 252,210 bytes, SHA-256 `d08d9a6a56dd0a1c78a4d20ca0d735f040e77334a54b903abb6d169efbd3adea`; source ZIP SHA-256 `0b41805727ae5385c2fc1311e1462f6a55b7e3dcff0f35e69216cd3c8c806825`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/262edde4753b563f2805a10bdafc9bdd775d81af/evidence/ses/09a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47660305434): 37 new and 682 prior browser checks; 10 new and 157 prior focused groups. Latent trait preservation, reversible acclimation, persistent developmental commitments and separate observation error. Next 09B.
+
+### SES-DEV-09B — verified developmental topology and viable intermediates
+
+HTML `Multiversal_SES_09B_Tester.html`, 264,200 bytes, SHA-256 `3ff5983341b40ca5be41483e63ae17d3680f38cf377f9c6c95abb40dda4ba3a5`; source ZIP SHA-256 `06b3edcd5d22f3dc32131bfc112c2879c93dd64dc40a378a2f27fb7b7e82a003`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/de180e73b6c17585c8cdeb60a75630efa93684ff/evidence/ses/09b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47661477467): 41 new and 719 prior browser checks; 10 new and 167 prior focused groups. Transactional modular topology, explicit intervention and separate structural, geometry and functional evidence. Next 09C.
