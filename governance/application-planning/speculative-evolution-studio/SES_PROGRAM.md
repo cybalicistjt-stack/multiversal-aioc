@@ -147,3 +147,11 @@ HTML `Multiversal_SES_11C_Tester.html`, 358,766 bytes, SHA-256 `c8e69cb2f2b410dc
 ### SES-DEV-11D — verified renderer resource and quality pilot
 
 HTML `Multiversal_SES_11D_Tester.html`, 369,441 bytes, SHA-256 `d38f0a68aed18f9513ea3a510587b30e288dd8931f5300439a73b0864452f690`; source ZIP SHA-256 `bdca4e3afd8ef17c1e237a8e2b9e08e3bb41b6e46a9990ff2d1dc389b9223a00`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/0a525e621527e377d9dac9c130013ce7584473e4/evidence/ses/11d-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47686203135): 40 new and 1042 prior browser checks; 6 new and 233 prior focused groups. Actual hosted Canvas2D 60.0097 s, 3601 redraws, p95 interval 16.8 ms; fixed-view readback, not physical-device qualification. Next 12A.
+
+### SES-DEV-12A — recovered exact serialization acceptance
+
+HTML 388,408 bytes, SHA-256 `d290c77818edfacd0be7df562ff0c2f9fb7d9d1f82b92781f503119275f94e97`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/eee46d3a47799155cbf63b901ad19388adc75794/evidence/ses/12a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47687541961): 42 new and 1082 prior browser checks. Original conversation ZIP not recovered; source/test reconstruction retained. Next 12B.
+
+### SES-DEV-12B — verified durable storage and recovery
+
+HTML `Multiversal_SES_12B_Tester.html`, 404,468 bytes, SHA-256 `f9fd23ab20378f052f5f834c4e4a14fc80bc698780902f5559a8868fc4e5a102`; source ZIP `Multiversal_SES_12B_Source_and_Test_Package.zip`, 235894 bytes, SHA-256 `97e2807199e95b0b756a3faeeae8759cc3ca8d9e4e296e88c55390d8baf4f955`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/498abd4b64800d121eb5382d470da579e011b688/evidence/ses/12b-browser-proof); [browser acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47689942531): 34 new file/served-origin checks plus 1124 prior offline checks; exact downloaded archive and HTML verified. Real atomic abort, two-page CAS, reload, staged recovery, download/import and autosave. Actual quota exhaustion, physical device, AT and production security not qualified. Next 12C.

@@ -1,0 +1,60 @@
+{
+  "version": "12B",
+  "filename": "Multiversal_SES_12B_Tester.html",
+  "bytes": 404468,
+  "sha256": "f9fd23ab20378f052f5f834c4e4a14fc80bc698780902f5559a8868fc4e5a102",
+  "source_and_tests": {
+    "filename": "Multiversal_SES_12B_Source_and_Test_Package.zip",
+    "bytes": 235894,
+    "sha256": "97e2807199e95b0b756a3faeeae8759cc3ca8d9e4e296e88c55390d8baf4f955"
+  },
+  "durable_reconstruction": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "498abd4b64800d121eb5382d470da579e011b688",
+    "path": "evidence/ses/12b-browser-proof/",
+    "method": "python evidence/ses/12b-browser-proof/prepare.py"
+  },
+  "verification": {
+    "deterministic_build": "PASS",
+    "inline_syntax": "7/7",
+    "cumulative_focused": "PASS hosted prepare step",
+    "independent_browser": {
+      "run_id": 47689942531,
+      "test_commit": "498abd4b64800d121eb5382d470da579e011b688",
+      "artifact_id": 16003644866,
+      "artifact_sha256": "38d22ef418c45e3e5a5dc5b04d3ce4a4cc8af4e43de0f8e2682c319bcf0a9f6c",
+      "passed": 34,
+      "prior_passed": 1124,
+      "prior_groups": 30,
+      "all_receipts_match_exact_html": true,
+      "origins": [
+        "file://",
+        "http://localhost"
+      ],
+      "checks_per_origin": [
+        "title",
+        "actual first transaction",
+        "abort after staged write retains old head",
+        "two-page CAS stale writer",
+        "reload head persistence",
+        "stage not automatic",
+        "portable JSON actual download",
+        "replay restores live state",
+        "stale recovery rejected",
+        "corrupt portable data rejected",
+        "actual file import",
+        "committed tick autosave",
+        "independent integrated slot",
+        "integrated recovery",
+        "12A integrated capture preserved",
+        "320px reflow",
+        "no page errors or external requests"
+      ]
+    }
+  },
+  "limitations": [
+    "Actual quota exhaustion NOT_RUN; quota inspection and exception handling are implemented, not physical capacity proof.",
+    "Physical device, AT, independent security review and empirical gates NOT_RUN.",
+    "Bounded two supported reference profiles, not a general package suite or production integration."
+  ]
+}
