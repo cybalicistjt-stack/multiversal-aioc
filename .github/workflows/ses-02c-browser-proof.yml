@@ -1,0 +1,35 @@
+name: SES 02C exact cumulative offline proof
+on:
+  push:
+    branches: [work/ses-02c-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact artifact twice and run import checks
+        run: python evidence/ses/02c-browser-proof/prepare.py
+      - name: Install test-only dependency
+        run: pip install playwright==1.57.0
+      - name: Offline browser checks
+        run: |
+          set -o pipefail
+          python evidence/ses/02c-browser-proof/browser.py evidence/ses/02c-browser-proof/dist/Multiversal_SES_02C_Tester.html | tee /tmp/ses02c-browser.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-02c-browser-evidence
+          path: |
+            /tmp/ses02c-browser.json
+            evidence/ses/02c-browser-proof/dist/Multiversal_SES_02C_Tester.html
+          if-no-files-found: warn
+          retention-days: 14
