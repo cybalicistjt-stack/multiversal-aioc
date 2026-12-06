@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mbf",
+  "program_id": "MBF",
+  "work_item_id": "MBF-01D",
+  "attempt_id": "MBF-01D-attempt-001",
+  "title": "Save/load, export/import, offline elapsed-time catchup and recovery",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner-approved MBF roadmap; continue after 01C verified.",
+  "authority_type": "owner_scoped_standalone_mbf_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_mbf_tester",
+  "source_program": "governance/application-planning/multiversal-beyond-fortune/MBF_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Preserve exact 01C baseline and Dark Rainbow interface. Versioned local save/load, validated portable export/import, destructive confirmation and recovery.",
+      "Deterministic capped offline accrual including pending jobs, no duplicate reward on reload, backwards clock handling, storage denial fallback; disclose actual cap and recovery behavior.",
+      "Cumulative standalone HTML, reconstruction source and tests, exact offline browser verification."
+    ],
+    "boundaries": [
+      "No campaign or main application integration, external spending or release.",
+      "No new enterprise families; no cloud sync or paid currency.",
+      "No changes to other lanes."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "cycle": "MBF-01C",
+      "artifact": "Multiversal_MBF_01C_Tester.html",
+      "bytes": 31862,
+      "sha256": "ebd5ec621af1cc795cc6df396a2135b7092f39a437a88a061a469abf372ff278",
+      "source_archive": "Multiversal_MBF_01C_Source_and_Tests.zip",
+      "source_archive_bytes": 802582,
+      "source_archive_sha256": "9839f8c0e43bcf26f9a42af16f612e21b1c6790502e962ac88f554d74ee94fbc",
+      "baseline_sha256": "257ca958f5f9b7cb3af5ef4ef5095ba49a26152319605c216f7063e4f26e776e",
+      "local_engine_new": "8/8 PASS",
+      "local_engine_retained": "8/8 PASS",
+      "local_browser_new": "3 viewports PASS",
+      "local_browser_retained": "3 viewports PASS",
+      "file_origin": "pending independent proof",
+      "limitations": [
+        "No physical device, human usability, assistive technology or 200% text test",
+        "No persistence or offline accrual across reload yet",
+        "Provisional manager names and costs",
+        "Safe integer cap"
+      ],
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "49d1350c41b37f0407edd5dfaec82fec589892ae",
+      "path": "evidence/mbf/01c-browser-proof/Multiversal_MBF_01C_Tester.html",
+      "verification": {
+        "engine": "16/16 PASS",
+        "reproducible_build": "PASS",
+        "independent_browser": {
+          "run_id": 47598756262,
+          "artifact_id": 15965897724,
+          "artifact_sha256": "8bf75656c8829eb50a095afcfc75f3dab1f043caedc409f72db644f5d7332642",
+          "browser": "158.0.8127.88",
+          "file_origin": true,
+          "offline": true,
+          "viewports": [
+            1440,
+            390,
+            320
+          ],
+          "manager_acceptance": "PASS",
+          "prior_regression": "PASS",
+          "overflow": false,
+          "small_buttons": 0,
+          "external_requests": 0,
+          "page_errors": 0,
+          "result": "PASS"
+        }
+      }
+    },
+    "artifact_status": "NOT_CREATED"
+  },
+  "active_substep": "persistence_offline_recovery",
+  "next_action": "Reconstruct exact 01C; test and implement versioned save/load, portable backups, capped offline reconciliation and corruption/storage denial recovery.",
+  "planned_successor": "MBF-02A",
+  "successor_rule": "Advance only after prior cumulative artifact verified and current scope reconciled; preserve other lanes.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
