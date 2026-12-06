@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: 01A retained parallel rewards and purchase snapshot
+ok 1 - 01A retained parallel rewards and purchase snapshot
+  ---
+  duration_ms: 1.745369
+  type: 'test'
+  ...
+# Subtest: new operations have zero starting units and independent unlocks
+ok 2 - new operations have zero starting units and independent unlocks
+  ---
+  duration_ms: 0.358648
+  type: 'test'
+  ...
+# Subtest: exponential integer pricing, exact bulk quote, single ledger debit
+ok 3 - exponential integer pricing, exact bulk quote, single ledger debit
+  ---
+  duration_ms: 0.372748
+  type: 'test'
+  ...
+# Subtest: fixed batches all or nothing; max exact affordability
+ok 4 - fixed batches all or nothing; max exact affordability
+  ---
+  duration_ms: 0.160847
+  type: 'test'
+  ...
+# Subtest: invalid IDs and backward time, no free or partial purchase
+ok 5 - invalid IDs and backward time, no free or partial purchase
+  ---
+  duration_ms: 0.187035
+  type: 'test'
+  ...
+# Subtest: 100-unit price and max bounded by safe integer arithmetic
+ok 6 - 100-unit price and max bounded by safe integer arithmetic
+  ---
+  duration_ms: 0.44161
+  type: 'test'
+  ...
+# Subtest: maximum affordable respects lifetime-spent headroom
+not ok 7 - maximum affordable respects lifetime-spent headroom
+  ---
+  duration_ms: 0.838784
+  type: 'test'
+  location: '/mnt/data/mbf01b_work/test_engine.cjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    6 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 6
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/mbf01b_work/test_engine.cjs:9:171)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: four concurrent operations and successful 100-unit transaction
+ok 8 - four concurrent operations and successful 100-unit transaction
+  ---
+  duration_ms: 0.50969
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18.206885
