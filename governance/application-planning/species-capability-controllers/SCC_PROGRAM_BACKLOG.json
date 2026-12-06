@@ -10,9 +10,9 @@
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
   "total_cycles": 37,
-  "delivered_cycles": 30,
+  "delivered_cycles": 31,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-28C",
+  "proposed_next": "SCC-28D",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -248,7 +248,7 @@
       "id": "SCC-28C",
       "name": "Spell repertoire, preparation, mana and casting source controller",
       "scope": "Audit current Magic rules, archetypes, spell catalog and native spell owner contracts. Separate accessible/known/learned, prepared/ready-known, cantrips, innate/learned/source grants, spell rank and caster tier, per-archetype caps/XP unlocks, long-rest preparation, mana/base/reserve/overreach, targets/range/action, ritual, concentration, condition, components, casting source and owner receipts. Current owner rules supersede illustrative historical sample costs; no generic imported D&D slot system. Do not independently debit resources or grant spells.",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
     },
     {
@@ -1276,6 +1276,51 @@
     },
     "holds": [
       "Reviewed source/ability/actor evidence and observed rest/day/combat/arc identities are local scenario inputs. No universal familiar summon or dismissal rule, generic extra turn, mind reading, automatic bond tier inheritance, or assumed duration for Infernal Dominion. Simultaneous same-source summoning held conservatively; Magical Tether capacity/affinity and Tree Familiar size local constraints; exact grant owner eligibility and source-specific death/dismissal/return remain unbound. No complete audit of every familiar/summon spell or item; further item and spell source work SCC-28C–E. Command text and reviewed action policy do not validate all multi-step command components or consume actual turns. Tactical Whistle, Perfect Bond, Mythic Mount and some other templates are implemented but not individually exercised in targeted suites. Sense and life records are previews, not real perception or spawn/despawn, damage, resurrection, movement, spells, inventory, progression, time, multiplayer authorization or persistence. No physical device or direct file navigation verification. Earlier holds retained."
+    ]
+  },
+  "scc28c_receipt": {
+    "scope": "Spell catalog, per-caster repertoire and preparation/ready-known management, reviewed resource projection, casting source and risk previews",
+    "source_refs": {
+      "magic_rules": {
+        "file": "Magic rules.PDF",
+        "sha256": "c680bc11a8dd7c861b310ee3d71d5326b66f134ff72501d89b12023e38840c53",
+        "access": "Full local layout text extraction, 30 pages retained; explicit owner caps and no-per-spell-XP correction; competing pool proposals retained."
+      },
+      "mana": {
+        "file": "Mana.PDF",
+        "sha256": "a88b1d6bad3fe7d965d647b87fb601405751a6c7face20316a4d7f8a4bea8b7c"
+      },
+      "schools": {
+        "file": "Magic Schools and Spells.PDF",
+        "sha256": "9f0d9561b47ed540fa5137181d0ae27daa1545c2df3c1a000b7abcc278b2ac2b"
+      },
+      "catalog": {
+        "file": "completed_magic_spells_catalog.csv",
+        "sha256": "d3475d1383b1c29f6877a495345498e2b8daf01bf03a85920760adce90c9a8e3",
+        "rows": 385,
+        "concept_mechanics_completed": 354,
+        "partial_mechanics_completed": 31
+      },
+      "native_contract": {
+        "repository": "cybalicistjt-stack/Multiversal-app",
+        "ref": "db8e2d9b9d6cbc72f4386f6af2a5b98d01936e7f",
+        "path": "packages/contracts/src/magic-supernatural/mss-02-starter-library.ts",
+        "blob": "cff6b31b284bf70a38a144b7e3a8be551a72cfb4",
+        "boundary": "MSS-02 unresolved universal per-action mana/charge/recovery/risk formulas; character-state, action-event-resolution, item-asset and crafting-project owners."
+      },
+      "catalog_audit_tool_blob": "f5a24edc80a45b165b8a710f9eb78bd0d86b19e2"
+    },
+    "behavior": "385 complete original catalog rows and source page extracts embedded, searchable by ID/name/school/subtype, full provenance and completion fields. Independent GM-reviewed caster IDs with reviewed tier, ordinary rank limit, spellcasting AP, primary mod, base/reserve maxima and current observations. Reference base formula 2*tier² and reserve AP*mod only; explicit source costs 0,1,2,5,8,13,18,25,32,41. Accessible vs known vs innate vs ability grants; no automatic XP purchase. Per-level unlocked capacity limited by exact Arcanist/Abjurist/Sorcerer maxima; draft versus committed long-rest preparation, unique rest IDs, spontaneous ready-known, elemental subtype matches, separate caster histories. Source-specific base, reserve (historical cost=spell level, DC10+level and d6 consequence preview), innate/ability explicit cost and future book/item routes held. Reviewed target/action/components/rank/LOS evidence, numeric catalog range check, duplicate event and stale request prevention, owner-observed concentration and replacement, no mana debits or effect execution. GM campaign/session and subject/rule gates, local JSON export and read-only SCCMagic seam.",
+    "tester": {
+      "name": "Multiversal_SCC_28C.html",
+      "bytes": 5257766,
+      "sha256": "c0b526da884167b48be24221955aecc64f7678ef7f07acbf61a2fd7e27fa028e",
+      "prior_sha256": "a2962e76c9a601488a99fc190fa735397fd089bf17147068087aa6eb65fef0a4",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Focused Chromium Playwright RED on SCC-28B missing workspace, GREEN on SCC-28C; additional edge suite after implementation passed. Final full batch returned 16 passing suites before timing out; remaining SCC-28B edge and SCC-28C edge rerun separately on exact final file both exit 0. All 18 available SCC-23–28C focused/edge suites pass, previous edge structural counts updated for cumulative length without changing behavioral assertions. 30 earlier JSON payloads byte-identical, only shared navigation/roadmap script changed, previous workspace buttons open, 375px layout, no browser JS errors, JSON export. Exact SHA256 and size verified. Earlier SCC-04–22 scripts unavailable."
+    },
+    "holds": [
+      "Mana source includes competing category/tier pools and reserve wording; reviewed current pool and access maxima required. Cantrip threshold uses at least one available base mana as explicit local fixture interpretation; true reserve semantics unresolved. Reserve cost=spell level and consequence preview are historical source-scoped references, not native-adopted rules; above-ordinary-level overreach held until owner policy reconciled. Numeric catalog range is inferred where completion fields indicate; target/LOS/components/Abjurist offensive restrictions and detailed resolution need reviewed evidence. No independent comparison of all completed spell mechanics against original pages. No universal ritual, concentration check, counterspell, fatigue, recovery or XP engine. Book/item casts held for SCC-28D/E; other caster policies held. Caster identity and grant evidence local, not authoritative profile projection or multiuser permission; no resource mutation, item consumption, action budget, spell resolution, persistence or direct file URL/physical-device proof. Edge test added after implementation. Earlier source/native holds retained."
     ]
   }
 }
