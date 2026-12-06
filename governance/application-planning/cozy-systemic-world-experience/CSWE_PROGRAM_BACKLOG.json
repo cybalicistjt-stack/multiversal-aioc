@@ -9,7 +9,7 @@
   "production_authority": false,
   "total_cycles": 107,
   "completed_cycles": 94,
-  "proposed_next": "CSWE-N10",
+  "proposed_next": "CSWE-C01",
   "stages": [
     {
       "id": "R",
@@ -1555,12 +1555,21 @@
           "native_verified": 0
         },
         "owner_decision_proposal": {
-          "status": "NOT_APPROVED",
+          "status": "APPROVED",
           "scope": "C01–C06 and Q01–Q04 private candidate construction; Q05–Q06 only after exact Q04 preflight confirms preservation and isolation of holds; N10 remains open",
           "no_native_or_production_authority": true
         },
-        "next": "CSWE-N10",
-        "c01_authorized": false
+        "next": "CSWE-C01",
+        "c01_authorized": true
+      },
+      "connected_q_sequence_exception": {
+        "status": "owner_approved_private_only",
+        "receipt": "governance/application-planning/cozy-systemic-world-experience/CSWE_N10_PRIVATE_CONNECTED_Q_SEQUENCE_AMENDMENT.md",
+        "receipt_commit": "6bbc059d32fd60fe8a5a2b095504df50ca5b2534",
+        "scope": "C01–C06 and Q01–Q04 private fixture/candidate construction on admitted capabilities",
+        "conditional": "Q05–Q06 only after successful exact Q04 preflight",
+        "n10_remains_open": true,
+        "no_native_or_production_authority": true
       }
     },
     {
@@ -1908,7 +1917,8 @@
       "stage": "C",
       "name": "Solo-to-connected scope and invitation",
       "acceptance": "Create explicit shared context, known participant invitation/acceptance, preserve personal/private state and same identities; no forced public matchmaking.",
-      "status": "planned"
+      "status": "planned",
+      "dependency_exception": "governance/application-planning/cozy-systemic-world-experience/CSWE_N10_PRIVATE_CONNECTED_Q_SEQUENCE_AMENDMENT.md"
     },
     {
       "id": "CSWE-C02",
