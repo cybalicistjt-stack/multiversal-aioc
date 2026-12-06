@@ -1,0 +1,20 @@
+from pathlib import Path
+import base64,gzip,json,subprocess,hashlib,shutil
+r=Path(__file__).resolve().parent
+overlay=(r/'overlay.gz.b64').read_text()
+assert hashlib.sha256(overlay.encode()).hexdigest()=='0c9191f86dc0978f614127b2f1c6a50232b02fd74b8b654291fb378f07083da5'
+for name,data in json.loads(gzip.decompress(base64.b64decode(overlay))).items():
+ p=r/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data,encoding='utf-8')
+p=r.parent/'08b-browser-proof'
+subprocess.run(['python',str(p/'prepare.py')],check=True)
+shutil.copyfile(p/'dist'/'Multiversal_SES_08B_Tester.html',r/'src'/'baseline.html')
+(r/'dist').mkdir(exist_ok=True)
+for f in ['Multiversal_SES_08C_Tester.html','repeat.html']:
+ subprocess.run(['python',str(r/'build.py'),str(r/'dist'/f)],check=True)
+a=(r/'dist'/'Multiversal_SES_08C_Tester.html').read_bytes()
+assert a==(r/'dist'/'repeat.html').read_bytes() and hashlib.sha256(a).hexdigest()=='48d576c88fa796fde95d000d92d6953f74aba70997f71cd798293668a04f48bf' and len(a)==244435
+for v,t in [('08c','counterfactual'),('08b','trophic'),('08a','migration'),('07c','divergence'),('07b','loss'),('07a','forks'),('06c','integrated'),('06b','census'),('06a','recruitment'),('05c','survival'),('05b','budget'),('05a','environment'),('04c','drift'),('04b','locus'),('04a','inheritance'),('03c','tick'),('03b','population'),('03a','kernel')]:
+ subprocess.run(['node',str(r.parent/(v+'-browser-proof')/'tests'/(t+'.cjs')),str(r/'dist'/'Multiversal_SES_08C_Tester.html')],check=True)
+for src,dst in [(p/'tests'/'browser.py','prior08b.py'),*[(p/('prior'+v+'.py'),'prior'+v+'.py') for v in ['08a','07c','07b','07a','06c','06b','06a','05c','05b','05a','04c','04b','04a','03c','03b','03a','02c']]]:
+ s=src.read_text().replace('08B_Tester','08C_Tester').replace("endswith('08B')","endswith('08C')").replace('693df400f7047a4f860a60b17e7d3faddf5b353abe7f65d052f8a5fbcdf1f2f3','48d576c88fa796fde95d000d92d6953f74aba70997f71cd798293668a04f48bf')
+ (r/dst).write_text(s)
