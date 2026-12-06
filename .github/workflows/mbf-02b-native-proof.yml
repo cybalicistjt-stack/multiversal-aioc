@@ -1,0 +1,42 @@
+name: MBF 02B exact native acceptance
+on:
+  push:
+    branches: [work/mbf-02b-native-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/02b-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - name: Verify exact inputs and rebuild
+        run: |
+          echo '271336c28fc6469f86904c6a38acb38765eaef71afecd876683ff422ea2c6bc5  Multiversal_MBF_02A_Tester.html' | sha256sum -c -
+          echo '14b49766aed1b9825d1c514c70e4e4f2b401e29550869feade41ae6b424fe2c9  Multiversal_MBF_GFX08_Illustrated_Game.html' | sha256sum -c -
+          echo 'a489dd3b63518c9ea99ab54c4cb6a18da31c2413a978de5fb84b13ca5013ea5c  mbf02b_work/build.py' | sha256sum -c -
+          echo 'dea0a5555fb0bd77c27b3e79107180c6b3816503bd246724fb5b815d36a4e3ce  mbf02b_work/engine_test.cjs' | sha256sum -c -
+          echo '22f7eaf4d224dbe0bc948b6921af91c31d984bc693e5368070cd92f3aa2003b8  mbf02b_work/test_native.py' | sha256sum -c -
+          python mbf02b_work/build.py
+          echo '41a219f39a453797a465d9befa07e702c2206c445f453816ba120990b17f0817  Multiversal_MBF_02B_Tester.html' | sha256sum -c -
+          cd mbf02b_work
+          node engine_test.cjs
+      - run: python mbf02b_work/test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-02b-native-proof
+          path: |
+            evidence/mbf/02b-native-proof/Multiversal_MBF_02B_Tester.html
+            evidence/mbf/02b-native-proof/mbf02b_work/browser_receipt.json
+            evidence/mbf/02b-native-proof/mbf02b_work/MBF_02B_Agriculture_*.png
+          retention-days: 14
