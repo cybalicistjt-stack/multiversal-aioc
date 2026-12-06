@@ -23,6 +23,6 @@ for src,dst in [(p/'tests'/'browser.py','prior10b.py'),*[(p/('prior'+v+'.py'),'p
 f=r/'tests'/'browser.py'
 s=f.read_text()
 a="loc('lineage-input').fill(json.dumps(x));click('viz-declared')"
-b="page.locator('#fork-panel details > summary').click();loc('lineage-input').fill(json.dumps(x));click('viz-declared')"
+b="page.locator('#fork-panel details').filter(has=loc('lineage-input')).locator('summary').click();loc('lineage-input').fill(json.dumps(x));click('viz-declared')"
 assert s.count(a)==1
 f.write_text(s.replace(a,b))
