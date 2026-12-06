@@ -8,8 +8,8 @@
   "ops5_current_mutated": false,
   "production_authority": false,
   "total_cycles": 107,
-  "completed_cycles": 97,
-  "proposed_next": "CSWE-C04",
+  "completed_cycles": 98,
+  "proposed_next": "CSWE-C05",
   "stages": [
     {
       "id": "R",
@@ -2042,7 +2042,42 @@
       "stage": "C",
       "name": "Versioned synchronization and offline handoff",
       "acceptance": "Transport-agnostic command/event seam, duplicate/reordered/stale packets, reconnect and offline merge refusal/review; no silent last-write-wins or competing canonical history.",
-      "status": "planned"
+      "status": "fixture_delivered_with_verification_holds",
+      "dependency_exception": "governance/application-planning/cozy-systemic-world-experience/CSWE_N10_PRIVATE_CONNECTED_Q_SEQUENCE_AMENDMENT.md",
+      "receipt": "governance/application-planning/cozy-systemic-world-experience/CSWE_C04_VERSIONED_SYNCHRONIZATION_OFFLINE_HANDOFF.md",
+      "receipt_commit": "78c082201fe9f4fe679ffdd5721c96f57d165e49",
+      "artifact": {
+        "filename": "Multiversal_CSWE_C04.html",
+        "sha256": "ff13a7e5738862ca3e6ab4bb5e862d28a102da717aec77ebef390766d2a1fccd",
+        "file_id": "file_00000000743481f6bc0b0911427aa811",
+        "drive_file_id": "1aZjBeoKLeaf9dlJlpUS9GESQLfcUcEKc",
+        "drive_url": "https://drive.google.com/file/d/1aZjBeoKLeaf9dlJlpUS9GESQLfcUcEKc/view",
+        "verified_drive_readback": true
+      },
+      "source_archive": {
+        "filename": "Multiversal_CSWE_C04_Source_Delta.zip",
+        "sha256": "23341c0236366ad29f45578c8e4959b705c4822ed8b244b2706209f5ec2ce49f",
+        "file_id": "file_000000005d38820db26c2386c04fd468",
+        "drive_file_id": "1l5o7bBTXrtI1L7XY7g7u5MNfTaDbwG1g",
+        "drive_url": "https://drive.google.com/file/d/1l5o7bBTXrtI1L7XY7g7u5MNfTaDbwG1g/view",
+        "format": "cumulative_overlay",
+        "base_file_id": "file_00000000037481f692fd7612721aca50",
+        "base_sha256": "72f31f74f3dffb5fbe1acca8d76d8b38e2dbe0d8c6ef9ef675124524f126953b",
+        "verified_html_reconstruction": true,
+        "verified_drive_readback": true
+      },
+      "verification": {
+        "node": 339,
+        "vcam": 29,
+        "browser": 32,
+        "inherited_browser": 146,
+        "native_verified": 0
+      },
+      "holds": [
+        "authenticated actual transport and native sync/revocation",
+        "durable offline draft retention, crash recovery and real device consistency",
+        "all N10 and prior verification holds"
+      ]
     },
     {
       "id": "CSWE-C05",
