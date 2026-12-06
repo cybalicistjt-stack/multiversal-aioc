@@ -1,0 +1,32 @@
+name: MBF 01A exact offline browser proof
+on:
+  push:
+    branches: [work/mbf-01a-browser-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install chromium --with-deps
+      - name: Exact offline file acceptance
+        shell: bash
+        run: |
+          set -o pipefail
+          python evidence/mbf/01a-browser-proof/test_browser.py | tee /tmp/mbf01a-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-01a-exact-offline-proof
+          path: |
+            /tmp/mbf01a-evidence.json
+            evidence/mbf/01a-browser-proof/Multiversal_MBF_01A_Tester.html
+          retention-days: 14
