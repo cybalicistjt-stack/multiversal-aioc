@@ -1,0 +1,33 @@
+name: MBF GFX-06 exact environment preview acceptance
+on:
+  push:
+    branches: [work/mbf-gfx06-environment-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/gfx06-environment-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 playwright==1.57.0
+      - name: Native file-origin exact embedded asset and browser verification
+        run: python test_native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-gfx06-exact-environment-proof
+          path: |
+            evidence/mbf/gfx06-environment-proof/Multiversal_MBF_GFX06_Environment_Lab.html
+            evidence/mbf/gfx06-environment-proof/local_receipt.json
+            evidence/mbf/gfx06-environment-proof/browser_receipt.json
+            evidence/mbf/gfx06-environment-proof/GFX06_*.png
+          retention-days: 14
