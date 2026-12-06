@@ -6,7 +6,7 @@
   "work_item_id": "MBF-01A",
   "attempt_id": "MBF-01A-attempt-001",
   "title": "Dark Rainbow shell, credit ledger, manual commerce/mining cycles, responsive navigation",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved Beyond Fortune concept, named MBF, directed OPS5 registration, UXR/Dark Rainbow first and Continue on 2026-12-05.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -28,20 +28,71 @@
   },
   "evidence": {
     "design_review": "MBF-00A source excerpts and exact UISK-11 read recorded in program; design transfer only; no tester exists yet",
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED",
+    "acceptance": {
+      "artifact": "Multiversal_MBF_01A_Tester.html",
+      "bytes": 20537,
+      "sha256": "45ceb8105a581890cad5e8172f6d98b8c46823d40e8654e63e0166e4d9cc8c5f",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "6b8abda73fb48993f4da29f09abe87430833c34f",
+      "path": "evidence/mbf/01a-browser-proof/Multiversal_MBF_01A_Tester.html",
+      "source_archive": {
+        "filename": "Multiversal_MBF_01A_Source_and_Tests.zip",
+        "bytes": 483779,
+        "sha256": "0c4031a451fa2ec340c8d52715b6a8a8761ee0c3f5e8420899b46c6b1bfde3fe"
+      },
+      "verification": {
+        "local_engine": "3/3 PASS",
+        "independent_browser": {
+          "run_id": 47595407906,
+          "artifact_id": 15964476755,
+          "artifact_sha256": "c0b52b9d757d6f869b5a17e8b2061375c6f642a64532da2b2e6e6d2f6840051a",
+          "browser": "158.0.8127.88",
+          "file_origin": true,
+          "offline": true,
+          "viewports": [
+            1440,
+            390,
+            320
+          ],
+          "parallel_navigation_purchase_ledger": "PASS",
+          "keyboard_quiet": "PASS",
+          "overflow": false,
+          "small_buttons": 0,
+          "network_requests": 0,
+          "page_errors": 0,
+          "result": "PASS"
+        },
+        "failed_runs": [
+          {
+            "id": 47595062633,
+            "classification": "runner dependency install incompatible with Ubuntu 26.04; no browser test executed"
+          },
+          {
+            "id": 47595328584,
+            "classification": "test harness variable shadowing, before acceptance; fixed without game changes"
+          }
+        ]
+      },
+      "limitations": [
+        "No physical device, human usability, assistive technology or 200% text test",
+        "No automation, persistence or offline accrual yet; reloading resets",
+        "Provisional prices and rewards"
+      ]
+    }
   },
-  "active_substep": "playable_vertical_slice",
-  "next_action": "Build and verify first playable standalone HTML with two parallel manual activities; deliver exact file and receipt.",
+  "active_substep": "verified",
+  "next_action": "MBF-01B after selector publication",
   "planned_successor": "MBF-01B",
   "successor_rule": "Advance only after prior cumulative artifact verified and current scope reconciled; preserve other lanes.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Independent exact file-origin acceptance passed",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true
   }
 }
