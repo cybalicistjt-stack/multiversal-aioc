@@ -119,3 +119,7 @@ HTML `Multiversal_SES_09B_Tester.html`, 264,200 bytes, SHA-256 `3ff5983341b40ca5
 ### SES-DEV-09C — verified functional trait and life-history coupling
 
 HTML `Multiversal_SES_09C_Tester.html`, 275,126 bytes, SHA-256 `ce3a11b7d1949d705bd85669c726feef1652d6381ce7954764769a01390de027`; source ZIP SHA-256 `9cc1582e5b5d285c7651ff5b3aa124103ead723fd2bc2b0e8da42ddeba54bcf5`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/69bd600aa5b660b24308fa87038c24f9d73023d2/evidence/ses/09c-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47662197058): 44 new and 760 prior browser checks; 9 new and 177 prior focused groups. Scoped functional diagnostics and conservative resource allocation from committed anatomy. Next 10A.
+
+### SES-DEV-10A — verified specimen and ancestor comparison editor
+
+HTML `Multiversal_SES_10A_Tester.html`, 291,178 bytes, SHA-256 `63b7c8c8dcbe82886d4a43b183cd4e6cf33a57246a99138569704d864a8dd330`; source ZIP SHA-256 `b9469885caa5c5655d5c22a4d0b78874f898acbbd93981c07db17701ab2ac11d`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/e2b837d08081824aa47c9df9a081793dd91088a5/evidence/ses/10a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47671217986): 48 new and 804 prior browser checks; 9 new and 186 prior focused groups. Immutable snapshots, separate authoring intervention and aesthetic metadata. Next 10B.
