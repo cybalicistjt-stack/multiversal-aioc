@@ -10,9 +10,9 @@
   "production_authority": false,
   "scope": "Content-design on-demand; cumulative private standalone HTML design/test fixtures and source reconciliation. No product implementation, protected-main mutation, new rules authority, or change to live work selectors.",
   "total_cycles": 37,
-  "delivered_cycles": 32,
+  "delivered_cycles": 33,
   "fully_source_reconciled_cycles": 0,
-  "proposed_next": "SCC-28E",
+  "proposed_next": "SCC-29",
   "cycle_gate": "Deliver a self-contained cumulative HTML tester at the end of every cycle. Preserve all prior user-facing functionality and source data; carry explicit holds, checksum, reproducibility evidence and focused regression results. Do not promote legacy source candidates to executable rules without current owner binding. Unresolved source holds block affected execution, not unrelated fixture design.",
   "controller_tiers": {
     "dedicated": [
@@ -262,7 +262,7 @@
       "id": "SCC-28E",
       "name": "Scrolls, spell orbs, wands, staves, rods, rings and magical implements",
       "scope": "Magic charge holders.PDF and expanded item catalog: instance-level item identity/ownership, source-specific effects, stored spells, consumable activation/misfire, scroll DC10+level beyond capability, orb DC12+level loading and shatter, charges/cost/recharge/empty/burnout/overcharge, wands/staves/rods, rings total spell levels, tomes, charms/talismans, arcane lenses/reservoirs/sigils and companion implements; attunement, three-major-item resonance references, compatible requirements, crafting/upgrades and risk. Inspect all 764 charge-holder catalog rows (44 source item/upgrade rows; 720 expansion), separate inferred/authored fields, no universal per-item charge/default effect fabrication. Link to SCC-28C/D and native inventory, spell, equipment and action owners.",
-      "status": "planned",
+      "status": "fixture_delivered_native_holds_retained",
       "acceptance": "Cumulative standalone HTML tester, source and item-level provenance, targeted tests and available prior-cycle regression evidence; unresolved mechanics remain fail-closed; shared gameplay owners retain canonical authority."
     },
     {
@@ -1361,6 +1361,40 @@
     },
     "holds": [
       "Conflicting storage growth wording and 25 endpoint; intermediate reviewed cap required rather than adopting catalog house rule. Replication L12/L18, Dual Concentration L15/L19, Soulbound L17/L20 held to later gate and explicit reviewed evidence. Chronicle caster/allies conflict and slot versus mana semantics not canonically reconciled. Sentinel's Glyph's Shield/Absorb Elements/Sanctuary are absent as exact names in 385-row catalog, represented as source-only requests with no substitution. No universal XP, time, resource-free casting, mastery or personality formula. Affinity counts, round-shared reaction guard, local one-use Soulbound reserve, repair unbonded state, inert rebond hold, L1 actor link matching and reviewed advance/expiry outcomes are conservative fixture decisions. Independent initiative not granted. Expanded unique item effects searchable but not automatically bound to runtime; no native item ownership, live spell, action, resurrection, concentration, HP, persistence, time, inventory or material transactions. Existing linked actor max HP progression held until owner can project matching values. No direct file URL/physical-device verification; earlier source/native holds retained."
+    ]
+  },
+  "scc28e_receipt": {
+    "scope": "Magical implement catalog and reviewed item-instance management: charge pools, stored spells, consumables, attunement, resonance, source-specific activation and upgrade requests",
+    "source_refs": {
+      "manuscript": {
+        "file": "Magic charge holders.PDF",
+        "sha256": "7db1b047a24037ebfd783c6a25d210546584e90f272f85031bba1f9eb22b745d",
+        "access": "Exact local original reopened and all 12 pages extracted; prior embedded source text reused in new viewer."
+      },
+      "catalog": {
+        "file": "expanded_living_spellbooks_and_magic_charge_holders_all_genres.csv",
+        "sha256": "9330cb953171667374e7233c9dbf70fcc2261c163006c7832d33a8976d7e353d",
+        "charge_holder_rows": 764,
+        "source_item_rows": 40,
+        "source_upgrade_rows": 4,
+        "expansion_rows": 720,
+        "new_rows": 700,
+        "reused_tome_rows": 64,
+        "review": "Full row inventory retained; individually inferred mechanics not all reconciled."
+      },
+      "integration": "SCC-28C spell catalog and SCCMagic read-only caster profile, SCC-28D SCCSpellbooks read-only book records, SCC-28A SCCCompanion read-only relationship records; MSS-02 owner boundaries retained."
+    },
+    "behavior": "18 operation templates. Search 764 item/upgrade records, reuse 64 tome records from SCC-28D, disallow tome/upgrade as duplicate physical instances. Stable local asset/owner identity; reviewed compatibility, capacity, current charges, recharge trigger, attunement/major status. Charge use, empty review, observed inert or destroyed outcome, capped recharge, one natural-20 charge restoration or enhancement proposal per recorded wand cast, selected named source effects/costs for Firebolts, Stormcaller, Healing and Shielding. Staff cantrip conduit at zero charges, all-charge overcharge DC15 and +2 level preview or permanent break. Scroll bound spell and higher-rank DC10+level with reviewed misfire/fizzle, consume once; named source spells and explicit source-only name/level when absent from spell catalog. Orb preloaded or reviewed empty, one matching spell, load DC12+level, shatter and consume. Ring stored total levels, five for Ring of Spell Storing, individual release. Separate three-item attunement and major resonance count; ten-minute attunement, observed external item count, stabilization or reviewed risk, d4 resonance proposals. Four family-specific upgrade requests, companion implement template, local export, stale and duplicate event gates, read-only SCCImplements seam; existing book duplicate ID rejected on registration and operation, optional caster profile reference in receipt. No authoritative mutation.",
+    "tester": {
+      "name": "Multiversal_SCC_28E.html",
+      "bytes": 12557400,
+      "sha256": "c69357bca831112964959c3c4e4619f554e9f9a8b3182abe3a1d5f79fe6cf4e6",
+      "prior_sha256": "66303d33c0cf5580fe88854670cd11c765361f7dd5b56dd9e62cd893a9d29010",
+      "delivery": "Chat downloadable standalone HTML; not committed to GitHub",
+      "validation": "Focused Chromium Playwright RED on SCC-28D missing implement workspace, GREEN on SCC-28E. Additional edge suite after implementation passed. Fresh exact final cumulative batches 6/6 + 6/6 + 6/6 + 4/4 = 22/22 available SCC-23–28E focused and edge behavioral suites. 32 preceding embedded JSON payloads byte-identical, only shared navigation/roadmap script changed; all 33 preceding tabs opened, 375px no overflow, no JS errors, export and authorization tested. Earlier edge structural counts adapted to cumulative length without changing behavior assertions. SHA256 and byte size verified. SCC-04–22 scripts unavailable; no full historical behavioral rerun claim."
+    },
+    "holds": [
+      "Source and expansion catalog records are searchable, not all individually executable or fully reconciled. Reviewed item limits, costs, compatibility, recharge triggers, observed external counts, event IDs, source-only spell ranks, effect and target proof are fixture inputs, not canonical defaults. Source-only missing spell names remain requests. Single-use failure consumption and selected recharge/empty-state rules are local reviewed scenario outcomes; no autonomous roll or action execution. Generic item effects and four upgrade templates request owner resolution, not permanent applied item stat changes; companion implement path not separately behavior-tested. No automatic mana conversion, attunement across all native items, independent resource debits, actual inventory ownership or transfer, universal passive/trigger effect engine, or native persistence. Existing book duplicate checking is from implement workspace only; reverse registration and shared asset namespace require SCC-31. Review all individual item profiles, source copy suffixes, cross-controller identity, shared casting/recharge/attunement owners and file size/UX in SCC-29–32. No direct file URL/physical-device verification. Earlier holds retained."
     ]
   }
 }
