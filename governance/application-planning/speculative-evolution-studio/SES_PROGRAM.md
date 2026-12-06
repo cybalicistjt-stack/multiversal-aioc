@@ -63,3 +63,7 @@ HTML `Multiversal_SES_04C_Tester.html`, 110,329 bytes, SHA-256 `0203af562d601585
 ### SES-DEV-05A — verified environment schedule and units
 
 HTML `Multiversal_SES_05A_Tester.html`, 121,064 bytes, SHA-256 `8fa7d040631efc4c3508736f09ea37a697bdd837fa5f369a58707325ce62c7d2`; source ZIP 91,869 bytes, SHA-256 `61e6c5a8b961177c36e6b96ebeb6ed22a6db3814f84d858d46e80989619d6882`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/b34515059bf735ae03f0a3b628c08eb78b2d11e4/evidence/ses/05a-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47594762751): 31 new and 235 prior browser checks; 8 new and 52 prior focused groups. Typed patches, gas and pressure semantics, bounded disturbance overrides; no inferred exposure or viability. Next 05B.
+
+### SES-DEV-05B — verified conservative resource and reserve budgets
+
+HTML `Multiversal_SES_05B_Tester.html`, 129,797 bytes, SHA-256 `7e5fc2fa38a3d85ef48f0ff33d6cbf296cb4c23b4146f4f734be4870a4e2489f`; source ZIP 87,093 bytes, SHA-256 `30979781ca7ea7c3175f4f81e6314724c0ce265704157a3ec2a82ba6fddeb87d`. [Reconstruction](https://github.com/cybalicistjt-stack/multiversal-aioc/tree/99574883c5b0bb55147b7d7a6dfac5e49deabcac/evidence/ses/05b-browser-proof); [offline acceptance](https://github.com/cybalicistjt-stack/multiversal-aioc/actions/runs/47595787567): 32 new and 266 prior browser checks; 8 new and 60 prior focused groups. Exact allocation, energy ledger, no duplicated investment; no live integration or calibration. Next 05C.
