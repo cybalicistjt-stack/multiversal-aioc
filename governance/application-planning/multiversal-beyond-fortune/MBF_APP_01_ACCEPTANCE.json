@@ -1,0 +1,75 @@
+{
+  "cycle": "MBF-APP-01",
+  "status": "source_implemented_local_contract_verified_windows_ci_pending",
+  "source": {
+    "repository": "cybalicistjt-stack/multiversal-aioc",
+    "commit": "e63884a9bde63a560ab5534899e80183a66e9087",
+    "branch": "work/mbf-app-01-source",
+    "path": "evidence/mbf/04c-native-proof/mbf_app01_source.tar.gz",
+    "sha256": "a5a45f6954c0a3a84c64e417f820d7f802473d065e2357c88023bceff903b322",
+    "blob_readback_exact": true,
+    "workflow": ".github/workflows/mbf-app-01-windows-proof.yml"
+  },
+  "baseline": {
+    "cycle": "ONB-03",
+    "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+    "bytes": 683882,
+    "save_version": 26,
+    "modified": false
+  },
+  "shell": {
+    "framework": "Tauri 2",
+    "runtime": "2.13.0",
+    "cli": "2.13.0",
+    "tauri_build": "2.8.0",
+    "identifier": "com.newcaledoniagroup.multiversal.beyondfortune",
+    "version": "0.1.0",
+    "windows_target": "x86_64-pc-windows-msvc",
+    "installer": "NSIS currentUser, unsigned, downloadBootstrapper for WebView2 only if needed",
+    "origin": "https://tauri.localhost",
+    "frontend": "embedded exact ONB-03, no dev server",
+    "native_permissions": [],
+    "remote_navigation": "deny non-app origins; desktop new windows denied",
+    "csp": "restricted, no unsafe-eval, connect-src none; inline CSS required",
+    "icon": "provisional procedural icon",
+    "persistence": "existing localStorage + portable v26 JSON only; native atomic file adapter deferred to APP-03"
+  },
+  "verification": {
+    "local_reconstruction_sha256_match": true,
+    "red": "2 expected missing-shell contract failures",
+    "green": "2 local source/staging contract tests pass",
+    "modified_input_rejected": true,
+    "source_bytes_preserved": true,
+    "icon_decode": "PNG and ICO 256x256 validated",
+    "python_syntax": "PASS",
+    "native_windows": {
+      "run_id": 47837789303,
+      "status": "pending",
+      "required": [
+        "exact reconstruction and checksums",
+        "Rust navigation tests",
+        "unsigned NSIS build",
+        "measured sizes and hashes",
+        "real WebView2 startup, action, portable v26 export, reload and process relaunch",
+        "capture dependency lockfiles"
+      ]
+    }
+  },
+  "limitations": [
+    "Rust/Windows toolchain unavailable in local container; Windows compiler/runtime proof and bundle sizes not yet verified.",
+    "Hosted Windows launch smoke is not a physical-device or installation/update acceptance test.",
+    "Bootstrapper may need internet on machines without WebView2; optional offline runtime package evaluated at APP-05.",
+    "Existing v26 browser storage is separate from wrapper storage; explicit portable import, no silent migration; APP-03 durable file adapter pending.",
+    "Direct framework versions pinned; full resolved lockfiles must be reviewed and retained before distribution.",
+    "No cumulative HTML or compiled package published; only ephemeral build input, source, logs, locks and measured metadata. Repository is public; no signing, credentials, commercial release or spending."
+  ],
+  "delivery_policy": {
+    "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
+    "issued": "2026-12-07",
+    "delivery": "Source, patches, tests, logs and internal ephemeral build verification only through ONB-03 and APP-01–APP-04. No cumulative HTML delivered, uploaded as artifact, or retained as a new tester until APP-05 completes.",
+    "gate": "APP-05 complete; final cumulative HTML plus verified appropriate native build evidence; owner acceptance and release rights separate.",
+    "release_authority": false,
+    "spending_authority": false
+  },
+  "next": "Inspect run 47837789303 and remediate/verify Windows compile/runtime; then APP-02 Android source and APK proof, no cumulative HTML before APP-05."
+}
