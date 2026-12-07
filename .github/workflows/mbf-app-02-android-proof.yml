@@ -1,0 +1,257 @@
+name: MBF APP 02 Android native source-only proof
+on:
+  push:
+    branches: [work/mbf-app-02-source]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: evidence/mbf/04c-native-proof
+    env:
+      NDK_VERSION: '28.2.13676358'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify shell archive and reconstruct exact ONB-03 privately
+        run: |
+          set -euo pipefail
+          mkdir -p .internal mbf_app01_work mbf_app01_retry_work mbf_app02_work
+          echo 'a5a45f6954c0a3a84c64e417f820d7f802473d065e2357c88023bceff903b322  mbf_app01_source.tar.gz' | sha256sum -c -
+          echo 'e030c8fdc205619ddde15ddcab753dc876342995ca6d8c080ea4a35d9b519280  mbf_app01_retry.tar.gz' | sha256sum -c -
+          echo '75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4  mbf_app02_overlay.tar.gz' | sha256sum -c -
+          tar -xzf mbf_app01_source.tar.gz -C mbf_app01_work
+          tar -xzf mbf_app01_retry.tar.gz -C mbf_app01_retry_work
+          tar -xzf mbf_app02_overlay.tar.gz -C mbf_app02_work
+          (cd mbf_app01_work && sha256sum -c SHA256SUMS.txt)
+          (cd mbf_app01_retry_work && sha256sum -c SHA256SUMS.txt)
+          (cd mbf_app02_work && sha256sum -c SHA256SUMS.txt)
+          export PYTHONPATH="$PWD/mbf_app01_work"
+          python mbf04c_work/build.py
+          python mbf04d_work/build.py Multiversal_MBF_04C_Tester.html Multiversal_MBF_04D_Tester.html
+          echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
+          mkdir -p mbf05a_work
+          tar -xzf mbf05a_scripts.tar.gz -C mbf05a_work
+          python mbf05a_work/build.py Multiversal_MBF_04D_Tester.html Multiversal_MBF_05A_Tester.html
+          echo '6211296915bad334f906a84559eca3b4ef9f5a5404fe7920ad0faae46faec400  Multiversal_MBF_05A_Tester.html' | sha256sum -c -
+          echo '4d28372a4f45c0d12980631cef877ebe22e46330dd552fec7f30fe6bff6870eb  mbf05b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05b_work
+          tar -xzf mbf05b_scripts.tar.gz -C mbf05b_work
+          python mbf05b_work/build.py Multiversal_MBF_05A_Tester.html Multiversal_MBF_05B_Tester.html
+          echo '315cc83efd2bca0962ef91261b71b0cc0b39fca3959d0be5b1ac9ad4d45dd7b9  Multiversal_MBF_05B_Tester.html' | sha256sum -c -
+          echo 'b3aa7dd46bac3b004a6b244ac0f31dd374f370d3c1bda2e06b6b85e61484af40  mbf05c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05c_work
+          tar -xzf mbf05c_scripts.tar.gz -C mbf05c_work
+          python mbf05c_work/build.py Multiversal_MBF_05B_Tester.html Multiversal_MBF_05C_Tester.html
+          echo '06c7fa4914021ee33b6df457f2d957ad83428ccd440794e4fa8818ae673b5cb3  Multiversal_MBF_05C_Tester.html' | sha256sum -c -
+          echo '1b5cfe9525e32920d062efa0707eeb9760a875226f6c0ea7fe210f4778eb61df  mbf05d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05d_work
+          tar -xzf mbf05d_scripts.tar.gz -C mbf05d_work
+          python mbf05d_work/build.py Multiversal_MBF_05C_Tester.html Multiversal_MBF_05D_Tester.html
+          echo '89e7d7d937e14c574313394ee0255d89695ea04be77df4b0ee41fd1f8367157d  Multiversal_MBF_05D_Tester.html' | sha256sum -c -
+          echo 'fe3c4fbef485e5630ac9479211453414abf0714122841af0a5bb8e88fd1354d7  mbf06a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06a_work
+          tar -xzf mbf06a_scripts.tar.gz -C mbf06a_work
+          python mbf06a_work/build.py Multiversal_MBF_05D_Tester.html Multiversal_MBF_06A_Tester.html
+          echo '714b8e6072a0e68cc3f4f304637c871dfefb979fc3963bf84b3e3448761168d5  Multiversal_MBF_06A_Tester.html' | sha256sum -c -
+          echo '2429ca437d166964ba5929ce6595dfea241e7800acd1057401ed003c283476bb  mbf06b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06b_work
+          tar -xzf mbf06b_scripts.tar.gz -C mbf06b_work
+          python mbf06b_work/build.py Multiversal_MBF_06A_Tester.html Multiversal_MBF_06B_Tester.html
+          echo '701debee1d60f40df00546258ad2a9d2a9f115ae2d478e8dcb56fe28a732ab4f  Multiversal_MBF_06B_Tester.html' | sha256sum -c -
+          echo '8582200557104faa0746008bc18acad5c56faa5bda75e67230525bebe3bac139  mbf06c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06c_work
+          tar -xzf mbf06c_scripts.tar.gz -C mbf06c_work
+          python mbf06c_work/build.py Multiversal_MBF_06B_Tester.html Multiversal_MBF_06C_Tester.html
+          echo 'f0dd1ec85506a8a6858db4ace80b30a3598e2262c712e5a44c16a4ada5adf19f  Multiversal_MBF_06C_Tester.html' | sha256sum -c -
+          echo 'ca56e22a8fad1ca98599738a3dec805781a2c2805adfa74d198bd2986dc2ef5c  mbf06d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06d_work
+          tar -xzf mbf06d_scripts.tar.gz -C mbf06d_work
+          python mbf06d_work/build.py Multiversal_MBF_06C_Tester.html Multiversal_MBF_06D_Tester.html
+          echo 'c619cee6b3c5f6901b47146809f2ac82ee8e3dc53dfa88e2ba1b5d982ead4d66  Multiversal_MBF_06D_Tester.html' | sha256sum -c -
+          echo 'f9087f61649d46eda40953da126f987b008f31169e11152d11359da623fae822  mbf07a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07a_work
+          tar -xzf mbf07a_scripts.tar.gz -C mbf07a_work
+          python mbf07a_work/build.py Multiversal_MBF_06D_Tester.html Multiversal_MBF_07A_Tester.html
+          echo 'ec307459e3a2d501b1dda8a4f9aaa1a7320ef695689b3d97d836d19994431e6a  Multiversal_MBF_07A_Tester.html' | sha256sum -c -
+          echo '4c25df597eadb2ff714f6892c847325e6aeb2bc64fbd84fc13c66a71c466324e  mbf07b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07b_work
+          tar -xzf mbf07b_scripts.tar.gz -C mbf07b_work
+          python mbf07b_work/build.py Multiversal_MBF_07A_Tester.html Multiversal_MBF_07B_Tester.html
+          echo '2866ac08e84ebcab754398d38e81d4b51487bde1ca4d5308a24de716a254aaed  Multiversal_MBF_07B_Tester.html' | sha256sum -c -
+          echo 'e330a922cdcac1c83f51c88b34b98fcfbafaf94dca47d3ae0fbbc0781f7d441e  mbf07c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07c_work
+          tar -xzf mbf07c_scripts.tar.gz -C mbf07c_work
+          python mbf07c_work/build.py Multiversal_MBF_07B_Tester.html Multiversal_MBF_07C_Tester.html
+          echo '184967bb19f2f8ca4b85c08d936b9a6c47aa027515bc8c61be487489962a7332  Multiversal_MBF_07C_Tester.html' | sha256sum -c -
+          echo 'e4bdc7881a607da4f71bfac29099b2ce3c84e0c432df9ed392d5a19aa4a94d0d  mbf07d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07d_work
+          tar -xzf mbf07d_scripts.tar.gz -C mbf07d_work
+          python mbf07d_work/build.py Multiversal_MBF_07C_Tester.html Multiversal_MBF_07D_Tester.html
+          echo '0ed7c2fbc698bd6c78e3182b0014aee8ab6d864b40565e3fd06abf8acc776fb8  Multiversal_MBF_07D_Tester.html' | sha256sum -c -
+          echo '53330b34341cffff48f90b4cfad7efd962ed5faab06ab51cd9b3a74edaab1fac  mbf08a_modules.tar.gz' | sha256sum -c -
+          mkdir -p mbf08a_work
+          tar -xzf mbf08a_modules.tar.gz -C mbf08a_work
+          (cd mbf08a_work && sha256sum -c SHA256SUMS.txt)
+          echo 'a4562cf8d0b1a2aaab050b12d1b3cb7cffec354c30fbfc6794fe44fa1642808a  mbf08b_modules.tar.gz' | sha256sum -c -
+          mkdir -p mbf08b_work
+          tar -xzf mbf08b_modules.tar.gz -C mbf08b_work
+          (cd mbf08b_work && sha256sum -c SHA256SUMS.txt)
+          echo '30497eb6f41679b237c1477b0733b2ebc9a12c400d194a8bf4b898d7f26fb5d3  mbf08c_modules.tar.gz' | sha256sum -c -
+          mkdir -p mbf08c_work
+          tar -xzf mbf08c_modules.tar.gz -C mbf08c_work
+          (cd mbf08c_work && sha256sum -c SHA256SUMS.txt)
+          echo '5215fa7b01b4e2da538eaacfe87d6132797ba73df2e2a34e4d7942cf4b83fe53  mbf08d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf08d_work
+          tar -xzf mbf08d_scripts.tar.gz -C mbf08d_work
+          (cd mbf08d_work && sha256sum -c SHA256SUMS.txt)
+          node mbf08d_work/build.cjs Multiversal_MBF_07D_Tester.html Multiversal_MBF_08D_Tester.html "$(pwd)/mbf08c_work"
+          echo '7a09e9ce59360dcdb631a1bc40507fc79affadd83686b3f73ef9250e71607f56  Multiversal_MBF_08D_Tester.html' | sha256sum -c -
+          echo '64f52d4bfb8a22564386de4d3a3a86c1da6aae24a9edff29e8ef8c63800bf8ec  mbf09a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf09a_work
+          tar -xzf mbf09a_scripts.tar.gz -C mbf09a_work
+          (cd mbf09a_work && sha256sum -c SHA256SUMS.txt)
+          python mbf09a_work/build.py Multiversal_MBF_08D_Tester.html Multiversal_MBF_09A_Tester.html
+          echo '1e631006da54818db52c31344662f317928a4356e5fdda45991a8ba7d8ab3918  Multiversal_MBF_09A_Tester.html' | sha256sum -c -
+          echo '0b2ed68743df386aeaca6a0a784b1440795680fce7f2e16d28c92acafa21aa80  mbf09b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf09b_work
+          tar -xzf mbf09b_scripts.tar.gz -C mbf09b_work
+          (cd mbf09b_work && sha256sum -c SHA256SUMS.txt)
+          python mbf09b_work/build.py Multiversal_MBF_09A_Tester.html Multiversal_MBF_09B_Tester.html
+          echo 'e9362124bb05a4b92519883fd7a2ac6db64ce04289a7c6b1099415ce1bf955c1  Multiversal_MBF_09B_Tester.html' | sha256sum -c -
+          python mbf09b_preference_fix.py Multiversal_MBF_09B_Tester.html Multiversal_MBF_09B_Repaired_Tester.html
+          echo 'c3f459ec8de08f66a161e5b6c131743daec852241aa00cd3d84093c7ce9fbd1c  Multiversal_MBF_09B_Repaired_Tester.html' | sha256sum -c -
+          echo 'd4d3a934835dfed47e1f3e4abf3664f201261cfa038cf5995cf828aa5b5b51ae  mbf09c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf09c_work
+          tar -xzf mbf09c_scripts.tar.gz -C mbf09c_work
+          (cd mbf09c_work && sha256sum -c SHA256SUMS.txt)
+          python mbf09c_work/build.py Multiversal_MBF_09B_Repaired_Tester.html Multiversal_MBF_09C_Tester.html
+          echo 'd4e7c8c1debdaa06f8f33439992a20f223315e12f6c1bd029040318dcecf900d  Multiversal_MBF_09C_Tester.html' | sha256sum -c -
+          echo 'bd725bbe543b43b68719774c340a19d8c226e9dedbddb1b93cb9e26ba11b6cc0  mbf09d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf09d_work
+          tar -xzf mbf09d_scripts.tar.gz -C mbf09d_work
+          (cd mbf09d_work && sha256sum -c SHA256SUMS.txt)
+          python mbf09d_work/build.py Multiversal_MBF_09C_Tester.html .internal/mbf09d-test.html
+          echo '3874e32497c68dcad1531753a20fe49166cb4d93d544866f3aa9e9e8ad401f34  .internal/mbf09d-test.html' | sha256sum -c -
+          set -o pipefail
+          echo 'defff9b2ce69996ae683854550f3f5457e9de5d84b67859036a7b6da693f6ab8  mbf10a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf10a_work
+          tar -xzf mbf10a_scripts.tar.gz -C mbf10a_work
+          (cd mbf10a_work && sha256sum -c SHA256SUMS.txt)
+          python mbf10a_work/build.py .internal/mbf09d-test.html Multiversal_MBF_10A_Tester.html
+          echo 'b66d839409657e63ec4f49bfce625750eed61fb3a356f5fc639111c9cae1ff76  Multiversal_MBF_10A_Tester.html' | sha256sum -c -
+          echo '98bd18a3c02e7c01a39710a4a94552328c749fa05f425fade2d4ceaa70a83d20  mbf10b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf10b_work
+          tar -xzf mbf10b_scripts.tar.gz -C mbf10b_work
+          (cd mbf10b_work && sha256sum -c SHA256SUMS.txt)
+          python mbf10b_work/build.py Multiversal_MBF_10A_Tester.html Multiversal_MBF_04D_Tester.html .internal/mbf10b-test.html
+          echo '8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6  .internal/mbf10b-test.html' | sha256sum -c -
+          echo '2c7a42ae7d0377b00e9ed9b879c656adcf5835c5dc718302b7deeeccda63a81d  mbf10c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf10c_work
+          tar -xzf mbf10c_scripts.tar.gz -C mbf10c_work
+          (cd mbf10c_work && sha256sum -c SHA256SUMS.txt)
+          echo 'c8c4c660f00ddbc09806802c312234b51189fb9a3188b4f024ae27ef82945051  mbf_onb01_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf_onb01_work
+          tar -xzf mbf_onb01_scripts.tar.gz -C mbf_onb01_work
+          (cd mbf_onb01_work && sha256sum -c SHA256SUMS.txt)
+          python mbf_onb01_work/build.py .internal/mbf10b-test.html .internal/mbf-onb-preview.html
+          echo 'ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118  .internal/mbf-onb-preview.html' | sha256sum -c -
+
+          echo '0ba49936952ffdcfc0c23ce677cfeb56efc7b7df132754eb6f2bccfc3d3cf9d1  mbf_onb02_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf_onb02_work
+          tar -xzf mbf_onb02_scripts.tar.gz -C mbf_onb02_work
+          (cd mbf_onb02_work && sha256sum -c SHA256SUMS.txt)
+          python mbf_onb02_work/build.py .internal/mbf-onb-preview.html .internal/mbf-onb02-internal.html
+          echo 'b714ca7defd8880fe461cfc0132fc68897237c4bf7ac073354237bcaef5790eb  .internal/mbf-onb02-internal.html' | sha256sum -c -
+          echo '25e1ed4a6db63980e7318843373533d99992597c59a5a085101014cd002c0944  mbf_onb03_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf_onb03_work
+          tar -xzf mbf_onb03_scripts.tar.gz -C mbf_onb03_work
+          (cd mbf_onb03_work && sha256sum -c SHA256SUMS.txt)
+          python mbf_onb03_work/build.py .internal/mbf-onb02-internal.html .internal/mbf-onb03-internal.html
+          echo '2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a  .internal/mbf-onb03-internal.html' | sha256sum -c -
+          python mbf_app01_work/test_shell.py .internal/mbf-onb03-internal.html 2>&1 | tee mbf_app01_work/ci-shell.log
+          python mbf_app01_work/prepare.py .internal/mbf-onb03-internal.html mbf_app01_work/dist --icon-dir mbf_app01_work/src-tauri/icons
+          cp mbf_app02_work/tauri.android.conf.json mbf_app01_work/src-tauri/
+          cp mbf_app02_work/android-ci-debug.json mbf_app01_work/
+          cp mbf_app01_retry_work/Cargo.lock mbf_app01_work/src-tauri/
+          cp mbf_app01_retry_work/package-lock.json mbf_app01_work/
+          python mbf_app02_work/test_android.py mbf_app01_work 2>&1 | tee mbf_app02_work/android-contract.log
+      - name: Install Android SDK, NDK and Rust targets
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          { rustc -vV; rustup target list --installed; java -version; node -v; sdkmanager --list_installed; } 2>&1 | tee mbf_app02_work/android-toolchain.log
+      - name: Generate Android project and compile debug APKs for both ABIs
+        run: |
+          set -euo pipefail
+          cd mbf_app01_work
+          echo '2772448fe8d0d0d4909f4a8c72fb5d6418ef8bbf008d915d71645c8493210723  src-tauri/Cargo.lock' | sha256sum -c -
+          echo '9909ffdf76e0b3a7fe10148382123e3328a5aaabbcc57109006c38c6e93a121b  package-lock.json' | sha256sum -c -
+          npm ci --no-audit --no-fund 2>&1 | tee ../mbf_app02_work/android-dependencies.log
+          npm run tauri -- android init --ci --skip-targets-install 2>&1 | tee ../mbf_app02_work/android-init.log
+          cp src-tauri/icons/icon.png ../.internal/provisional-icon.png
+          npm run tauri -- icon ../.internal/provisional-icon.png 2>&1 | tee ../mbf_app02_work/android-icon.log
+          grep -E 'distributionUrl=' src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties | tee ../mbf_app02_work/android-gradle.log
+          grep -E 'minSdk|targetSdk|compileSdk|ndkVersion|applicationId' src-tauri/gen/android/app/build.gradle.kts | tee -a ../mbf_app02_work/android-gradle.log
+          npm run tauri -- android build --debug --apk --split-per-abi --target aarch64 x86_64 --config android-ci-debug.json --ci 2>&1 | tee ../mbf_app02_work/android-build.log
+          echo '2772448fe8d0d0d4909f4a8c72fb5d6418ef8bbf008d915d71645c8493210723  src-tauri/Cargo.lock' | sha256sum -c -
+          sha256sum package-lock.json src-tauri/Cargo.lock | tee ../mbf_app02_work/android-locks.log
+      - name: Audit APK signature, permissions, SDK and ABI
+        run: |
+          set -euo pipefail
+          python mbf_app02_work/audit_apk.py mbf_app01_work/src-tauri/gen/android/app/build/outputs "$ANDROID_HOME" mbf_app02_work/android-size.json 2>&1 | tee mbf_app02_work/android-audit.log
+      - name: Boot hosted emulator and test actual installed offline app
+        run: |
+          set -euo pipefail
+          pip install playwright==1.57.0
+          sudo chmod 0666 /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          echo no | avdmanager create avd -n mbf-ci -k "system-images;android-35;google_apis;x86_64" --force
+          "$ANDROID_HOME/emulator/emulator" -avd mbf-ci -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > .internal/emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'adb emu kill || true; kill "$emulator_pid" 2>/dev/null || true' EXIT
+          timeout 180 adb wait-for-device
+          timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell wm size 1080x1920
+          adb shell wm density 440
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell dumpsys webviewupdate | head -n 35 | tee mbf_app02_work/android-webview.log
+          python mbf_app02_work/android_smoke.py "$(cat mbf_app02_work/emulator-apk-path.txt)" 2>&1 | tee mbf_app02_work/android-smoke.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-app-02-android-source-proof
+          path: |
+            evidence/mbf/04c-native-proof/mbf_app02_work/*.log
+            evidence/mbf/04c-native-proof/mbf_app02_work/android-size.json
+            evidence/mbf/04c-native-proof/mbf_app01_work/package-lock.json
+            evidence/mbf/04c-native-proof/mbf_app01_work/src-tauri/Cargo.lock
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Discard staged game, debug keys and APKs
+        if: always()
+        run: rm -rf .internal mbf_app01_work/dist mbf_app01_work/src-tauri/gen mbf_app01_work/src-tauri/target
