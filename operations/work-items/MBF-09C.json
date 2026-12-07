@@ -6,7 +6,7 @@
   "work_item_id": "MBF-09C",
   "attempt_id": "MBF-09C-attempt-001",
   "title": "Performance, asset budget, elapsed-time and large-number stress",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -60,20 +60,62 @@
         "Sampled contrast and automated accessibility checks only; full conformance and human testing outstanding."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-09C",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_09C_Tester.html",
+        "sha256": "d4e7c8c1debdaa06f8f33439992a20f223315e12f6c1bd029040318dcecf900d",
+        "bytes": 655379
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "2e04fac2682a472bf98f27da50e57e4a0392ef28",
+      "path": "evidence/mbf/04c-native-proof/mbf09c_scripts.tar.gz",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47791422033,
+        "artifact_id": 16045669188,
+        "artifact_digest": "sha256:e804170fb0bb42bccf71c8215768f17678b02246d2d7b629ada5a5633a5da13f",
+        "result": "PASS",
+        "engine_tests": 5,
+        "stress_tests": 5,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": true,
+        "storage_shim": false,
+        "hidden_mutations": 0,
+        "simultaneous_jobs": 1792,
+        "offline_hours": 8,
+        "zero_runtime_errors": true,
+        "zero_network_requests": true
+      },
+      "limitations": [
+        "Synthetic stress fixture and single paired timing samples; real-device memory, battery and human testing outstanding."
+      ]
+    }
   },
-  "active_substep": "performance_asset_elapsed_time_large_number_stress",
-  "next_action": "Benchmark and harden cumulative 09C tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-09D",
   "planned_successor": "MBF-09D",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "09C native acceptance passed; archive, HTML, manifest verified; five integration and five stress tests independently rerun.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47791422033 passed; independent checksum, integration and stress verification."
+    }
   }
 }
