@@ -57,7 +57,7 @@
         "Physical mobile devices and package builder on Windows/macOS not tested; PWA and native wrapper feasibility only. No publication or rights clearance. Source-only delivery."
       ]
     },
-    "artifact_status": "VERIFIED_CANDIDATE",
+    "artifact_status": "VERIFIED_PRIVATE_CUMULATIVE_APP05_DELIVERED",
     "acceptance": {
       "cycle": "MBF-10D",
       "status": "technical_candidate_verified_owner_decision_pending",
@@ -114,11 +114,35 @@
       "published": false,
       "limitations": [
         "No fresh native run needed for identical bytes; existing native evidence retained. Human playtest and actual target devices not tested. Rights documentation incomplete; no public release. Historical v1–12 saves unavailable; v13–26 initial states only. PWA/native wrapper feasibility only."
-      ]
+      ],
+      "superseded_by_app05": {
+        "artifacts": [
+          {
+            "filename": "Multiversal_Beyond_Fortune_APP05.html",
+            "bytes": 683882,
+            "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a"
+          },
+          {
+            "filename": "Multiversal_Beyond_Fortune_APP05_Private_Playtest.zip",
+            "bytes": 685664,
+            "sha256": "7b3d20a22450cd9309c9c94a81987ad4befd2e1fe902e486d9969e6af9158152"
+          }
+        ],
+        "status": "technical_candidate_verified_private_delivery_complete_owner_decision_pending",
+        "save_version": 26,
+        "windows_run": 47864250938,
+        "android_run": 47869916153,
+        "cumulative_run": 47869915911,
+        "source_transfer_run": 47873134927,
+        "owner_playtest": "PENDING",
+        "release_decision": "PENDING_OWNER",
+        "commercial_rights": "PENDING",
+        "published": false
+      }
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app04_apple_build_feasibility_verified_app05_active",
+      "status": "APP05_technical_complete_private_candidate_delivered_owner_review_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -141,7 +165,8 @@
         "native_pending": true
       },
       "remaining": [
-        "Exact control cues, per-game interactive tutorials, specialist and transfer, bulk and synergy, offline-return lesson, advanced eligibility fixtures, accessibility and native regression."
+        "Owner human playtest and explicit acceptance/rework decision",
+        "Physical-device, Apple runtime, cross-version upgrade, production signing and commercial distribution only if separately authorized."
       ],
       "native_application": "Research only; proposed Tauri 2 Windows/Android first, optional Apple. No release/spend/installers authorized.",
       "onb01_native_smoke": {
@@ -1383,7 +1408,7 @@
       },
       "app05": {
         "cycle": "MBF-APP-05",
-        "status": "technical_regression_pass_private_delivery_pending",
+        "status": "COMPLETE_TECHNICAL_PRIVATE_DELIVERY",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1527,17 +1552,17 @@
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Obtain existing-source-only transfer workflow on c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875, mount artifact through GitHub connector, locally run pinned reconstruction and validate exact HTML hash/bytes; deliver privately then reconcile closure. No public final artifact or commercial signing.",
+        "next": "Owner playtest and explicit acceptance/rework decision; separately authorize any public release, commercial rights clearance and signing. Canonical checkpoint still subject to protected-main integration.",
         "limitations": [
           "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
           "Hosted real file-origin and broad cumulative gameplay/save regression PASS; local file-origin blocked by policy.",
           "Windows actual install/runtime/uninstall and Android non-debug x86_64 emulator offline runtime and same-version reinstall PASS; not actual version upgrade or ARM64 device runtime.",
           "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
-          "CI-only ephemeral Android certificate not production signing; no cumulative HTML or APK distributed."
+          "CI-only ephemeral Android certificate not production signing; final HTML/ZIP privately delivered; no APK distributed and no public release."
         ],
         "wait_handoff_limitation": "Generic OPS4 wait validator requires implementation_authority=true; MBF is expressly standalone on-demand with false product implementation authority, so generic guard rejects it. Preserve authority unchanged; pending external CI runs, no completion claim.",
         "private_delivery": {
-          "status": "local_reconstruction_utility_created_not_end_to_end_verified",
+          "status": "verified_local_reconstruction_and_private_chat_delivery",
           "filename": "MBF_APP05_Private_Rebuild.py",
           "sha256": "db7498fd4f9df4b96c65daabc5b445236d467210c98eabd074dfed5efa1554cb",
           "bytes": 5445,
@@ -1549,33 +1574,52 @@
           "expected_html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
           "expected_html_bytes": 683882,
           "local_tests": "8/8 fixture unit tests passed: exact success, pending/failed/wrong-head rejection, no command or HTML before gate, isolated workflow extraction, hash rejection, no overwrite.",
-          "limitations": "Real GitHub source network retrieval unavailable in current container, including direct raw URL. Utility end-to-end unverified; requires owner-side network, Git, Bash, Python, Node, sha256sum and tar. No cumulative HTML created or distributed. Utility is optional fallback, not a game artifact. Public artifact upload not authorized.",
+          "limitations": "Browser file-origin runtime verified hosted, local reconstruction verified by exact hash; no physical device or owner acceptance claim.",
           "source_transfer": {
             "commit": "c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875",
             "branch": "work/mbf-app05-private-source-transfer",
-            "scope": "Transfer only already committed public reconstruction inputs; no new cumulative game publication. Connector mounted cumulative proof ZIP in current container, SHA verified. New workflow archives pinned source inputs only; final local reconstruction and hash check pending."
-          }
+            "scope": "Transfer only already committed public reconstruction inputs; no new cumulative game publication. Connector mounted cumulative proof ZIP in current container, SHA verified. New workflow archives pinned source inputs only; final local reconstruction and hash check pending.",
+            "run_id": 47873134927,
+            "status": "PASS",
+            "artifact_id": 16084150904,
+            "artifact_digest": "sha256:006aec40c2a2e947e55b89d7713e24185aadb5ec3f437c4625fc6a2ccd373d98",
+            "retention_days": 1,
+            "local_artifact_hash_verified": true
+          },
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05.html",
+              "bytes": 683882,
+              "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_Private_Playtest.zip",
+              "bytes": 685664,
+              "sha256": "7b3d20a22450cd9309c9c94a81987ad4befd2e1fe902e486d9969e6af9158152"
+            }
+          ],
+          "verification": "Mounted already-committed sources through connector; verified transfer ZIP digest; extracted pinned reconstruction workflow, ran complete deterministic build locally, all intermediate and final hash assertions passed. Final HTML byte-identical to exact hosted acceptance. ZIP four actual package tests passed (reproducible bytes, exact game/manifest, no overwrite, tamper rejection); ZIP integrity passed. Both actual files delivered through private chat sandbox. No new cumulative game publicly uploaded."
         }
       }
     }
   },
-  "active_substep": "APP-05 technical acceptance PASS; private HTML delivery pending",
-  "next_action": "Obtain existing-source-only transfer workflow on c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875, mount artifact through GitHub connector, locally run pinned reconstruction and validate exact HTML hash/bytes; deliver privately then reconcile closure. No public final artifact or commercial signing.",
+  "active_substep": "APP-05 technical completion and private delivery achieved; owner acceptance decision pending",
+  "next_action": "Owner playtest and explicit acceptance/rework decision; separately authorize any public release, commercial rights clearance and signing. Canonical checkpoint still subject to protected-main integration.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 22,
+    "material_progress_seq": 23,
     "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 22,
-      "kind": "verified_android_release_runtime_acceptance",
-      "evidence": "Run 47869916153 exact a2bbd99e81a9488b4325be01b97c85263c7960b7 PASS; artifact 16082248996. All scoped technical gates pass. Source-only transfer workflow committed, no new cumulative HTML published."
+      "seq": 23,
+      "kind": "exact_verified_private_delivery",
+      "evidence": "Verified source-only transfer 47873134927; local exact cumulative HTML and deterministic ZIP created and privately delivered; no public game publication. Owner acceptance pending."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
-    "stop_reason": null
+    "stop_reason": "Owner acceptance decision pending; canonical checkpoint PR unmerged; no automatic successor."
   }
 }
