@@ -6,7 +6,7 @@
   "work_item_id": "MBF-10C",
   "attempt_id": "MBF-10C-attempt-001",
   "title": "Offline distributable HTML, optional PWA/native packaging feasibility",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -55,20 +55,57 @@
         "Rights and release approval outstanding; original generation metadata incomplete, vector documentation incomplete. Scoped arcade coverage, not exhaustive tabletop coverage. Prior regression log verified remotely; audit independently rerun. Source-only delivery."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-10C",
+      "status": "candidate_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "a6919455937289216a933d6ba1dcc18c90efc3da",
+      "path": "evidence/mbf/04c-native-proof/mbf10c_scripts.tar.gz",
+      "archive_sha256": "2c7a42ae7d0377b00e9ed9b879c656adcf5835c5dc718302b7deeeccda63a81d",
+      "temporary_build_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
+      "temporary_zip_sha256": "267402f0aa308bd671b0b4992ed267b81cd510e9b8ff9a66f25b2c42ce4ca854",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47799245892,
+        "artifact_id": 16051360348,
+        "artifact_digest": "sha256:4679c970cfc442b5dad23afa9d5fef7b40050b1cd66681e07f9c9595c69fa3c0",
+        "result": "PASS",
+        "native_file": true,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "package_tests": 4,
+        "portable_json_transfer": true,
+        "native_reload": true,
+        "zero_runtime_errors": true,
+        "zero_network_requests": true
+      },
+      "limitations": [
+        "Physical mobile devices and package builder on Windows/macOS not tested; PWA and native wrapper feasibility only. No publication or rights clearance. Source-only delivery."
+      ]
+    }
   },
-  "active_substep": "offline_distribution_and_packaging_feasibility",
-  "next_action": "Build and verify source-only packaging pipeline.",
+  "active_substep": "verified",
+  "next_action": "MBF-10D",
   "planned_successor": "MBF-10D",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "10C native acceptance passed; downloaded archive SHA and all five source manifest checks match; 10B exact build reconstructed; all four packaging tests rerun, ZIP SHA matched; native receipt inspected.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47799245892 passed; source-only delivery."
+    }
   }
 }
