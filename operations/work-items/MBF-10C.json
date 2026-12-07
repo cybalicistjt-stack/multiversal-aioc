@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mbf",
+  "program_id": "MBF",
+  "work_item_id": "MBF-10C",
+  "attempt_id": "MBF-10C-attempt-001",
+  "title": "Offline distributable HTML, optional PWA/native packaging feasibility",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner approved roadmap and requested Continue.",
+  "authority_type": "owner_scoped_standalone_mbf_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_mbf_tester",
+  "source_program": "governance/application-planning/multiversal-beyond-fortune/MBF_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Prepare deterministic offline distributable packaging, inspect native file constraints, portable save transfer and PWA/native packaging feasibility. Verify exact 10B baseline, offline launch and safe package contents; no installer signing or public release. Source and test evidence only for 10C; final cumulative HTML at 10D. Continue successor after verified acceptance and closeout."
+    ],
+    "boundaries": [
+      "Standalone arcade-only; no campaign currency, unverified lore, main-app implementation, release, spending or other-lane changes. Art alignment at GFX11."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "cycle": "MBF-10B",
+      "status": "candidate_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "06c3f676cc23bcdf078b488b0856f6e8100866e0",
+      "path": "evidence/mbf/04c-native-proof/mbf10b_scripts.tar.gz",
+      "archive_sha256": "98bd18a3c02e7c01a39710a4a94552328c749fa05f425fade2d4ceaa70a83d20",
+      "temporary_build_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47795865866,
+        "artifact_id": 16048973116,
+        "artifact_digest": "sha256:aef7972e85ab63c260cc510867cdf69699c9f1e0fa31d6bf97477a181575a8bd",
+        "result": "PASS",
+        "native_file": true,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "raster_hashes": 24,
+        "restored_rasters": 2,
+        "original_scripts_identical": true,
+        "engine_tests": 5,
+        "native_suites": 4
+      },
+      "limitations": [
+        "Rights and release approval outstanding; original generation metadata incomplete, vector documentation incomplete. Scoped arcade coverage, not exhaustive tabletop coverage. Prior regression log verified remotely; audit independently rerun. Source-only delivery."
+      ]
+    },
+    "artifact_status": "NOT_CREATED"
+  },
+  "active_substep": "offline_distribution_and_packaging_feasibility",
+  "next_action": "Build and verify source-only packaging pipeline.",
+  "planned_successor": "MBF-10D",
+  "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
