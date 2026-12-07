@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mbf",
+  "program_id": "MBF",
+  "work_item_id": "MBF-08B",
+  "attempt_id": "MBF-08B-attempt-001",
+  "title": "Spell formation, arena and hacking mini-games",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner approved roadmap and requested Continue.",
+  "authority_type": "owner_scoped_standalone_mbf_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_mbf_tester",
+  "source_program": "governance/application-planning/multiversal-beyond-fortune/MBF_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Extend accepted 08A source-only arcade contract with spell formation, arena and hacking, three tiers each. Deterministic legal actions and first-clear rewards, independent optional challenges, existing nine challenges and v26 saves preserved; isolated browser and engine tests. Owner directive: no cumulative HTML until 08D; begin successor after acceptance and canonical closeout."
+    ],
+    "boundaries": [
+      "Standalone arcade-only; no campaign currency, unverified lore, main-app implementation, release, spending or other-lane changes. Art alignment at GFX11."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "cycle": "MBF-08A",
+      "status": "modules_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "f0670af9b315e51dcc692ac9e429667e4e93783c",
+      "path": "evidence/mbf/04c-native-proof/mbf08a_modules.tar.gz",
+      "archive_sha256": "53330b34341cffff48f90b4cfad7efd962ed5faab06ab51cd9b3a74edaab1fac",
+      "save_version": 26,
+      "games": 3,
+      "challenges": 9,
+      "first_clear_reward_CR": 270,
+      "verification": {
+        "run_id": 47734420778,
+        "artifact_id": 16023267370,
+        "artifact_digest": "sha256:e86f6bd650f2b225f89e65ea58955f0e6644b21917467d5c57e5a86923b7327d",
+        "result": "PASS",
+        "engine_tests": 7,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": false,
+        "isolated_browser": true
+      },
+      "limitations": [
+        "No cumulative HTML per owner directive until 08D; native persistence integration deferred. Provisional rewards."
+      ]
+    },
+    "artifact_status": "NOT_CREATED"
+  },
+  "active_substep": "spell_arena_hacking_modules",
+  "next_action": "Build and verify 08B modules.",
+  "planned_successor": "MBF-08C",
+  "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
