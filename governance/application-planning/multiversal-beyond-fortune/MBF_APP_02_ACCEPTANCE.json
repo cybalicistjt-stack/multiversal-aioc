@@ -1,0 +1,69 @@
+{
+  "status": "activated_native_build_and_emulator_pending",
+  "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
+  "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
+  "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
+  "exact_blob_readback": true,
+  "red": "2 expected missing configuration failures",
+  "green": "2 Android config contracts and 2 existing shared-shell contracts passed",
+  "syntax": "PASS",
+  "targets": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "minSdk_config": 24,
+  "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+  "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
+  "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+  "workflow_commit": "5d23b5e9d88069e74c43818462f9d77095baf956",
+  "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
+  "preparation_branch": "work/mbf-app-02-preparation",
+  "activation_branch": "work/mbf-app-02-source",
+  "workflow_readback_exact": true,
+  "planned_toolchain": {
+    "runner": "ubuntu-24.04",
+    "java": 21,
+    "ndk": "28.2.13676358",
+    "sdk": 36,
+    "emulator_api": 35,
+    "emulator_abi": "x86_64"
+  },
+  "verification_scope": "Exact private reconstruction; same lockfiles; debug ARM64/x86-64 split APK build, audit ABI/package/signature/permissions/minSDK, hosted offline emulator real touch/portable export/home-resume/force-stop-relaunch. No compiled binaries or HTML uploaded.",
+  "workflow_limitations": "Staged only, not activated; actual SDK/Gradle compilation, APK audit and Android emulator runtime remain unverified.",
+  "direct_touch_source": {
+    "path": "evidence/mbf/04c-native-proof/mbf_app02_direct.tar.gz",
+    "sha256": "ed3a9af4ea66d53a538edaf97e139156caa180c496fc5fd6f0f86eb2a4595f2a",
+    "exact_blob_readback": true,
+    "local_mobile_emulation": "PASS trusted touchstart/touchend/click, 8 CR, v26 export, no viewport overflow at 390x844; storage shim",
+    "native_android": false
+  },
+  "cycle": "MBF-APP-02",
+  "source": {
+    "commit": "af7084686096e7529c67301b8c55e9108407c1bb",
+    "branch": "work/mbf-app-02-source",
+    "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
+    "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
+  },
+  "verification": {
+    "native_android": {
+      "run_id": 47847904334,
+      "status": "in_progress",
+      "secondary_activation_run": 47847782043,
+      "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs."
+    },
+    "local_mobile_emulation": "previous PASS, not actual Android proof"
+  },
+  "toolchain": {
+    "runner": "ubuntu-24.04",
+    "rust": "1.100.1",
+    "java": 21,
+    "ndk": "28.2.13676358",
+    "sdk": 36,
+    "emulator_api": 35,
+    "targets": [
+      "aarch64-linux-android",
+      "x86_64-linux-android"
+    ]
+  },
+  "next": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+}

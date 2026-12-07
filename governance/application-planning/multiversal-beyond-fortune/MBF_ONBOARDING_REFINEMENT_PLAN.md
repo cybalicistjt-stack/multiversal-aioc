@@ -39,3 +39,15 @@ Exact ONB-03 asset staging, Tauri 2.13.0 shared Rust shell, stable app identifie
 
 ## APP-01 Windows proof reconciliation
 Run 47837789303: exact reconstruction, Rust release test and unsigned NSIS bundle PASS; 9,339,904-byte executable, 2,251,915-byte installer. Runtime automation failed (CDP endpoint unavailable). Both dependency locks retained. Source-only retry commit c067d8eebdf9b3b26271822b0672b562b7e020dd, run 47840108800, uses documented app-scoped ephemeral CI policy, no production change. Runtime pass still required. Android source overlay prepared and two contract tests pass; no Android APK or emulator verification yet, not activated. No cumulative tester until APP-05.
+
+
+## APP-01 second runtime reconciliation and direct proof
+Run 47840108800 again compiled the locked Windows shell and NSIS installer (9,339,904 and 2,252,488 bytes). Scoped policy restored CDP endpoint on WebView2 158.0.4370.45 but Playwright did not find the embedded game. Actual target absence cause unknown. Policy removed. New source-only direct target harness commit ed4753af329fd423d1cd4e4d35d08e3e2e19f60f, local 3/3 target contracts pass; actual run 47841957257 pending. No production changes. Android full build, audit and offline emulator workflow staged in 5e24ea9a311eaa701381846211e6e46031e18bcd, activation branch withheld pending APP-01. No native or HTML deliverable.
+
+
+## APP-01 native game startup and trusted-input correction
+Run 47841957257 located `https://tauri.localhost/`, loaded MBF/MBFSaves, displayed initial coach and focused actual start control. It failed after rawKeyDown/keyUp: tutorial completion record absent. Local exact ONB-03 red/green reproduced: trusted keydown/up without click; full CDP keyDown with CR text/unmodifiedText generated trusted click, 8 CR, v26 export. Corrected source-only proof commit fcdd3f288b5cd86aed7692e96bbdb9b09d7127fd, native run 47846079913 pending; no production change. Android direct CDP touch harness also passed local exact game mobile emulation (8 CR and v26 export, storage shim), staged workflow commit 5d23b5e9d88069e74c43818462f9d77095baf956; no APK/emulator yet. No cumulative HTML until APP-05. User offers download assistance; all required evidence accessible now.
+
+
+## APP-01 technical Windows acceptance and APP-02 activation
+Run 47846079913 PASS: exact game origin, real trusted Enter click, 8 CR, v26 save export, reload, CSP and closed-app relaunch persistence. Executable 9,339,904 bytes; NSIS installer 2,250,118 bytes. Artifact 16072360751 contains logs and dependency locks only. Hosted Windows proof, no physical-device/installation acceptance. APP-02 activated from prepared direct touch harness; exact head af7084686096e7529c67301b8c55e9108407c1bb with Rust 1.100.1 and emulator diagnostics, run 47847904334 pending. Branch creation triggered earlier run 47847782043; prefer updated head. No cumulative HTML before APP-05; no public release/spending/signing authority.
