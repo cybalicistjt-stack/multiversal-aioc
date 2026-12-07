@@ -1,7 +1,7 @@
-name: MBF APP 04 Apple build feasibility source-only
+name: MBF APP 04 iOS simulator corrected Xcode settings proof
 on:
   push:
-    branches: [work/mbf-app-04-source]
+    branches: [work/mbf-app-04-ios-retry]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [macos, ios-simulator]
+        platform: [ios-simulator]
     defaults:
       run:
         shell: bash
@@ -238,8 +238,15 @@ jobs:
           cd mbf_app01_work
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
           npm run tauri -- ios init --ci --skip-targets-install 2>&1 | tee apple-ios-init.log
-          npm run tauri -- ios build --debug --target aarch64-sim --ci -- CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tee apple-ios-build.log
-          python -c 'import pathlib,plistlib,json,hashlib; bundles=[p for p in pathlib.Path("src-tauri/gen/apple").rglob("*.app") if (p/"Info.plist").is_file() and plistlib.loads((p/"Info.plist").read_bytes()).get("CFBundleIdentifier")=="com.newcaledoniagroup.multiversal.beyondfortune"]; assert bundles,"No matching simulator app bundle"; p=bundles[0]; info=plistlib.loads((p/"Info.plist").read_bytes()); assert "iPhoneSimulator" in info.get("CFBundleSupportedPlatforms",[]),info; exe=p/info["CFBundleExecutable"]; print(json.dumps({"bundle":p.name,"bundle_bytes":sum(x.stat().st_size for x in p.rglob("*") if x.is_file()),"executable_bytes":exe.stat().st_size,"sha256":hashlib.sha256(exe.read_bytes()).hexdigest(),"minimum_system":info.get("MinimumOSVersion"),"platforms":info.get("CFBundleSupportedPlatforms")},indent=2))' | tee apple-size.json
+          # Set Xcode build settings via an ephemeral simulator-only xcconfig.
+          # Tauri's trailing arguments are cargo arguments, not xcodebuild flags.
+          export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/mbf-simulator-only.xcconfig"
+          printf '%s\n' 'CODE_SIGNING_ALLOWED[sdk=iphonesimulator*] = NO' 'CODE_SIGNING_REQUIRED[sdk=iphonesimulator*] = NO' > "$XCODE_XCCONFIG_FILE"
+          npm run tauri -- ios build --help | tee apple-ios-cli.log
+          npm run tauri -- ios build --debug --target aarch64-sim --ci 2>&1 | tee apple-ios-build.log
+          unset XCODE_XCCONFIG_FILE
+          rm -f "$RUNNER_TEMP/mbf-simulator-only.xcconfig"
+          python -c 'import pathlib,plistlib,json,hashlib; roots=[pathlib.Path("src-tauri/gen/apple"),pathlib.Path.home()/"Library/Developer/Xcode/DerivedData"]; bundles=[p for root in roots for p in root.rglob("*.app") if (p/"Info.plist").is_file() and plistlib.loads((p/"Info.plist").read_bytes()).get("CFBundleIdentifier")=="com.newcaledoniagroup.multiversal.beyondfortune" and "iPhoneSimulator" in plistlib.loads((p/"Info.plist").read_bytes()).get("CFBundleSupportedPlatforms",[])]; assert bundles,"No matching simulator app bundle"; p=bundles[0]; info=plistlib.loads((p/"Info.plist").read_bytes()); assert "iPhoneSimulator" in info.get("CFBundleSupportedPlatforms",[]),info; exe=p/info["CFBundleExecutable"]; print(json.dumps({"bundle":p.name,"bundle_bytes":sum(x.stat().st_size for x in p.rglob("*") if x.is_file()),"executable_bytes":exe.stat().st_size,"sha256":hashlib.sha256(exe.read_bytes()).hexdigest(),"minimum_system":info.get("MinimumOSVersion"),"platforms":info.get("CFBundleSupportedPlatforms")},indent=2))' | tee apple-size.json
           xcrun simctl list devices available | tee apple-simulator-list.log
       - name: Verify dependency lock unchanged
         run: |
