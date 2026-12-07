@@ -35,3 +35,7 @@ APP-01 next, subject to actual toolchain verification; owner acceptance remains 
 
 ## APP-01 — shared native shell and Windows target (source checkpoint)
 Exact ONB-03 asset staging, Tauri 2.13.0 shared Rust shell, stable app identifier and secure local origin, no native IPC permissions, restricted CSP/navigation, provisional icon and current-user NSIS/WebView2 bootstrapper configuration. Local source tests red→green; tampered input rejected and exact game bytes preserved. Windows CI run 47837789303 is pending actual compilation, installer size/hash and WebView2 UI/relaunch tests. See `MBF_APP_01_ACCEPTANCE.json`. APP-03 durable native storage remains separate. No cumulative HTML or executable distribution before APP-05, and no signing, spending or public release authority.
+
+
+## APP-01 Windows proof reconciliation
+Run 47837789303: exact reconstruction, Rust release test and unsigned NSIS bundle PASS; 9,339,904-byte executable, 2,251,915-byte installer. Runtime automation failed (CDP endpoint unavailable). Both dependency locks retained. Source-only retry commit c067d8eebdf9b3b26271822b0672b562b7e020dd, run 47840108800, uses documented app-scoped ephemeral CI policy, no production change. Runtime pass still required. Android source overlay prepared and two contract tests pass; no Android APK or emulator verification yet, not activated. No cumulative tester until APP-05.
