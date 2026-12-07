@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-03",
-  "status": "native_disk_tests_pass_dual_platform_preference_fix_pending",
+  "status": "native_windows_runtime_verified_android_corrected_runtime_pending",
   "source": {
     "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
     "branch": "work/mbf-app-03-source",
@@ -90,19 +90,51 @@
       "local_green": "exit 0: trusted keyboard, coach preference saved, native earnings 8 CR, v26 export; reopen with preserved browser preferences but empty browser gameplay save, no repeated start tutorial; confirmed reset/import, corruption blocks overwrite. Local Chromium with simulated IPC.",
       "windows": {
         "run_id": 47858998754,
-        "status": "in_progress"
+        "status": "PASS",
+        "artifact_id": 16078685432,
+        "artifact_digest": "sha256:cf5f9d84bebe1bbc72ced9f70814430b53e677d42a8271ba3e92965904a5561d",
+        "verified_steps": [
+          "exact APP-03 asset and dependency locks",
+          "4/4 native Rust filesystem and navigation tests",
+          "actual Windows release and NSIS build",
+          "trusted Enter click",
+          "tutorial completion",
+          "8 CR earned",
+          "v26 portable export",
+          "real WebView2 reload and CSP",
+          "closed-app native journal relaunch persistence"
+        ],
+        "sizes": [
+          {
+            "name": "executable",
+            "bytes": 9535488,
+            "sha256": "6cc34d125ce0e3b434e83b1749ec559f416d0f90009db72908ce8e6ea4060cc8"
+          },
+          {
+            "name": "NSIS installer",
+            "bytes": 2300366,
+            "sha256": "78bd1885a8866e8fb917ce2e1d53fd2782392307fefb88485fa445d0fad436ce"
+          }
+        ],
+        "hosted_windows": true,
+        "physical_hardware": false
       },
       "android": {
         "run_id": 47858998764,
-        "status": "in_progress"
+        "status": "in_progress",
+        "verified_steps": [
+          "exact source reconstruction",
+          "Android SDK/NDK and Rust target setup"
+        ],
+        "active": "Generate Android project and compile debug APKs for both ABIs"
       }
     }
   },
   "limitations": [
-    "Native Windows Rust disk tests passed 4/4. Both native builds and Android audit passed, but prior native runtime failed due actual UI preference integration defect; local correction passes, native reruns pending.",
-    "Local UI test uses simulated IPC and persistent preference shim; physical sudden power-loss and hardware testing not established.",
-    "Portable JSON export verified locally; mobile OS download UI and installer update testing pending.",
-    "No cumulative HTML, executable or APK distributed; no release, signing or spending."
+    "Windows native disk tests and corrected actual runtime passed; corrected Android build/runtime pending.",
+    "No sudden power-loss proof, physical device or actual installer/update acceptance.",
+    "Portable JSON generation passed; mobile OS file picker/download transfer not verified.",
+    "No cumulative HTML or native binaries delivered; no distribution, paid service or commercial signing authorization."
   ],
-  "next": "Reconcile corrected dual native runs 47858998754 (Windows) and 47858998764 (Android). Require actual gameplay/export/reload/relaunch with native journal and persistent tutorial completion; APP-04 only after native verification. No cumulative HTML before APP-05."
+  "next": "Reconcile corrected Android native run 47858998764; require offline touch, native journal/export/background and relaunch persistence. If PASS, activate APP-04 staged Apple feasibility branch at 8712ce8d8151902b157aa445383cdede8f67aed5. If failure, address actual assertion. No cumulative HTML before APP-05."
 }
