@@ -1,4 +1,4 @@
-name: MBF APP 02 Android explicit SDK bootstrap proof
+name: MBF APP 02 Android restricted manifest and APK proof
 on:
   push:
     branches: [work/mbf-app-02-source]
@@ -240,6 +240,13 @@ jobs:
           echo '9909ffdf76e0b3a7fe10148382123e3328a5aaabbcc57109006c38c6e93a121b  package-lock.json' | sha256sum -c -
           npm ci --no-audit --no-fund 2>&1 | tee ../mbf_app02_work/android-dependencies.log
           npm run tauri -- android init --ci --skip-targets-install 2>&1 | tee ../mbf_app02_work/android-init.log
+          mkdir -p ../mbf_app02_auditpatch_work
+          echo '29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906  ../mbf_app02_auditpatch.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app02_auditpatch.tar.gz -C ../mbf_app02_auditpatch_work
+          (cd ../mbf_app02_auditpatch_work && sha256sum -c SHA256SUMS.txt)
+          python ../mbf_app02_auditpatch_work/test_audit.py 2>&1 | tee ../mbf_app02_work/audit-contract.log
+          python ../mbf_app02_auditpatch_work/restrict_manifest.py src-tauri/gen/android/app/src/main/AndroidManifest.xml | tee ../mbf_app02_work/manifest-policy.log
+          cp ../mbf_app02_auditpatch_work/audit_apk.py ../mbf_app02_work/audit_apk.py
           cp src-tauri/icons/icon.png ../.internal/provisional-icon.png
           npm run tauri -- icon ../.internal/provisional-icon.png 2>&1 | tee ../mbf_app02_work/android-icon.log
           grep -E 'distributionUrl=' src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties | tee ../mbf_app02_work/android-gradle.log
@@ -290,6 +297,7 @@ jobs:
           path: |
             evidence/mbf/04c-native-proof/mbf_app02_work/*.log
             evidence/mbf/04c-native-proof/mbf_app02_work/android-size.json
+            evidence/mbf/04c-native-proof/mbf_app01_work/src-tauri/gen/android/app/build/outputs/logs/manifest-merger-*-report.txt
             evidence/mbf/04c-native-proof/.internal/emulator.log
             evidence/mbf/04c-native-proof/mbf_app01_work/package-lock.json
             evidence/mbf/04c-native-proof/mbf_app01_work/src-tauri/Cargo.lock
