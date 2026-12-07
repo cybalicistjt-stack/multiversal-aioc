@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_app02_native_technical_verified_app03_selected",
+      "status": "app01_app02_native_verified_app03_source_pending_native",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -930,20 +930,86 @@
           ]
         },
         "next": "APP-03 native persistence, durable recovery and portable save transfer"
+      },
+      "app03": {
+        "cycle": "MBF-APP-03",
+        "status": "source_implemented_local_bridge_ui_verified_native_proof_pending",
+        "source": {
+          "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
+          "branch": "work/mbf-app-03-source",
+          "path": "evidence/mbf/04c-native-proof/mbf_app03_source.tar.gz",
+          "sha256": "26bb4c5b8155718d12e7113530b53d1db357d225b54480ed045f7fbd97264bd4",
+          "blob_readback_exact": true
+        },
+        "baseline": {
+          "onb03_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "native_staged_sha256": "4b20180fb439fe92113ed02964aa9fb36a64c19e643933ee5bf93e8b8d367b7a",
+          "native_staged_bytes": 687093,
+          "engine_and_codec_byte_identical": true,
+          "save_version": 26,
+          "cumulative_html_delivered": false
+        },
+        "implementation": {
+          "native_store": "Two fixed app-private snapshot slots, SHA-256 integrity and monotonic generations; synchronized staging file, inactive-slot replacement, readback, directory sync on Unix; no path parameter.",
+          "conflict": "OS file lock and compare-and-swap fingerprint of both slots; stale token rejected.",
+          "recovery": "Prior intact snapshot selected after damage; unreadable/total corruption fails closed, explicit recovery import/reset. Reset acknowledges only after prior snapshot deletion.",
+          "migration": "Native journal authoritative; use existing browser v26 data only if journal genuinely empty and undamaged. UI preferences remain browser-local.",
+          "bridge": "Serial coalesced async writes, pending vs acknowledged status, 15s timeout, conflict/failure blocks new writes. Local main-only custom command ACL; IPC endpoints only, no external fetch or generic fs/shell.",
+          "transfer": "Existing v26 import/export preserved; explicit import confirmation. Mobile OS download UI not tested."
+        },
+        "verification": {
+          "local_bridge": {
+            "status": "PASS",
+            "scope": "Node tests on simulated native invoke boundary: serialization, coalescing, acknowledgement, migration, recovery, unavailable, corruption, reset and conflict"
+          },
+          "local_ui": {
+            "status": "PASS",
+            "scope": "Actual Chromium UI with simulated IPC and localStorage; artwork, trusted keyboard, 8 earned CR, v26 export, reopen with empty browser storage, confirmed reset/import, corrupt journal blocks overwrite; no runtime errors."
+          },
+          "syntax": "PASS JS and Python; Rust not compiled locally",
+          "native_windows_initial": {
+            "run_id": 47856869919,
+            "status": "failed_staging_checksum",
+            "artifact_id": 16076596211,
+            "artifact_digest": "sha256:d9160f274206f01e1e2beaf23de74094274b277eff8d61240fbb7bfb80f7143c",
+            "failure": "Windows default text write produced CRLF lockfile; exact artifact normalized LF matches expected SHA ec220a4028733f402e9fb55599622a26a5eaa418e70bdade5eeca74a77606147. Native asset also differed by 4 bytes, likely text encoding. Stopped before Rust compile."
+          },
+          "native_windows_retry": {
+            "run_id": 47857294356,
+            "status": "in_progress",
+            "commit": "2aa53c32baf910d2d4ab4d59a47bfc77a4ab75c1",
+            "branch": "work/mbf-app-03-windows-retry",
+            "scope": "Explicit UTF8/LF staging, exact native asset and lock checks, locked Rust disk journal tests and actual WebView2 runtime using native slots."
+          },
+          "native_android": {
+            "run_id": 47856870105,
+            "status": "in_progress",
+            "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
+            "scope": "Rebuild both Android ABIs, prior security audit and offline emulator runtime with real native journal."
+          }
+        },
+        "limitations": [
+          "Local IPC tests are simulated; Rust journal disk tests and actual native runtime pending. First Windows build failed staging, not compilation.",
+          "Windows sync_all on files but directory-entry power-loss durability is not established; no physical power-cut proof.",
+          "Checksums protect accidental damage, not deliberate local tampering. Rust bounds and checks envelope; full semantic validation in existing JS codec.",
+          "Physical device, installer/update, mobile OS save download, commercial signing and optimized APKs remain pending.",
+          "No cumulative HTML, executable or APK delivered; no public release or spending authority."
+        ],
+        "next": "Reconcile APP-03 Windows retry 47857294356 and Android run 47856870105, resolve any compiler/runtime defects, verify disk journal tests and native persisted save reads; then APP-04 Apple feasibility. Keep APP-05 delivery gate."
       }
     }
   },
-  "active_substep": "APP-03 native durable persistence, recovery and portable transfer",
-  "next_action": "Implement APP-03 native save adapter from verified Windows and Android source; source and tests only, no cumulative HTML until APP-05.",
+  "active_substep": "APP-03 native journal build, disk tests and platform runtime proof reconciliation",
+  "next_action": "Reconcile APP-03 Windows retry 47857294356 and Android run 47856870105, resolve any compiler/runtime defects, verify disk journal tests and native persisted save reads; then APP-04 Apple feasibility. Keep APP-05 delivery gate.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 11,
     "stall_nudges": 0,
-    "material_progress_seq": 12,
+    "material_progress_seq": 13,
     "progress_at_last_owner_command": 11,
     "no_progress_cycles": 0,
-    "last_material_progress": "Android actual dual ABI APK audit and installed offline x86-64 emulator PASS; native Windows and Android technical verification established. APP-03 selected. Debug APK size recorded for APP-05 optimization.",
+    "last_material_progress": "Android technical acceptance merged; APP-03 two-slot native journal and bridge source archived; Node and actual UI with simulated IPC pass. Windows initial staging checksum failed (CRLF), scoped deterministic retry and Android proof active. APP-05 gate preserved.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null

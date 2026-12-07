@@ -63,3 +63,7 @@ SDK bootstrap run 47848815830 successfully installed Android tooling, compiled A
 
 ## APP-02 technical Android acceptance
 Run 47851035032 PASS: both debug APKs built and passed ABI, package, SDK, manifest and signature audit. Local-network permission absent; only INTERNET and dynamic receiver permission remain. ARM64 125,943,297 bytes; x86-64 126,416,878 bytes. Actual installed API35 x86-64 emulator passed offline trusted touch, earned credits, v26 export, background/resume and force-stop relaunch persistence. Artifact 16073602941 source/logs only. Debug package sizes not release estimates; physical ARM64 device and Android 7.0 runtime remain untested. APP-03 selected; no cumulative HTML until APP-05.
+
+
+## APP-03 source-only durable journal checkpoint
+Native two-slot save journal with checksum, generation, OS lock and compare-and-swap token; file sync, inactive replacement, readback, recovery, confirmed reset cleanup and v26 migration/transfer. Two local-only IPC commands. Existing game engine and codec byte-identical. Local Node and real Chromium UI with simulated IPC passed; source commit 87a6f8341ec5dc21059b3b993547e00392650c82. Windows first run 47856869919 stopped at CRLF lockfile mismatch; normalized artifact matches exact expected lock. Retry 47857294356 pins UTF8/LF and validates native asset/lock bytes. Android 47856870105 active. Actual Rust and native journal tests still pending; no power-cut or physical-device claim. No cumulative HTML or native binaries distributed until APP-05.
