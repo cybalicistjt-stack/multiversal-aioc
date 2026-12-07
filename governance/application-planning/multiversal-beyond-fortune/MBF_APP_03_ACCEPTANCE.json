@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-03",
-  "status": "source_implemented_local_bridge_ui_verified_native_proof_pending",
+  "status": "native_disk_tests_pass_dual_platform_preference_fix_pending",
   "source": {
     "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
     "branch": "work/mbf-app-03-source",
@@ -43,24 +43,66 @@
     },
     "native_windows_retry": {
       "run_id": 47857294356,
-      "status": "in_progress",
+      "status": "completed_failure_preferences",
       "commit": "2aa53c32baf910d2d4ab4d59a47bfc77a4ab75c1",
       "branch": "work/mbf-app-03-windows-retry",
-      "scope": "Explicit UTF8/LF staging, exact native asset and lock checks, locked Rust disk journal tests and actual WebView2 runtime using native slots."
+      "scope": "Explicit UTF8/LF staging, exact native asset and lock checks, locked Rust disk journal tests and actual WebView2 runtime using native slots.",
+      "artifact_id": 16077431161,
+      "artifact_digest": "sha256:415637a5b6f8622c2aadef2b2fabe8ac94dc7a46ca902df97ab3b2ac3acf7bd8",
+      "verified_steps": [
+        "exact staged native asset and lockfile",
+        "four Rust tests 4 passed 0 failed: local navigation, invalid envelopes/locked writer, reset/orphan handling, roundtrip/conflict/corrupt latest",
+        "Windows release build and NSIS installer",
+        "actual native load and first snapshot",
+        "trusted Enter click"
+      ],
+      "executable_bytes": 9535488,
+      "installer_bytes": 2298529,
+      "failure": "Runtime smoke timed out reading missing browser coach preference after trusted action. Root cause shared UI storage alias was replaced by in-memory native gameplay adapter; coach and starter preferences no longer reached browser persistence."
     },
     "native_android": {
       "run_id": 47856870105,
-      "status": "in_progress",
+      "status": "completed_failure_preferences",
       "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
-      "scope": "Rebuild both Android ABIs, prior security audit and offline emulator runtime with real native journal."
+      "scope": "Rebuild both Android ABIs, prior security audit and offline emulator runtime with real native journal.",
+      "artifact_id": 16076379685,
+      "artifact_digest": "sha256:3af716da810223442c9a50437b392459a1fa2158bc9bfa6d6ee3076be53d05a0",
+      "verified_steps": [
+        "SDK installation",
+        "both ABI APK compilation",
+        "APK signature, ABI, SDK, permission audit",
+        "installed Android emulator startup",
+        "trusted touch"
+      ],
+      "failure": "Same missing browser coach preference after trusted start action; actual earning/export/relaunch acceptance not reached."
+    },
+    "preference_correction": {
+      "commit": "84022a442c543e61afa096cfb34dccc91eb65e97",
+      "branch": "work/mbf-app-03-preferences",
+      "path": "evidence/mbf/04c-native-proof/mbf_app03_preferences.tar.gz",
+      "sha256": "7c7928d24cc0d019418c31640b05d92c2677ed1b1cb6db6a13778680ed631239",
+      "exact_blob_readback": true,
+      "baseline_sha256": "4b20180fb439fe92113ed02964aa9fb36a64c19e643933ee5bf93e8b8d367b7a",
+      "corrected_native_asset_sha256": "ec30cca22c2d3eebdbd284c5d60e956eb24daf4090d206953815033d0d94bed2",
+      "corrected_bytes": 687093,
+      "scope": "Four existing coach/starter preference get/set calls redirected to browser storage; native game journal and engine unchanged.",
+      "local_red": "exit 1: coach preference not written to browser storage",
+      "local_green": "exit 0: trusted keyboard, coach preference saved, native earnings 8 CR, v26 export; reopen with preserved browser preferences but empty browser gameplay save, no repeated start tutorial; confirmed reset/import, corruption blocks overwrite. Local Chromium with simulated IPC.",
+      "windows": {
+        "run_id": 47858998754,
+        "status": "in_progress"
+      },
+      "android": {
+        "run_id": 47858998764,
+        "status": "in_progress"
+      }
     }
   },
   "limitations": [
-    "Local IPC tests are simulated; Rust journal disk tests and actual native runtime pending. First Windows build failed staging, not compilation.",
-    "Windows sync_all on files but directory-entry power-loss durability is not established; no physical power-cut proof.",
-    "Checksums protect accidental damage, not deliberate local tampering. Rust bounds and checks envelope; full semantic validation in existing JS codec.",
-    "Physical device, installer/update, mobile OS save download, commercial signing and optimized APKs remain pending.",
-    "No cumulative HTML, executable or APK delivered; no public release or spending authority."
+    "Native Windows Rust disk tests passed 4/4. Both native builds and Android audit passed, but prior native runtime failed due actual UI preference integration defect; local correction passes, native reruns pending.",
+    "Local UI test uses simulated IPC and persistent preference shim; physical sudden power-loss and hardware testing not established.",
+    "Portable JSON export verified locally; mobile OS download UI and installer update testing pending.",
+    "No cumulative HTML, executable or APK distributed; no release, signing or spending."
   ],
-  "next": "Reconcile APP-03 Windows retry 47857294356 and Android run 47856870105, resolve any compiler/runtime defects, verify disk journal tests and native persisted save reads; then APP-04 Apple feasibility. Keep APP-05 delivery gate."
+  "next": "Reconcile corrected dual native runs 47858998754 (Windows) and 47858998764 (Android). Require actual gameplay/export/reload/relaunch with native journal and persistent tutorial completion; APP-04 only after native verification. No cumulative HTML before APP-05."
 }
