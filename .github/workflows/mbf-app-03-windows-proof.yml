@@ -1,7 +1,7 @@
-name: MBF APP 03 Windows native journal proof
+name: MBF APP 03 Windows deterministic UTF8 LF journal proof
 on:
   push:
-    branches: [work/mbf-app-03-source]
+    branches: [work/mbf-app-03-windows-retry]
 permissions:
   contents: read
 jobs:
@@ -212,7 +212,10 @@ jobs:
           echo '26bb4c5b8155718d12e7113530b53d1db357d225b54480ed045f7fbd97264bd4  ../mbf_app03_source.tar.gz' | sha256sum -c -
           tar -xzf ../mbf_app03_source.tar.gz -C ../mbf_app03_work
           (cd ../mbf_app03_work && sha256sum -c SHA256SUMS.txt && node test_bridge.cjs)
+          export PYTHONUTF8=1
+          export PYTHONPATH="$(cygpath -w "$PWD")"
           python ../mbf_app03_work/apply_app03.py . | tee app03-staging.log
+          echo '4b20180fb439fe92113ed02964aa9fb36a64c19e643933ee5bf93e8b8d367b7a  dist/index.html' | sha256sum -c -
           echo 'ec220a4028733f402e9fb55599622a26a5eaa418e70bdade5eeca74a77606147  src-tauri/Cargo.lock' | sha256sum -c -
           python ../mbf_app03_work/adapt_smoke.py windows_direct_smoke.py
           cargo test --locked --release --manifest-path src-tauri/Cargo.toml --lib 2>&1 | tee rust-tests.log
