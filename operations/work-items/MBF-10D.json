@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "preview_local_verified_native_pending",
+      "status": "onb02_local_candidate_verified_onb03_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -143,20 +143,88 @@
       "remaining": [
         "Exact control cues, per-game interactive tutorials, specialist and transfer, bulk and synergy, offline-return lesson, advanced eligibility fixtures, accessibility and native regression."
       ],
-      "native_application": "Research only; proposed Tauri 2 Windows/Android first, optional Apple. No release/spend/installers authorized."
+      "native_application": "Research only; proposed Tauri 2 Windows/Android first, optional Apple. No release/spend/installers authorized.",
+      "onb01_native_smoke": {
+        "run_id": 47820201296,
+        "result": "PASS",
+        "scope": "native initial coach and dismissal persistence only"
+      },
+      "onb02": {
+        "cycle": "MBF-ONB-02",
+        "status": "local_candidate_verified_native_acceptance_pending",
+        "baseline": {
+          "sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
+          "recovery_run": 47829782897,
+          "recovery_artifact": 16064941274,
+          "artifact_digest": "sha256:1d81a1633f72a65f1123e237218fc997fa823bf2bf2e74b3440f21e3e241d9b1"
+        },
+        "artifact": {
+          "filename": "Multiversal_MBF_ONB_02_Tester.html",
+          "bytes": 678167,
+          "sha256": "b714ca7defd8880fe461cfc0132fc68897237c4bf7ac073354237bcaef5790eb",
+          "save_version": 26
+        },
+        "reconstruction": {
+          "repository": "cybalicistjt-stack/multiversal-aioc",
+          "commit": "b6eb12459483d4ff06b447fc76e9dce9e251b8e7",
+          "branch": "work/mbf-onb-02-source",
+          "path": "evidence/mbf/04c-native-proof/mbf_onb02_scripts.tar.gz",
+          "archive_sha256": "0ba49936952ffdcfc0c23ce677cfeb56efc7b7df132754eb6f2bccfc3d3cf9d1",
+          "exact_blob_readback": true
+        },
+        "coverage": {
+          "general_lessons": 26,
+          "game_lessons": 9,
+          "advanced_cues_tested": 18,
+          "source_raster_hashes": 24
+        },
+        "verification": {
+          "focused_browser": "PASS (storage shim; local file:// blocked by Chromium administrator)",
+          "viewport_widths": [
+            320,
+            390,
+            768,
+            1024,
+            1440
+          ],
+          "game_first_clears": 9,
+          "advanced_eligible_controls": 18,
+          "engine_and_persistence_byte_identity": true,
+          "unrelated_presentation_scripts_byte_identity": true,
+          "zero_runtime_errors": true,
+          "zero_network_requests": true,
+          "locked_progression_suppression": true,
+          "independent_existing_playthrough": {
+            "result": "PASS",
+            "script": "MBF-10A playthrough.cjs from artifact 16049105195",
+            "elapsed_ms": 849616000,
+            "owned_operations": 128,
+            "realities": 14,
+            "research": 3,
+            "ascension": 2,
+            "legacy_mask": 7
+          },
+          "instrumented_fixture_generation": "Initial pass; redundant final instrumented rerun timed out. Original uninstrumented full regression subsequently passed exact final candidate."
+        },
+        "limitations": [
+          "ONB-03 native file persistence, accessibility keyboard/focus/zoom/safe-area and human/device acceptance pending.",
+          "No release, spending, native application implementation, rights clearance or product implementation."
+        ],
+        "next": "MBF-ONB-03"
+      }
     }
   },
-  "active_substep": "owner_directed_contextual_onboarding_refinement",
-  "next_action": "Inspect ONB-01 preview proof, then implement ONB-02 precise contextual lifecycle and per-game tutorials; retain owner acceptance open.",
+  "active_substep": "ONB-03 accessibility, native persistence, cumulative regression and owner review",
+  "next_action": "Continue MBF-ONB-03 from exact ONB-02 source commit and candidate; no owner acceptance or release inferred.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 1,
+    "continue_turns": 2,
     "stall_nudges": 0,
-    "material_progress_seq": 2,
-    "progress_at_last_owner_command": 0,
+    "material_progress_seq": 3,
+    "progress_at_last_owner_command": 2,
     "no_progress_cycles": 0,
-    "last_material_progress": "Owner feedback addressed in private locally tested contextual coach preview; 16 lesson topics, five widths and lifecycle tests; source and proof committed. No final acceptance claimed.",
+    "last_material_progress": "ONB-02 cumulative HTML and source archived; 26 general lessons and nine game lessons; five viewport checks, nine actual UI first clears, 18 valid-state cues, 24 raster hashes, unchanged engines and existing full progression regression passed. ONB-03 native/accessibility acceptance remains.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
