@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_source_local_contract_verified_windows_ci_pending",
+      "status": "app01_compiled_installer_verified_runtime_retry_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -296,7 +296,7 @@
       },
       "app01": {
         "cycle": "MBF-APP-01",
-        "status": "source_implemented_local_contract_verified_windows_ci_pending",
+        "status": "windows_compile_installer_verified_runtime_retry_pending",
         "source": {
           "repository": "cybalicistjt-stack/multiversal-aioc",
           "commit": "e63884a9bde63a560ab5534899e80183a66e9087",
@@ -339,25 +339,85 @@
           "icon_decode": "PNG and ICO 256x256 validated",
           "python_syntax": "PASS",
           "native_windows": {
-            "run_id": 47837789303,
-            "status": "pending",
-            "required": [
-              "exact reconstruction and checksums",
-              "Rust navigation tests",
-              "unsigned NSIS build",
-              "measured sizes and hashes",
-              "real WebView2 startup, action, portable v26 export, reload and process relaunch",
-              "capture dependency lockfiles"
-            ]
+            "first_attempt": {
+              "run_id": 47837789303,
+              "status": "completed_failure_runtime_automation_only",
+              "artifact_id": 16068887118,
+              "artifact_digest": "sha256:1eacb937b8f3d04b28fc9fe4a5dbb6c4c4b9e47729e840d9c06b21c2f4241961",
+              "verified_steps": [
+                "exact ONB-03 reconstruction",
+                "Rust x86_64-pc-windows-msvc release tests",
+                "NSIS installer generation"
+              ],
+              "rust_test": {
+                "passed": 1,
+                "failed": 0
+              },
+              "toolchain": {
+                "rust": "1.100.1",
+                "node": "22.23.5",
+                "tauri_cli": "2.13.0"
+              },
+              "sizes": [
+                {
+                  "name": "multiversal-beyond-fortune.exe",
+                  "bytes": 9339904,
+                  "sha256": "fee87f2a282b31a07bf7dc802e598c5cca84e5f2b92afdf78ded5eaec9b0e7f7"
+                },
+                {
+                  "name": "Multiversal Beyond Fortune_0.1.0_x64-setup.exe",
+                  "bytes": 2251915,
+                  "sha256": "f87f44d75715dec62b382fcc95cb841bbe8b0eb9c7e213acc73f5ffa0f901ce2"
+                }
+              ],
+              "failure": "RuntimeError: WebView2 CDP not available on hosted Windows desktop; actual game startup/interaction/persistence not established.",
+              "dependency_locks": {
+                "cargo_sha256": "2772448fe8d0d0d4909f4a8c72fb5d6418ef8bbf008d915d71645c8493210723",
+                "npm_sha256": "9909ffdf76e0b3a7fe10148382123e3328a5aaabbcc57109006c38c6e93a121b"
+              }
+            },
+            "retry": {
+              "run_id": 47840108800,
+              "status": "in_progress",
+              "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
+              "source_path": "evidence/mbf/04c-native-proof/mbf_app01_retry.tar.gz",
+              "source_sha256": "e030c8fdc205619ddde15ddcab753dc876342995ca6d8c080ea4a35d9b519280",
+              "exact_blob_readback": true,
+              "production_source_unchanged": true,
+              "local_python_syntax_check": "PASS",
+              "hypothesis": "WebView2 Runtime 150+ elevated-host hardening drops environment debugging arguments; documented by Microsoft. Actual installed version must be confirmed by retry.",
+              "remediation": "Scoped executable-name HKLM WebView2 AdditionalBrowserArguments policy on disposable GitHub-hosted Windows runner only, loopback CDP, fail if existing value, delete temporary value in finally, capture WebView runtime version; use recorded dependency locks.",
+              "sources": [
+                "https://github.com/MicrosoftEdge/WebView2Feedback/issues/5645",
+                "https://github.com/tauri-apps/wry/issues/1782"
+              ]
+            }
+          },
+          "android_preparation": {
+            "status": "source_preparation_verified_not_activated",
+            "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
+            "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
+            "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
+            "exact_blob_readback": true,
+            "red": "2 expected missing configuration failures",
+            "green": "2 Android config contracts and 2 existing shared-shell contracts passed",
+            "syntax": "PASS",
+            "targets": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "minSdk_config": 24,
+            "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+            "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
+            "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes."
           }
         },
         "limitations": [
-          "Rust/Windows toolchain unavailable in local container; Windows compiler/runtime proof and bundle sizes not yet verified.",
-          "Hosted Windows launch smoke is not a physical-device or installation/update acceptance test.",
-          "Bootstrapper may need internet on machines without WebView2; optional offline runtime package evaluated at APP-05.",
-          "Existing v26 browser storage is separate from wrapper storage; explicit portable import, no silent migration; APP-03 durable file adapter pending.",
-          "Direct framework versions pinned; full resolved lockfiles must be reviewed and retained before distribution.",
-          "No cumulative HTML or compiled package published; only ephemeral build input, source, logs, locks and measured metadata. Repository is public; no signing, credentials, commercial release or spending."
+          "Windows compiled and installer size measured, but runtime interaction and persistence proof remains pending retry; no physical-device or installed-update acceptance.",
+          "Likely WebView2 elevated host automation restriction; actual runtime version and corrected test outcome not yet known.",
+          "Initial installation may need WebView2 bootstrapper internet; optional offline runtime package evaluated at APP-05.",
+          "Existing v26 browser storage separate from wrapper; native atomic file adapter remains APP-03.",
+          "Dependency locks retained; no commercial signing, spend, or public release. Source/log evidence only."
         ],
         "delivery_policy": {
           "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
@@ -367,21 +427,39 @@
           "release_authority": false,
           "spending_authority": false
         },
-        "next": "Inspect run 47837789303 and remediate/verify Windows compile/runtime; then APP-02 Android source and APK proof, no cumulative HTML before APP-05."
+        "next": "Reconcile Windows retry 47840108800; if actual native smoke passes, activate APP-02 Android build from prepared overlay. Otherwise remediate Windows proof; do not produce cumulative HTML until APP-05."
+      },
+      "app02_preparation": {
+        "status": "source_preparation_verified_not_activated",
+        "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
+        "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
+        "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
+        "exact_blob_readback": true,
+        "red": "2 expected missing configuration failures",
+        "green": "2 Android config contracts and 2 existing shared-shell contracts passed",
+        "syntax": "PASS",
+        "targets": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "minSdk_config": 24,
+        "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+        "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
+        "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes."
       }
     }
   },
-  "active_substep": "APP-01 Windows compiler and WebView2 proof reconciliation",
-  "next_action": "Inspect run 47837789303 and remediate/verify Windows compile/runtime; then APP-02 Android source and APK proof, no cumulative HTML before APP-05.",
+  "active_substep": "APP-01 Windows WebView2 runtime retry reconciliation",
+  "next_action": "Reconcile Windows retry 47840108800; if actual native smoke passes, activate APP-02 Android build from prepared overlay. Otherwise remediate Windows proof; do not produce cumulative HTML until APP-05.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 4,
+    "continue_turns": 5,
     "stall_nudges": 0,
-    "material_progress_seq": 5,
-    "progress_at_last_owner_command": 4,
+    "material_progress_seq": 6,
+    "progress_at_last_owner_command": 5,
     "no_progress_cycles": 0,
-    "last_material_progress": "APP-01 source archived with exact blob readback; verified ONB-03 staging, input tamper rejection, restrictive shell configuration, local red/green contract tests. Windows native CI running; not certified. APP-05 delivery gate preserved.",
+    "last_material_progress": "Windows Rust and installer build verified, 9,339,904-byte executable and 2,251,915-byte NSIS installer, dependency locks archived. Runtime automation failure preserved and scoped CI retry running. Android source overlay 2 red/green contracts verified; not activated. No cumulative HTML.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
