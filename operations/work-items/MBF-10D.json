@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "onb02_local_candidate_verified_onb03_pending",
+      "status": "onb03_local_accessibility_verified_native_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -211,20 +211,89 @@
           "No release, spending, native application implementation, rights clearance or product implementation."
         ],
         "next": "MBF-ONB-03"
+      },
+      "onb03": {
+        "cycle": "MBF-ONB-03",
+        "status": "local_accessibility_verified_native_ci_pending",
+        "delivery_policy": {
+          "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
+          "issued": "2026-12-07",
+          "delivery": "Source, patches, tests, logs and internal ephemeral build verification only through ONB-03 and APP-01–APP-04. No cumulative HTML delivered, uploaded as artifact, or retained as a new tester until APP-05 completes.",
+          "gate": "APP-05 complete; final cumulative HTML plus verified appropriate native build evidence; owner acceptance and release rights separate.",
+          "release_authority": false,
+          "spending_authority": false
+        },
+        "baseline_sha256": "b714ca7defd8880fe461cfc0132fc68897237c4bf7ac073354237bcaef5790eb",
+        "internal_build": {
+          "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "bytes": 683882,
+          "save_version": 26,
+          "delivered": false
+        },
+        "reconstruction": {
+          "repository": "cybalicistjt-stack/multiversal-aioc",
+          "commit": "192d22638a68f5d8220249cfb42723cf17babf85",
+          "branch": "work/mbf-onb-03-source",
+          "path": "evidence/mbf/04c-native-proof/mbf_onb03_scripts.tar.gz",
+          "archive_sha256": "25e1ed4a6db63980e7318843373533d99992597c59a5a085101014cd002c0944",
+          "exact_blob_readback": true,
+          "proof_commit": "1221e2939aec9a3fba725bbbdf7b070d2382e7f9",
+          "workflow": ".github/workflows/mbf-onb-03-proof.yml"
+        },
+        "verification": {
+          "red": "PASS expected failure: fixed guide obscures gameplay controls",
+          "local_keyboard_viewports": [
+            "320x640",
+            "390x844",
+            "640x450",
+            "768x900",
+            "1440x900"
+          ],
+          "text_size_200_percent": [
+            "320x640",
+            "640x450",
+            "1440x900"
+          ],
+          "nine_arcade_first_clears": "PASS",
+          "advanced_eligible_cues": 18,
+          "engine_save_arcade_and_embedded_art_byte_identity": true,
+          "storage_shim": true,
+          "locked_lesson_suppression": true,
+          "zero_runtime_errors": true,
+          "zero_network_requests": true,
+          "native_ci": {
+            "run_id": 47835151119,
+            "status": "pending",
+            "scope": "actual file:// persistence, keyboard regression and original full progression on internal build; source/log artifacts only"
+          }
+        },
+        "limitations": [
+          "Local Chromium blocks file and HTTP navigation; local reload uses storage shim. Real browser zoom not measured; root text 200% and smaller equivalent viewport tested. No physical mobile, assistive technology, actual safe-area hardware, or owner acceptance claimed.",
+          "No public release, paid service, signing or commercial rights clearance."
+        ],
+        "next": "Reconcile exact native CI result; then APP-01 private shell feasibility and Windows build. Preserve delivery gate."
+      },
+      "delivery_policy": {
+        "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
+        "issued": "2026-12-07",
+        "delivery": "Source, patches, tests, logs and internal ephemeral build verification only through ONB-03 and APP-01–APP-04. No cumulative HTML delivered, uploaded as artifact, or retained as a new tester until APP-05 completes.",
+        "gate": "APP-05 complete; final cumulative HTML plus verified appropriate native build evidence; owner acceptance and release rights separate.",
+        "release_authority": false,
+        "spending_authority": false
       }
     }
   },
-  "active_substep": "ONB-03 accessibility, native persistence, cumulative regression and owner review",
-  "next_action": "Continue MBF-ONB-03 from exact ONB-02 source commit and candidate; no owner acceptance or release inferred.",
+  "active_substep": "ONB-03 native proof reconciliation and APP-01 handoff",
+  "next_action": "Inspect native proof run 47835151119, remediate if needed, then APP-01 source-only private shell and Windows target. Do not produce/deliver a cumulative HTML tester until APP-05 complete. No release or spend authorization.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 2,
+    "continue_turns": 3,
     "stall_nudges": 0,
-    "material_progress_seq": 3,
-    "progress_at_last_owner_command": 2,
+    "material_progress_seq": 4,
+    "progress_at_last_owner_command": 3,
     "no_progress_cycles": 0,
-    "last_material_progress": "ONB-02 cumulative HTML and source archived; 26 general lessons and nine game lessons; five viewport checks, nine actual UI first clears, 18 valid-state cues, 24 raster hashes, unchanged engines and existing full progression regression passed. ONB-03 native/accessibility acceptance remains.",
+    "last_material_progress": "ONB-03 source patch archived; five keyboard/viewport checks, three 200% root-text checks, nine real UI game clears and 18 advanced cue regressions pass. Native CI pending. Owner explicitly withholds cumulative HTML delivery until APP-05.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null

@@ -22,3 +22,10 @@ Proposed bounded refinement cycles (not closed): ONB-01 research and coach proto
 
 ## ONB-02 — local candidate evidence (2026-12-07)
 35 contextual lessons (26 general, nine individual games). Exact eligible controls, collapsed-panel opening, player-operated game phases, bulk/profile/synergy, staff/transfer, contract claims, offline return. Exact baseline reconstructed, existing economy and portable v26 save scripts unchanged. Five viewport cases, nine real UI first clears, 18 real-state cues and 24 raster digests pass; original MBF-10A full progression test passes final candidate. Local native file navigation blocked, storage shim used. Instrumented fixture rerun timeout remains recorded. ONB-03 remains the next bounded scope, including native regression and accessibility. See `MBF_ONB_02_ACCEPTANCE.json`. No final onboarding, owner acceptance, rights clearance or release claimed.
+
+
+## Owner delivery gate — 2026-12-07
+Continue ONB-03 and APP-01 through APP-05; do not produce or deliver a cumulative HTML tester before APP-05 completes. Source patches, tests and internal ephemeral builds are permitted for verification; no cumulative HTML uploaded as an intermediate deliverable. Native installers remain private and subject to actual toolchain/target verification. No commercial publishing, spending or rights approval inferred.
+
+## ONB-03 source-only evidence
+In-flow nonmodal contextual guide, explicit tutorial access and keyboard shortcut, focus return, live announcement, mobile safe-area and navigation layout, 200% text reflow, arcade redraw focus. Five keyboard/viewport checks, three root-text-scale checks, nine real UI first clears and 18 advanced cues pass; underlying economy, persistence, arcade rules and artwork byte-identical. Real native file proof run 47835151119 pending. Physical devices and assistive technology not tested. See `MBF_ONB_03_ACCEPTANCE.json`.
