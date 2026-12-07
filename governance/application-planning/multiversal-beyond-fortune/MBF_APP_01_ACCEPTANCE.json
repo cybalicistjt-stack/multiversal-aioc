@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-01",
-  "status": "windows_compile_installer_verified_direct_target_proof_pending",
+  "status": "windows_embedded_game_startup_verified_input_harness_corrected_native_retry_pending",
   "source": {
     "repository": "cybalicistjt-stack/multiversal-aioc",
     "commit": "e63884a9bde63a560ab5534899e80183a66e9087",
@@ -121,7 +121,7 @@
       },
       "direct_target_retry": {
         "run_id": 47841957257,
-        "status": "in_progress",
+        "status": "completed_failure_input_harness",
         "commit": "ed4753af329fd423d1cd4e4d35d08e3e2e19f60f",
         "source_path": "evidence/mbf/04c-native-proof/mbf_app01_direct.tar.gz",
         "sha256": "e9bac72e02b9f4a687478e82cadb142d9bfdd78737826c4ee0e6ad03fa66bcdc",
@@ -130,11 +130,52 @@
         "local_contract_red": "two expected failures for missing webview-target handling and ambiguity",
         "local_contract_green": "3/3 passed",
         "syntax": "PASS",
-        "scope": "Direct loopback /json/list diagnostics and per-target WebSocket CDP. Exact HTTPS origin, loopback port, page/webview target types, no ambiguity. Real mouse/keyboard input, positive earned credits, v26 export, page reload, CSP rejection, closed-app relaunch. No assertion weakened. Actual cause of missing page not yet known; direct proof pending."
+        "scope": "Direct loopback /json/list diagnostics and per-target WebSocket CDP. Exact HTTPS origin, loopback port, page/webview target types, no ambiguity. Real mouse/keyboard input, positive earned credits, v26 export, page reload, CSP rejection, closed-app relaunch. No assertion weakened. Actual cause of missing page not yet known; direct proof pending.",
+        "artifact_id": 16070445948,
+        "artifact_digest": "sha256:bbfafba7a69519d1326028dab9578c645533beed386ef4c6a8c54d718349db5b",
+        "verified_steps": [
+          "exact ONB-03 reconstruction",
+          "locked Rust release tests",
+          "NSIS bundle",
+          "CDP exact game target found: https://tauri.localhost/",
+          "MBF and MBFSaves globals available",
+          "initial start lesson and focused actual start control after Show me",
+          "temporary policy removed"
+        ],
+        "sizes": [
+          {
+            "name": "multiversal-beyond-fortune.exe",
+            "bytes": 9339904,
+            "sha256": "b19ce42f16fb94053364eecffe289e2a3b6060b042dbe88ca8d3f6a369c7fe78"
+          },
+          {
+            "name": "Multiversal Beyond Fortune_0.1.0_x64-setup.exe",
+            "bytes": 2251670,
+            "sha256": "8e779844c4a4060f0f0efbf969d567db377f6038025a204432ff5670a824e3b8"
+          }
+        ],
+        "failure": "After rawKeyDown and keyUp Enter, coach record missing; timed out reading null. Reproduced locally with exact game: trusted key events without trusted click. Harness correction, not demonstrated production bug."
+      },
+      "trusted_input_retry": {
+        "run_id": 47846079913,
+        "status": "in_progress",
+        "commit": "fcdd3f288b5cd86aed7692e96bbdb9b09d7127fd",
+        "source_path": "evidence/mbf/04c-native-proof/mbf_app01_keypatch.tar.gz",
+        "sha256": "728c3deb4b49067516f42a2526c1878dd4d9010e543e052f842cc0ee53d8aa76",
+        "exact_blob_readback": true,
+        "production_source_unchanged": true,
+        "local_regression": {
+          "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "red": "exit 1: trusted keydown/keyup only, no click",
+          "green": "exit 0: keyDown with text/unmodifiedText CR then keyUp yields trusted click, start coach completion, 8 CR and v26 portable export",
+          "storage_shim": true,
+          "actual_native_windows": false
+        },
+        "scope": "Real trusted click from Enter; visible control hit-testing and instant scroll, true document reload via changed timeOrigin, v26 positive earnings and relaunch, CSP negative test. No assertions weakened. Source-only evidence."
       }
     },
     "android_preparation": {
-      "status": "source_and_workflow_staged_not_activated",
+      "status": "source_and_direct_touch_workflow_staged_not_activated",
       "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
       "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
       "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -150,7 +191,7 @@
       "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
       "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
       "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
-      "workflow_commit": "5e24ea9a311eaa701381846211e6e46031e18bcd",
+      "workflow_commit": "5d23b5e9d88069e74c43818462f9d77095baf956",
       "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
       "preparation_branch": "work/mbf-app-02-preparation",
       "activation_branch": "work/mbf-app-02-source",
@@ -164,15 +205,21 @@
         "emulator_abi": "x86_64"
       },
       "verification_scope": "Exact private reconstruction; same lockfiles; debug ARM64/x86-64 split APK build, audit ABI/package/signature/permissions/minSDK, hosted offline emulator real touch/portable export/home-resume/force-stop-relaunch. No compiled binaries or HTML uploaded.",
-      "workflow_limitations": "Workflow authored and read back; not triggered or compiled, runner SDK/NDK, Gradle and device behavior remain unverified. Activate only after Windows actual runtime proof."
+      "workflow_limitations": "Staged only, not activated; actual SDK/Gradle compilation, APK audit and Android emulator runtime remain unverified.",
+      "direct_touch_source": {
+        "path": "evidence/mbf/04c-native-proof/mbf_app02_direct.tar.gz",
+        "sha256": "ed3a9af4ea66d53a538edaf97e139156caa180c496fc5fd6f0f86eb2a4595f2a",
+        "exact_blob_readback": true,
+        "local_mobile_emulation": "PASS trusted touchstart/touchend/click, 8 CR, v26 export, no viewport overflow at 390x844; storage shim",
+        "native_android": false
+      }
     }
   },
   "limitations": [
-    "Windows compile and installer verified twice; not byte-reproducible (different hashes/small installer size change). Runtime interaction/persistence not yet proven; retry 2 reached CDP but expected target not found; third proof pending.",
-    "Physical devices, actual installer installation/update, commercial signing, and offline WebView2 bootstrapper remain pending.",
-    "Native atomic file adapter and portable transfer integration deferred to APP-03.",
-    "Android workflow staged, not activated or built.",
-    "Source/log evidence only; no release or spending."
+    "Native Windows compilation and installer verified three times; exact embedded game starts and Show me focuses real start control. Actual Windows earning, export, reload, CSP and relaunch still pending corrected native test.",
+    "Local red/green keyboard evidence uses Chromium and storage shim; not actual WebView2 persistence proof.",
+    "Physical devices, actual installation/update, commercial signing and offline WebView2 installer remain pending.",
+    "Native atomic file adapter remains APP-03. Android staged but not activated or built. No public release or spending."
   ],
   "delivery_policy": {
     "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
@@ -182,5 +229,5 @@
     "release_authority": false,
     "spending_authority": false
   },
-  "next": "Inspect Windows direct-target run 47841957257 and reconcile actual proof; if local game target absent use emitted target diagnostics and native UI accessibility fallback or inspect navigation initialization. Activate prepared APP-02 source branch from 5e24ea9a311eaa701381846211e6e46031e18bcd only after APP-01 runtime gate passes. No cumulative HTML until APP-05."
+  "next": "Inspect Windows trusted-input run 47846079913; if native runtime proof passes, activate APP-02 from staged commit 5d23b5e9d88069e74c43818462f9d77095baf956. Otherwise inspect source-only logs and remediate actual failing assertion. User offers to download inaccessible evidence if needed; none currently inaccessible. No cumulative HTML until APP-05."
 }
