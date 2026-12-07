@@ -142,7 +142,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "APP05_technical_complete_private_candidate_delivered_owner_review_pending",
+      "status": "APP05_R1_private_delivered_owner_retest_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1599,27 +1599,67 @@
             }
           ],
           "verification": "Mounted already-committed sources through connector; verified transfer ZIP digest; extracted pinned reconstruction workflow, ran complete deterministic build locally, all intermediate and final hash assertions passed. Final HTML byte-identical to exact hosted acceptance. ZIP four actual package tests passed (reproducible bytes, exact game/manifest, no overwrite, tamper rejection); ZIP integrity passed. Both actual files delivered through private chat sandbox. No new cumulative game publicly uploaded."
+        },
+        "owner_playtest_revision": {
+          "cycle": "MBF-APP05-R1",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Progression too fast",
+            "Second manager cheaper than first",
+            "Start job sometimes jumps to top"
+          ],
+          "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R1.html",
+              "bytes": 685617,
+              "sha256": "d1afc12a6900019c77137bbb3a0e31f0dc80e7c74758f38dd07e5e1a1cc38c86"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R1_Private_Playtest.zip",
+              "bytes": 322012,
+              "sha256": "4989e4983521f2c77054a4c6aa33fe3a887b286555822a1b6d293f93d255ea15"
+            }
+          ],
+          "changes": [
+            "New production durations 2x at unchanged rewards; pending historical jobs keep original durations.",
+            "Global manager recruitment floor 1200 CR, step at least 600 CR above highest paid, operation floor rounded up to 600 CR; old payments retained.",
+            "Start button viewport anchor and prevent-scroll keyboard focus restoration."
+          ],
+          "save_version": 27,
+          "verification": {
+            "red": "Engine regression 4 expected failures of 5; actual mobile scroll reproduced 3577 to 164 scrollY.",
+            "green": "5/5 engine; 4/4 pointer scroll on/off tutorials at 390/1440; 5 keyboard accessibility viewports; 3 textscale viewports; full progression 128 operations, 14 realities, research 3, ascension 2, legacy 7; ZIP integrity and byte identity.",
+            "simulated_ms_before": 849616000,
+            "simulated_ms_after": 1242032000,
+            "starter_reinvest_manager_ms_before": 76000,
+            "starter_reinvest_manager_ms_after": 152000,
+            "starter_reinvest_reality_ms_before": 88000,
+            "starter_reinvest_reality_ms_after": 176000,
+            "limitations": "Full policy first reality actually earlier after altered spending order; starter comparisons separately controlled. Browser storage simulated, no refreshed native build, no human approval. Patch and tests privately bundled, not committed to public repository."
+          },
+          "decision": "Owner retest required; no release or native rebuilding authority inferred."
         }
       }
     }
   },
-  "active_substep": "APP-05 technical completion and private delivery achieved; owner acceptance decision pending",
-  "next_action": "Owner playtest and explicit acceptance/rework decision; separately authorize any public release, commercial rights clearance and signing. Canonical checkpoint still subject to protected-main integration.",
+  "active_substep": "APP05-R1 owner feedback changes verified locally and privately delivered; owner retest",
+  "next_action": "Owner retest APP05-R1; decide whether further pacing changes needed. Preserve old saves; v27 export not backward compatible. Native packages still APP05 baseline, not R1. No public release. Canonical checkpoint pending protected-main integration.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 23,
+    "material_progress_seq": 24,
     "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 23,
-      "kind": "exact_verified_private_delivery",
-      "evidence": "Verified source-only transfer 47873134927; local exact cumulative HTML and deterministic ZIP created and privately delivered; no public game publication. Owner acceptance pending."
+      "seq": 24,
+      "kind": "owner_feedback_revision",
+      "evidence": "APP05-R1 exact private HTML and source/test ZIP, focused red/green and complete simulated progression evidence; native package regression not rerun."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
-    "stop_reason": "Owner acceptance decision pending; canonical checkpoint PR unmerged; no automatic successor."
+    "stop_reason": "Owner retest pending; canonical checkpoint PR unmerged."
   }
 }
