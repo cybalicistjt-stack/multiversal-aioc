@@ -6,7 +6,7 @@
   "work_item_id": "MBF-09D",
   "attempt_id": "MBF-09D-attempt-001",
   "title": "Save migrations, recovery, accessibility and desktop/mobile browser regression",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -61,20 +61,56 @@
         "Synthetic stress fixture and single paired timing samples; real-device memory, battery and human testing outstanding."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-09D",
+      "status": "candidate_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "b5391524ae59f456e4c11be15b7fda4e396614b7",
+      "path": "evidence/mbf/04c-native-proof/mbf09d_scripts.tar.gz",
+      "archive_sha256": "bd725bbe543b43b68719774c340a19d8c226e9dedbddb1b93cb9e26ba11b6cc0",
+      "temporary_build_sha256": "3874e32497c68dcad1531753a20fe49166cb4d93d544866f3aa9e9e8ad401f34",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47793218769,
+        "artifact_id": 16048385612,
+        "artifact_digest": "sha256:f824ecaf00e642cdc847c22473f6ad080c1818ac1319939dad3c5dafffb3de07",
+        "result": "PASS",
+        "recovery_tests": 7,
+        "historical_initial_save_versions": "13–26",
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": true,
+        "fault_injection": true,
+        "zero_runtime_errors": true,
+        "zero_network_requests": true
+      },
+      "limitations": [
+        "Historical v1–12 fixtures unavailable; populated saves not tested for each historical version. Faults injected; storage not transactional. No intermediate cumulative HTML per owner."
+      ]
+    }
   },
-  "active_substep": "save_migrations_recovery_accessibility_regression",
-  "next_action": "Build and verify source-only 09D recovery patch.",
+  "active_substep": "verified",
+  "next_action": "MBF-10A",
   "planned_successor": "MBF-10A",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "09D native acceptance passed; archive, manifest and temporary build SHA matched; seven recovery tests rerun; native receipt and historical migration log inspected.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47793218769 passed; source-only delivery."
+    }
   }
 }
