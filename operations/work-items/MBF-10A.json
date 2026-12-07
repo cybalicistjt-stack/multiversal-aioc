@@ -6,7 +6,7 @@
   "work_item_id": "MBF-10A",
   "attempt_id": "MBF-10A-attempt-001",
   "title": "Full playthrough simulations and progression/economy tuning",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -55,20 +55,67 @@
         "Historical v1–12 fixtures unavailable; populated saves not tested for each historical version. Faults injected; storage not transactional. No intermediate cumulative HTML per owner."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-10A",
+      "status": "candidate_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "8722ddbbb406b68ad62ba52f7448b92a8ff9ae33",
+      "path": "evidence/mbf/04c-native-proof/mbf10a_scripts.tar.gz",
+      "artifact": {
+        "filename": "Multiversal_MBF_10A_Tester.html",
+        "sha256": "b66d839409657e63ec4f49bfce625750eed61fb3a356f5fc639111c9cae1ff76",
+        "bytes": 655974
+      },
+      "save_version": 26,
+      "verification": {
+        "run_id": 47794461546,
+        "artifact_id": 16049105195,
+        "artifact_digest": "sha256:0aa80350c835712f78352b41448f5fd9404d007444e531df551db65c8a8e14d0",
+        "result": "PASS",
+        "native_file": true,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "historical_initial_saves": "13–26",
+        "engine_tests": 5,
+        "recovery_tests": 7,
+        "stress_tests": 5,
+        "playthrough": {
+          "elapsed_ms": 849616000,
+          "operations": 128,
+          "realities": 14,
+          "research": 3,
+          "ascension": 2,
+          "legacy_mask": 7,
+          "managers": 128
+        }
+      },
+      "limitations": [
+        "Scripted progression, not human playtesting. Prior local integration test script absent at attempted rerun path; remote logs and exact artifact checksums verified. Read-only 10B preliminary audit found two raster hash mismatches; asset provenance not a 10A acceptance claim."
+      ]
+    }
   },
-  "active_substep": "full_playthrough_simulation_economy_tuning",
-  "next_action": "Build and verify 10A milestone cumulative tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-10B",
   "planned_successor": "MBF-10B",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "10A native acceptance passed; archive and HTML SHA and source manifest verified, five native receipts and simulation/recovery/regression/stress logs inspected.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47794461546 passed; exact artifact checksums match."
+    }
   }
 }
