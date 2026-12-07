@@ -1,4 +1,4 @@
-name: MBF APP 01 Windows direct WebView2 target proof
+name: MBF APP 01 Windows trusted input runtime proof
 on:
   push:
     branches: [work/mbf-app-01-source]
@@ -197,6 +197,12 @@ jobs:
           tar -xzf ../mbf_app01_direct.tar.gz -C ../mbf_app01_direct_work
           (cd ../mbf_app01_direct_work && sha256sum -c SHA256SUMS.txt)
           python ../mbf_app01_direct_work/apply_direct.py .
+          mkdir -p ../mbf_app01_keypatch_work
+          echo '728c3deb4b49067516f42a2526c1878dd4d9010e543e052f842cc0ee53d8aa76  ../mbf_app01_keypatch.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app01_keypatch.tar.gz -C ../mbf_app01_keypatch_work
+          (cd ../mbf_app01_keypatch_work && sha256sum -c SHA256SUMS.txt)
+          cp ../mbf_app01_keypatch_work/windows_direct_smoke.py .
+          python -m py_compile windows_direct_smoke.py
           python test_target.py 2>&1 | tee target-contract.log
           npm ci --no-audit --no-fund 2>&1 | tee dependencies.log
           npm run tauri -- --version | tee -a toolchain.log
