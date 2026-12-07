@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_compiled_installer_verified_runtime_retry_pending",
+      "status": "app01_windows_build_verified_direct_target_runtime_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -296,7 +296,7 @@
       },
       "app01": {
         "cycle": "MBF-APP-01",
-        "status": "windows_compile_installer_verified_runtime_retry_pending",
+        "status": "windows_compile_installer_verified_direct_target_proof_pending",
         "source": {
           "repository": "cybalicistjt-stack/multiversal-aioc",
           "commit": "e63884a9bde63a560ab5534899e80183a66e9087",
@@ -378,7 +378,7 @@
             },
             "retry": {
               "run_id": 47840108800,
-              "status": "in_progress",
+              "status": "completed_failure_target_discovery",
               "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
               "source_path": "evidence/mbf/04c-native-proof/mbf_app01_retry.tar.gz",
               "source_sha256": "e030c8fdc205619ddde15ddcab753dc876342995ca6d8c080ea4a35d9b519280",
@@ -390,11 +390,47 @@
               "sources": [
                 "https://github.com/MicrosoftEdge/WebView2Feedback/issues/5645",
                 "https://github.com/tauri-apps/wry/issues/1782"
+              ],
+              "artifact_id": 16067389371,
+              "artifact_digest": "sha256:872ca5fbb6b968045c5c08d206a9c9f005f0e1ae6e1ad49dedc0c133334ff83b",
+              "verified_steps": [
+                "exact ONB-03 reconstruction",
+                "locked Rust release tests",
+                "unsigned NSIS build",
+                "CDP endpoint reached",
+                "temporary policy removed"
+              ],
+              "webview_runtime": "158.0.4370.45",
+              "failure": "RuntimeError: Embedded game not found in WebView2; Playwright page discovery found no expected URL. No actual game runtime/persistence established.",
+              "sizes": [
+                {
+                  "name": "multiversal-beyond-fortune.exe",
+                  "bytes": 9339904,
+                  "sha256": "ef4e86d1eede0cb22cda5fa14a462c9a5b087fd6f6952f3e76422cf71bc6b675"
+                },
+                {
+                  "name": "Multiversal Beyond Fortune_0.1.0_x64-setup.exe",
+                  "bytes": 2252488,
+                  "sha256": "7ba929314eff0da8b86adaf783ea18b4cb0e4a1ace91c1980d487940a6064a69"
+                }
               ]
+            },
+            "direct_target_retry": {
+              "run_id": 47841957257,
+              "status": "in_progress",
+              "commit": "ed4753af329fd423d1cd4e4d35d08e3e2e19f60f",
+              "source_path": "evidence/mbf/04c-native-proof/mbf_app01_direct.tar.gz",
+              "sha256": "e9bac72e02b9f4a687478e82cadb142d9bfdd78737826c4ee0e6ad03fa66bcdc",
+              "exact_blob_readback": true,
+              "production_source_unchanged": true,
+              "local_contract_red": "two expected failures for missing webview-target handling and ambiguity",
+              "local_contract_green": "3/3 passed",
+              "syntax": "PASS",
+              "scope": "Direct loopback /json/list diagnostics and per-target WebSocket CDP. Exact HTTPS origin, loopback port, page/webview target types, no ambiguity. Real mouse/keyboard input, positive earned credits, v26 export, page reload, CSP rejection, closed-app relaunch. No assertion weakened. Actual cause of missing page not yet known; direct proof pending."
             }
           },
           "android_preparation": {
-            "status": "source_preparation_verified_not_activated",
+            "status": "source_and_workflow_staged_not_activated",
             "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
             "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
             "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -409,15 +445,30 @@
             "minSdk_config": 24,
             "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
             "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
-            "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes."
+            "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+            "workflow_commit": "5e24ea9a311eaa701381846211e6e46031e18bcd",
+            "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
+            "preparation_branch": "work/mbf-app-02-preparation",
+            "activation_branch": "work/mbf-app-02-source",
+            "workflow_readback_exact": true,
+            "planned_toolchain": {
+              "runner": "ubuntu-24.04",
+              "java": 21,
+              "ndk": "28.2.13676358",
+              "sdk": 36,
+              "emulator_api": 35,
+              "emulator_abi": "x86_64"
+            },
+            "verification_scope": "Exact private reconstruction; same lockfiles; debug ARM64/x86-64 split APK build, audit ABI/package/signature/permissions/minSDK, hosted offline emulator real touch/portable export/home-resume/force-stop-relaunch. No compiled binaries or HTML uploaded.",
+            "workflow_limitations": "Workflow authored and read back; not triggered or compiled, runner SDK/NDK, Gradle and device behavior remain unverified. Activate only after Windows actual runtime proof."
           }
         },
         "limitations": [
-          "Windows compiled and installer size measured, but runtime interaction and persistence proof remains pending retry; no physical-device or installed-update acceptance.",
-          "Likely WebView2 elevated host automation restriction; actual runtime version and corrected test outcome not yet known.",
-          "Initial installation may need WebView2 bootstrapper internet; optional offline runtime package evaluated at APP-05.",
-          "Existing v26 browser storage separate from wrapper; native atomic file adapter remains APP-03.",
-          "Dependency locks retained; no commercial signing, spend, or public release. Source/log evidence only."
+          "Windows compile and installer verified twice; not byte-reproducible (different hashes/small installer size change). Runtime interaction/persistence not yet proven; retry 2 reached CDP but expected target not found; third proof pending.",
+          "Physical devices, actual installer installation/update, commercial signing, and offline WebView2 bootstrapper remain pending.",
+          "Native atomic file adapter and portable transfer integration deferred to APP-03.",
+          "Android workflow staged, not activated or built.",
+          "Source/log evidence only; no release or spending."
         ],
         "delivery_policy": {
           "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
@@ -427,10 +478,10 @@
           "release_authority": false,
           "spending_authority": false
         },
-        "next": "Reconcile Windows retry 47840108800; if actual native smoke passes, activate APP-02 Android build from prepared overlay. Otherwise remediate Windows proof; do not produce cumulative HTML until APP-05."
+        "next": "Inspect Windows direct-target run 47841957257 and reconcile actual proof; if local game target absent use emitted target diagnostics and native UI accessibility fallback or inspect navigation initialization. Activate prepared APP-02 source branch from 5e24ea9a311eaa701381846211e6e46031e18bcd only after APP-01 runtime gate passes. No cumulative HTML until APP-05."
       },
       "app02_preparation": {
-        "status": "source_preparation_verified_not_activated",
+        "status": "source_and_workflow_staged_not_activated",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -445,21 +496,36 @@
         "minSdk_config": 24,
         "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
         "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
-        "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes."
+        "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+        "workflow_commit": "5e24ea9a311eaa701381846211e6e46031e18bcd",
+        "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
+        "preparation_branch": "work/mbf-app-02-preparation",
+        "activation_branch": "work/mbf-app-02-source",
+        "workflow_readback_exact": true,
+        "planned_toolchain": {
+          "runner": "ubuntu-24.04",
+          "java": 21,
+          "ndk": "28.2.13676358",
+          "sdk": 36,
+          "emulator_api": 35,
+          "emulator_abi": "x86_64"
+        },
+        "verification_scope": "Exact private reconstruction; same lockfiles; debug ARM64/x86-64 split APK build, audit ABI/package/signature/permissions/minSDK, hosted offline emulator real touch/portable export/home-resume/force-stop-relaunch. No compiled binaries or HTML uploaded.",
+        "workflow_limitations": "Workflow authored and read back; not triggered or compiled, runner SDK/NDK, Gradle and device behavior remain unverified. Activate only after Windows actual runtime proof."
       }
     }
   },
-  "active_substep": "APP-01 Windows WebView2 runtime retry reconciliation",
-  "next_action": "Reconcile Windows retry 47840108800; if actual native smoke passes, activate APP-02 Android build from prepared overlay. Otherwise remediate Windows proof; do not produce cumulative HTML until APP-05.",
+  "active_substep": "APP-01 direct WebView2 runtime proof reconciliation",
+  "next_action": "Inspect Windows direct-target run 47841957257 and reconcile actual proof; if local game target absent use emitted target diagnostics and native UI accessibility fallback or inspect navigation initialization. Activate prepared APP-02 source branch from 5e24ea9a311eaa701381846211e6e46031e18bcd only after APP-01 runtime gate passes. No cumulative HTML until APP-05.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 5,
+    "continue_turns": 6,
     "stall_nudges": 0,
-    "material_progress_seq": 6,
-    "progress_at_last_owner_command": 5,
+    "material_progress_seq": 7,
+    "progress_at_last_owner_command": 6,
     "no_progress_cycles": 0,
-    "last_material_progress": "Windows Rust and installer build verified, 9,339,904-byte executable and 2,251,915-byte NSIS installer, dependency locks archived. Runtime automation failure preserved and scoped CI retry running. Android source overlay 2 red/green contracts verified; not activated. No cumulative HTML.",
+    "last_material_progress": "Windows retry 2 exact build and installer pass, runtime 158 CDP reached, game target not found. Direct target selection red/green 3/3 and source archived, runtime proof running. Android full build/audit/emulator workflow staged, not activated. APP-05 delivery gate preserved.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null

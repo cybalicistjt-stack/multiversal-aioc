@@ -39,3 +39,7 @@ Exact ONB-03 asset staging, Tauri 2.13.0 shared Rust shell, stable app identifie
 
 ## APP-01 Windows proof reconciliation
 Run 47837789303: exact reconstruction, Rust release test and unsigned NSIS bundle PASS; 9,339,904-byte executable, 2,251,915-byte installer. Runtime automation failed (CDP endpoint unavailable). Both dependency locks retained. Source-only retry commit c067d8eebdf9b3b26271822b0672b562b7e020dd, run 47840108800, uses documented app-scoped ephemeral CI policy, no production change. Runtime pass still required. Android source overlay prepared and two contract tests pass; no Android APK or emulator verification yet, not activated. No cumulative tester until APP-05.
+
+
+## APP-01 second runtime reconciliation and direct proof
+Run 47840108800 again compiled the locked Windows shell and NSIS installer (9,339,904 and 2,252,488 bytes). Scoped policy restored CDP endpoint on WebView2 158.0.4370.45 but Playwright did not find the embedded game. Actual target absence cause unknown. Policy removed. New source-only direct target harness commit ed4753af329fd423d1cd4e4d35d08e3e2e19f60f, local 3/3 target contracts pass; actual run 47841957257 pending. No production changes. Android full build, audit and offline emulator workflow staged in 5e24ea9a311eaa701381846211e6e46031e18bcd, activation branch withheld pending APP-01. No native or HTML deliverable.
