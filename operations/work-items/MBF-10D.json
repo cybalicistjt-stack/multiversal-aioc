@@ -1383,7 +1383,7 @@
       },
       "app05": {
         "cycle": "MBF-APP-05",
-        "status": "cumulative_pass_android_runtime_pending",
+        "status": "technical_regression_pass_private_delivery_pending",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1472,7 +1472,24 @@
             "local": "Local extracted predicate reproduction red 2/4 failed as expected, green 4/4; no adb executable, actual emulator and full source unit checks require hosted proof. Not a real boundary pass.",
             "android": {
               "run_id": 47869916153,
-              "status": "in_progress"
+              "status": "PASS",
+              "head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+              "job_id": 146806296521,
+              "artifact_id": 16082248996,
+              "artifact_digest": "sha256:14f86c5602dc61820cb9fae80a5fce8ebe5eb574ee231e9e3b2fc31bd5df0f39",
+              "verified": "Actual non-debug split release compile and signed alignment/ABI/permissions audit; offline accessibility touch and earned credit display; force-stop relaunch and same-version reinstall preserve credits. Ephemeral CI-only signing.",
+              "arm64": {
+                "bytes": 8202827,
+                "sha256": "640465bf5118b116ab3184b393fde826e11c0c17a60e93574609e0f2a6ed373e"
+              },
+              "x86_64": {
+                "bytes": 8612424,
+                "sha256": "0ea5d6ea126d6b0f94495be5ea3c3e152ccd9f17cf3178002a67201d8a2c4ed3"
+              },
+              "non_debug": true,
+              "min_sdk": 24,
+              "target_sdk": 37,
+              "artifact_contains_apk": false
             },
             "cumulative": {
               "run_id": 47869915911,
@@ -1510,11 +1527,11 @@
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Observe terminal Android run 47869916153 at re-entry; reconcile proof or diagnose first material failure. If exact gates pass, private reconstruct/verify actual 683882-byte HTML; local rebuild utility is fallback, not verified delivery. No publication or spending.",
+        "next": "Obtain existing-source-only transfer workflow on c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875, mount artifact through GitHub connector, locally run pinned reconstruction and validate exact HTML hash/bytes; deliver privately then reconcile closure. No public final artifact or commercial signing.",
         "limitations": [
           "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
           "Hosted real file-origin and broad cumulative gameplay/save regression PASS; local file-origin blocked by policy.",
-          "Optimized Windows actual installation/runtime/uninstall PASS; Android release compile, package audit and installation passed; corrected offline runtime/reinstall test pending.",
+          "Windows actual install/runtime/uninstall and Android non-debug x86_64 emulator offline runtime and same-version reinstall PASS; not actual version upgrade or ARM64 device runtime.",
           "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
           "CI-only ephemeral Android certificate not production signing; no cumulative HTML or APK distributed."
         ],
@@ -1532,25 +1549,30 @@
           "expected_html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
           "expected_html_bytes": 683882,
           "local_tests": "8/8 fixture unit tests passed: exact success, pending/failed/wrong-head rejection, no command or HTML before gate, isolated workflow extraction, hash rejection, no overwrite.",
-          "limitations": "Real GitHub source network retrieval unavailable in current container, including direct raw URL. Utility end-to-end unverified; requires owner-side network, Git, Bash, Python, Node, sha256sum and tar. No cumulative HTML created or distributed. Utility is optional fallback, not a game artifact. Public artifact upload not authorized."
+          "limitations": "Real GitHub source network retrieval unavailable in current container, including direct raw URL. Utility end-to-end unverified; requires owner-side network, Git, Bash, Python, Node, sha256sum and tar. No cumulative HTML created or distributed. Utility is optional fallback, not a game artifact. Public artifact upload not authorized.",
+          "source_transfer": {
+            "commit": "c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875",
+            "branch": "work/mbf-app05-private-source-transfer",
+            "scope": "Transfer only already committed public reconstruction inputs; no new cumulative game publication. Connector mounted cumulative proof ZIP in current container, SHA verified. New workflow archives pinned source inputs only; final local reconstruction and hash check pending."
+          }
         }
       }
     }
   },
-  "active_substep": "APP-05 cumulative pass; Android release runtime proof pending; private delivery transport",
-  "next_action": "Observe terminal Android run 47869916153 at re-entry; reconcile proof or diagnose first material failure. If exact gates pass, private reconstruct/verify actual 683882-byte HTML; local rebuild utility is fallback, not verified delivery. No publication or spending.",
+  "active_substep": "APP-05 technical acceptance PASS; private HTML delivery pending",
+  "next_action": "Obtain existing-source-only transfer workflow on c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875, mount artifact through GitHub connector, locally run pinned reconstruction and validate exact HTML hash/bytes; deliver privately then reconcile closure. No public final artifact or commercial signing.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 19,
+    "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 21,
-    "progress_at_last_owner_command": 20,
+    "material_progress_seq": 22,
+    "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 21,
-      "kind": "private_delivery_recovery_preparation",
-      "evidence": "Created optional owner-side hash-gated rebuild utility with 8/8 fixture tests; no HTML created while Android proof active. No end-to-end network execution or public artifact."
+      "seq": 22,
+      "kind": "verified_android_release_runtime_acceptance",
+      "evidence": "Run 47869916153 exact a2bbd99e81a9488b4325be01b97c85263c7960b7 PASS; artifact 16082248996. All scoped technical gates pass. Source-only transfer workflow committed, no new cumulative HTML published."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
