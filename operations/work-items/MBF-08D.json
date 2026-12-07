@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mbf",
+  "program_id": "MBF",
+  "work_item_id": "MBF-08D",
+  "attempt_id": "MBF-08D-attempt-001",
+  "title": "Discovery archive, collectibles, source-aware lore and reward balance",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner approved roadmap and requested Continue.",
+  "authority_type": "owner_scoped_standalone_mbf_tester",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_standalone_mbf_tester",
+  "source_program": "governance/application-planning/multiversal-beyond-fortune/MBF_PROGRAM.md",
+  "scope": {
+    "in_scope": [
+      "Integrate all nine accepted arcade games and 27 challenges into the exact accepted 07D cumulative tester. Implement collectible discovery archive, verified source-aware lore, fixed first-clear reward accounting and compatible saves. Test full native-file persistence, responsive UI, offline/live parity and prior catalogs. Deliver single cumulative HTML at end of Stage 08 per owner directive. Continue successor after verified acceptance and closeout."
+    ],
+    "boundaries": [
+      "Standalone arcade-only; no campaign currency, unverified lore, main-app implementation, release, spending or other-lane changes. Art alignment at GFX11."
+    ]
+  },
+  "evidence": {
+    "prior_artifact": {
+      "cycle": "MBF-08C",
+      "status": "modules_verified",
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "fb551db21c2f56aa702e23828494f8b5aa00987b",
+      "path": "evidence/mbf/04c-native-proof/mbf08c_modules.tar.gz",
+      "archive_sha256": "30497eb6f41679b237c1477b0733b2ebc9a12c400d194a8bf4b898d7f26fb5d3",
+      "save_version": 26,
+      "games": 9,
+      "challenges": 27,
+      "first_clear_reward_CR": 810,
+      "verification": {
+        "run_id": 47736074365,
+        "artifact_id": 16024150821,
+        "artifact_digest": "sha256:7cc5bf8d3d0121e5fdc7508210854e0d67e9feed7d0c14bacce0b9229c0e82a9",
+        "result": "PASS",
+        "engine_tests": 10,
+        "additional_focused_test": true,
+        "manifest_checks": 13,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": false,
+        "isolated_browser": true
+      },
+      "limitations": [
+        "No cumulative HTML per owner directive until 08D; native persistence integration deferred. Generic specimen profiles; provisional rewards."
+      ]
+    },
+    "artifact_status": "NOT_CREATED"
+  },
+  "active_substep": "discovery_archive_collectibles_lore_and_native_integration",
+  "next_action": "Build and verify 08D cumulative HTML.",
+  "planned_successor": "MBF-09A",
+  "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
+  "execution_guard": {
+    "continue_turns": 0,
+    "stall_nudges": 0,
+    "material_progress_seq": 0,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": null,
+    "active_stall": false,
+    "terminal_response_allowed": false
+  }
+}
