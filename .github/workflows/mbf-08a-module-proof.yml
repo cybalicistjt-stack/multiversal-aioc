@@ -1,0 +1,104 @@
+name: MBF 08A source-module acceptance
+on:
+  push:
+    branches: [work/mbf-08a-module-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: evidence/mbf/04c-native-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.57.0
+      - run: test -x /usr/bin/chromium
+      - name: Exact baseline and deterministic rebuild
+        run: |
+          python mbf04c_work/build.py
+          python mbf04d_work/build.py Multiversal_MBF_04C_Tester.html Multiversal_MBF_04D_Tester.html
+          echo '4192086d9b62b3d38e1e9d4dbaee920af4084a46e8ae2f838f9a08df5162e528  Multiversal_MBF_04D_Tester.html' | sha256sum -c -
+          mkdir -p mbf05a_work
+          tar -xzf mbf05a_scripts.tar.gz -C mbf05a_work
+          python mbf05a_work/build.py Multiversal_MBF_04D_Tester.html Multiversal_MBF_05A_Tester.html
+          echo '6211296915bad334f906a84559eca3b4ef9f5a5404fe7920ad0faae46faec400  Multiversal_MBF_05A_Tester.html' | sha256sum -c -
+          echo '4d28372a4f45c0d12980631cef877ebe22e46330dd552fec7f30fe6bff6870eb  mbf05b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05b_work
+          tar -xzf mbf05b_scripts.tar.gz -C mbf05b_work
+          python mbf05b_work/build.py Multiversal_MBF_05A_Tester.html Multiversal_MBF_05B_Tester.html
+          echo '315cc83efd2bca0962ef91261b71b0cc0b39fca3959d0be5b1ac9ad4d45dd7b9  Multiversal_MBF_05B_Tester.html' | sha256sum -c -
+          echo 'b3aa7dd46bac3b004a6b244ac0f31dd374f370d3c1bda2e06b6b85e61484af40  mbf05c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05c_work
+          tar -xzf mbf05c_scripts.tar.gz -C mbf05c_work
+          python mbf05c_work/build.py Multiversal_MBF_05B_Tester.html Multiversal_MBF_05C_Tester.html
+          echo '06c7fa4914021ee33b6df457f2d957ad83428ccd440794e4fa8818ae673b5cb3  Multiversal_MBF_05C_Tester.html' | sha256sum -c -
+          echo '1b5cfe9525e32920d062efa0707eeb9760a875226f6c0ea7fe210f4778eb61df  mbf05d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf05d_work
+          tar -xzf mbf05d_scripts.tar.gz -C mbf05d_work
+          python mbf05d_work/build.py Multiversal_MBF_05C_Tester.html Multiversal_MBF_05D_Tester.html
+          echo '89e7d7d937e14c574313394ee0255d89695ea04be77df4b0ee41fd1f8367157d  Multiversal_MBF_05D_Tester.html' | sha256sum -c -
+          echo 'fe3c4fbef485e5630ac9479211453414abf0714122841af0a5bb8e88fd1354d7  mbf06a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06a_work
+          tar -xzf mbf06a_scripts.tar.gz -C mbf06a_work
+          python mbf06a_work/build.py Multiversal_MBF_05D_Tester.html Multiversal_MBF_06A_Tester.html
+          echo '714b8e6072a0e68cc3f4f304637c871dfefb979fc3963bf84b3e3448761168d5  Multiversal_MBF_06A_Tester.html' | sha256sum -c -
+          echo '2429ca437d166964ba5929ce6595dfea241e7800acd1057401ed003c283476bb  mbf06b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06b_work
+          tar -xzf mbf06b_scripts.tar.gz -C mbf06b_work
+          python mbf06b_work/build.py Multiversal_MBF_06A_Tester.html Multiversal_MBF_06B_Tester.html
+          echo '701debee1d60f40df00546258ad2a9d2a9f115ae2d478e8dcb56fe28a732ab4f  Multiversal_MBF_06B_Tester.html' | sha256sum -c -
+          echo '8582200557104faa0746008bc18acad5c56faa5bda75e67230525bebe3bac139  mbf06c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06c_work
+          tar -xzf mbf06c_scripts.tar.gz -C mbf06c_work
+          python mbf06c_work/build.py Multiversal_MBF_06B_Tester.html Multiversal_MBF_06C_Tester.html
+          echo 'f0dd1ec85506a8a6858db4ace80b30a3598e2262c712e5a44c16a4ada5adf19f  Multiversal_MBF_06C_Tester.html' | sha256sum -c -
+          echo 'ca56e22a8fad1ca98599738a3dec805781a2c2805adfa74d198bd2986dc2ef5c  mbf06d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf06d_work
+          tar -xzf mbf06d_scripts.tar.gz -C mbf06d_work
+          python mbf06d_work/build.py Multiversal_MBF_06C_Tester.html Multiversal_MBF_06D_Tester.html
+          echo 'c619cee6b3c5f6901b47146809f2ac82ee8e3dc53dfa88e2ba1b5d982ead4d66  Multiversal_MBF_06D_Tester.html' | sha256sum -c -
+          echo 'f9087f61649d46eda40953da126f987b008f31169e11152d11359da623fae822  mbf07a_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07a_work
+          tar -xzf mbf07a_scripts.tar.gz -C mbf07a_work
+          python mbf07a_work/build.py Multiversal_MBF_06D_Tester.html Multiversal_MBF_07A_Tester.html
+          echo 'ec307459e3a2d501b1dda8a4f9aaa1a7320ef695689b3d97d836d19994431e6a  Multiversal_MBF_07A_Tester.html' | sha256sum -c -
+          echo '4c25df597eadb2ff714f6892c847325e6aeb2bc64fbd84fc13c66a71c466324e  mbf07b_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07b_work
+          tar -xzf mbf07b_scripts.tar.gz -C mbf07b_work
+          python mbf07b_work/build.py Multiversal_MBF_07A_Tester.html Multiversal_MBF_07B_Tester.html
+          echo '2866ac08e84ebcab754398d38e81d4b51487bde1ca4d5308a24de716a254aaed  Multiversal_MBF_07B_Tester.html' | sha256sum -c -
+          echo 'e330a922cdcac1c83f51c88b34b98fcfbafaf94dca47d3ae0fbbc0781f7d441e  mbf07c_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07c_work
+          tar -xzf mbf07c_scripts.tar.gz -C mbf07c_work
+          python mbf07c_work/build.py Multiversal_MBF_07B_Tester.html Multiversal_MBF_07C_Tester.html
+          echo '184967bb19f2f8ca4b85c08d936b9a6c47aa027515bc8c61be487489962a7332  Multiversal_MBF_07C_Tester.html' | sha256sum -c -
+          echo 'e4bdc7881a607da4f71bfac29099b2ce3c84e0c432df9ed392d5a19aa4a94d0d  mbf07d_scripts.tar.gz' | sha256sum -c -
+          mkdir -p mbf07d_work
+          tar -xzf mbf07d_scripts.tar.gz -C mbf07d_work
+          python mbf07d_work/build.py Multiversal_MBF_07C_Tester.html Multiversal_MBF_07D_Tester.html
+          echo '0ed7c2fbc698bd6c78e3182b0014aee8ab6d864b40565e3fd06abf8acc776fb8  Multiversal_MBF_07D_Tester.html' | sha256sum -c -
+          node mbf07d_work/test.cjs Multiversal_MBF_07D_Tester.html Multiversal_MBF_07C_Tester.html
+          echo '53330b34341cffff48f90b4cfad7efd962ed5faab06ab51cd9b3a74edaab1fac  mbf08a_modules.tar.gz' | sha256sum -c -
+          mkdir -p mbf08a_work
+          tar -xzf mbf08a_modules.tar.gz -C mbf08a_work
+          (cd mbf08a_work && sha256sum -c SHA256SUMS.txt)
+          node mbf08a_work/test.cjs Multiversal_MBF_07D_Tester.html
+      - name: Isolated browser module acceptance (no cumulative HTML)
+        run: python mbf08a_work/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbf-08a-module-proof
+          path: |
+            evidence/mbf/04c-native-proof/mbf08a_work/
+          retention-days: 14
