@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-04",
-  "status": "macos_arm64_build_and_disk_tests_verified_ios_retry_pending",
+  "status": "technical_apple_build_feasibility_verified_runtime_and_distribution_unverified",
   "scope": "Optional Apple build feasibility following APP-03 technical acceptance, not distribution. Standard public-repository macOS ARM64 hosted runner; no developer account or signing secrets.",
   "source": {
     "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
@@ -31,12 +31,11 @@
     "https://developer.apple.com/programs/whats-included"
   ],
   "limitations": [
-    "macOS ARM64 build and native disk tests PASS; Apple UI gameplay and persistence runtime not verified. Intel compatibility not verified; declared 10.13 metadata is not supported-OS proof.",
-    "iOS initial Xcode compile failed on Cargo CLI flag transport; corrected iOS-only build active.",
-    "No device signing, notarization, membership, spending, physical-device acceptance or public release.",
-    "No cumulative HTML tester or native package delivered."
+    "macOS ARM64 and iOS ARM64 simulator build feasibility verified; Apple actual gameplay, launch and persistence runtime not verified.",
+    "Intel Mac, older OS compatibility, physical iPhone/iPad, commercial signing and notarization not verified.",
+    "No paid service, credentials, public distribution or commercial release authorized. No cumulative HTML delivered."
   ],
-  "next": "Inspect iOS-only retry 47861921040. Verify actual simulator artifact and lockfiles or reconcile actual failures. APP-05 may begin after optional Apple feasibility is reconciled; no cumulative HTML before APP-05 completion.",
+  "next": "APP-05 final technical verification and packaging",
   "verification": {
     "run_id": 47861304860,
     "status": "in_progress",
@@ -86,12 +85,29 @@
     },
     "ios_retry": {
       "run_id": 47861921040,
-      "status": "in_progress",
+      "status": "PASS",
       "commit": "1ac6af7adfbf77ae895eb347f606cc19627c47b6",
       "branch": "work/mbf-app-04-ios-retry",
       "workflow": ".github/workflows/mbf-app-04-apple-proof.yml",
       "scope": "iOS-only retry; remove Cargo signing flags, temporary XCODE_XCCONFIG_FILE with simulator-only CODE_SIGNING_ALLOWED and CODE_SIGNING_REQUIRED settings; audit generated simulator bundle in source build or fresh runner DerivedData. No production source or dependency changes.",
-      "reference": "https://v2.tauri.app/reference/cli/"
+      "reference": "https://v2.tauri.app/reference/cli/",
+      "job_id": 146777986956,
+      "artifact_id": 16079780967,
+      "artifact_digest": "sha256:cdc814b85a08d555a5bc10d338488406e76d3208d21703e2e0a87254d2ef703b",
+      "verified_steps": [
+        "exact APP-03 source and lockfiles",
+        "Apple configuration tests",
+        "Xcode 16.4 simulator SDK 18.5",
+        "iOS ARM64 simulator actual compile and bundle",
+        "CFBundleIdentifier and iPhoneSimulator platform audit",
+        "dependency lock unchanged"
+      ],
+      "bundle_bytes": 83063324,
+      "reported_executable_bytes": 82778448,
+      "reported_executable_sha256": "96d1da9cfd6022123fb1a19ee07719058efaaf1b9bfa76af5b841e967f2dc6fd",
+      "declared_minimum_system": "15.0",
+      "runtime_ui": false,
+      "physical_hardware": false
     }
   }
 }

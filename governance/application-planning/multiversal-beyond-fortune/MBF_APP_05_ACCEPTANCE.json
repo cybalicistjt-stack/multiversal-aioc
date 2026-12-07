@@ -1,12 +1,17 @@
 {
   "cycle": "MBF-APP-05",
-  "status": "release_size_profile_and_measurement_prepared_not_activated",
+  "status": "active_candidate_release_builds_and_cumulative_regression",
   "source": {
     "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
     "branch": "work/mbf-app-05-preparation",
     "path": "evidence/mbf/04c-native-proof/mbf_app05_preparation.tar.gz",
     "sha256": "dd29754eb9a16497a051533e9645acd8a1b76491672ac0c298cf09997feba2f3",
-    "exact_blob_readback": true
+    "exact_blob_readback": true,
+    "activation_commit": "b2636ae7dc99d29221f16e1b67a84394075055ef",
+    "activation_branch": "work/mbf-app-05-source",
+    "windows_workflow": ".github/workflows/mbf-app-05-windows-proof.yml",
+    "android_workflow": ".github/workflows/mbf-app-05-android-release-proof.yml",
+    "workflow_readback_exact": true
   },
   "profile": {
     "opt-level": "s",
@@ -19,8 +24,40 @@
     "local_red": "3 expected not-implemented assertion failures",
     "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
     "actual_release_compile": false,
-    "actual_apk_measurement": false
+    "actual_apk_measurement": false,
+    "local_cumulative": {
+      "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+      "status": "PASS_WITH_FILE_ORIGIN_LIMITATION",
+      "onboarding": "5 viewport sizes, all 9 actual arcade win paths, dismissal and locked progression",
+      "onboarding_log_sha256": "3bead7ee748cedf68de468435a7569f3c8a7126e6f2ea05895b684bbf47af16f",
+      "advanced": "18 eligible controls and no accidental spend",
+      "advanced_log_sha256": "8192a3a944164b0e297aac4915f2444ad5b96b4b4245ed3400a974df20b40ffe",
+      "accessibility": "5 viewport sizes, keyboard activation, focus, reload simulated storage, no horizontal overflow/errors/network",
+      "accessibility_log_sha256": "d90c93d8f63018e02c2a4555446b2641681c8c4f74b4067ef313b951a367f461",
+      "textscale": "3 viewports at 200% root text size, zero whole-game overflow",
+      "textscale_log_sha256": "f083f71522d465a672c6ee3df017d46b447839153ffab0c38e3f7171f5fbb30c",
+      "limitation": "Chromium policy blocked direct file:// URL, ERR_BLOCKED_BY_ADMINISTRATOR; existing supported simulated-storage mode passed. Real file-origin and broader full-engine progression/save regression still required on hosted runner; do not bypass policy."
+    },
+    "native_candidates": {
+      "windows": {
+        "run_id": 47864250938,
+        "status": "in_progress",
+        "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade."
+      },
+      "android": {
+        "run_id": 47864250827,
+        "status": "in_progress",
+        "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled."
+      }
+    }
   },
   "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-  "next": "After APP-04 reconcile, build actual candidate release APKs, audit and measure; preserve existing native/HTML gameplay regression, install/update and portable transfer gates. No commercial signing or release authority. No cumulative HTML delivered until APP-05 completes."
+  "next": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+  "limitations": [
+    "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
+    "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
+    "Candidate optimized release build sizes and runtime, actual install/uninstall, same-version reinstall pending. Same-version reinstall is not version upgrade.",
+    "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
+    "CI-only ephemeral Android certificate permitted for internal proof, not production signing; no credentials, APKs or cumulative HTML distributed."
+  ]
 }
