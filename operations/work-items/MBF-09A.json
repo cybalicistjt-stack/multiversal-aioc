@@ -6,7 +6,7 @@
   "work_item_id": "MBF-09A",
   "attempt_id": "MBF-09A-attempt-001",
   "title": "Navigation/task testing, information architecture, first-session guidance",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -65,20 +65,60 @@
         "Generic fictional specimen profiles explicitly distinguished from canon. Rewards provisional; human balance playtesting outstanding."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-09A",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_09A_Tester.html",
+        "sha256": "1e631006da54818db52c31344662f317928a4356e5fdda45991a8ba7d8ab3918",
+        "bytes": 649791
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "e62c4d44bcd0479816af62c4a5fa6db3874c6558",
+      "path": "evidence/mbf/04c-native-proof/mbf09a_scripts.tar.gz",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47740193085,
+        "artifact_id": 16025312391,
+        "artifact_digest": "sha256:f1457de5af10b3a995f2fcdbc954985335af6d305117d664c54e94657bf4199a",
+        "result": "PASS",
+        "engine_tests": 5,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": true,
+        "storage_shim": false,
+        "guide_preference_reload": true,
+        "nine_task_routes": true,
+        "zero_runtime_errors": true,
+        "zero_network_requests": true
+      },
+      "limitations": [
+        "Automated usability testing only; human usability and comprehensive accessibility audit remain outstanding."
+      ]
+    }
   },
-  "active_substep": "navigation_task_testing_ia_first_session_guidance",
-  "next_action": "Audit and improve 09A cumulative tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-09B",
   "planned_successor": "MBF-09B",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "09A native acceptance passed; archive and HTML SHA matched, manifest inspected, five integration tests independently rerun.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47740193085 passed; independent checks verified."
+    }
   }
 }
