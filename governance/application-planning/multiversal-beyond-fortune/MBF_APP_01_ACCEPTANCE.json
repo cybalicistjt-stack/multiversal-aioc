@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-01",
-  "status": "windows_embedded_game_startup_verified_input_harness_corrected_native_retry_pending",
+  "status": "technical_native_windows_verified_owner_acceptance_pending",
   "source": {
     "repository": "cybalicistjt-stack/multiversal-aioc",
     "commit": "e63884a9bde63a560ab5534899e80183a66e9087",
@@ -158,7 +158,7 @@
       },
       "trusted_input_retry": {
         "run_id": 47846079913,
-        "status": "in_progress",
+        "status": "PASS",
         "commit": "fcdd3f288b5cd86aed7692e96bbdb9b09d7127fd",
         "source_path": "evidence/mbf/04c-native-proof/mbf_app01_keypatch.tar.gz",
         "sha256": "728c3deb4b49067516f42a2526c1878dd4d9010e543e052f842cc0ee53d8aa76",
@@ -171,11 +171,47 @@
           "storage_shim": true,
           "actual_native_windows": false
         },
-        "scope": "Real trusted click from Enter; visible control hit-testing and instant scroll, true document reload via changed timeOrigin, v26 positive earnings and relaunch, CSP negative test. No assertions weakened. Source-only evidence."
+        "scope": "Real trusted click from Enter; visible control hit-testing and instant scroll, true document reload via changed timeOrigin, v26 positive earnings and relaunch, CSP negative test. No assertions weakened. Source-only evidence.",
+        "artifact_id": 16072360751,
+        "artifact_digest": "sha256:b23a88df0641713eb35d6d97cf23b48c8612cca6a7340b69cb92dad2462a3d41",
+        "verified_steps": [
+          "exact ONB-03 reconstruction",
+          "locked Rust release navigation test",
+          "NSIS bundle",
+          "real WebView2 exact local target",
+          "trusted Enter keyboard and click",
+          "8 CR earned",
+          "v26 portable export",
+          "reload persistence",
+          "CSP rejection",
+          "closed-app relaunch persistence",
+          "temporary policy removed"
+        ],
+        "sizes": [
+          {
+            "name": "multiversal-beyond-fortune.exe",
+            "bytes": 9339904,
+            "sha256": "fdc7e277f85404bbd4fc4f12c562a082dec8ffdfc6142334fa47a3c5892089b6"
+          },
+          {
+            "name": "Multiversal Beyond Fortune_0.1.0_x64-setup.exe",
+            "bytes": 2250118,
+            "sha256": "687c40b65b892d4820957349faa0c0478bb4fd89b844df34bda7909e30986cd6"
+          }
+        ],
+        "rust_tests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "proof_log": "windows-smoke.log",
+        "artifact_contains_game_or_binary": false,
+        "hosted_windows": true,
+        "physical_hardware": false,
+        "installer_execution": false
       }
     },
     "android_preparation": {
-      "status": "source_and_direct_touch_workflow_staged_not_activated",
+      "status": "activated_native_build_and_emulator_pending",
       "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
       "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
       "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -212,14 +248,44 @@
         "exact_blob_readback": true,
         "local_mobile_emulation": "PASS trusted touchstart/touchend/click, 8 CR, v26 export, no viewport overflow at 390x844; storage shim",
         "native_android": false
-      }
+      },
+      "cycle": "MBF-APP-02",
+      "source": {
+        "commit": "af7084686096e7529c67301b8c55e9108407c1bb",
+        "branch": "work/mbf-app-02-source",
+        "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
+        "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
+      },
+      "verification": {
+        "native_android": {
+          "run_id": 47847904334,
+          "status": "in_progress",
+          "secondary_activation_run": 47847782043,
+          "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs."
+        },
+        "local_mobile_emulation": "previous PASS, not actual Android proof"
+      },
+      "toolchain": {
+        "runner": "ubuntu-24.04",
+        "rust": "1.100.1",
+        "java": 21,
+        "ndk": "28.2.13676358",
+        "sdk": 36,
+        "emulator_api": 35,
+        "targets": [
+          "aarch64-linux-android",
+          "x86_64-linux-android"
+        ]
+      },
+      "next": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
     }
   },
   "limitations": [
-    "Native Windows compilation and installer verified three times; exact embedded game starts and Show me focuses real start control. Actual Windows earning, export, reload, CSP and relaunch still pending corrected native test.",
-    "Local red/green keyboard evidence uses Chromium and storage shim; not actual WebView2 persistence proof.",
-    "Physical devices, actual installation/update, commercial signing and offline WebView2 installer remain pending.",
-    "Native atomic file adapter remains APP-03. Android staged but not activated or built. No public release or spending."
+    "Hosted Windows WebView2 runtime passed, not physical-device or installation/update acceptance.",
+    "Unsigned NSIS installer produced internally; only source/log evidence retained. Byte reproducibility not demonstrated across native builds.",
+    "WebView2 download bootstrapper may require internet for machines without runtime; offline runtime option APP-05.",
+    "Current browser storage and v26 export verified; native durable file adapter deferred to APP-03.",
+    "No public release or signing/spending authorization."
   ],
   "delivery_policy": {
     "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
@@ -229,5 +295,5 @@
     "release_authority": false,
     "spending_authority": false
   },
-  "next": "Inspect Windows trusted-input run 47846079913; if native runtime proof passes, activate APP-02 from staged commit 5d23b5e9d88069e74c43818462f9d77095baf956. Otherwise inspect source-only logs and remediate actual failing assertion. User offers to download inaccessible evidence if needed; none currently inaccessible. No cumulative HTML until APP-05."
+  "next": "APP-02 Android build and emulator verification"
 }
