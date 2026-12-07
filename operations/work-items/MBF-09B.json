@@ -6,7 +6,7 @@
   "work_item_id": "MBF-09B",
   "attempt_id": "MBF-09B-attempt-001",
   "title": "Typography, icons, responsive art direction and accessibility derivatives",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -59,20 +59,61 @@
         "Automated usability testing only; human usability and comprehensive accessibility audit remain outstanding."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-09B",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_09B_Repaired_Tester.html",
+        "sha256": "c3f459ec8de08f66a161e5b6c131743daec852241aa00cd3d84093c7ce9fbd1c",
+        "bytes": 654918
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "ab38e1f2c6d511e8a20766066b4e08a70d745f32",
+      "path": "evidence/mbf/04c-native-proof/mbf09b_preference_fix.py",
+      "save_version": 26,
+      "verification": {
+        "run_id": 47789034537,
+        "artifact_id": 16044784619,
+        "artifact_digest": "sha256:be535024974954dfc6f06f1daab102d321ee013a607d6288fb074db222e338b7",
+        "result": "PASS",
+        "engine_tests": 5,
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_file": true,
+        "storage_shim": false,
+        "mode_preference_reload": true,
+        "nine_task_routes": true,
+        "zero_runtime_errors": true,
+        "zero_network_requests": true,
+        "prior_failed_run": 47743074802
+      },
+      "limitations": [
+        "Sampled contrast and automated accessibility checks only; full conformance and human testing outstanding."
+      ]
+    }
   },
-  "active_substep": "typography_icons_responsive_accessibility",
-  "next_action": "Build and verify 09B cumulative tester.",
+  "active_substep": "verified",
+  "next_action": "MBF-09C",
   "planned_successor": "MBF-09C",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Repaired 09B native acceptance passed; archive and HTML SHA matched, two native receipts inspected and five integration tests independently rerun.",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Run 47789034537 passed; independent checksum and engine verification."
+    }
   }
 }
