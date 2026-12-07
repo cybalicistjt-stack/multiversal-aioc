@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_windows_verified_app02_both_abis_compiled_manifest_retry_pending",
+      "status": "app01_app02_native_technical_verified_app03_selected",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -594,7 +594,7 @@
         "next": "APP-02 Android build and emulator verification"
       },
       "app02_preparation": {
-        "status": "both_android_abis_compiled_restricted_manifest_audit_retry_pending",
+        "status": "technical_native_android_verified_owner_acceptance_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -609,7 +609,12 @@
         "minSdk_config": 24,
         "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
         "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
-        "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+        "limitations": [
+          "Debug APKs approximately 126 MB; release optimization and non-debug signing/packaging deferred to APP-05.",
+          "Installed x86-64 emulator API35 tested; physical ARM64 device and Android 7.0 runtime not verified.",
+          "Manifest retains INTERNET permission for WebView; offline runtime proven, no local-network permission. No public release or signing authority.",
+          "Existing WebView localStorage persistence verified; durable native file adapter pending APP-03."
+        ],
         "workflow_commit": "5d23b5e9d88069e74c43818462f9d77095baf956",
         "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
         "preparation_branch": "work/mbf-app-02-preparation",
@@ -694,7 +699,7 @@
           },
           "manifest_retry": {
             "run_id": 47851035032,
-            "status": "in_progress",
+            "status": "PASS",
             "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
             "source_path": "evidence/mbf/04c-native-proof/mbf_app02_auditpatch.tar.gz",
             "sha256": "29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906",
@@ -707,7 +712,40 @@
               "https://developer.android.com/build/manage-manifests",
               "https://developer.android.com/privacy-and-security/local-network-permission"
             ],
-            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass."
+            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass.",
+            "artifact_id": 16073602941,
+            "artifact_digest": "sha256:65bc7ccd309fffade60ba0d62b080025b0e1345cd66f614a971ef772b27b3fd6",
+            "verified_steps": [
+              "exact ONB-03 reconstruction",
+              "SDK/NDK/Rust targets",
+              "five audit contracts",
+              "restricted manifest",
+              "two debug APK builds",
+              "signature, package, ABI, SDK and permissions audit",
+              "installed x86_64 API35 emulator offline trusted touch",
+              "earned credits",
+              "v26 export",
+              "background/resume",
+              "force-stop offline relaunch persistence"
+            ],
+            "sizes": [
+              {
+                "name": "app-arm64-debug.apk",
+                "bytes": 125943297,
+                "sha256": "2082fb60bfb74b6c2b0297e1031cba551ce2fac9a78db98e6930823f5d45f0f5"
+              },
+              {
+                "name": "app-x86_64-debug.apk",
+                "bytes": 126416878,
+                "sha256": "72b9163ecbf6474c4a8f7c4b8ae44594200510d824ec03603695f023df2d5518"
+              }
+            ],
+            "permissions": [
+              "android.permission.INTERNET",
+              "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            ],
+            "local_network_permission": false,
+            "artifact_contains_apk_or_html": false
           }
         },
         "toolchain": {
@@ -722,10 +760,10 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05."
+        "next": "APP-03 native persistence, durable recovery and portable save transfer"
       },
       "app02": {
-        "status": "both_android_abis_compiled_restricted_manifest_audit_retry_pending",
+        "status": "technical_native_android_verified_owner_acceptance_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -740,7 +778,12 @@
         "minSdk_config": 24,
         "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
         "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
-        "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+        "limitations": [
+          "Debug APKs approximately 126 MB; release optimization and non-debug signing/packaging deferred to APP-05.",
+          "Installed x86-64 emulator API35 tested; physical ARM64 device and Android 7.0 runtime not verified.",
+          "Manifest retains INTERNET permission for WebView; offline runtime proven, no local-network permission. No public release or signing authority.",
+          "Existing WebView localStorage persistence verified; durable native file adapter pending APP-03."
+        ],
         "workflow_commit": "5d23b5e9d88069e74c43818462f9d77095baf956",
         "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
         "preparation_branch": "work/mbf-app-02-preparation",
@@ -825,7 +868,7 @@
           },
           "manifest_retry": {
             "run_id": 47851035032,
-            "status": "in_progress",
+            "status": "PASS",
             "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
             "source_path": "evidence/mbf/04c-native-proof/mbf_app02_auditpatch.tar.gz",
             "sha256": "29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906",
@@ -838,7 +881,40 @@
               "https://developer.android.com/build/manage-manifests",
               "https://developer.android.com/privacy-and-security/local-network-permission"
             ],
-            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass."
+            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass.",
+            "artifact_id": 16073602941,
+            "artifact_digest": "sha256:65bc7ccd309fffade60ba0d62b080025b0e1345cd66f614a971ef772b27b3fd6",
+            "verified_steps": [
+              "exact ONB-03 reconstruction",
+              "SDK/NDK/Rust targets",
+              "five audit contracts",
+              "restricted manifest",
+              "two debug APK builds",
+              "signature, package, ABI, SDK and permissions audit",
+              "installed x86_64 API35 emulator offline trusted touch",
+              "earned credits",
+              "v26 export",
+              "background/resume",
+              "force-stop offline relaunch persistence"
+            ],
+            "sizes": [
+              {
+                "name": "app-arm64-debug.apk",
+                "bytes": 125943297,
+                "sha256": "2082fb60bfb74b6c2b0297e1031cba551ce2fac9a78db98e6930823f5d45f0f5"
+              },
+              {
+                "name": "app-x86_64-debug.apk",
+                "bytes": 126416878,
+                "sha256": "72b9163ecbf6474c4a8f7c4b8ae44594200510d824ec03603695f023df2d5518"
+              }
+            ],
+            "permissions": [
+              "android.permission.INTERNET",
+              "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            ],
+            "local_network_permission": false,
+            "artifact_contains_apk_or_html": false
           }
         },
         "toolchain": {
@@ -853,21 +929,21 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05."
+        "next": "APP-03 native persistence, durable recovery and portable save transfer"
       }
     }
   },
-  "active_substep": "APP-02 Android restricted manifest, APK audit and emulator proof",
-  "next_action": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05.",
+  "active_substep": "APP-03 native durable persistence, recovery and portable transfer",
+  "next_action": "Implement APP-03 native save adapter from verified Windows and Android source; source and tests only, no cumulative HTML until APP-05.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 10,
+    "continue_turns": 11,
     "stall_nudges": 0,
-    "material_progress_seq": 11,
-    "progress_at_last_owner_command": 10,
+    "material_progress_seq": 12,
+    "progress_at_last_owner_command": 11,
     "no_progress_cycles": 0,
-    "last_material_progress": "Android SDK bootstrap passed, ARM64 and x86-64 APKs compiled. Audit failed on AAPT2 new SDK field, observed unwanted local-network permission. Red/green local contracts 5/5, restrictive manifest patch archived; native audit/runtime retry 47851035032 in progress. APP-05 gate preserved.",
+    "last_material_progress": "Android actual dual ABI APK audit and installed offline x86-64 emulator PASS; native Windows and Android technical verification established. APP-03 selected. Debug APK size recorded for APP-05 optimization.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null

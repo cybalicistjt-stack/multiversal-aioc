@@ -59,3 +59,7 @@ Runs 47847782043 and 47847904334 failed during SDK setup, before APK compilation
 
 ## APP-02 compilation and manifest audit reconciliation
 SDK bootstrap run 47848815830 successfully installed Android tooling, compiled ARM64 and x86-64 debug APKs, and preserved dependency locks. Audit failed before signature validation on AAPT2's newer `minSdkVersion` label (observed 24, compile/target 37). First APK additionally declared `ACCESS_LOCAL_NETWORK`, which is outside the original allowlist. Patch commit a7d4c579efa7098ae1d685dbc605f4307011ef1f corrects strict SDK parsing and removes the unwanted declaration via Android manifest merger; 5/5 local contract checks passed, with actual compiled APK audit and emulator run 47851035032 pending. Core game and native shell unchanged; no cumulative tester or binary distributed.
+
+
+## APP-02 technical Android acceptance
+Run 47851035032 PASS: both debug APKs built and passed ABI, package, SDK, manifest and signature audit. Local-network permission absent; only INTERNET and dynamic receiver permission remain. ARM64 125,943,297 bytes; x86-64 126,416,878 bytes. Actual installed API35 x86-64 emulator passed offline trusted touch, earned credits, v26 export, background/resume and force-stop relaunch persistence. Artifact 16073602941 source/logs only. Debug package sizes not release estimates; physical ARM64 device and Android 7.0 runtime remain untested. APP-03 selected; no cumulative HTML until APP-05.
