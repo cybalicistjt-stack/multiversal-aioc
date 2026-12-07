@@ -1,0 +1,36 @@
+name: MBF APP05 existing source transfer only
+on:
+  push:
+    branches: [work/mbf-app05-private-source-transfer]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a2bbd99e81a9488b4325be01b97c85263c7960b7
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/mbf/04c-native-proof
+            .github/workflows
+      - name: Archive only already committed reconstruction inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a2bbd99e81a9488b4325be01b97c85263c7960b7"
+          d=evidence/mbf/04c-native-proof
+          git archive --format=tar.gz --output=/tmp/mbf-app05-existing-source.tar.gz HEAD \
+            .github/workflows/mbf-app-05-cumulative-proof.yml \
+            "$d/Multiversal_MBF_04B_Tester.html" "$d/mbf04c_work" "$d/mbf04d_work" \
+            "$d"/mbf0[5-9]*.tar.gz "$d"/mbf10*.tar.gz "$d"/mbf_onb*.tar.gz "$d/mbf09b_preference_fix.py"
+          sha256sum /tmp/mbf-app05-existing-source.tar.gz
+          tar -tzf /tmp/mbf-app05-existing-source.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mbf-app05-existing-source-only
+          path: /tmp/mbf-app05-existing-source.tar.gz
+          retention-days: 1
+          if-no-files-found: error
