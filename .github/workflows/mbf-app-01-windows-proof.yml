@@ -1,4 +1,4 @@
-name: MBF APP 01 Windows native source-only proof
+name: MBF APP 01 Windows native source-only retry
 on:
   push:
     branches: [work/mbf-app-01-source]
@@ -187,9 +187,15 @@ jobs:
           rustc -vV | tee toolchain.log
           rustc -vV | grep -F 'host: x86_64-pc-windows-msvc'
           node --version | tee -a toolchain.log
-          npm install --no-audit --no-fund 2>&1 | tee dependencies.log
+          mkdir -p ../mbf_app01_retry_work
+          echo 'e030c8fdc205619ddde15ddcab753dc876342995ca6d8c080ea4a35d9b519280  ../mbf_app01_retry.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app01_retry.tar.gz -C ../mbf_app01_retry_work
+          (cd ../mbf_app01_retry_work && sha256sum -c SHA256SUMS.txt)
+          python ../mbf_app01_retry_work/apply_retry.py .
+          npm ci --no-audit --no-fund 2>&1 | tee dependencies.log
           npm run tauri -- --version | tee -a toolchain.log
-          cargo generate-lockfile --manifest-path src-tauri/Cargo.toml
+          echo '2772448fe8d0d0d4909f4a8c72fb5d6418ef8bbf008d915d71645c8493210723  src-tauri/Cargo.lock' | sha256sum -c -
+          echo '9909ffdf76e0b3a7fe10148382123e3328a5aaabbcc57109006c38c6e93a121b  package-lock.json' | sha256sum -c -
           cargo test --locked --release --manifest-path src-tauri/Cargo.toml --lib 2>&1 | tee rust-tests.log
       - name: Build unsigned Windows NSIS installer internally
         run: |
@@ -202,7 +208,8 @@ jobs:
           set -euo pipefail
           cd mbf_app01_work
           pip install playwright==1.57.0
-          python windows_smoke.py src-tauri/target/release/multiversal-beyond-fortune.exe 2>&1 | tee windows-smoke.log
+          powershell.exe -NoProfile -Command 'Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application" -Directory | Select-Object -ExpandProperty Name' | tee webview-version.log
+          python windows_ci_smoke.py src-tauri/target/release/multiversal-beyond-fortune.exe 2>&1 | tee windows-smoke.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
