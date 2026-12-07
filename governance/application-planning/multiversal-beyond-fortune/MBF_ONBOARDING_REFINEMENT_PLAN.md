@@ -31,3 +31,7 @@ Continue ONB-03 and APP-01 through APP-05; do not produce or deliver a cumulativ
 In-flow nonmodal contextual guide, explicit tutorial access and keyboard shortcut, focus return, live announcement, mobile safe-area and navigation layout, 200% text reflow, arcade redraw focus. Five keyboard/viewport checks, three root-text-scale checks, nine real UI first clears and 18 advanced cues pass; underlying economy, persistence, arcade rules and artwork byte-identical. Real native file proof run 47835151119 PASS (five viewport cases and actual reload; 128-operation/14-reality regression; artifact 16065449285 contains only source and logs). Physical devices and assistive technology not tested. See `MBF_ONB_03_ACCEPTANCE.json`.
  
 APP-01 next, subject to actual toolchain verification; owner acceptance remains open.
+
+
+## APP-01 — shared native shell and Windows target (source checkpoint)
+Exact ONB-03 asset staging, Tauri 2.13.0 shared Rust shell, stable app identifier and secure local origin, no native IPC permissions, restricted CSP/navigation, provisional icon and current-user NSIS/WebView2 bootstrapper configuration. Local source tests red→green; tampered input rejected and exact game bytes preserved. Windows CI run 47837789303 is pending actual compilation, installer size/hash and WebView2 UI/relaunch tests. See `MBF_APP_01_ACCEPTANCE.json`. APP-03 durable native storage remains separate. No cumulative HTML or executable distribution before APP-05, and no signing, spending or public release authority.
