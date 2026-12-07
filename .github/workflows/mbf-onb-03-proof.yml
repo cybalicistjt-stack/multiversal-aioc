@@ -103,6 +103,7 @@ jobs:
           mkdir -p mbf08d_work
           tar -xzf mbf08d_scripts.tar.gz -C mbf08d_work
           (cd mbf08d_work && sha256sum -c SHA256SUMS.txt)
+          node mbf08d_work/build.cjs Multiversal_MBF_07D_Tester.html Multiversal_MBF_08D_Tester.html "$(pwd)/mbf08c_work"
           echo '7a09e9ce59360dcdb631a1bc40507fc79affadd83686b3f73ef9250e71607f56  Multiversal_MBF_08D_Tester.html' | sha256sum -c -
           echo '64f52d4bfb8a22564386de4d3a3a86c1da6aae24a9edff29e8ef8c63800bf8ec  mbf09a_scripts.tar.gz' | sha256sum -c -
           mkdir -p mbf09a_work
