@@ -1383,7 +1383,7 @@
       },
       "app05": {
         "cycle": "MBF-APP-05",
-        "status": "in_progress_corrected_android_and_cumulative_acceptance",
+        "status": "cumulative_pass_android_runtime_pending",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1476,12 +1476,41 @@
             },
             "cumulative": {
               "run_id": 47869915911,
-              "status": "in_progress"
+              "status": "PASS",
+              "head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+              "artifact_id": 16082398520,
+              "artifact_digest": "sha256:ecb802ab7cbf95a2b7a4c6971c8720aea32df50461e80645d728fce63d53a0d6",
+              "html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+              "html_bytes": 683882,
+              "save_version": 26,
+              "verified": {
+                "native_keyboard_viewports": 5,
+                "textscale_200_percent_viewports": 3,
+                "arcade_win_paths": 9,
+                "operations": 128,
+                "realities": 14,
+                "research": 3,
+                "ascension": 2,
+                "legacy_mask": 7,
+                "elapsed_ms": 849616000,
+                "save_recovery_cases": 7,
+                "historical_initial_migrations": "v13-v26 (14)",
+                "simultaneous_jobs": 1792,
+                "bulk_quotes": 12800,
+                "offline_cap_hours": 8,
+                "package_reproducibility": true,
+                "portable_transfer_viewports": 5
+              },
+              "limitations": [
+                "Initial-state historical migration only; older v1-v12 unavailable.",
+                "No physical devices, actual OS upgrades or owner acceptance."
+              ],
+              "artifact_contains_html": false
             }
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Resume exact candidate a2bbd99e81a9488b4325be01b97c85263c7960b7 runs 47869916153 and 47869915911; diagnose failure or reconcile success, then finalize delivery only if APP-05 gates pass. Windows proof retained because test-only change. No release/spend.",
+        "next": "Inspect exact Android run 47869916153 once at re-entry. If successful, reconcile APP-05 evidence, privately reconstruct exact HTML and deterministic ZIP; do not upload new game artifact to public AIOC. Container DNS unavailable and Library search did not surface prior exact baseline; private delivery transport still needs resolution. No release/spend.",
         "limitations": [
           "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
           "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
@@ -1493,20 +1522,20 @@
       }
     }
   },
-  "active_substep": "APP-05 corrected Android runtime proof and independent cumulative file/save regression",
-  "next_action": "Resume exact candidate a2bbd99e81a9488b4325be01b97c85263c7960b7 runs 47869916153 and 47869915911; diagnose failure or reconcile success, then finalize delivery only if APP-05 gates pass. Windows proof retained because test-only change. No release/spend.",
+  "active_substep": "APP-05 cumulative pass; Android release runtime proof pending; private delivery transport",
+  "next_action": "Inspect exact Android run 47869916153 once at re-entry. If successful, reconcile APP-05 evidence, privately reconstruct exact HTML and deterministic ZIP; do not upload new game artifact to public AIOC. Container DNS unavailable and Library search did not surface prior exact baseline; private delivery transport still needs resolution. No release/spend.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 17,
+    "continue_turns": 18,
     "stall_nudges": 0,
-    "material_progress_seq": 19,
-    "progress_at_last_owner_command": 18,
+    "material_progress_seq": 20,
+    "progress_at_last_owner_command": 19,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 19,
-      "kind": "causal_test_repair",
-      "evidence": "Windows optimized install/restore/uninstall PASS; Android optimized release compile, audit and install succeeded, first interaction harness failed; corrected source committed and two exact-head validations dispatched."
+      "seq": 20,
+      "kind": "verified_cumulative_acceptance",
+      "evidence": "Run 47869915911 exact head a2bbd99e81a9488b4325be01b97c85263c7960b7 PASS; source-only artifact 16082398520; independent native file, progression, recovery, stress, and portable transfer gates passed."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
