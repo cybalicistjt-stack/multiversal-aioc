@@ -55,3 +55,7 @@ Run 47846079913 PASS: exact game origin, real trusted Enter click, 8 CR, v26 sav
 
 ## APP-02 SDK bootstrap reconciliation
 Runs 47847782043 and 47847904334 failed during SDK setup, before APK compilation. Exact head 47847904334 logs show `sdkmanager: command not found` (exit 127). Game reconstruction passed. Remediation commit 15b851f21ffdbbf2a0d6abadce6e51d0986388c0 pins official command-line tools build 15859902 and published SHA-256, establishes Android SDK root/PATH, runs standard CI SDK setup and retains install diagnostics, validates required tools. Retry 47848815830 pending. Production source unchanged. APP-03 remains gated by native Android runtime acceptance. No HTML or binary distribution.
+
+
+## APP-02 compilation and manifest audit reconciliation
+SDK bootstrap run 47848815830 successfully installed Android tooling, compiled ARM64 and x86-64 debug APKs, and preserved dependency locks. Audit failed before signature validation on AAPT2's newer `minSdkVersion` label (observed 24, compile/target 37). First APK additionally declared `ACCESS_LOCAL_NETWORK`, which is outside the original allowlist. Patch commit a7d4c579efa7098ae1d685dbc605f4307011ef1f corrects strict SDK parsing and removes the unwanted declaration via Android manifest merger; 5/5 local contract checks passed, with actual compiled APK audit and emulator run 47851035032 pending. Core game and native shell unchanged; no cumulative tester or binary distributed.

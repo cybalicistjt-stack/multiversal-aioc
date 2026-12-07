@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_windows_verified_app02_sdk_retry_pending",
+      "status": "app01_windows_verified_app02_both_abis_compiled_manifest_retry_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -594,7 +594,7 @@
         "next": "APP-02 Android build and emulator verification"
       },
       "app02_preparation": {
-        "status": "sdk_bootstrap_remediation_native_build_pending",
+        "status": "both_android_abis_compiled_restricted_manifest_audit_retry_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -634,7 +634,7 @@
         },
         "cycle": "MBF-APP-02",
         "source": {
-          "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
+          "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
           "branch": "work/mbf-app-02-source",
           "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
           "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
@@ -658,17 +658,56 @@
           "local_mobile_emulation": "previous PASS, not actual Android proof",
           "sdk_retry": {
             "run_id": 47848815830,
-            "status": "in_progress",
+            "status": "completed_failure_apk_audit",
             "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
             "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
             "source_readback": true,
             "remediation": "Explicit SDK root and PATH bootstrap; official Android command-line tools pinned to build 15859902 with SHA-256 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583; standard CI SDK license setup, explicit sdkmanager path, installation logs and existence checks for adb, emulator and NDK; preserve Rust 1.100.1 and unchanged production source.",
             "verified_steps": [
-              "checkout",
-              "exact ONB-03 reconstruction"
+              "exact ONB-03 reconstruction",
+              "SDK and NDK installation",
+              "Rust Android targets installed",
+              "both ARM64 and x86-64 debug APKs compiled",
+              "dependency locks preserved"
             ],
             "source_reference": "https://developer.android.com/studio/index.md",
-            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered."
+            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered.",
+            "artifact_id": 16072839823,
+            "artifact_digest": "sha256:77d6d5d034385d3d5e2d928c1811bee90aff6dd12aa6bfd800efd3383f693f82",
+            "apk_paths": [
+              "app-arm64-debug.apk",
+              "app-x86_64-debug.apk"
+            ],
+            "observed_first_apk": {
+              "package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+              "version": "0.1.0",
+              "min_sdk": 24,
+              "target_sdk": 37,
+              "compile_sdk": 37,
+              "permissions": [
+                "android.permission.INTERNET",
+                "android.permission.ACCESS_LOCAL_NETWORK",
+                "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              ]
+            },
+            "failure": "AAPT2 badging uses minSdkVersion, but audit searched for case-sensitive sdkVersion; first APK also declared ACCESS_LOCAL_NETWORK, not allowed. Full signature/ABI/manifest audit and emulator not executed."
+          },
+          "manifest_retry": {
+            "run_id": 47851035032,
+            "status": "in_progress",
+            "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
+            "source_path": "evidence/mbf/04c-native-proof/mbf_app02_auditpatch.tar.gz",
+            "sha256": "29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906",
+            "exact_blob_readback": true,
+            "local_contract_red": "2 expected failures: new minSdkVersion syntax and absent manifest removal rule",
+            "local_contract_green": "5/5 pass: old/new SDK syntax, wrong SDK rejection, unwanted permission rejection and idempotent manifest removal",
+            "scope": "Preserve minSdk24, parse both exact SDK field names and fail on conflicting versions; check permission outputs from both badging and permissions dumps; suppress unnecessary ACCESS_LOCAL_NETWORK via manifest merger tools:node=remove; original permissions allowlist unchanged. Rebuild and audit actual split APKs and verify installed offline emulator. Android generated manifest changed only; core shell and game untouched.",
+            "references": [
+              "https://android.googlesource.com/platform/frameworks/base/+/d228691c8c4e",
+              "https://developer.android.com/build/manage-manifests",
+              "https://developer.android.com/privacy-and-security/local-network-permission"
+            ],
+            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass."
           }
         },
         "toolchain": {
@@ -683,10 +722,10 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+        "next": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05."
       },
       "app02": {
-        "status": "sdk_bootstrap_remediation_native_build_pending",
+        "status": "both_android_abis_compiled_restricted_manifest_audit_retry_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -726,7 +765,7 @@
         },
         "cycle": "MBF-APP-02",
         "source": {
-          "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
+          "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
           "branch": "work/mbf-app-02-source",
           "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
           "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
@@ -750,17 +789,56 @@
           "local_mobile_emulation": "previous PASS, not actual Android proof",
           "sdk_retry": {
             "run_id": 47848815830,
-            "status": "in_progress",
+            "status": "completed_failure_apk_audit",
             "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
             "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
             "source_readback": true,
             "remediation": "Explicit SDK root and PATH bootstrap; official Android command-line tools pinned to build 15859902 with SHA-256 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583; standard CI SDK license setup, explicit sdkmanager path, installation logs and existence checks for adb, emulator and NDK; preserve Rust 1.100.1 and unchanged production source.",
             "verified_steps": [
-              "checkout",
-              "exact ONB-03 reconstruction"
+              "exact ONB-03 reconstruction",
+              "SDK and NDK installation",
+              "Rust Android targets installed",
+              "both ARM64 and x86-64 debug APKs compiled",
+              "dependency locks preserved"
             ],
             "source_reference": "https://developer.android.com/studio/index.md",
-            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered."
+            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered.",
+            "artifact_id": 16072839823,
+            "artifact_digest": "sha256:77d6d5d034385d3d5e2d928c1811bee90aff6dd12aa6bfd800efd3383f693f82",
+            "apk_paths": [
+              "app-arm64-debug.apk",
+              "app-x86_64-debug.apk"
+            ],
+            "observed_first_apk": {
+              "package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+              "version": "0.1.0",
+              "min_sdk": 24,
+              "target_sdk": 37,
+              "compile_sdk": 37,
+              "permissions": [
+                "android.permission.INTERNET",
+                "android.permission.ACCESS_LOCAL_NETWORK",
+                "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              ]
+            },
+            "failure": "AAPT2 badging uses minSdkVersion, but audit searched for case-sensitive sdkVersion; first APK also declared ACCESS_LOCAL_NETWORK, not allowed. Full signature/ABI/manifest audit and emulator not executed."
+          },
+          "manifest_retry": {
+            "run_id": 47851035032,
+            "status": "in_progress",
+            "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
+            "source_path": "evidence/mbf/04c-native-proof/mbf_app02_auditpatch.tar.gz",
+            "sha256": "29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906",
+            "exact_blob_readback": true,
+            "local_contract_red": "2 expected failures: new minSdkVersion syntax and absent manifest removal rule",
+            "local_contract_green": "5/5 pass: old/new SDK syntax, wrong SDK rejection, unwanted permission rejection and idempotent manifest removal",
+            "scope": "Preserve minSdk24, parse both exact SDK field names and fail on conflicting versions; check permission outputs from both badging and permissions dumps; suppress unnecessary ACCESS_LOCAL_NETWORK via manifest merger tools:node=remove; original permissions allowlist unchanged. Rebuild and audit actual split APKs and verify installed offline emulator. Android generated manifest changed only; core shell and game untouched.",
+            "references": [
+              "https://android.googlesource.com/platform/frameworks/base/+/d228691c8c4e",
+              "https://developer.android.com/build/manage-manifests",
+              "https://developer.android.com/privacy-and-security/local-network-permission"
+            ],
+            "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass."
           }
         },
         "toolchain": {
@@ -775,21 +853,21 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+        "next": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05."
       }
     }
   },
-  "active_substep": "APP-02 Android SDK bootstrap and native APK/emulator proof",
-  "next_action": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05.",
+  "active_substep": "APP-02 Android restricted manifest, APK audit and emulator proof",
+  "next_action": "Inspect exact Android manifest retry 47851035032. Verify both actual APK signatures, ABI splits, minSdk, permission allowlist, measured sizes and real installed offline emulator startup/touch/export/relaunch. APP-03 follows technical native acceptance. No cumulative HTML before APP-05.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 9,
+    "continue_turns": 10,
     "stall_nudges": 0,
-    "material_progress_seq": 10,
-    "progress_at_last_owner_command": 9,
+    "material_progress_seq": 11,
+    "progress_at_last_owner_command": 10,
     "no_progress_cycles": 0,
-    "last_material_progress": "Windows acceptance merged. Android initial builds failed before compilation: sdkmanager missing. Pinned explicit official SDK bootstrap, setup logging, root/path and installed tools checks committed; run 47848815830 pending. APP-05 delivery gate preserved.",
+    "last_material_progress": "Android SDK bootstrap passed, ARM64 and x86-64 APKs compiled. Audit failed on AAPT2 new SDK field, observed unwanted local-network permission. Red/green local contracts 5/5, restrictive manifest patch archived; native audit/runtime retry 47851035032 in progress. APP-05 gate preserved.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
