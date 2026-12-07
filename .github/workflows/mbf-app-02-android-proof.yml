@@ -224,7 +224,19 @@ jobs:
       - name: Boot hosted emulator and test actual installed offline app
         run: |
           set -euo pipefail
-          pip install playwright==1.57.0
+          pip install websocket-client==1.9.0
+          mkdir -p mbf_app01_direct_work mbf_app01_keypatch_work mbf_app02_direct_work
+          echo 'e9bac72e02b9f4a687478e82cadb142d9bfdd78737826c4ee0e6ad03fa66bcdc  mbf_app01_direct.tar.gz' | sha256sum -c -
+          echo '728c3deb4b49067516f42a2526c1878dd4d9010e543e052f842cc0ee53d8aa76  mbf_app01_keypatch.tar.gz' | sha256sum -c -
+          echo 'ed3a9af4ea66d53a538edaf97e139156caa180c496fc5fd6f0f86eb2a4595f2a  mbf_app02_direct.tar.gz' | sha256sum -c -
+          tar -xzf mbf_app01_direct.tar.gz -C mbf_app01_direct_work
+          tar -xzf mbf_app01_keypatch.tar.gz -C mbf_app01_keypatch_work
+          tar -xzf mbf_app02_direct.tar.gz -C mbf_app02_direct_work
+          (cd mbf_app01_direct_work && sha256sum -c SHA256SUMS.txt)
+          (cd mbf_app01_keypatch_work && sha256sum -c SHA256SUMS.txt)
+          (cd mbf_app02_direct_work && sha256sum -c SHA256SUMS.txt)
+          cp mbf_app01_direct_work/target.py mbf_app02_direct_work/
+          cp mbf_app01_keypatch_work/windows_direct_smoke.py mbf_app02_direct_work/
           sudo chmod 0666 /dev/kvm
           test -r /dev/kvm && test -w /dev/kvm
           echo no | avdmanager create avd -n mbf-ci -k "system-images;android-35;google_apis;x86_64" --force
@@ -240,7 +252,7 @@ jobs:
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
           adb shell dumpsys webviewupdate | head -n 35 | tee mbf_app02_work/android-webview.log
-          python mbf_app02_work/android_smoke.py "$(cat mbf_app02_work/emulator-apk-path.txt)" 2>&1 | tee mbf_app02_work/android-smoke.log
+          python mbf_app02_direct_work/android_direct.py "$(cat mbf_app02_work/emulator-apk-path.txt)" 2>&1 | tee mbf_app02_work/android-smoke.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
