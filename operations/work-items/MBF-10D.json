@@ -1510,32 +1510,47 @@
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Inspect exact Android run 47869916153 once at re-entry. If successful, reconcile APP-05 evidence, privately reconstruct exact HTML and deterministic ZIP; do not upload new game artifact to public AIOC. Container DNS unavailable and Library search did not surface prior exact baseline; private delivery transport still needs resolution. No release/spend.",
+        "next": "Observe terminal Android run 47869916153 at re-entry; reconcile proof or diagnose first material failure. If exact gates pass, private reconstruct/verify actual 683882-byte HTML; local rebuild utility is fallback, not verified delivery. No publication or spending.",
         "limitations": [
           "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
-          "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
-          "Candidate optimized release build sizes and runtime, actual install/uninstall, same-version reinstall pending. Same-version reinstall is not version upgrade.",
+          "Hosted real file-origin and broad cumulative gameplay/save regression PASS; local file-origin blocked by policy.",
+          "Optimized Windows actual installation/runtime/uninstall PASS; Android release compile, package audit and installation passed; corrected offline runtime/reinstall test pending.",
           "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
-          "CI-only ephemeral Android certificate permitted for internal proof, not production signing; no credentials, APKs or cumulative HTML distributed."
+          "CI-only ephemeral Android certificate not production signing; no cumulative HTML or APK distributed."
         ],
-        "wait_handoff_limitation": "Generic OPS4 wait validator requires implementation_authority=true; MBF is expressly standalone on-demand with false product implementation authority, so generic guard rejects it. Preserve authority unchanged; pending external CI runs, no completion claim."
+        "wait_handoff_limitation": "Generic OPS4 wait validator requires implementation_authority=true; MBF is expressly standalone on-demand with false product implementation authority, so generic guard rejects it. Preserve authority unchanged; pending external CI runs, no completion claim.",
+        "private_delivery": {
+          "status": "local_reconstruction_utility_created_not_end_to_end_verified",
+          "filename": "MBF_APP05_Private_Rebuild.py",
+          "sha256": "db7498fd4f9df4b96c65daabc5b445236d467210c98eabd074dfed5efa1554cb",
+          "bytes": 5445,
+          "gate_run_ids": [
+            47869916153,
+            47869915911
+          ],
+          "source_head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+          "expected_html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "expected_html_bytes": 683882,
+          "local_tests": "8/8 fixture unit tests passed: exact success, pending/failed/wrong-head rejection, no command or HTML before gate, isolated workflow extraction, hash rejection, no overwrite.",
+          "limitations": "Real GitHub source network retrieval unavailable in current container, including direct raw URL. Utility end-to-end unverified; requires owner-side network, Git, Bash, Python, Node, sha256sum and tar. No cumulative HTML created or distributed. Utility is optional fallback, not a game artifact. Public artifact upload not authorized."
+        }
       }
     }
   },
   "active_substep": "APP-05 cumulative pass; Android release runtime proof pending; private delivery transport",
-  "next_action": "Inspect exact Android run 47869916153 once at re-entry. If successful, reconcile APP-05 evidence, privately reconstruct exact HTML and deterministic ZIP; do not upload new game artifact to public AIOC. Container DNS unavailable and Library search did not surface prior exact baseline; private delivery transport still needs resolution. No release/spend.",
+  "next_action": "Observe terminal Android run 47869916153 at re-entry; reconcile proof or diagnose first material failure. If exact gates pass, private reconstruct/verify actual 683882-byte HTML; local rebuild utility is fallback, not verified delivery. No publication or spending.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 18,
+    "continue_turns": 19,
     "stall_nudges": 0,
-    "material_progress_seq": 20,
-    "progress_at_last_owner_command": 19,
+    "material_progress_seq": 21,
+    "progress_at_last_owner_command": 20,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 20,
-      "kind": "verified_cumulative_acceptance",
-      "evidence": "Run 47869915911 exact head a2bbd99e81a9488b4325be01b97c85263c7960b7 PASS; source-only artifact 16082398520; independent native file, progression, recovery, stress, and portable transfer gates passed."
+      "seq": 21,
+      "kind": "private_delivery_recovery_preparation",
+      "evidence": "Created optional owner-side hash-gated rebuild utility with 8/8 fixture tests; no HTML created while Android proof active. No end-to-end network execution or public artifact."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
