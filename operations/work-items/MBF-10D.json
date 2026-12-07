@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app01_native_windows_verified_app02_active",
+      "status": "app01_windows_verified_app02_sdk_retry_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -594,7 +594,7 @@
         "next": "APP-02 Android build and emulator verification"
       },
       "app02_preparation": {
-        "status": "activated_native_build_and_emulator_pending",
+        "status": "sdk_bootstrap_remediation_native_build_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -634,7 +634,7 @@
         },
         "cycle": "MBF-APP-02",
         "source": {
-          "commit": "af7084686096e7529c67301b8c55e9108407c1bb",
+          "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
           "branch": "work/mbf-app-02-source",
           "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
           "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
@@ -642,11 +642,34 @@
         "verification": {
           "native_android": {
             "run_id": 47847904334,
-            "status": "in_progress",
+            "status": "completed_failure_sdk_setup",
             "secondary_activation_run": 47847782043,
-            "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs."
+            "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs.",
+            "artifact_id": 16072239066,
+            "artifact_digest": "sha256:1679b734c41a5cddf42203af126dcd3b3496b2cee52a3b0a39e21147295847ee",
+            "failure": "sdkmanager: command not found (exit 127) on ubuntu-24.04; verified from job 146728494548 logs. No APK compilation attempted.",
+            "verified_steps": [
+              "checkout",
+              "Python, Node and Java setup",
+              "exact ONB-03 source reconstruction and Android config contracts"
+            ],
+            "secondary_activation_run_status": "completed_failure"
           },
-          "local_mobile_emulation": "previous PASS, not actual Android proof"
+          "local_mobile_emulation": "previous PASS, not actual Android proof",
+          "sdk_retry": {
+            "run_id": 47848815830,
+            "status": "in_progress",
+            "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
+            "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
+            "source_readback": true,
+            "remediation": "Explicit SDK root and PATH bootstrap; official Android command-line tools pinned to build 15859902 with SHA-256 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583; standard CI SDK license setup, explicit sdkmanager path, installation logs and existence checks for adb, emulator and NDK; preserve Rust 1.100.1 and unchanged production source.",
+            "verified_steps": [
+              "checkout",
+              "exact ONB-03 reconstruction"
+            ],
+            "source_reference": "https://developer.android.com/studio/index.md",
+            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered."
+          }
         },
         "toolchain": {
           "runner": "ubuntu-24.04",
@@ -660,10 +683,10 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+        "next": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
       },
       "app02": {
-        "status": "activated_native_build_and_emulator_pending",
+        "status": "sdk_bootstrap_remediation_native_build_pending",
         "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
         "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
         "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -703,7 +726,7 @@
         },
         "cycle": "MBF-APP-02",
         "source": {
-          "commit": "af7084686096e7529c67301b8c55e9108407c1bb",
+          "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
           "branch": "work/mbf-app-02-source",
           "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
           "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
@@ -711,11 +734,34 @@
         "verification": {
           "native_android": {
             "run_id": 47847904334,
-            "status": "in_progress",
+            "status": "completed_failure_sdk_setup",
             "secondary_activation_run": 47847782043,
-            "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs."
+            "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs.",
+            "artifact_id": 16072239066,
+            "artifact_digest": "sha256:1679b734c41a5cddf42203af126dcd3b3496b2cee52a3b0a39e21147295847ee",
+            "failure": "sdkmanager: command not found (exit 127) on ubuntu-24.04; verified from job 146728494548 logs. No APK compilation attempted.",
+            "verified_steps": [
+              "checkout",
+              "Python, Node and Java setup",
+              "exact ONB-03 source reconstruction and Android config contracts"
+            ],
+            "secondary_activation_run_status": "completed_failure"
           },
-          "local_mobile_emulation": "previous PASS, not actual Android proof"
+          "local_mobile_emulation": "previous PASS, not actual Android proof",
+          "sdk_retry": {
+            "run_id": 47848815830,
+            "status": "in_progress",
+            "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
+            "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
+            "source_readback": true,
+            "remediation": "Explicit SDK root and PATH bootstrap; official Android command-line tools pinned to build 15859902 with SHA-256 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583; standard CI SDK license setup, explicit sdkmanager path, installation logs and existence checks for adb, emulator and NDK; preserve Rust 1.100.1 and unchanged production source.",
+            "verified_steps": [
+              "checkout",
+              "exact ONB-03 reconstruction"
+            ],
+            "source_reference": "https://developer.android.com/studio/index.md",
+            "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered."
+          }
         },
         "toolchain": {
           "runner": "ubuntu-24.04",
@@ -729,21 +775,21 @@
             "x86_64-linux-android"
           ]
         },
-        "next": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+        "next": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
       }
     }
   },
-  "active_substep": "APP-02 Android native build and offline emulator proof reconciliation",
-  "next_action": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05.",
+  "active_substep": "APP-02 Android SDK bootstrap and native APK/emulator proof",
+  "next_action": "Inspect exact SDK bootstrap run 47848815830, resolve any actual failed stage, verify ARM64/x86_64 APK builds and installed offline emulator gameplay. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 8,
+    "continue_turns": 9,
     "stall_nudges": 0,
-    "material_progress_seq": 9,
-    "progress_at_last_owner_command": 8,
+    "material_progress_seq": 10,
+    "progress_at_last_owner_command": 9,
     "no_progress_cycles": 0,
-    "last_material_progress": "Windows native runtime PASS exact ONB-03 embedded app, trusted keyboard, 8 CR, v26 export, reload/CSP and closed-app persistence. Android activation and pinned build workflow launched. APP-05 delivery gate preserved.",
+    "last_material_progress": "Windows acceptance merged. Android initial builds failed before compilation: sdkmanager missing. Pinned explicit official SDK bootstrap, setup logging, root/path and installed tools checks committed; run 47848815830 pending. APP-05 delivery gate preserved.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
