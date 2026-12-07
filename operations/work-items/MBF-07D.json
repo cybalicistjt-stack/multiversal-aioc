@@ -6,7 +6,7 @@
   "work_item_id": "MBF-07D",
   "attempt_id": "MBF-07D-attempt-001",
   "title": "Legacy tree, permanent bonuses and long-horizon balance",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner approved roadmap and requested Continue.",
   "authority_type": "owner_scoped_standalone_mbf_tester",
@@ -72,20 +72,68 @@
         "Recovered regression tests were written after implementation; no red-green claim. Thresholds and bonuses provisional arcade balance."
       ]
     },
-    "artifact_status": "NOT_CREATED"
+    "artifact_status": "VERIFIED_CANDIDATE",
+    "acceptance": {
+      "cycle": "MBF-07D",
+      "status": "candidate_verified",
+      "artifact": {
+        "filename": "Multiversal_MBF_07D_Tester.html",
+        "sha256": "0ed7c2fbc698bd6c78e3182b0014aee8ab6d864b40565e3fd06abf8acc776fb8",
+        "bytes": 622634
+      },
+      "repository": "cybalicistjt-stack/multiversal-aioc",
+      "commit": "e27ed6d8303826f3f9ddc2bd3dd7d7e6194a3c25",
+      "path": "evidence/mbf/04c-native-proof/mbf07d_scripts.tar.gz",
+      "operations": 128,
+      "pathways": 16,
+      "realities": 14,
+      "save_version": 25,
+      "legacy": {
+        "nodes": 3,
+        "total_cost_CR": 70000,
+        "optional": true,
+        "reset": false
+      },
+      "verification": {
+        "run_id": 47733387991,
+        "artifact_id": 16022692080,
+        "artifact_digest": "sha256:83f049d090725af257db4dc48f91ddcc7d7ca222dcd7f83ee6371f8888faba07",
+        "native_file": true,
+        "storage_shim": false,
+        "result": "PASS",
+        "viewport_widths": [
+          1440,
+          1024,
+          768,
+          390,
+          320
+        ],
+        "native_save_reload": true,
+        "zero_network_requests": true,
+        "zero_runtime_errors": true,
+        "local_engine_tests": 6
+      },
+      "limitations": [
+        "Provisional arcade balance; extended human playtesting outstanding."
+      ]
+    }
   },
-  "active_substep": "legacy_tree_permanent_bonuses_long_horizon_balance",
-  "next_action": "Build and verify cumulative 07D tester; continue successor directly after acceptance and closeout.",
+  "active_substep": "verified",
+  "next_action": "MBF-08A",
   "planned_successor": "MBF-08A",
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 0,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
+    "material_progress_seq": 1,
     "progress_at_last_owner_command": 0,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": "Exact 07D native acceptance passed; independently verified archive and HTML SHA and six engine tests",
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Native acceptance run 47733387991 passed; archive and HTML SHA verified; six engine tests rerun successfully."
+    }
   }
 }
