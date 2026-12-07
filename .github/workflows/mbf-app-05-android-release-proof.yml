@@ -1,7 +1,7 @@
 name: MBF APP 05 optimized Android release APK proof
 on:
   push:
-    branches: [work/mbf-app-05-source]
+    branches: [work/mbf-app-05-regression]
 permissions:
   contents: read
 jobs:
@@ -31,6 +31,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - run: python -m unittest -v test_app05_android_release.py
       - name: Verify shell archive and reconstruct exact ONB-03 privately
         run: |
           set -euo pipefail

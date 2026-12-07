@@ -62,27 +62,49 @@ def tap(root,label):
     assert hits,("Missing UI control",label,labels(root)[:80])
     r=[int(x) for x in re.findall(r"\d+",hits[0].attrib["bounds"])];assert len(r)==4 and r[2]>r[0] and r[3]>r[1]
     adb("shell","input","tap",str((r[0]+r[2])//2),str((r[1]+r[3])//2))
+def start_label(root):
+    names=labels(root)
+    if 'Start Market stall' in names:return 'Start Market stall'
+    if 'Market stall' in names and names.count('Start job')==1:return 'Start job'
+    return None
+def wallet(root,expected):
+    return next((x for x in labels(root) if re.fullmatch(r'[0-9,]+ CR',x)),None)==f'{expected} CR'
+def reveal_start():
+    for _ in range(10):
+        root=nodes()
+        label=start_label(root)
+        if label:
+            try:
+                tap(root,label)
+                return
+            except AssertionError:
+                pass
+        # Fixed emulator viewport: scroll content, not navigation.
+        adb("shell","input","swipe","540","1510","540","690","420")
+        time.sleep(.6)
+    raise AssertionError("Market stall start not reachable; labels="+repr(labels(root)))
 def smoke(apk):
     assert os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
     print(adb("install",apk));adb("shell","svc","wifi","disable");adb("shell","svc","data","disable");adb("shell","cmd","connectivity","airplane-mode","enable")
     assert adb("shell","settings","get","global","airplane_mode_on")=="1"
     adb("shell","am","start","-W","-n",activity())
-    root=wait_ui(lambda r,l:"Show me" in l)
-    assert "Show me" in labels(root)
+    root=wait_ui(lambda r,l:"Show me" in l and wallet(r,25))
     tap(root,"Show me")
-    root=wait_ui(lambda r,l:"Start Commerce" in l)
-    tap(root,"Start Commerce")
+    reveal_start()
     time.sleep(8)
-    root=wait_ui(lambda r,l:any("8 CR" in x for x in l),40)
+    # The header is authoritative; the static 8 CR payout is not a balance.
+    for _ in range(4):
+        adb("shell","input","swipe","540","690","540","1510","350")
+    root=wait_ui(lambda r,l:wallet(r,33),40)
     print("PASS actual non-debug offline accessibility touch and earned credit display")
     adb("shell","am","force-stop",PKG)
     adb("shell","am","start","-W","-n",activity())
-    wait_ui(lambda r,l:any("8 CR" in x for x in l),60)
+    wait_ui(lambda r,l:wallet(r,33),60)
     print("PASS non-debug force-stop relaunch preserves credits")
     adb("shell","am","force-stop",PKG)
     print(adb("install","-r",apk))
     adb("shell","am","start","-W","-n",activity())
-    wait_ui(lambda r,l:any("8 CR" in x for x in l),60)
+    wait_ui(lambda r,l:wallet(r,33),60)
     print("PASS same-version reinstall preserves credits (not version upgrade)")
     adb("shell","am","force-stop",PKG)
 if __name__=="__main__":
