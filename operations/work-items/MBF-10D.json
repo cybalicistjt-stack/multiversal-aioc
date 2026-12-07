@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app04_apple_build_feasibility_verified_app05_active",
+      "status": "app05_optimized_windows_verified_android_release_audited_runtime_retry_file_origin_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1320,7 +1320,7 @@
       },
       "app05_preparation": {
         "cycle": "MBF-APP-05",
-        "status": "active_candidate_release_builds_and_cumulative_regression",
+        "status": "optimized_windows_install_runtime_verified_android_release_audit_verified_runtime_retry_and_file_origin_pending",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1343,8 +1343,8 @@
         "verification": {
           "local_red": "3 expected not-implemented assertion failures",
           "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
-          "actual_release_compile": false,
-          "actual_apk_measurement": false,
+          "actual_release_compile": true,
+          "actual_apk_measurement": true,
           "local_cumulative": {
             "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
             "status": "PASS_WITH_FILE_ORIGIN_LIMITATION",
@@ -1361,29 +1361,124 @@
           "native_candidates": {
             "windows": {
               "run_id": 47864250938,
-              "status": "in_progress",
-              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade."
+              "status": "PASS",
+              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade.",
+              "job_id": 146786172470,
+              "artifact_id": 16080273689,
+              "artifact_digest": "sha256:343a6c90e7c8021f35469fb8781a640bcc03e1e550f5a440174c4f234ef0b3e6",
+              "verified_steps": [
+                "candidate release profile and unchanged lock",
+                "native Rust 4/4",
+                "optimized release executable",
+                "NSIS installer",
+                "actual per-user silent NSIS installation",
+                "installed executable gameplay, earned credits, v26 export, reload, CSP",
+                "closed-app journal persistence",
+                "actual silent uninstall removes executable"
+              ],
+              "sizes": [
+                {
+                  "name": "executable",
+                  "bytes": 6849024,
+                  "sha256": "3e313f54dd428f62d87ef9423ce32f9c9069db43f5fa24441dbc132077d725c7",
+                  "previous_bytes": 9535488
+                },
+                {
+                  "name": "NSIS installer",
+                  "bytes": 1866240,
+                  "sha256": "a3247f7b5f4511d3f9391594f24b88f51b4de177797a3fd72bb6dc2d12575036",
+                  "previous_bytes": 2300366
+                }
+              ],
+              "actual_install": true,
+              "actual_uninstall": true,
+              "version_upgrade": false
             },
             "android": {
               "run_id": 47864250827,
-              "status": "in_progress",
-              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled."
+              "status": "release_build_audit_install_pass_runtime_locator_failed",
+              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled.",
+              "job_id": 146786172152,
+              "artifact_id": 16081890519,
+              "artifact_digest": "sha256:db3b3818846c34b92028252e2b5443f6b29fcc4b357f3f6ef674c2c5c4d17200",
+              "verified_steps": [
+                "both optimized non-debug split APK builds",
+                "ephemeral CI certificate/signature, alignment, ABI, package, minSdk24 and restricted permissions audit",
+                "actual measured APK and native library sizes",
+                "installed x86-64 emulator release app offline launch, visible first tutorial and 25 CR initial balance"
+              ],
+              "sizes": [
+                {
+                  "name": "mbf-arm64-v8a-ci-release.apk",
+                  "bytes": 8202827,
+                  "sha256": "215fbb35a458c845ce5b30f2ca68f7a1f372fe1716a0960a9bc0812b560736a1",
+                  "previous_debug_bytes": 126825761,
+                  "native_uncompressed_bytes": 6465224,
+                  "native_compressed_bytes": 6465224
+                },
+                {
+                  "name": "mbf-x86_64-ci-release.apk",
+                  "bytes": 8612424,
+                  "sha256": "7a0330ad05d2e29906ef48952410f2872cde365be65d84b62ff928703c0ff289",
+                  "previous_debug_bytes": 127293966,
+                  "native_uncompressed_bytes": 6877584,
+                  "native_compressed_bytes": 6877584
+                }
+              ],
+              "failure": "wait_ui searched for Start Commerce, absent in actual UI. Exact source derives Start Market stall from operation name. Static 8 CR payout would be insufficient evidence; corrected assertion requires actual 25 to 33 CR balance. No production change or debuggable APK enabled."
             }
+          },
+          "android_runtime_retry": {
+            "run_id": 47867695736,
+            "status": "in_progress",
+            "commit": "d0de91ce50401f7ae48a336cdb6e127b522790cd",
+            "branch": "work/mbf-app-05-android-runtime-retry",
+            "local_actual_ui": "PASS exact ONB-03 mobile Chromium with simulated storage: one button Start Market stall, initial topBalance 25 CR, trusted touch, exact topBalance 33 CR, coach seen.start true",
+            "scope": "Correct exact accessible button, bounded scroll, verify 33 CR after real action, after force-stop and same-version reinstall. No production changes. Native release runtime proof pending."
+          },
+          "local_full_engine": {
+            "status": "PASS",
+            "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+            "script": "existing mbf10a_work/playthrough.cjs",
+            "elapsed_simulated_ms": 849616000,
+            "operations_owned": 128,
+            "realities": 14,
+            "research_rank": 3,
+            "ascension_rank": 2,
+            "legacy_mask": 7,
+            "contract_claims": 6,
+            "restructures": 3,
+            "prestige": 1,
+            "earned": 378520676393,
+            "spent": 176301983685,
+            "credits": 202218692733,
+            "save_bytes": 325882,
+            "save_roundtrip": true,
+            "credit_injection": false,
+            "limitations": "Deterministic virtual elapsed time and a broad scripted action policy, not human play duration or every possible path.",
+            "coverage": "existing mbf10b_work/audit.cjs PASS, all 24 embedded raster hashes, 95 SVG symbols, 128 operations/16 pathways, 14 realities, 26 species, 21 contracts, 9 games, 27 collectibles."
+          },
+          "hosted_cumulative": {
+            "run_id": 47867784928,
+            "status": "in_progress",
+            "commit": "c72eec64205466ee0cc669915c2255f9e022fb4b",
+            "branch": "work/mbf-app-05-cumulative-proof",
+            "scope": "Exact reconstructed ONB-03 engine and coverage rerun plus existing five-viewport Playwright accessibility tests with genuine file:// origin and localStorage; hosted browser executable from pinned Playwright, no local policy bypass. Logs only.",
+            "no_html_artifact": true
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+        "next": "Inspect exact Android non-debug retry 47867695736 and hosted file-origin/cumulative run 47867784928. If both pass, reconcile remaining same-version reinstall versus true version upgrade and OS file-transfer limits, final technical gate and owner handoff. Do not distribute cumulative HTML until APP-05 technical completion; release/signing authority separate.",
         "limitations": [
-          "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
-          "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
-          "Candidate optimized release build sizes and runtime, actual install/uninstall, same-version reinstall pending. Same-version reinstall is not version upgrade.",
-          "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
-          "CI-only ephemeral Android certificate permitted for internal proof, not production signing; no credentials, APKs or cumulative HTML distributed."
+          "Optimized Windows installer actual hosted install/runtime/uninstall PASS; no version upgrade, physical hardware or offline WebView2 bootstrap on clean machine proof.",
+          "Android optimized non-debug APK build/audit/install/launch PASS; previous runtime locator defect, corrected actual balance and same-version reinstall proof pending. Debug vs optimized release size not isolated profile comparison.",
+          "Local exact engine progression and asset census PASS; genuine standalone file-origin hosted test pending. Physical power-loss, physical devices, OS file picker/download and cross-version updates not verified.",
+          "Apple compile feasibility only. Ephemeral CI signing is not commercial signing; no public release/spending authority. No cumulative HTML or native binaries distributed."
         ]
       },
       "app05": {
         "cycle": "MBF-APP-05",
-        "status": "active_candidate_release_builds_and_cumulative_regression",
+        "status": "optimized_windows_install_runtime_verified_android_release_audit_verified_runtime_retry_and_file_origin_pending",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1406,8 +1501,8 @@
         "verification": {
           "local_red": "3 expected not-implemented assertion failures",
           "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
-          "actual_release_compile": false,
-          "actual_apk_measurement": false,
+          "actual_release_compile": true,
+          "actual_apk_measurement": true,
           "local_cumulative": {
             "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
             "status": "PASS_WITH_FILE_ORIGIN_LIMITATION",
@@ -1424,39 +1519,134 @@
           "native_candidates": {
             "windows": {
               "run_id": 47864250938,
-              "status": "in_progress",
-              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade."
+              "status": "PASS",
+              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade.",
+              "job_id": 146786172470,
+              "artifact_id": 16080273689,
+              "artifact_digest": "sha256:343a6c90e7c8021f35469fb8781a640bcc03e1e550f5a440174c4f234ef0b3e6",
+              "verified_steps": [
+                "candidate release profile and unchanged lock",
+                "native Rust 4/4",
+                "optimized release executable",
+                "NSIS installer",
+                "actual per-user silent NSIS installation",
+                "installed executable gameplay, earned credits, v26 export, reload, CSP",
+                "closed-app journal persistence",
+                "actual silent uninstall removes executable"
+              ],
+              "sizes": [
+                {
+                  "name": "executable",
+                  "bytes": 6849024,
+                  "sha256": "3e313f54dd428f62d87ef9423ce32f9c9069db43f5fa24441dbc132077d725c7",
+                  "previous_bytes": 9535488
+                },
+                {
+                  "name": "NSIS installer",
+                  "bytes": 1866240,
+                  "sha256": "a3247f7b5f4511d3f9391594f24b88f51b4de177797a3fd72bb6dc2d12575036",
+                  "previous_bytes": 2300366
+                }
+              ],
+              "actual_install": true,
+              "actual_uninstall": true,
+              "version_upgrade": false
             },
             "android": {
               "run_id": 47864250827,
-              "status": "in_progress",
-              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled."
+              "status": "release_build_audit_install_pass_runtime_locator_failed",
+              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled.",
+              "job_id": 146786172152,
+              "artifact_id": 16081890519,
+              "artifact_digest": "sha256:db3b3818846c34b92028252e2b5443f6b29fcc4b357f3f6ef674c2c5c4d17200",
+              "verified_steps": [
+                "both optimized non-debug split APK builds",
+                "ephemeral CI certificate/signature, alignment, ABI, package, minSdk24 and restricted permissions audit",
+                "actual measured APK and native library sizes",
+                "installed x86-64 emulator release app offline launch, visible first tutorial and 25 CR initial balance"
+              ],
+              "sizes": [
+                {
+                  "name": "mbf-arm64-v8a-ci-release.apk",
+                  "bytes": 8202827,
+                  "sha256": "215fbb35a458c845ce5b30f2ca68f7a1f372fe1716a0960a9bc0812b560736a1",
+                  "previous_debug_bytes": 126825761,
+                  "native_uncompressed_bytes": 6465224,
+                  "native_compressed_bytes": 6465224
+                },
+                {
+                  "name": "mbf-x86_64-ci-release.apk",
+                  "bytes": 8612424,
+                  "sha256": "7a0330ad05d2e29906ef48952410f2872cde365be65d84b62ff928703c0ff289",
+                  "previous_debug_bytes": 127293966,
+                  "native_uncompressed_bytes": 6877584,
+                  "native_compressed_bytes": 6877584
+                }
+              ],
+              "failure": "wait_ui searched for Start Commerce, absent in actual UI. Exact source derives Start Market stall from operation name. Static 8 CR payout would be insufficient evidence; corrected assertion requires actual 25 to 33 CR balance. No production change or debuggable APK enabled."
             }
+          },
+          "android_runtime_retry": {
+            "run_id": 47867695736,
+            "status": "in_progress",
+            "commit": "d0de91ce50401f7ae48a336cdb6e127b522790cd",
+            "branch": "work/mbf-app-05-android-runtime-retry",
+            "local_actual_ui": "PASS exact ONB-03 mobile Chromium with simulated storage: one button Start Market stall, initial topBalance 25 CR, trusted touch, exact topBalance 33 CR, coach seen.start true",
+            "scope": "Correct exact accessible button, bounded scroll, verify 33 CR after real action, after force-stop and same-version reinstall. No production changes. Native release runtime proof pending."
+          },
+          "local_full_engine": {
+            "status": "PASS",
+            "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+            "script": "existing mbf10a_work/playthrough.cjs",
+            "elapsed_simulated_ms": 849616000,
+            "operations_owned": 128,
+            "realities": 14,
+            "research_rank": 3,
+            "ascension_rank": 2,
+            "legacy_mask": 7,
+            "contract_claims": 6,
+            "restructures": 3,
+            "prestige": 1,
+            "earned": 378520676393,
+            "spent": 176301983685,
+            "credits": 202218692733,
+            "save_bytes": 325882,
+            "save_roundtrip": true,
+            "credit_injection": false,
+            "limitations": "Deterministic virtual elapsed time and a broad scripted action policy, not human play duration or every possible path.",
+            "coverage": "existing mbf10b_work/audit.cjs PASS, all 24 embedded raster hashes, 95 SVG symbols, 128 operations/16 pathways, 14 realities, 26 species, 21 contracts, 9 games, 27 collectibles."
+          },
+          "hosted_cumulative": {
+            "run_id": 47867784928,
+            "status": "in_progress",
+            "commit": "c72eec64205466ee0cc669915c2255f9e022fb4b",
+            "branch": "work/mbf-app-05-cumulative-proof",
+            "scope": "Exact reconstructed ONB-03 engine and coverage rerun plus existing five-viewport Playwright accessibility tests with genuine file:// origin and localStorage; hosted browser executable from pinned Playwright, no local policy bypass. Logs only.",
+            "no_html_artifact": true
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+        "next": "Inspect exact Android non-debug retry 47867695736 and hosted file-origin/cumulative run 47867784928. If both pass, reconcile remaining same-version reinstall versus true version upgrade and OS file-transfer limits, final technical gate and owner handoff. Do not distribute cumulative HTML until APP-05 technical completion; release/signing authority separate.",
         "limitations": [
-          "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
-          "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
-          "Candidate optimized release build sizes and runtime, actual install/uninstall, same-version reinstall pending. Same-version reinstall is not version upgrade.",
-          "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
-          "CI-only ephemeral Android certificate permitted for internal proof, not production signing; no credentials, APKs or cumulative HTML distributed."
+          "Optimized Windows installer actual hosted install/runtime/uninstall PASS; no version upgrade, physical hardware or offline WebView2 bootstrap on clean machine proof.",
+          "Android optimized non-debug APK build/audit/install/launch PASS; previous runtime locator defect, corrected actual balance and same-version reinstall proof pending. Debug vs optimized release size not isolated profile comparison.",
+          "Local exact engine progression and asset census PASS; genuine standalone file-origin hosted test pending. Physical power-loss, physical devices, OS file picker/download and cross-version updates not verified.",
+          "Apple compile feasibility only. Ephemeral CI signing is not commercial signing; no public release/spending authority. No cumulative HTML or native binaries distributed."
         ]
       }
     }
   },
-  "active_substep": "APP-05 optimized native packaging and cumulative regression",
-  "next_action": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+  "active_substep": "APP-05 final Android non-debug runtime and standalone file-origin regression",
+  "next_action": "Inspect exact Android non-debug retry 47867695736 and hosted file-origin/cumulative run 47867784928. If both pass, reconcile remaining same-version reinstall versus true version upgrade and OS file-transfer limits, final technical gate and owner handoff. Do not distribute cumulative HTML until APP-05 technical completion; release/signing authority separate.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 16,
+    "continue_turns": 17,
     "stall_nudges": 0,
-    "material_progress_seq": 18,
-    "progress_at_last_owner_command": 17,
+    "material_progress_seq": 19,
+    "progress_at_last_owner_command": 18,
     "no_progress_cycles": 0,
-    "last_material_progress": "Apple iOS ARM64 simulator actual build PASS, macOS build PASS. APP-05 optimized Windows install and Android non-debug release proof dispatched; local cumulative UI, advanced and accessibility regressions PASS with simulated storage limitation. No cumulative HTML delivered.",
+    "last_material_progress": "Optimized Windows actual install/runtime/uninstall PASS; 6.85 MB executable, 1.87 MB installer. Android dual non-debug APK audit/launch PASS, ARM64 8.20 MB x86-64 8.61 MB; runtime locator corrected and exact 25→33 local touch verified. Fresh full engine 128 operations/14 realities and coverage PASS. Hosted final proofs active. No cumulative HTML delivered.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
