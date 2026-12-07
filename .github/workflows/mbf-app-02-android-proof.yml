@@ -1,4 +1,4 @@
-name: MBF APP 02 Android native source-only proof
+name: MBF APP 02 Android explicit SDK bootstrap proof
 on:
   push:
     branches: [work/mbf-app-02-source]
@@ -7,13 +7,15 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 50
     defaults:
       run:
         shell: bash
         working-directory: evidence/mbf/04c-native-proof
     env:
       NDK_VERSION: '28.2.13676358'
+      CMDLINE_TOOLS_BUILD: '15859902'
+      CMDLINE_TOOLS_SHA256: '4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583'
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
@@ -197,9 +199,35 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
-          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "emulator" "system-images;android-35;google_apis;x86_64"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          # Do not assume the hosted image includes Android tools or environment variables.
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$RUNNER_TEMP/android-sdk}}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          tools_root="$ANDROID_HOME/cmdline-tools/$CMDLINE_TOOLS_BUILD"
+          if [[ ! -x "$tools_root/bin/sdkmanager" ]]; then
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            tmp="$(mktemp -d)"
+            curl --fail --location --retry 3 --proto '=https' "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_BUILD}_latest.zip" -o "$tmp/tools.zip"
+            echo "$CMDLINE_TOOLS_SHA256  $tmp/tools.zip" | sha256sum -c -
+            unzip -q "$tmp/tools.zip" -d "$tmp/unpacked"
+            test -x "$tmp/unpacked/cmdline-tools/bin/sdkmanager"
+            mv "$tmp/unpacked/cmdline-tools" "$tools_root"
+            rm -rf "$tmp"
+          fi
+          export PATH="$tools_root/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          { echo "ANDROID_HOME=$ANDROID_HOME"; echo "ANDROID_SDK_ROOT=$ANDROID_HOME"; echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION"; echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION"; } >> "$GITHUB_ENV"
+          printf '%s\n' "$tools_root/bin" "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+          sdkmanager --sdk_root="$ANDROID_HOME" --version | tee mbf_app02_work/android-sdk-version.log
+          # CI SDK installation uses the standard Android development SDK license workflow.
+          # Keep sdkmanager's actual exit status; yes can exit with SIGPIPE.
+          set +o pipefail
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses > mbf_app02_work/android-sdk-licenses.log 2>&1
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          test "$license_status" -eq 0
+          sdkmanager --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "emulator" "system-images;android-35;google_apis;x86_64" 2>&1 | tee mbf_app02_work/android-sdk-install.log
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -x "$ANDROID_HOME/emulator/emulator"
+          test -d "$ANDROID_HOME/ndk/$NDK_VERSION"
           rustup toolchain install 1.100.1 --profile minimal
           rustup override set 1.100.1
           rustup target add aarch64-linux-android x86_64-linux-android
