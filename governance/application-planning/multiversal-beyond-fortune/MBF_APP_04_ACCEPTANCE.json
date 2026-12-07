@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-04",
-  "status": "source_and_workflow_prepared_not_activated",
+  "status": "activated_credential_free_apple_feasibility_builds_pending",
   "scope": "Optional Apple build feasibility following APP-03 technical acceptance, not distribution. Standard public-repository macOS ARM64 hosted runner; no developer account or signing secrets.",
   "source": {
     "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
@@ -35,5 +35,15 @@
     "Apple program membership listed by Apple as US$99/year; not authorized or required for this credential-free feasibility test.",
     "Apple user-facing packaging and signing require separate owner decision."
   ],
-  "next": "Activate only after corrected Android APP-03 runtime passes. Reconcile actual Mac/iOS compile results and note limitations; do not produce cumulative HTML until APP-05."
+  "next": "Inspect exact Apple matrix run 47861304860; verify actual build output and identify any unsupported targets or genuine tooling blockers. If Apple feasibility established or bounded limitations documented, select APP-05 final cumulative verification and packaging without spending/signing authority.",
+  "verification": {
+    "run_id": 47861304860,
+    "status": "in_progress",
+    "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
+    "targets": [
+      "macos ARM64",
+      "iOS ARM64 simulator"
+    ],
+    "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred."
+  }
 }

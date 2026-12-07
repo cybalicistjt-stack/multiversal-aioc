@@ -75,3 +75,7 @@ Windows retry 47857294356 compiled with exact assets/lock and passed 4/4 Rust di
 
 ## APP-03 Windows runtime PASS; APP-04 Apple preparation
 Run 47858998754 PASS, including 4/4 native filesystem/security tests, trusted input, 8 CR, v26 export, reload/CSP and closed-app native journal relaunch persistence. Executable 9,535,488 bytes, installer 2,300,366 bytes. Corrected Android run 47858998764 remains active. Apple-only config checks 3/3 PASS on exact APP-03 configuration; staged credential-free macOS ARM64 and iOS simulator feasibility matrix commit 8712ce8d8151902b157aa445383cdede8f67aed5. No Apple native compilation or runtime claimed until activated after APP-03 Android PASS. No paid service/signing/release authority. APP-05 cumulative HTML gate unchanged.
+
+
+## APP-03 technical acceptance and APP-04 activation
+Corrected Android run 47858998764 PASS, dual debug APK audit, actual offline trusted touch, earned credits, v26 export, background/resume and force-stop native journal recovery. ARM64 126,825,761 bytes; x86-64 127,293,966 bytes. Together with Windows 47858998754 PASS, APP-03 native runtime gate is technically satisfied. Physical devices, power-loss and installer/update/OS file picker acceptance remain unverified. Apple feasibility activated at prepared source commit 8712ce8d8151902b157aa445383cdede8f67aed5, matrix run 47861304860 pending macOS ARM64 and iOS simulator builds, without developer credentials or distribution/signing/spending authority. No cumulative HTML before APP-05.
