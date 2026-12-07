@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "onb03_local_accessibility_verified_native_pending",
+      "status": "onb03_technical_native_verified_owner_acceptance_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -214,7 +214,7 @@
       },
       "onb03": {
         "cycle": "MBF-ONB-03",
-        "status": "local_accessibility_verified_native_ci_pending",
+        "status": "technical_native_verified_owner_acceptance_pending",
         "delivery_policy": {
           "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
           "issued": "2026-12-07",
@@ -263,15 +263,28 @@
           "zero_network_requests": true,
           "native_ci": {
             "run_id": 47835151119,
-            "status": "pending",
-            "scope": "actual file:// persistence, keyboard regression and original full progression on internal build; source/log artifacts only"
+            "status": "PASS",
+            "scope": "actual file:// persistence, keyboard regression and original full progression on internal build; source/log artifacts only",
+            "artifact_id": 16065449285,
+            "artifact_digest": "sha256:d93a290ab55a0ddc0ea37de1d45a593d2766ec9c1824e5c8b14400dbd9ce5c30",
+            "native_viewports": 5,
+            "real_file_reload": true,
+            "full_progression": {
+              "owned": 128,
+              "realities": 14,
+              "research": 3,
+              "ascension": 2,
+              "legacy_mask": 7,
+              "elapsed_ms": 849616000
+            },
+            "artifact_contains_html": false
           }
         },
         "limitations": [
           "Local Chromium blocks file and HTTP navigation; local reload uses storage shim. Real browser zoom not measured; root text 200% and smaller equivalent viewport tested. No physical mobile, assistive technology, actual safe-area hardware, or owner acceptance claimed.",
           "No public release, paid service, signing or commercial rights clearance."
         ],
-        "next": "Reconcile exact native CI result; then APP-01 private shell feasibility and Windows build. Preserve delivery gate."
+        "next": "APP-01 private shared shell and Windows target, source-only until APP-05; owner acceptance remains pending."
       },
       "delivery_policy": {
         "owner_directive": "Continue; don't produce a cumulative HTML tester until APP-05 is complete.",
@@ -283,8 +296,8 @@
       }
     }
   },
-  "active_substep": "ONB-03 native proof reconciliation and APP-01 handoff",
-  "next_action": "Inspect native proof run 47835151119, remediate if needed, then APP-01 source-only private shell and Windows target. Do not produce/deliver a cumulative HTML tester until APP-05 complete. No release or spend authorization.",
+  "active_substep": "APP-01 shared private native shell and Windows target",
+  "next_action": "Continue APP-01 private source and build feasibility from exact ONB-03 source. No cumulative HTML tester until APP-05 complete. No public release, paid service or signing authority.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
@@ -293,7 +306,7 @@
     "material_progress_seq": 4,
     "progress_at_last_owner_command": 3,
     "no_progress_cycles": 0,
-    "last_material_progress": "ONB-03 source patch archived; five keyboard/viewport checks, three 200% root-text checks, nine real UI game clears and 18 advanced cue regressions pass. Native CI pending. Owner explicitly withholds cumulative HTML delivery until APP-05.",
+    "last_material_progress": "ONB-03 technical native proof passed, all 5 viewport cases, full progression 128 operations/14 realities, source-only artifacts verified. APP-01 next; cumulative HTML withheld until APP-05.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
