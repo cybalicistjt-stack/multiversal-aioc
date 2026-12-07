@@ -200,6 +200,8 @@ jobs:
           sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "emulator" "system-images;android-35;google_apis;x86_64"
           echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup override set 1.100.1
           rustup target add aarch64-linux-android x86_64-linux-android
           { rustc -vV; rustup target list --installed; java -version; node -v; sdkmanager --list_installed; } 2>&1 | tee mbf_app02_work/android-toolchain.log
       - name: Generate Android project and compile debug APKs for both ABIs
@@ -251,7 +253,7 @@ jobs:
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
-          adb shell dumpsys webviewupdate | head -n 35 | tee mbf_app02_work/android-webview.log
+          adb shell dumpsys webviewupdate | sed -n '1,35p' | tee mbf_app02_work/android-webview.log
           python mbf_app02_direct_work/android_direct.py "$(cat mbf_app02_work/emulator-apk-path.txt)" 2>&1 | tee mbf_app02_work/android-smoke.log
       - uses: actions/upload-artifact@v4
         if: always()
@@ -260,6 +262,7 @@ jobs:
           path: |
             evidence/mbf/04c-native-proof/mbf_app02_work/*.log
             evidence/mbf/04c-native-proof/mbf_app02_work/android-size.json
+            evidence/mbf/04c-native-proof/.internal/emulator.log
             evidence/mbf/04c-native-proof/mbf_app01_work/package-lock.json
             evidence/mbf/04c-native-proof/mbf_app01_work/src-tauri/Cargo.lock
           if-no-files-found: warn
