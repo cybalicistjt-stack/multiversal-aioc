@@ -142,7 +142,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "APP05_R1_private_delivered_owner_retest_pending",
+      "status": "APP05_R2_private_delivered_owner_retest_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1639,24 +1639,77 @@
             "limitations": "Full policy first reality actually earlier after altered spending order; starter comparisons separately controlled. Browser storage simulated, no refreshed native build, no human approval. Patch and tests privately bundled, not committed to public repository."
           },
           "decision": "Owner retest required; no release or native rebuilding authority inferred."
+        },
+        "owner_playtest_revision_r2": {
+          "cycle": "MBF-APP05-R2",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Progression still too fast; parallel industry and reality income collapses motivation",
+            "Choose starting reality and industry; unlock order controls economy rather than theme",
+            "Vertical industry growth easier than horizontal expansion, which is easier than reality expansion",
+            "Generic inherent storyline"
+          ],
+          "baseline_sha256": "d1afc12a6900019c77137bbb3a0e31f0dc80e7c74758f38dd07e5e1a1cc38c86",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R2.html",
+              "bytes": 705371,
+              "sha256": "46dd022eece12ac527ee8e08dbefd9d8bb928df2353a4ec5c70476fb843e46cc"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R2_Private_Playtest.zip",
+              "bytes": 342040,
+              "sha256": "6ceceedc01e4c5993bf863799be6c5f94ec1ff3814846970485e3a87a20ed1bb"
+            }
+          ],
+          "economy": {
+            "starting_capital": 25,
+            "starting_businesses": 1,
+            "standard_founder_job_ms": 24000,
+            "starting_reward": 8,
+            "first_operation_base_price": 25,
+            "first_operation_reward": "R*(7+I)",
+            "unit_cost_scale": "R^2*I",
+            "operation_capacity": "5 + 5 per 10 completed minutes",
+            "manager_gate": "5 historical units, 5 completed minutes; R1 ascending prices retained",
+            "industry_charter": "12000*R^2*(I-1) + first unit; previous industry 15 historical starter units and 60*(I-1) minutes capped at 480; local earnings >= twice charter",
+            "reality_charter": "500000*(R-1)^3; latest reality 3 industries with 25 historical starter units and 360 completed minutes each; local earnings >= twice charter; one selected founding industry in new reality",
+            "story": "Six generic milestone-driven chapters; chronological journal, current goal and persistent highest chapter."
+          },
+          "save_version": 28,
+          "save_compatibility": "Actual v27 imports preserve original economy/jobs/treasury. Start a new ordered campaign for R2; no destructive automatic migration.",
+          "verification": {
+            "focused": "6/6 engine groups including 224 start combinations, 15 second industry choices, shared cash cannot bypass local gates, observed RED then GREEN for core APIs, capacity and industry ordinal",
+            "additional": "4/4 actual legacy v27, prestige/restructure retired accounting, pending reward and tamper rejection",
+            "browser": "3 viewports 320/390/1440, plus actual industry/reality charter clicks, scroll regression and persistent story at 390/1440; simulated localStorage due container navigation policy",
+            "simulation": "Two theme orders traversed 14 realities with identical milestones/accounting, 3 first-operation industries per region developed to 25 units; first manager 816000ms, first industry 1.010h, third 3.017h, second reality 9.023h, third 31.027h, reality14 4098.19h; deliberately modest strategy, not predicted player duration or all-operation completion.",
+            "package": "Reconstruction from R1 byte identical; ZIP manifest and integrity verified."
+          },
+          "limitations": [
+            "Pacing numeric choices are provisional owner-playtest values",
+            "Full ordered-mode 128-operation and all nine arcade regression not rerun",
+            "Local storage simulated; native Windows/Android packages not rebuilt",
+            "No publication or release approval; source patch/tests in private ZIP"
+          ],
+          "decision": "Owner retest required; no release authority inferred."
         }
       }
     }
   },
-  "active_substep": "APP05-R1 owner feedback changes verified locally and privately delivered; owner retest",
-  "next_action": "Owner retest APP05-R1; decide whether further pacing changes needed. Preserve old saves; v27 export not backward compatible. Native packages still APP05 baseline, not R1. No public release. Canonical checkpoint pending protected-main integration.",
+  "active_substep": "APP05-R2 ordered economy and storyline private candidate delivered; owner playtest",
+  "next_action": "Owner playtest R2 new ordered campaign; tune pacing based on human feedback; legacy saves preserved. Full ordered-mode advanced regression and native rebuild before release. Canonical checkpoint PR unmerged.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 24,
+    "material_progress_seq": 25,
     "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 24,
-      "kind": "owner_feedback_revision",
-      "evidence": "APP05-R1 exact private HTML and source/test ZIP, focused red/green and complete simulated progression evidence; native package regression not rerun."
+      "seq": 25,
+      "kind": "owner_feedback_ordered_progression_rework",
+      "evidence": "Private exact APP05-R2 HTML and ZIP; 224 start combinations, 14 reality traversal in two orders, local charter gates, persistent generic story, scroll and save regressions; full advanced/native regression not rerun."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
