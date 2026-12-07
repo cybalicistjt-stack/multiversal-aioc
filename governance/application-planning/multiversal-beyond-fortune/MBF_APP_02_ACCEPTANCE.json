@@ -1,5 +1,5 @@
 {
-  "status": "activated_native_build_and_emulator_pending",
+  "status": "technical_native_android_verified_owner_acceptance_pending",
   "commit": "c067d8eebdf9b3b26271822b0672b562b7e020dd",
   "path": "evidence/mbf/04c-native-proof/mbf_app02_overlay.tar.gz",
   "sha256": "75e13782715d763ede18f9cec545971e7f6931a68b2ad375b57790d0da02e6f4",
@@ -14,7 +14,12 @@
   "minSdk_config": 24,
   "debug_package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
   "source_scope": "Android config overlay, isolated CI debugging, APK signature/ABI/permissions/manifest audit, actual offline touch/relaunch smoke script. Shared game and Rust unchanged.",
-  "limitations": "No Android SDK/emulator in local environment; APK compilation, manifest verification and emulator tests not executed. APP-02 not selected until APP-01 runtime proof passes.",
+  "limitations": [
+    "Debug APKs approximately 126 MB; release optimization and non-debug signing/packaging deferred to APP-05.",
+    "Installed x86-64 emulator API35 tested; physical ARM64 device and Android 7.0 runtime not verified.",
+    "Manifest retains INTERNET permission for WebView; offline runtime proven, no local-network permission. No public release or signing authority.",
+    "Existing WebView localStorage persistence verified; durable native file adapter pending APP-03."
+  ],
   "workflow_commit": "5d23b5e9d88069e74c43818462f9d77095baf956",
   "workflow_path": ".github/workflows/mbf-app-02-android-proof.yml",
   "preparation_branch": "work/mbf-app-02-preparation",
@@ -39,7 +44,7 @@
   },
   "cycle": "MBF-APP-02",
   "source": {
-    "commit": "af7084686096e7529c67301b8c55e9108407c1bb",
+    "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
     "branch": "work/mbf-app-02-source",
     "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
     "prepared_commit": "5d23b5e9d88069e74c43818462f9d77095baf956"
@@ -47,11 +52,106 @@
   "verification": {
     "native_android": {
       "run_id": 47847904334,
-      "status": "in_progress",
+      "status": "completed_failure_sdk_setup",
       "secondary_activation_run": 47847782043,
-      "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs."
+      "secondary_note": "Branch creation also triggered a run before toolchain pin update. Prefer the exact updated head's proof; do not launch further duplicate jobs.",
+      "artifact_id": 16072239066,
+      "artifact_digest": "sha256:1679b734c41a5cddf42203af126dcd3b3496b2cee52a3b0a39e21147295847ee",
+      "failure": "sdkmanager: command not found (exit 127) on ubuntu-24.04; verified from job 146728494548 logs. No APK compilation attempted.",
+      "verified_steps": [
+        "checkout",
+        "Python, Node and Java setup",
+        "exact ONB-03 source reconstruction and Android config contracts"
+      ],
+      "secondary_activation_run_status": "completed_failure"
     },
-    "local_mobile_emulation": "previous PASS, not actual Android proof"
+    "local_mobile_emulation": "previous PASS, not actual Android proof",
+    "sdk_retry": {
+      "run_id": 47848815830,
+      "status": "completed_failure_apk_audit",
+      "commit": "15b851f21ffdbbf2a0d6abadce6e51d0986388c0",
+      "workflow": ".github/workflows/mbf-app-02-android-proof.yml",
+      "source_readback": true,
+      "remediation": "Explicit SDK root and PATH bootstrap; official Android command-line tools pinned to build 15859902 with SHA-256 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583; standard CI SDK license setup, explicit sdkmanager path, installation logs and existence checks for adb, emulator and NDK; preserve Rust 1.100.1 and unchanged production source.",
+      "verified_steps": [
+        "exact ONB-03 reconstruction",
+        "SDK and NDK installation",
+        "Rust Android targets installed",
+        "both ARM64 and x86-64 debug APKs compiled",
+        "dependency locks preserved"
+      ],
+      "source_reference": "https://developer.android.com/studio/index.md",
+      "limitations": "Actual SDK installation, APK compilation, signature/ABI audit and emulator runtime pending; no package delivered.",
+      "artifact_id": 16072839823,
+      "artifact_digest": "sha256:77d6d5d034385d3d5e2d928c1811bee90aff6dd12aa6bfd800efd3383f693f82",
+      "apk_paths": [
+        "app-arm64-debug.apk",
+        "app-x86_64-debug.apk"
+      ],
+      "observed_first_apk": {
+        "package": "com.newcaledoniagroup.multiversal.beyondfortune.debug",
+        "version": "0.1.0",
+        "min_sdk": 24,
+        "target_sdk": 37,
+        "compile_sdk": 37,
+        "permissions": [
+          "android.permission.INTERNET",
+          "android.permission.ACCESS_LOCAL_NETWORK",
+          "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        ]
+      },
+      "failure": "AAPT2 badging uses minSdkVersion, but audit searched for case-sensitive sdkVersion; first APK also declared ACCESS_LOCAL_NETWORK, not allowed. Full signature/ABI/manifest audit and emulator not executed."
+    },
+    "manifest_retry": {
+      "run_id": 47851035032,
+      "status": "PASS",
+      "commit": "a7d4c579efa7098ae1d685dbc605f4307011ef1f",
+      "source_path": "evidence/mbf/04c-native-proof/mbf_app02_auditpatch.tar.gz",
+      "sha256": "29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906",
+      "exact_blob_readback": true,
+      "local_contract_red": "2 expected failures: new minSdkVersion syntax and absent manifest removal rule",
+      "local_contract_green": "5/5 pass: old/new SDK syntax, wrong SDK rejection, unwanted permission rejection and idempotent manifest removal",
+      "scope": "Preserve minSdk24, parse both exact SDK field names and fail on conflicting versions; check permission outputs from both badging and permissions dumps; suppress unnecessary ACCESS_LOCAL_NETWORK via manifest merger tools:node=remove; original permissions allowlist unchanged. Rebuild and audit actual split APKs and verify installed offline emulator. Android generated manifest changed only; core shell and game untouched.",
+      "references": [
+        "https://android.googlesource.com/platform/frameworks/base/+/d228691c8c4e",
+        "https://developer.android.com/build/manage-manifests",
+        "https://developer.android.com/privacy-and-security/local-network-permission"
+      ],
+      "limitations": "Local tests exercise actual audit script against simulated Android tooling output; no actual APK signature or merged-manifest acceptance inferred. No measured APK sizes yet. Internet manifest permission retained, CSP still connect-src none; actual offline runtime must pass.",
+      "artifact_id": 16073602941,
+      "artifact_digest": "sha256:65bc7ccd309fffade60ba0d62b080025b0e1345cd66f614a971ef772b27b3fd6",
+      "verified_steps": [
+        "exact ONB-03 reconstruction",
+        "SDK/NDK/Rust targets",
+        "five audit contracts",
+        "restricted manifest",
+        "two debug APK builds",
+        "signature, package, ABI, SDK and permissions audit",
+        "installed x86_64 API35 emulator offline trusted touch",
+        "earned credits",
+        "v26 export",
+        "background/resume",
+        "force-stop offline relaunch persistence"
+      ],
+      "sizes": [
+        {
+          "name": "app-arm64-debug.apk",
+          "bytes": 125943297,
+          "sha256": "2082fb60bfb74b6c2b0297e1031cba551ce2fac9a78db98e6930823f5d45f0f5"
+        },
+        {
+          "name": "app-x86_64-debug.apk",
+          "bytes": 126416878,
+          "sha256": "72b9163ecbf6474c4a8f7c4b8ae44594200510d824ec03603695f023df2d5518"
+        }
+      ],
+      "permissions": [
+        "android.permission.INTERNET",
+        "com.newcaledoniagroup.multiversal.beyondfortune.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "local_network_permission": false,
+      "artifact_contains_apk_or_html": false
+    }
   },
   "toolchain": {
     "runner": "ubuntu-24.04",
@@ -65,5 +165,5 @@
       "x86_64-linux-android"
     ]
   },
-  "next": "Inspect exact Android run 47847904334; remediate any failed stage and verify both APKs and offline emulator smoke. APP-03 after Android runtime acceptance. No cumulative HTML until APP-05."
+  "next": "APP-03 native persistence, durable recovery and portable save transfer"
 }

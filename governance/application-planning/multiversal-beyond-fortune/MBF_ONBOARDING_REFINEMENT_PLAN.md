@@ -51,3 +51,15 @@ Run 47841957257 located `https://tauri.localhost/`, loaded MBF/MBFSaves, display
 
 ## APP-01 technical Windows acceptance and APP-02 activation
 Run 47846079913 PASS: exact game origin, real trusted Enter click, 8 CR, v26 save export, reload, CSP and closed-app relaunch persistence. Executable 9,339,904 bytes; NSIS installer 2,250,118 bytes. Artifact 16072360751 contains logs and dependency locks only. Hosted Windows proof, no physical-device/installation acceptance. APP-02 activated from prepared direct touch harness; exact head af7084686096e7529c67301b8c55e9108407c1bb with Rust 1.100.1 and emulator diagnostics, run 47847904334 pending. Branch creation triggered earlier run 47847782043; prefer updated head. No cumulative HTML before APP-05; no public release/spending/signing authority.
+
+
+## APP-02 SDK bootstrap reconciliation
+Runs 47847782043 and 47847904334 failed during SDK setup, before APK compilation. Exact head 47847904334 logs show `sdkmanager: command not found` (exit 127). Game reconstruction passed. Remediation commit 15b851f21ffdbbf2a0d6abadce6e51d0986388c0 pins official command-line tools build 15859902 and published SHA-256, establishes Android SDK root/PATH, runs standard CI SDK setup and retains install diagnostics, validates required tools. Retry 47848815830 pending. Production source unchanged. APP-03 remains gated by native Android runtime acceptance. No HTML or binary distribution.
+
+
+## APP-02 compilation and manifest audit reconciliation
+SDK bootstrap run 47848815830 successfully installed Android tooling, compiled ARM64 and x86-64 debug APKs, and preserved dependency locks. Audit failed before signature validation on AAPT2's newer `minSdkVersion` label (observed 24, compile/target 37). First APK additionally declared `ACCESS_LOCAL_NETWORK`, which is outside the original allowlist. Patch commit a7d4c579efa7098ae1d685dbc605f4307011ef1f corrects strict SDK parsing and removes the unwanted declaration via Android manifest merger; 5/5 local contract checks passed, with actual compiled APK audit and emulator run 47851035032 pending. Core game and native shell unchanged; no cumulative tester or binary distributed.
+
+
+## APP-02 technical Android acceptance
+Run 47851035032 PASS: both debug APKs built and passed ABI, package, SDK, manifest and signature audit. Local-network permission absent; only INTERNET and dynamic receiver permission remain. ARM64 125,943,297 bytes; x86-64 126,416,878 bytes. Actual installed API35 x86-64 emulator passed offline trusted touch, earned credits, v26 export, background/resume and force-stop relaunch persistence. Artifact 16073602941 source/logs only. Debug package sizes not release estimates; physical ARM64 device and Android 7.0 runtime remain untested. APP-03 selected; no cumulative HTML until APP-05.
