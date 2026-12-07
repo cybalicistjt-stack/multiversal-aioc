@@ -1,0 +1,49 @@
+{
+  "cycle": "MBF-APP-04",
+  "status": "activated_credential_free_apple_feasibility_builds_pending",
+  "scope": "Optional Apple build feasibility following APP-03 technical acceptance, not distribution. Standard public-repository macOS ARM64 hosted runner; no developer account or signing secrets.",
+  "source": {
+    "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
+    "branch": "work/mbf-app-04-preparation",
+    "path": "evidence/mbf/04c-native-proof/mbf_app04_preparation.tar.gz",
+    "sha256": "f03a4bf71b9d5d3e51394310e24d1270fe53157247381639c9c8859d6e81eeb7",
+    "workflow": ".github/workflows/mbf-app-04-apple-proof.yml",
+    "activation_branch": "work/mbf-app-04-source",
+    "archive_and_workflow_readback_exact": true
+  },
+  "local_contract": {
+    "status": "PASS",
+    "tests": 3,
+    "failures": 0,
+    "scope": "Existing APP-03 source config; Apple-only overlays idempotent and common config/ACL byte-identical; expanded IPC rejected; unexpected preexisting overlay rejected. Python syntax pass. Tests-after configuration checks, not red-green."
+  },
+  "planned_proof": {
+    "macos": "macos-15 ARM64, Rust 1.100.1, exact source reconstruction and locks, four native Rust disk/security tests, local unsigned app bundle and executable/bundle size/architecture audit.",
+    "ios": "Xcode and Rust ARM64 simulator target; generated project, debug simulator compile, no signing credentials/provisioning, check CFBundleIdentifier and iPhoneSimulator platform, measure bundle. No actual simulator launch or gameplay yet.",
+    "no_cost": "Standard hosted runners for public repository; no enrollment, purchase or signing keys."
+  },
+  "references": [
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "https://v2.tauri.app/start/prerequisites/",
+    "https://v2.tauri.app/reference/cli/",
+    "https://v2.tauri.app/distribute/sign/ios/",
+    "https://v2.tauri.app/distribute/sign/macos/",
+    "https://developer.apple.com/programs/whats-included"
+  ],
+  "limitations": [
+    "Workflow not yet activated; no actual macOS/Xcode build or Apple runtime verified. No Intel Mac target, physical iPhone or iPad, older OS compatibility or signed distribution proof.",
+    "Apple program membership listed by Apple as US$99/year; not authorized or required for this credential-free feasibility test.",
+    "Apple user-facing packaging and signing require separate owner decision."
+  ],
+  "next": "Inspect exact Apple matrix run 47861304860; verify actual build output and identify any unsupported targets or genuine tooling blockers. If Apple feasibility established or bounded limitations documented, select APP-05 final cumulative verification and packaging without spending/signing authority.",
+  "verification": {
+    "run_id": 47861304860,
+    "status": "in_progress",
+    "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
+    "targets": [
+      "macos ARM64",
+      "iOS ARM64 simulator"
+    ],
+    "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred."
+  }
+}

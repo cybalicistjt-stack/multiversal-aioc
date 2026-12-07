@@ -1,6 +1,6 @@
 {
   "cycle": "MBF-APP-03",
-  "status": "native_disk_tests_pass_dual_platform_preference_fix_pending",
+  "status": "technical_native_windows_android_journal_verified_owner_acceptance_pending",
   "source": {
     "commit": "87a6f8341ec5dc21059b3b993547e00392650c82",
     "branch": "work/mbf-app-03-source",
@@ -90,19 +90,72 @@
       "local_green": "exit 0: trusted keyboard, coach preference saved, native earnings 8 CR, v26 export; reopen with preserved browser preferences but empty browser gameplay save, no repeated start tutorial; confirmed reset/import, corruption blocks overwrite. Local Chromium with simulated IPC.",
       "windows": {
         "run_id": 47858998754,
-        "status": "in_progress"
+        "status": "PASS",
+        "artifact_id": 16078685432,
+        "artifact_digest": "sha256:cf5f9d84bebe1bbc72ced9f70814430b53e677d42a8271ba3e92965904a5561d",
+        "verified_steps": [
+          "exact APP-03 asset and dependency locks",
+          "4/4 native Rust filesystem and navigation tests",
+          "actual Windows release and NSIS build",
+          "trusted Enter click",
+          "tutorial completion",
+          "8 CR earned",
+          "v26 portable export",
+          "real WebView2 reload and CSP",
+          "closed-app native journal relaunch persistence"
+        ],
+        "sizes": [
+          {
+            "name": "executable",
+            "bytes": 9535488,
+            "sha256": "6cc34d125ce0e3b434e83b1749ec559f416d0f90009db72908ce8e6ea4060cc8"
+          },
+          {
+            "name": "NSIS installer",
+            "bytes": 2300366,
+            "sha256": "78bd1885a8866e8fb917ce2e1d53fd2782392307fefb88485fa445d0fad436ce"
+          }
+        ],
+        "hosted_windows": true,
+        "physical_hardware": false
       },
       "android": {
         "run_id": 47858998764,
-        "status": "in_progress"
+        "status": "PASS",
+        "artifact_id": 16077107913,
+        "artifact_digest": "sha256:a7ad15284b1e6f8078d2c9a18113e131a997282a556635027767f989414d44d7",
+        "verified_steps": [
+          "exact corrected source and dependency locks",
+          "SDK/NDK and Rust targets",
+          "dual ABI debug APK compilation",
+          "APK ABI/package/manifest/signature audit",
+          "actual installed x86-64 API35 emulator offline trusted touch",
+          "earned credits",
+          "portable v26 save export",
+          "background/resume",
+          "force-stop offline native journal relaunch persistence"
+        ],
+        "sizes": [
+          {
+            "name": "app-arm64-debug.apk",
+            "bytes": 126825761,
+            "sha256": "c588c4d2b426c199ae1df74900433ca537deeb1f4e941be7ec2bde1a7b70d751"
+          },
+          {
+            "name": "app-x86_64-debug.apk",
+            "bytes": 127293966,
+            "sha256": "54b85b198aaa49f45348260d6b796cae54cb059091bf8d04a4b40bc16327ca18"
+          }
+        ],
+        "physical_device": false
       }
     }
   },
   "limitations": [
-    "Native Windows Rust disk tests passed 4/4. Both native builds and Android audit passed, but prior native runtime failed due actual UI preference integration defect; local correction passes, native reruns pending.",
-    "Local UI test uses simulated IPC and persistent preference shim; physical sudden power-loss and hardware testing not established.",
-    "Portable JSON export verified locally; mobile OS download UI and installer update testing pending.",
-    "No cumulative HTML, executable or APK distributed; no release, signing or spending."
+    "Hosted Windows and installed Android emulator runtime passed; no physical-device, sudden power-loss, actual Windows installer/update, mobile OS file picker/download verification.",
+    "Native journal integrity and fallback tested on Windows actual filesystem; Android offline force-stop/relaunch proof. Physical power-cut durability not established.",
+    "Debug Android APK sizes are not release distribution estimates; optimize APP-05.",
+    "No signing, paid services, public release or owner acceptance implied; no cumulative HTML delivered before APP-05."
   ],
-  "next": "Reconcile corrected dual native runs 47858998754 (Windows) and 47858998764 (Android). Require actual gameplay/export/reload/relaunch with native journal and persistent tutorial completion; APP-04 only after native verification. No cumulative HTML before APP-05."
+  "next": "APP-04 optional Apple compile feasibility"
 }
