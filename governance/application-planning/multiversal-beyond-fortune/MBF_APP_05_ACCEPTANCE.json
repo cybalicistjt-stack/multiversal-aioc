@@ -1,0 +1,26 @@
+{
+  "cycle": "MBF-APP-05",
+  "status": "release_size_profile_and_measurement_prepared_not_activated",
+  "source": {
+    "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
+    "branch": "work/mbf-app-05-preparation",
+    "path": "evidence/mbf/04c-native-proof/mbf_app05_preparation.tar.gz",
+    "sha256": "dd29754eb9a16497a051533e9645acd8a1b76491672ac0c298cf09997feba2f3",
+    "exact_blob_readback": true
+  },
+  "profile": {
+    "opt-level": "s",
+    "lto": "thin",
+    "codegen-units": 1,
+    "strip": "symbols",
+    "panic_strategy": "unchanged"
+  },
+  "verification": {
+    "local_red": "3 expected not-implemented assertion failures",
+    "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
+    "actual_release_compile": false,
+    "actual_apk_measurement": false
+  },
+  "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
+  "next": "After APP-04 reconcile, build actual candidate release APKs, audit and measure; preserve existing native/HTML gameplay regression, install/update and portable transfer gates. No commercial signing or release authority. No cumulative HTML delivered until APP-05 completes."
+}

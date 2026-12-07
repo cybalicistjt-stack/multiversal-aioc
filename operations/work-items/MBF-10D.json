@@ -118,7 +118,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app03_native_windows_android_verified_app04_active",
+      "status": "app04_macos_verified_ios_retry_app05_prepared",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1094,7 +1094,7 @@
       },
       "app04_preparation": {
         "cycle": "MBF-APP-04",
-        "status": "activated_credential_free_apple_feasibility_builds_pending",
+        "status": "macos_arm64_build_and_disk_tests_verified_ios_retry_pending",
         "scope": "Optional Apple build feasibility following APP-03 technical acceptance, not distribution. Standard public-repository macOS ARM64 hosted runner; no developer account or signing secrets.",
         "source": {
           "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
@@ -1125,11 +1125,12 @@
           "https://developer.apple.com/programs/whats-included"
         ],
         "limitations": [
-          "Workflow not yet activated; no actual macOS/Xcode build or Apple runtime verified. No Intel Mac target, physical iPhone or iPad, older OS compatibility or signed distribution proof.",
-          "Apple program membership listed by Apple as US$99/year; not authorized or required for this credential-free feasibility test.",
-          "Apple user-facing packaging and signing require separate owner decision."
+          "macOS ARM64 build and native disk tests PASS; Apple UI gameplay and persistence runtime not verified. Intel compatibility not verified; declared 10.13 metadata is not supported-OS proof.",
+          "iOS initial Xcode compile failed on Cargo CLI flag transport; corrected iOS-only build active.",
+          "No device signing, notarization, membership, spending, physical-device acceptance or public release.",
+          "No cumulative HTML tester or native package delivered."
         ],
-        "next": "Inspect exact Apple matrix run 47861304860; verify actual build output and identify any unsupported targets or genuine tooling blockers. If Apple feasibility established or bounded limitations documented, select APP-05 final cumulative verification and packaging without spending/signing authority.",
+        "next": "Inspect iOS-only retry 47861921040. Verify actual simulator artifact and lockfiles or reconcile actual failures. APP-05 may begin after optional Apple feasibility is reconciled; no cumulative HTML before APP-05 completion.",
         "verification": {
           "run_id": 47861304860,
           "status": "in_progress",
@@ -1138,12 +1139,59 @@
             "macos ARM64",
             "iOS ARM64 simulator"
           ],
-          "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred."
+          "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred.",
+          "macos": {
+            "run_id": 47861304860,
+            "job_id": 146775817082,
+            "status": "PASS",
+            "artifact_id": 16079517008,
+            "artifact_digest": "sha256:51640b2dd8521a30d7a7f4a78da0cca9fc8652a015bbd6b2472ab99b0fd07d80",
+            "verified_steps": [
+              "exact APP-03 reconstruction and dependency locks",
+              "Apple platform configuration tests",
+              "native Rust filesystem/security tests 4/4",
+              "actual optimized Rust compile",
+              "local unsigned macOS app bundle",
+              "CFBundleIdentifier audit",
+              "Mach-O 64-bit arm64"
+            ],
+            "executable_bytes": 11856848,
+            "executable_sha256": "6886f47b8f75f4087b178a3996107fa3159a4acd9033b19db031ac8f9f1e2267",
+            "bundle_bytes": 11958814,
+            "declared_minimum_system": "10.13",
+            "compatibility_note": "Metadata is not compatibility proof; Apple Silicon target requires Apple Silicon compatible macOS, and minimum OS must be reconciled before distribution.",
+            "runtime_ui": false,
+            "physical_hardware": false
+          },
+          "ios_initial": {
+            "run_id": 47861304860,
+            "job_id": 146775817692,
+            "status": "failed_rust_cli_argument_transport",
+            "artifact_id": 16077369223,
+            "artifact_digest": "sha256:68a3e159f153224a592b0b0e3feb3dbc820f0475496e7662b4ac616c05255492",
+            "verified_steps": [
+              "exact APP-03 source",
+              "Apple settings and icon setup",
+              "Xcode 16.4 simulator SDK 18.5",
+              "iOS project generation",
+              "Xcode Rust build phase reached"
+            ],
+            "failure": "Tauri forwarded arguments after -- to cargo build; unexpected argument CODE_SIGNING_ALLOWED=NO. Signing certificate warning was not the fatal error."
+          },
+          "ios_retry": {
+            "run_id": 47861921040,
+            "status": "in_progress",
+            "commit": "1ac6af7adfbf77ae895eb347f606cc19627c47b6",
+            "branch": "work/mbf-app-04-ios-retry",
+            "workflow": ".github/workflows/mbf-app-04-apple-proof.yml",
+            "scope": "iOS-only retry; remove Cargo signing flags, temporary XCODE_XCCONFIG_FILE with simulator-only CODE_SIGNING_ALLOWED and CODE_SIGNING_REQUIRED settings; audit generated simulator bundle in source build or fresh runner DerivedData. No production source or dependency changes.",
+            "reference": "https://v2.tauri.app/reference/cli/"
+          }
         }
       },
       "app04": {
         "cycle": "MBF-APP-04",
-        "status": "activated_credential_free_apple_feasibility_builds_pending",
+        "status": "macos_arm64_build_and_disk_tests_verified_ios_retry_pending",
         "scope": "Optional Apple build feasibility following APP-03 technical acceptance, not distribution. Standard public-repository macOS ARM64 hosted runner; no developer account or signing secrets.",
         "source": {
           "commit": "8712ce8d8151902b157aa445383cdede8f67aed5",
@@ -1174,11 +1222,12 @@
           "https://developer.apple.com/programs/whats-included"
         ],
         "limitations": [
-          "Workflow not yet activated; no actual macOS/Xcode build or Apple runtime verified. No Intel Mac target, physical iPhone or iPad, older OS compatibility or signed distribution proof.",
-          "Apple program membership listed by Apple as US$99/year; not authorized or required for this credential-free feasibility test.",
-          "Apple user-facing packaging and signing require separate owner decision."
+          "macOS ARM64 build and native disk tests PASS; Apple UI gameplay and persistence runtime not verified. Intel compatibility not verified; declared 10.13 metadata is not supported-OS proof.",
+          "iOS initial Xcode compile failed on Cargo CLI flag transport; corrected iOS-only build active.",
+          "No device signing, notarization, membership, spending, physical-device acceptance or public release.",
+          "No cumulative HTML tester or native package delivered."
         ],
-        "next": "Inspect exact Apple matrix run 47861304860; verify actual build output and identify any unsupported targets or genuine tooling blockers. If Apple feasibility established or bounded limitations documented, select APP-05 final cumulative verification and packaging without spending/signing authority.",
+        "next": "Inspect iOS-only retry 47861921040. Verify actual simulator artifact and lockfiles or reconcile actual failures. APP-05 may begin after optional Apple feasibility is reconciled; no cumulative HTML before APP-05 completion.",
         "verification": {
           "run_id": 47861304860,
           "status": "in_progress",
@@ -1187,22 +1236,95 @@
             "macos ARM64",
             "iOS ARM64 simulator"
           ],
-          "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred."
+          "scope": "Build feasibility and measured sizes only; macOS disk tests included. No Apple runtime interaction or device/signing acceptance inferred.",
+          "macos": {
+            "run_id": 47861304860,
+            "job_id": 146775817082,
+            "status": "PASS",
+            "artifact_id": 16079517008,
+            "artifact_digest": "sha256:51640b2dd8521a30d7a7f4a78da0cca9fc8652a015bbd6b2472ab99b0fd07d80",
+            "verified_steps": [
+              "exact APP-03 reconstruction and dependency locks",
+              "Apple platform configuration tests",
+              "native Rust filesystem/security tests 4/4",
+              "actual optimized Rust compile",
+              "local unsigned macOS app bundle",
+              "CFBundleIdentifier audit",
+              "Mach-O 64-bit arm64"
+            ],
+            "executable_bytes": 11856848,
+            "executable_sha256": "6886f47b8f75f4087b178a3996107fa3159a4acd9033b19db031ac8f9f1e2267",
+            "bundle_bytes": 11958814,
+            "declared_minimum_system": "10.13",
+            "compatibility_note": "Metadata is not compatibility proof; Apple Silicon target requires Apple Silicon compatible macOS, and minimum OS must be reconciled before distribution.",
+            "runtime_ui": false,
+            "physical_hardware": false
+          },
+          "ios_initial": {
+            "run_id": 47861304860,
+            "job_id": 146775817692,
+            "status": "failed_rust_cli_argument_transport",
+            "artifact_id": 16077369223,
+            "artifact_digest": "sha256:68a3e159f153224a592b0b0e3feb3dbc820f0475496e7662b4ac616c05255492",
+            "verified_steps": [
+              "exact APP-03 source",
+              "Apple settings and icon setup",
+              "Xcode 16.4 simulator SDK 18.5",
+              "iOS project generation",
+              "Xcode Rust build phase reached"
+            ],
+            "failure": "Tauri forwarded arguments after -- to cargo build; unexpected argument CODE_SIGNING_ALLOWED=NO. Signing certificate warning was not the fatal error."
+          },
+          "ios_retry": {
+            "run_id": 47861921040,
+            "status": "in_progress",
+            "commit": "1ac6af7adfbf77ae895eb347f606cc19627c47b6",
+            "branch": "work/mbf-app-04-ios-retry",
+            "workflow": ".github/workflows/mbf-app-04-apple-proof.yml",
+            "scope": "iOS-only retry; remove Cargo signing flags, temporary XCODE_XCCONFIG_FILE with simulator-only CODE_SIGNING_ALLOWED and CODE_SIGNING_REQUIRED settings; audit generated simulator bundle in source build or fresh runner DerivedData. No production source or dependency changes.",
+            "reference": "https://v2.tauri.app/reference/cli/"
+          }
         }
+      },
+      "app05_preparation": {
+        "cycle": "MBF-APP-05",
+        "status": "release_size_profile_and_measurement_prepared_not_activated",
+        "source": {
+          "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
+          "branch": "work/mbf-app-05-preparation",
+          "path": "evidence/mbf/04c-native-proof/mbf_app05_preparation.tar.gz",
+          "sha256": "dd29754eb9a16497a051533e9645acd8a1b76491672ac0c298cf09997feba2f3",
+          "exact_blob_readback": true
+        },
+        "profile": {
+          "opt-level": "s",
+          "lto": "thin",
+          "codegen-units": 1,
+          "strip": "symbols",
+          "panic_strategy": "unchanged"
+        },
+        "verification": {
+          "local_red": "3 expected not-implemented assertion failures",
+          "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
+          "actual_release_compile": false,
+          "actual_apk_measurement": false
+        },
+        "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
+        "next": "After APP-04 reconcile, build actual candidate release APKs, audit and measure; preserve existing native/HTML gameplay regression, install/update and portable transfer gates. No commercial signing or release authority. No cumulative HTML delivered until APP-05 completes."
       }
     }
   },
-  "active_substep": "APP-04 macOS ARM64 and iOS simulator native build feasibility",
-  "next_action": "Inspect exact Apple matrix run 47861304860; verify actual build output and identify any unsupported targets or genuine tooling blockers. If Apple feasibility established or bounded limitations documented, select APP-05 final cumulative verification and packaging without spending/signing authority.",
+  "active_substep": "APP-04 iOS simulator corrected Xcode proof; macOS compile verified",
+  "next_action": "Inspect iOS-only retry 47861921040. Verify actual simulator artifact and lockfiles or reconcile actual failures. APP-05 may begin after optional Apple feasibility is reconciled; no cumulative HTML before APP-05 completion.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 14,
+    "continue_turns": 15,
     "stall_nudges": 0,
-    "material_progress_seq": 16,
-    "progress_at_last_owner_command": 15,
+    "material_progress_seq": 17,
+    "progress_at_last_owner_command": 16,
     "no_progress_cycles": 0,
-    "last_material_progress": "APP-03 corrected Android native runtime PASS, dual ABI builds and audits, offline touch, v26 export, background/resume and force-stop persistence. APP-04 credential-free Apple matrix activated from exact prepared source. APP-05 gate preserved.",
+    "last_material_progress": "macOS ARM64 actual compile and app bundle PASS 4/4 native disk/security tests; iOS initial compile failed on misplaced Cargo options, iOS-only corrected retry active. APP-05 candidate release profile and APK measurements prepared, local 3/3 contracts pass; no cumulative HTML.",
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
