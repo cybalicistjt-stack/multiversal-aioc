@@ -1,7 +1,7 @@
-name: MBF APP 03 Android native journal proof
+name: MBF APP 03 Android journal and persistent preferences proof
 on:
   push:
-    branches: [work/mbf-app-03-source]
+    branches: [work/mbf-app-03-preferences]
 permissions:
   contents: read
 jobs:
@@ -245,6 +245,12 @@ jobs:
           (cd ../mbf_app03_work && sha256sum -c SHA256SUMS.txt && node test_bridge.cjs)
           python ../mbf_app03_work/apply_app03.py . | tee app03-staging.log
           echo 'ec220a4028733f402e9fb55599622a26a5eaa418e70bdade5eeca74a77606147  src-tauri/Cargo.lock' | sha256sum -c -
+          mkdir -p ../mbf_app03_preferences_work
+          echo '7c7928d24cc0d019418c31640b05d92c2677ed1b1cb6db6a13778680ed631239  ../mbf_app03_preferences.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app03_preferences.tar.gz -C ../mbf_app03_preferences_work
+          (cd ../mbf_app03_preferences_work && sha256sum -c SHA256SUMS.txt)
+          python ../mbf_app03_preferences_work/patch_preferences.py dist/index.html | tee app03-preferences.log
+          echo 'ec30cca22c2d3eebdbd284c5d60e956eb24daf4090d206953815033d0d94bed2  dist/index.html' | sha256sum -c -
           npm run tauri -- android init --ci --skip-targets-install 2>&1 | tee ../mbf_app02_work/android-init.log
           mkdir -p ../mbf_app02_auditpatch_work
           echo '29ace0ea6af43304222fc32307d57be6642dc7482358a5fb690f29230006b906  ../mbf_app02_auditpatch.tar.gz' | sha256sum -c -
@@ -305,6 +311,7 @@ jobs:
             evidence/mbf/04c-native-proof/mbf_app02_work/*.log
             evidence/mbf/04c-native-proof/mbf_app02_work/android-size.json
             evidence/mbf/04c-native-proof/mbf_app01_work/app03-staging.log
+            evidence/mbf/04c-native-proof/mbf_app01_work/app03-preferences.log
             evidence/mbf/04c-native-proof/mbf_app01_work/src-tauri/gen/android/app/build/outputs/logs/manifest-merger-*-report.txt
             evidence/mbf/04c-native-proof/.internal/emulator.log
             evidence/mbf/04c-native-proof/mbf_app01_work/package-lock.json

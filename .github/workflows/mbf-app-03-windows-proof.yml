@@ -1,7 +1,7 @@
-name: MBF APP 03 Windows deterministic UTF8 LF journal proof
+name: MBF APP 03 Windows journal and persistent preferences proof
 on:
   push:
-    branches: [work/mbf-app-03-windows-retry]
+    branches: [work/mbf-app-03-preferences]
 permissions:
   contents: read
 jobs:
@@ -217,6 +217,12 @@ jobs:
           python ../mbf_app03_work/apply_app03.py . | tee app03-staging.log
           echo '4b20180fb439fe92113ed02964aa9fb36a64c19e643933ee5bf93e8b8d367b7a  dist/index.html' | sha256sum -c -
           echo 'ec220a4028733f402e9fb55599622a26a5eaa418e70bdade5eeca74a77606147  src-tauri/Cargo.lock' | sha256sum -c -
+          mkdir -p ../mbf_app03_preferences_work
+          echo '7c7928d24cc0d019418c31640b05d92c2677ed1b1cb6db6a13778680ed631239  ../mbf_app03_preferences.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app03_preferences.tar.gz -C ../mbf_app03_preferences_work
+          (cd ../mbf_app03_preferences_work && sha256sum -c SHA256SUMS.txt)
+          python ../mbf_app03_preferences_work/patch_preferences.py dist/index.html | tee app03-preferences.log
+          echo 'ec30cca22c2d3eebdbd284c5d60e956eb24daf4090d206953815033d0d94bed2  dist/index.html' | sha256sum -c -
           python ../mbf_app03_work/adapt_smoke.py windows_direct_smoke.py
           cargo test --locked --release --manifest-path src-tauri/Cargo.toml --lib 2>&1 | tee rust-tests.log
       - name: Build unsigned Windows NSIS installer internally
