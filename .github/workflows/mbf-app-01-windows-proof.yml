@@ -1,4 +1,4 @@
-name: MBF APP 01 Windows native source-only retry
+name: MBF APP 01 Windows direct WebView2 target proof
 on:
   push:
     branches: [work/mbf-app-01-source]
@@ -192,6 +192,12 @@ jobs:
           tar -xzf ../mbf_app01_retry.tar.gz -C ../mbf_app01_retry_work
           (cd ../mbf_app01_retry_work && sha256sum -c SHA256SUMS.txt)
           python ../mbf_app01_retry_work/apply_retry.py .
+          mkdir -p ../mbf_app01_direct_work
+          echo 'e9bac72e02b9f4a687478e82cadb142d9bfdd78737826c4ee0e6ad03fa66bcdc  ../mbf_app01_direct.tar.gz' | sha256sum -c -
+          tar -xzf ../mbf_app01_direct.tar.gz -C ../mbf_app01_direct_work
+          (cd ../mbf_app01_direct_work && sha256sum -c SHA256SUMS.txt)
+          python ../mbf_app01_direct_work/apply_direct.py .
+          python test_target.py 2>&1 | tee target-contract.log
           npm ci --no-audit --no-fund 2>&1 | tee dependencies.log
           npm run tauri -- --version | tee -a toolchain.log
           echo '2772448fe8d0d0d4909f4a8c72fb5d6418ef8bbf008d915d71645c8493210723  src-tauri/Cargo.lock' | sha256sum -c -
@@ -207,7 +213,7 @@ jobs:
         run: |
           set -euo pipefail
           cd mbf_app01_work
-          pip install playwright==1.57.0
+          pip install websocket-client==1.9.0
           powershell.exe -NoProfile -Command 'Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application" -Directory | Select-Object -ExpandProperty Name' | tee webview-version.log
           python windows_ci_smoke.py src-tauri/target/release/multiversal-beyond-fortune.exe 2>&1 | tee windows-smoke.log
       - uses: actions/upload-artifact@v4
