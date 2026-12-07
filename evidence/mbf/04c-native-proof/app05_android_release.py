@@ -56,7 +56,7 @@ def wait_ui(predicate,seconds=80):
             if predicate(root,last):return root
         except (subprocess.CalledProcessError,ET.ParseError):pass
         time.sleep(1)
-    raise AssertionError("Expected app UI not found; labels="+repr(last[:80]))
+    raise AssertionError("Expected app UI not found; labels="+repr(last))
 def tap(root,label):
     hits=[n for n in root.iter("node") if n.attrib.get("package")==PKG and label in (n.attrib.get("text"),n.attrib.get("content-desc")) and n.attrib.get("enabled")=="true"]
     assert hits,("Missing UI control",label,labels(root)[:80])
@@ -70,19 +70,28 @@ def smoke(apk):
     root=wait_ui(lambda r,l:"Show me" in l)
     assert "Show me" in labels(root)
     tap(root,"Show me")
-    root=wait_ui(lambda r,l:"Start Commerce" in l)
-    tap(root,"Start Commerce")
-    time.sleep(8)
-    root=wait_ui(lambda r,l:any("8 CR" in x for x in l),40)
+    # The actual operation's accessible label is "Start Market stall", not its domain.
+    # Match the starting balance before a real job and require its exact increment,
+    # never confuse the card's static "8 CR" payout with credits earned.
+    root=wait_ui(lambda r,l:"25 CR" in l)
+    start_label="Start Market stall"
+    for attempt in range(7):
+        root=nodes()
+        if any(n.attrib.get("package")==PKG and start_label in (n.attrib.get("text"),n.attrib.get("content-desc")) and n.attrib.get("enabled")=="true" and n.attrib.get("bounds")!="[0,0][0,0]" for n in root.iter("node")):break
+        adb("shell","input","swipe","540","1500","540","600","350")
+        time.sleep(.6)
+    tap(root,start_label)
+    root=wait_ui(lambda r,l:"33 CR" in l,45)
+    print("PASS actual balance rose from 25 CR to 33 CR",flush=True)
     print("PASS actual non-debug offline accessibility touch and earned credit display")
     adb("shell","am","force-stop",PKG)
     adb("shell","am","start","-W","-n",activity())
-    wait_ui(lambda r,l:any("8 CR" in x for x in l),60)
+    wait_ui(lambda r,l:"33 CR" in l,60)
     print("PASS non-debug force-stop relaunch preserves credits")
     adb("shell","am","force-stop",PKG)
     print(adb("install","-r",apk))
     adb("shell","am","start","-W","-n",activity())
-    wait_ui(lambda r,l:any("8 CR" in x for x in l),60)
+    wait_ui(lambda r,l:"33 CR" in l,60)
     print("PASS same-version reinstall preserves credits (not version upgrade)")
     adb("shell","am","force-stop",PKG)
 if __name__=="__main__":
