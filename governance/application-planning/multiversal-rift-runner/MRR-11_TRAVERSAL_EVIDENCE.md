@@ -1,0 +1,17 @@
+# MRR-11 — Vehicles and alternative traversal
+Date: 2026-12-08. Owner-approved standalone source-only continuation. CURRENT revision 781, freeze inactive, MRR lane unregistered. No protected main or other program changes.
+## Implementation
+Recovered exact MRR-10 ZIP SHA256 6094dc81bb0237ad87e75b66442bcc8778b9c7822ad8d7775b0e15f481e1d9e8. Optional seeded boarding gates at 91+70n distance, grounded standing centered lane entry, no stacking. Rift Hoverboard 5s 1.25x base speed; Rift Skimmer 4s 1.5x speed with lateral steering 8.5 vs normal 11.5 units/s; Relay Zipline 4s 1.25x speed, rises to 3.4 units over .5s then descends over final .5s, locks movement commands while riding. Original physics sweep uses actual elevated position, no collision immunity; elevated obstacles still hit. Ground pickups use normal height bounds. Automatic landing/restoration, pause, reset, gate bypass, distinct equipment proxy geometry and boarding markers. Board/skimmer preserve jump and slide (arcade abstraction). Rainbow in the Dark token foundation and six-chapter story preserved. New traversal strip with explicit gate lane, duration, speed and locked-control status; controls disabled during zipline. All labels, timing, multipliers, geometry provisional noncanon. No physics vehicle simulation, real cable mesh, final assets or all-route fairness proof. 
+## Verification
+71 inherited tests baseline, focused RED 0/7 on old powers adapter (missing new APIs/state, not deep mutation proof), GREEN 7/7, cumulative 78/78 PASS, zero failures, all CJS syntax checks passed. Final Chromium in-memory probe at 320x568,390x844,1280x720: gate, board, skimmer, zipline, landing, pause, restart pass; no JS errors or requests. Nine inherited browser probes passed sequentially. Diagnostic test seam, Canvas2D compatibility mode. Actual WebGL2, physical devices, file-origin storage/reload, sustained performance, complete human accessibility, and comprehensive route/difficulty fairness remain open. MRR-06 HTML unchanged SHA256 7eaab8fb9e5a8fe2b066432d86168159108b2163e67c05f85de826890c3f7ea0. Build guard rejects MRR-11 HTML output.
+## Exact source archive
+Multiversal_Rift_Runner_MRR-11_Source.zip, 108618 bytes, SHA256 7c010b79734a89d4ec72d92fa024cf27342d52a450bf7371fde6e9fdb708bd69; conversation attachment file_00000000185081f5b69b0c1c7ba193e8. 101 entries, ZIP integrity pass, no HTML entries. Source preserved in attachment, not committed to branch. Exact changed files SHA256:
+- engine.cjs a073b36b9e0cc592bd14f8075da3750316a1003d72f0079fc00f13a0e7526b7c
+- traversal.cjs 66335a1e873be89298ed3f66c1e0f9cf6443fcdebe67a00ae2d1a5e01aa2c8f5
+- traversal.test.cjs 6c420b8968ab76d822e1b31ab1433c28b6f761ef219e88f0f99fda01b5ed2f07
+- app.cjs 141913314da2a61fa97882b2d6567d502b88114cf62a1e9750bc93d953a08022
+- shell.txt a831b03dc42a4ed91febc88f8d6d9ca929b31fb36b9c30e0ae2c2d2211b64a70
+- build.py ffadab12701fc100be915b4a9a70b27be22f6af3b9c86695eabdf55490e3a9f4
+- traversal_browser_probe.py f15fece9088e3539874a73c5cfb3f6714ac969816fba5e8f6cffa813c617183d
+## Next
+MRR-12 difficulty progression, procedural obstacle validation and cumulative gameplay HTML milestone. Recover exact MRR-11 source archive; preserve UISK-11, story and all earlier systems. 11/24 implementation cycles. Formal OPS5 lane registration and publication outstanding.
