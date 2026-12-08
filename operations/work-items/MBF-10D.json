@@ -142,7 +142,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "APP05_R3_private_delivered_owner_retest_pending",
+      "status": "APP05_R4_private_delivered_owner_retest_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1742,24 +1742,59 @@
             "Private source/test ZIP only; no public game upload or commercial signing."
           ],
           "decision": "Owner retest required. No release authority inferred."
+        },
+        "owner_playtest_revision_r4": {
+          "cycle": "MBF-APP05-R4",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": "Progression too slow; affordable purchases of unlocked things must be allowed.",
+          "baseline_sha256": "a7a40e22d409c80ff236ad615cdb0e2dc536fff14c7ce2680aac9b012dc814eb",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R4.html",
+              "bytes": 744215,
+              "sha256": "5a16ba03d43198d15b9b684cdf53431a40d88952c20ede70b54c85ebbfc341a9"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R4_Private_Playtest.zip",
+              "bytes": 346575,
+              "sha256": "48dd22292f23599827a1ddf2ad9ce43e92145e1f8b73ef9f36368476c3282c54"
+            }
+          ],
+          "changes": [
+            "Remove timed operation capacity; retain existing max-level, finite price-table, affordability and numeric safeguards.",
+            "Remove unit/tenure manager recruitment qualification for owned operations, including roster and transfer eligibility.",
+            "Remove obsolete UI capacity/wait text; retain operation unlock, industry and reality charter gates, all prices, themes, story and job duration."
+          ],
+          "save_version": 28,
+          "save_compatibility": "R3 imports remain supported. R4 saves above former timed caps may be rejected by R3; retain backup.",
+          "verification": {
+            "red_green": "5/5 focused engine groups failed on R3 and passed R4, including 224 funded founder combinations, actual single/10/100/max purchases, immediate manager, advanced operation, lock enforcement, saved active-job snapshot; R3 browser test failed manager eligibility as expected, R4 passed mobile and desktop real clicks and fresh-page storage restoration.",
+            "regression": "4 legacy/accounting tests; Prehistoric visible selection; actual industry and reality charter clicks, story and scroll anchor at 390/1440 widths; embedded image data unchanged; exact deterministic rebuild and ZIP integrity.",
+            "simulation": "Controlled three-reality strategy: first 25 units 0.677h -> 0.287h; second reality 9.023h -> 9.020h; third 31.027h -> 30.367h; first manager under this reinvestment-first policy 0.227h -> 0.307h, now by spending choice rather than lock. Swapped origins equal."
+          },
+          "limitations": [
+            "Retained timed prerequisites for content not yet unlocked; no changes to production duration or charter fees.",
+            "Browser storage simulated; full late-stage/arcade/native build regression not rerun.",
+            "No public release or native rebuild."
+          ]
         }
       }
     }
   },
-  "active_substep": "APP05-R3 selection fix, origin narrative and dual reality visual identity privately delivered; owner playtest",
-  "next_action": "Owner retest R3. Preserve v28 saves, validate narrative pacing and visual quality; full advanced/arcade/native regression before release. Canonical checkpoint PR unmerged.",
+  "active_substep": "APP05-R4 affordable unlocked purchasing revision privately delivered; owner playtest",
+  "next_action": "Owner retest R4. Adjust locked-content milestones separately if requested; full late-stage/arcade/native regression before release; canonical checkpoint PR unmerged.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 26,
+    "material_progress_seq": 27,
     "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 26,
-      "kind": "owner_feedback_reality_identity_rework",
-      "evidence": "Exact R3 private HTML/ZIP, visible menu fix and full selection audit, 182 ordered origin/destination UI combinations, home versus local styling, 24 existing raster assets unchanged, engine/persistence unchanged; native rebuild not rerun."
+      "seq": 27,
+      "kind": "owner_feedback_remove_purchase_waits",
+      "evidence": "Exact R4 private HTML/ZIP; RED/GREEN 5 groups incl 224 founders; mobile/desktop purchases and reload, preserved locks, three-reality comparative simulation, deterministic rebuild."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
