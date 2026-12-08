@@ -1,0 +1,18 @@
+# MRR-07 — Static and moving obstacles
+Date: 2026-12-08. Owner-approved standalone source-only cycle, HTML next at MRR-12. CURRENT revision 781, product-start freeze false, MRR lane registered false; this branch record is not a live selector. No protected main or other program modified.
+## Baseline and implementation
+Recovered exact MRR-06 Source ZIP SHA256 68c414c2742be91d7de56290a9bec58e3db853687137e134ea76cd11e7b15958; baseline 41/41 tests passed. MRR-06 HTML SHA256 7eaab8fb9e5a8fe2b066432d86168159108b2163e67c05f85de826890c3f7ea0 unchanged. Introduced low barrier, overhead beam, tall wall, laterally crossing shuttle, and longitudinal oscillating cart. Motion is deterministic, bounded triangular periodic motion using 120Hz simulation clock; route-local collision sweep uses relative positions at tick endpoints (integer-aligned turning points), earliest fractional contact and frozen moving pose at impact. Cull only after complete motion envelope clears. Seed/index-derived lane/phase generation with fixed repeating type order, 14-unit intervals, 48-unit lookahead. Visible ruby proxy geometry with gold warning markings, shape differentiation and text hints. UISK-11 Rainbow in the Dark CSS unchanged byte-for-byte, existing high contrast/reduced motion preserved. No finished models, gap physics, enemy pursuit, continuously traveling vehicles or independent alternate-branch obstacles. Candidate generation not yet validated for all difficulty levels or solvability; MRR-12 owns that work.
+## Verification
+New tests RED 0/7 on MRR-06; missing motion/generator behavior and API. GREEN node --test *.test.cjs 48/48, 0 failed (41 inherited + 7 new). All CJS syntax checked. Real Chromium offline in-memory assembly only: 320x568,390x844,1280x720 start/pause/restart/fork/jump/collision/contrast/quiet/new seed, moving geometry shifted 2.3 units, between-endpoint collision caught at fraction 0.29821073558648115, zero JS errors and requests. All five prior camera/input/physics/world/base probes rerun and passed. Test seam enabled in memory for shell diagnostics. WebGL2 and physical-device proof still open; Canvas2D observed. No actual file-origin or persistent storage requalification, sustained frame/heap benchmark or final accessibility proof.
+## Exact archive
+Multiversal_Rift_Runner_MRR-07_Source.zip, 40565 bytes, SHA256 1fa873db5f4df4c696e1351de2fb7a03a5535fca08341baa2d43456648cf7af1, conversation file_00000000d5f8820da61c1e80c3112075. ZIP integrity checked; no HTML entry. Contains cumulative source, tests, current logs and README. Source archive not committed to GitHub; recover archive not older branch engine. MRR-07 build script refuses output filenames outside approved MRR-12/18/24. Exact changed source SHA256:
+- engine.cjs c7c95530445a2453362438529ea567cfb0610e51480d37205f787fb865ba51c2
+- route.cjs 95c275ea07ae616a4c1f327cbbfa293e7ff3c6667423253d22ff480b2496f4b7
+- hazards.cjs 194de5e50c90b9f90214ad0825e0830facbc523fa452657aed4774453ce556dc
+- app.cjs cc89c05bbdf72fc494c2f2b3d3f75eedb71b6b64fcffcc3bd6494e961b726839
+- shell.txt dc121179fe7f2c6d92652d73aeafedc849e69e7d6446391f2e43c24dfac93e8d
+- build.py 01ab8e76f1f51ea4468a7cffbfb637a5e8eff62be95718db95737a4f44326a15
+- obstacles.test.cjs d5e562b8b6752e385b32061b9bcb57c08f69422c954c732267e2a6358f61bf65
+- obstacle_browser_probe.py 9684b4965be165630c8e16eff7e7b69fdb0d484a253787c5461403916d98dece
+## Next
+MRR-08 enemies, pursuers and chase mechanics. 7/24 implementation cycles; next HTML at 12. Preserve Rainbow in the Dark. Formal lane registration and protected-main publication remain outstanding unless CURRENT establishes otherwise.
