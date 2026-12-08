@@ -1,0 +1,1262 @@
+{
+  "schema": 1,
+  "program": "MMET",
+  "cycle": "MMET-02",
+  "status": "design-verified-not-runtime",
+  "next": "MMET-03",
+  "exportHtml": false,
+  "source": {
+    "guide": "Mythragara vAlpha2.PDF v1 file_00000000b834822fa9925a6386d35650; all 40 pages read in line ranges",
+    "corroboration": "Species Perks(1).PDF pp35–38; Species Perks.PDF pp14–15",
+    "authority": "CORE26-CURRENT-01; species definition 1.2.0; MMET-01 pinned references"
+  },
+  "forms": [
+    {
+      "id": "humanoid",
+      "kind": "base",
+      "unlock": "innate",
+      "movement": [
+        "walk",
+        "jump",
+        "wall-run"
+      ],
+      "capabilities": [
+        "interact",
+        "graffiti",
+        "speech",
+        "melee"
+      ],
+      "shape": [
+        28,
+        64
+      ],
+      "speed": 240
+    },
+    {
+      "id": "big-cat",
+      "kind": "animal",
+      "unlock": "starter-choice-or-training",
+      "movement": [
+        "walk",
+        "jump",
+        "pounce"
+      ],
+      "capabilities": [
+        "natural-weapon",
+        "stealth",
+        "low-passage"
+      ],
+      "shape": [
+        48,
+        30
+      ],
+      "speed": 330
+    },
+    {
+      "id": "canid",
+      "kind": "animal",
+      "unlock": "starter-choice-or-training",
+      "movement": [
+        "walk",
+        "jump",
+        "charge"
+      ],
+      "capabilities": [
+        "natural-weapon",
+        "track",
+        "low-passage"
+      ],
+      "shape": [
+        46,
+        34
+      ],
+      "speed": 300
+    },
+    {
+      "id": "raptor-bird",
+      "kind": "animal",
+      "unlock": "chapter-3-training",
+      "movement": [
+        "walk",
+        "jump",
+        "flight"
+      ],
+      "capabilities": [
+        "natural-weapon",
+        "recon",
+        "aerial-route"
+      ],
+      "shape": [
+        30,
+        24
+      ],
+      "speed": 280
+    },
+    {
+      "id": "serpent",
+      "kind": "animal",
+      "unlock": "chapter-4-training",
+      "movement": [
+        "crawl",
+        "climb",
+        "swim"
+      ],
+      "capabilities": [
+        "constrict",
+        "low-passage",
+        "aquatic-route"
+      ],
+      "shape": [
+        42,
+        18
+      ],
+      "speed": 190
+    },
+    {
+      "id": "hybrid",
+      "kind": "derived",
+      "unlock": "adaptive-shapeshifter-and-authorized-animal",
+      "deriveFrom": [
+        "humanoid",
+        "selected-authorized-animal"
+      ],
+      "movement": [
+        "walk",
+        "jump"
+      ],
+      "capabilities": [
+        "natural-weapon",
+        "grapple-resistance"
+      ],
+      "shape": [
+        34,
+        68
+      ],
+      "speed": 270
+    },
+    {
+      "id": "mythic-custom",
+      "kind": "reserved",
+      "unlock": "source-approval-required",
+      "movement": [],
+      "capabilities": [],
+      "shape": null,
+      "speed": null
+    }
+  ],
+  "features": [
+    {
+      "id": "shapeshifting-mastery",
+      "name": "Shapeshifting Mastery",
+      "group": "species",
+      "sourceXP": 500,
+      "prerequisites": [],
+      "adaptation": "Shorter shift windup, improved chosen movement discipline",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "graffiti-resonance",
+      "name": "Graffiti Resonance",
+      "group": "species",
+      "sourceXP": 450,
+      "prerequisites": [],
+      "adaptation": "Selectable tattoo boost enhancement; no duplicate base activation",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "urban-acrobat",
+      "name": "Urban Acrobat",
+      "group": "species",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Increased urban traversal speed and wall-run reach",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "clan-bond",
+      "name": "Clan Bond",
+      "group": "species",
+      "sourceXP": 350,
+      "prerequisites": [],
+      "adaptation": "Silent companion commands for up to three bonded allies",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "adaptive-shapeshifter",
+      "name": "Adaptive Shapeshifter",
+      "group": "species",
+      "sourceXP": 600,
+      "prerequisites": [
+        "shapeshifting-mastery"
+      ],
+      "adaptation": "Unlock timed derived hybrid using an authorized animal",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "tattoo-magic",
+      "name": "Tattoo Magic",
+      "group": "species",
+      "sourceXP": 450,
+      "prerequisites": [],
+      "adaptation": "Choose Guidance, Pass Without Trace or Bless tattoo ritual",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "death-defying-athlete",
+      "name": "Death-Defying Athlete",
+      "group": "species",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Landing mitigation and better recovery",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "disease-resilience",
+      "name": "Disease Resilience",
+      "group": "species",
+      "sourceXP": 300,
+      "prerequisites": [],
+      "adaptation": "Reduce poison duration and recover fatigue faster",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "artistic-fury",
+      "name": "Artistic Fury",
+      "group": "species",
+      "sourceXP": 500,
+      "prerequisites": [
+        "graffiti-resonance"
+      ],
+      "adaptation": "Area disorient and ally attack assist",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "athletic-charge",
+      "name": "Athletic Charge",
+      "group": "species",
+      "sourceXP": 350,
+      "prerequisites": [],
+      "adaptation": "Dash strike",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "clan-guardian",
+      "name": "Clan Guardian",
+      "group": "species",
+      "sourceXP": 450,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "adaptation": "Nearby companion protection",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "environmental-adaptation",
+      "name": "Environmental Adaptation",
+      "group": "species",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Choose urban or wilderness path assistance",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "ritualistic-empowerment",
+      "name": "Ritualistic Empowerment",
+      "group": "species",
+      "sourceXP": 500,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Rest-site ally boost choice",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "form-resistance",
+      "name": "Form Resistance",
+      "group": "species",
+      "sourceXP": 400,
+      "prerequisites": [
+        "adaptive-shapeshifter"
+      ],
+      "adaptation": "Shorter hostile form lock",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "athletic-brilliance",
+      "name": "Athletic Brilliance",
+      "group": "species",
+      "sourceXP": 350,
+      "prerequisites": [
+        "death-defying-athlete"
+      ],
+      "adaptation": "Improved high-stress traversal timing",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "territorial-instinct",
+      "name": "Territorial Instinct",
+      "group": "species",
+      "sourceXP": 500,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "adaptation": "Combat protection in marked territory",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "urban-ghost",
+      "name": "Urban Ghost",
+      "group": "species",
+      "sourceXP": 450,
+      "prerequisites": [],
+      "adaptation": "Urban stealth decoy",
+      "source": "Mythragara pp31–35; Species Perks(1) pp35–38",
+      "status": "planned"
+    },
+    {
+      "id": "pack-instincts",
+      "name": "Pack Instincts",
+      "group": "pack",
+      "sourceXP": 600,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Nearby allies improve threat detection",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "shared-momentum",
+      "name": "Shared Momentum",
+      "group": "pack",
+      "sourceXP": 750,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Ally hit opens movement burst",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "pack-tactics",
+      "name": "Pack Tactics",
+      "group": "pack",
+      "sourceXP": 600,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Attack bonus with ally adjacent to target",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "howl-of-unity",
+      "name": "Howl of Unity",
+      "group": "pack",
+      "sourceXP": 1200,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Coordinated attack and resistance buff",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "pack-revival",
+      "name": "Pack Revival",
+      "group": "pack",
+      "sourceXP": 1500,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Once per rest rescue from incapacitation",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "alpha-bond",
+      "name": "Alpha Bond",
+      "group": "pack",
+      "sourceXP": 1800,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Companion status and damage sharing",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "hunts-unity",
+      "name": "Hunt's Unity",
+      "group": "pack",
+      "sourceXP": 750,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Three bonded allies focus a target",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "bond-pulse",
+      "name": "Bond Pulse",
+      "group": "pack",
+      "sourceXP": 700,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Optional half-damage transfer",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "feral-momentum",
+      "name": "Feral Momentum",
+      "group": "pack",
+      "sourceXP": 800,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "One authorized bonded ally shifts with player",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "coordinated-leap",
+      "name": "Coordinated Leap",
+      "group": "pack",
+      "sourceXP": 650,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Synchronize companion jumps",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "howl-of-the-clan",
+      "name": "Howl of the Clan",
+      "group": "pack",
+      "sourceXP": 900,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Ally shield and enemy fear",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "linked-senses",
+      "name": "Linked Senses",
+      "group": "pack",
+      "sourceXP": 850,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Reveal paths via ally perception",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "blood-bonded-defense",
+      "name": "Blood-Bonded Defense",
+      "group": "pack",
+      "sourceXP": 1000,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Intercept a nearby ally hit with mitigation",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "pack-finish",
+      "name": "Pack Finish",
+      "group": "pack",
+      "sourceXP": 1200,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Follow up on companion defeat",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "pack-alpha-stance",
+      "name": "Pack Alpha Stance",
+      "group": "pack",
+      "sourceXP": 1300,
+      "prerequisites": [
+        "clan-bond"
+      ],
+      "gate": "bonded pack + two other purchased species perks + chapter-5 milestone",
+      "adaptation": "Brief ally attack buff and enemy focus",
+      "source": "Mythragara pp10–11,21–24",
+      "status": "planned"
+    },
+    {
+      "id": "linked-forms",
+      "name": "Linked Forms",
+      "group": "advanced",
+      "sourceXP": 700,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Authorized matching form for up to two allies",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "hybrid-apex",
+      "name": "Hybrid Apex",
+      "group": "advanced",
+      "sourceXP": 850,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Choose hybrid armor, speed or damage enhancement",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "shifting-reflex",
+      "name": "Shifting Reflex",
+      "group": "advanced",
+      "sourceXP": 650,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Reaction shift after enemy miss",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "pack-echo",
+      "name": "Pack Echo",
+      "group": "advanced",
+      "sourceXP": 900,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Nearby allies activate their available tattoo effect",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "fusion-fang",
+      "name": "Fusion Fang",
+      "group": "advanced",
+      "sourceXP": 1000,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Synchronized hybrid attack",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "adrenal-shift",
+      "name": "Adrenal Shift",
+      "group": "advanced",
+      "sourceXP": 750,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Low vitality triggers optional shift and brief protection",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "clan-resilience",
+      "name": "Clan Resilience",
+      "group": "advanced",
+      "sourceXP": 1100,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Hybrid regeneration with two nearby bonded allies",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "totemic-surge",
+      "name": "Totemic Surge",
+      "group": "advanced",
+      "sourceXP": 1300,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Timed enhanced derived hybrid and ally buff",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "shifting-harmony",
+      "name": "Shifting Harmony",
+      "group": "advanced",
+      "sourceXP": 1200,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Ally resistance to hostile transformation",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "endless-instinct",
+      "name": "Endless Instinct",
+      "group": "advanced",
+      "sourceXP": 1500,
+      "prerequisites": [
+        "adaptive-shapeshifter",
+        "pack-tactics"
+      ],
+      "gate": "chapter-5 milestone and pack gate",
+      "adaptation": "Indefinite hybrid sustain; enhanced sensing",
+      "source": "Mythragara pp24–26",
+      "status": "planned"
+    },
+    {
+      "id": "pulse-ink",
+      "name": "Pulse Ink",
+      "group": "tattoo-minor",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Threat warning",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "friction-skin",
+      "name": "Friction Skin",
+      "group": "tattoo-minor",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Short protection after dash or wall-run",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "gutter-flicker",
+      "name": "Gutter Flicker",
+      "group": "tattoo-minor",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Stealth near graffiti",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "territory-mark",
+      "name": "Territory Mark",
+      "group": "tattoo-minor",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Mark designated ally-protection area",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "warpaint-surge",
+      "name": "Warpaint Surge",
+      "group": "tattoo-activation",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Short attack boost",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "flare-pulse",
+      "name": "Flare Pulse",
+      "group": "tattoo-activation",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Nearby enemy disorient",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "ink-drift",
+      "name": "Ink Drift",
+      "group": "tattoo-activation",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Temporary decoy",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "street-blessing",
+      "name": "Street Blessing",
+      "group": "tattoo-activation",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Dialogue or performance bonus",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "graffiti-bind",
+      "name": "Graffiti Bind",
+      "group": "tattoo-activation",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Slow enemy in marked zone",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "sigil-of-guidance",
+      "name": "Sigil of Guidance",
+      "group": "tattoo-ritual",
+      "sourceXP": null,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Ally assistance",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "veil-paint",
+      "name": "Veil Paint",
+      "group": "tattoo-ritual",
+      "sourceXP": null,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Graffiti illusion",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "blessed-ink",
+      "name": "Blessed Ink",
+      "group": "tattoo-ritual",
+      "sourceXP": null,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Ally enhancement",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "streetmark-augury",
+      "name": "Streetmark Augury",
+      "group": "tattoo-ritual",
+      "sourceXP": null,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Optional clue",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "warding-glyph",
+      "name": "Warding Glyph",
+      "group": "tattoo-ritual",
+      "sourceXP": null,
+      "prerequisites": [
+        "tattoo-magic"
+      ],
+      "adaptation": "Ally resistance",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "defensive-lines",
+      "name": "Defensive Lines",
+      "group": "tattoo-base-choice",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Defense boost",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "fadepaint",
+      "name": "Fadepaint",
+      "group": "tattoo-base-choice",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Stealth boost",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "strikeglyph",
+      "name": "Strikeglyph",
+      "group": "tattoo-base-choice",
+      "sourceXP": null,
+      "prerequisites": [],
+      "adaptation": "Attack boost",
+      "source": "Mythragara pp5–7,19",
+      "status": "planned"
+    },
+    {
+      "id": "turf-runner",
+      "name": "Turf Runner",
+      "group": "background",
+      "origin": "Neon Slums",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Urban chase help",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "street-royalty",
+      "name": "Street King/Queen",
+      "group": "background",
+      "origin": "Neon Slums",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Safehouse contact",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "predators-instinct",
+      "name": "Predator’s Instinct",
+      "group": "background",
+      "origin": "Nomadic Wildlands",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Track and spot ambushes",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "beastform-expert",
+      "name": "Beastform Expert",
+      "group": "background",
+      "origin": "Nomadic Wildlands",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Choose minor animal enhancement",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "ghostrunner",
+      "name": "Ghostrunner",
+      "group": "background",
+      "origin": "Underground Clan District",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Stealth during rapid movement",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "tunnel-navigator",
+      "name": "Tunnel Navigator",
+      "group": "background",
+      "origin": "Underground Clan District",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Reveal authored secret passage",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "clan-authority",
+      "name": "Clan Authority",
+      "group": "background",
+      "origin": "Elite Clan Enclave",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Dialogue benefit",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "tattoo-champion",
+      "name": "Tattoo Champion",
+      "group": "background",
+      "origin": "Elite Clan Enclave",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "One defensive tattoo effect",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "fast-strike",
+      "name": "Fast Strike",
+      "group": "background",
+      "origin": "Turf Warrior",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Opening attack assist",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "turf-guardian",
+      "name": "Turf Guardian",
+      "group": "background",
+      "origin": "Turf Warrior",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Defense in marked territory",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "tattoo-wards",
+      "name": "Tattoo Wards",
+      "group": "background",
+      "origin": "Graffiti Mystic",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Chosen damage resistance",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "urban-glyphs",
+      "name": "Urban Glyphs",
+      "group": "background",
+      "origin": "Graffiti Mystic",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Authored mural interaction",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "adrenaline-surge",
+      "name": "Adrenaline Surge",
+      "group": "background",
+      "origin": "Death Defier",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Brief fatigue/fear suppression",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "impossible-leap",
+      "name": "Impossible Leap",
+      "group": "background",
+      "origin": "Death Defier",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Jump/climb assist",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "unbreakable-loyalty",
+      "name": "Unbreakable Loyalty",
+      "group": "background",
+      "origin": "Clan Enforcer",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Mental resistance in clan defense",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "crippling-strike",
+      "name": "Crippling Strike",
+      "group": "background",
+      "origin": "Clan Enforcer",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Enemy movement slow",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "wall-runner",
+      "name": "Wall-Runner",
+      "group": "background",
+      "origin": "Urban Free-Runner",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Extended wall run",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "escape-artist",
+      "name": "Escape Artist",
+      "group": "background",
+      "origin": "Urban Free-Runner",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Release from authored restraint",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "dueling-precision",
+      "name": "Dueling Precision",
+      "group": "background",
+      "origin": "Clan Duelist",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Second consecutive attack assist",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "momentum-shift",
+      "name": "Momentum Shift",
+      "group": "background",
+      "origin": "Clan Duelist",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Counter opportunity after enemy miss",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "graffiti-veil",
+      "name": "Graffiti Veil",
+      "group": "background",
+      "origin": "Artistic Rebel",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Brief blind",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "street-spell",
+      "name": "Street Spell",
+      "group": "background",
+      "origin": "Artistic Rebel",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Minor illusion",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "spiritual-tattoos",
+      "name": "Spiritual Tattoos",
+      "group": "background",
+      "origin": "Clan Ritualist",
+      "sourceXP": 400,
+      "prerequisites": [],
+      "adaptation": "Authored tattoo ritual",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    },
+    {
+      "id": "echo-of-the-ancestors",
+      "name": "Echo of the Ancestors",
+      "group": "background",
+      "origin": "Clan Ritualist",
+      "sourceXP": 600,
+      "prerequisites": [],
+      "adaptation": "Lore hint",
+      "source": "Mythragara pp36–39",
+      "status": "deferred-optional"
+    }
+  ],
+  "base": [
+    "innate shapeshift",
+    "urban acrobatics",
+    "darkvision",
+    "heightened senses",
+    "tattoo magic",
+    "form-magic vulnerability"
+  ],
+  "variants": [
+    {
+      "records": [
+        "Hybrid Form p20",
+        "Adaptive Shapeshifter pp32, species perks p36"
+      ],
+      "decision": "single adaptive-shapeshifter node; mastery prerequisite from detailed entry; timed hybrid until Endless Instinct; p4 sample bonus not stacked"
+    },
+    {
+      "records": [
+        "base Tattoo Magic p19",
+        "Graffiti Resonance p20/31",
+        "Tattoo Magic p32"
+      ],
+      "decision": "base defense/stealth/attack activation; Resonance improves same channel, no duplicate charge; purchased Tattoo Magic ritual distinct. Warpaint Surge and Strikeglyph are separate source definitions with common attack buff stacking group, not cumulative."
+    },
+    {
+      "records": [
+        "Pack Tactics (Advanced) p10 900 XP",
+        "Pack Tactics pp21–22 600 XP"
+      ],
+      "decision": "single 600-source-XP node in game; retain advanced variant as alternate unimplemented; no double stacking"
+    },
+    {
+      "records": [
+        "Feral Momentum p21 broad allies",
+        "p22 one ally"
+      ],
+      "decision": "one ally selected from detailed entry"
+    },
+    {
+      "records": [
+        "Blood-Bonded Defense p21 reduction by level",
+        "p23 resistance"
+      ],
+      "decision": "use detailed mitigation model in game; don't combine reductions"
+    },
+    {
+      "records": [
+        "p3 medium starting predator includes raptor",
+        "p4 small avian sample"
+      ],
+      "decision": "first game starter cat or canid; bird deferred to flight chapter; not a species restriction"
+    },
+    {
+      "records": [
+        "p3 indefinite ordinary animal form; repeated shifting fatigue",
+        "p2-3 constant shifting fatigue"
+      ],
+      "decision": "fatigue on rapid transitions only, no passive ordinary form drain"
+    },
+    {
+      "records": [
+        "p3/4 hybrid tier 3+",
+        "p32 600 XP and mastery"
+      ],
+      "decision": "game-local chapter progression replaces tabletop tier gate; no AP or class mechanics"
+    },
+    {
+      "records": [
+        "p1 True Essence",
+        "p16 True Form"
+      ],
+      "decision": "preserve both source terms; story identity theme not renamed canon"
+    }
+  ],
+  "design": {
+    "starterChoices": [
+      "big-cat",
+      "canid"
+    ],
+    "initialForm": "humanoid",
+    "sourceXPPolicy": "source costs retained as metadata only; real-time XP economy provisional cycle 07; no price for innate shapeshift",
+    "shapeUnits": "provisional world pixels, speed world pixels/sec; not tabletop statistics",
+    "stateFields": [
+      "unlockedForms",
+      "ownedFeatures",
+      "activeForm",
+      "activeHybridParent",
+      "selectedForm",
+      "returnForm",
+      "pendingShift",
+      "shiftCooldown",
+      "fatigue",
+      "hostileFormLock",
+      "tattooCharges",
+      "buffs",
+      "vitality",
+      "checkpoint"
+    ],
+    "shift": {
+      "windupMs": 240,
+      "masteryWindupMs": 100,
+      "cooldownMs": 350,
+      "rapidShiftWindowMs": 4000,
+      "rapidShiftThreshold": 3,
+      "hybridDurationMs": 30000,
+      "values": "game-local proposed; not yet balanced",
+      "invariants": [
+        "validate unlock and capabilities",
+        "test target collision feet anchored at commit",
+        "no resource change on invalid shift",
+        "keep identity, vitality and velocity continuity",
+        "recheck space after windup",
+        "prevent flight escape from gated route",
+        "ordinary animal form persists indefinitely",
+        "blocked hybrid expiration queues safe reversion rather than clipping",
+        "hostile form lock cannot erase unlocked forms",
+        "tattoo effects independent of form lock; general magic suppression separate",
+        "speech and traditional spell restrictions for animal forms",
+        "no automatic all-animal trait stacking"
+      ]
+    },
+    "input": "quick swap last legal form, wheel select unlocked; dedicated attack/jump/interaction/tattoo; hold wheel pauses single-player simulation or slow mode TBD; no menu required for quick swap",
+    "graphics": "stable tattoo anchors per rig, silhouette morph, limited particles, reduced-motion crossfade and label, exact UISK-11 colors",
+    "coverage": "All explicit named species perks and pack/advanced/tattoo/background XP entries in inspected guide mapped as planned or deferred. Named-only examples (Silent Strike, Pack Speech, Tattoo Telepathy, etc.) retained as unresolved, not executable. Cultural bonuses, clan services, rituals and narrative hooks separate from purchasable features.",
+    "blocked": "No full canon promotion; no runtime tests yet; source tables contain legacy overlaps and gaps."
+  },
+  "validation": {
+    "structuralChecks": [
+      "unique feature IDs",
+      "all prerequisite refs resolve",
+      "acyclic prerequisite graph",
+      "17 source species perks",
+      "24 background XP options",
+      "four ordinary animal sample configurations",
+      "both starter choices support low passage"
+    ],
+    "status": "pass",
+    "featureCount": 83,
+    "groupCounts": {
+      "species": 17,
+      "pack": 15,
+      "advanced": 10,
+      "tattoo-minor": 4,
+      "tattoo-activation": 5,
+      "tattoo-ritual": 5,
+      "tattoo-base-choice": 3,
+      "background": 24
+    },
+    "runtime": "not run"
+  }
+}
