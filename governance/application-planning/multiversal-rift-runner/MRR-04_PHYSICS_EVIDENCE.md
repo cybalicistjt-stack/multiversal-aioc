@@ -1,0 +1,14 @@
+# MRR-04 — Jump, slide, movement physics and collision
+Date: 2026-12-08. Owner-approved standalone development branch; no main app changes or intermediate HTML. Formal OPS5 lane registration remains open.
+## Implementation
+120 Hz fixed step preserved. Experimental jump impulse 9.5 units/s and gravity 24 units/s²; grounded jump, 12-tick (100 ms) jump buffer, no airborne double jump. Grounded slide lasts 72 ticks (0.6 s), collider height reduces from 1.5 to 0.55 units, lane changes continue during slide. Jump cancels slide; a slide command while airborne is ignored. Static lane obstacle records (max 128), validated dimensions and unique active IDs, swept AABB against interpolated runner position and pose for earliest contact, stop at contact and immutable terminal state on subsequent commands/ticks. Scene uses same height/position and obstacle dimensions as collision. Passed obstacle records culled. No gap physics, moving obstacles, species-specific movement, actual restart/menu UI, or obstacle generation yet. Camera follows diagnostic runner elevation. Box collisions and linear within-tick interpolation are approximations; contact touching counts as collision. No full physical-device proof. Existing movement regression replaced prior deliberate rejection of jump/slide with invalid command rejection; all other existing assertions retained.
+## Verification
+Exact MRR-03 ten baseline Git blobs matched local files. Node v22.16.0 red physics tests on prior engine: 1 pass (pause invariant), 8 failures (missing vertical behavior/obstacle API). Green node --test *.test.cjs: 28/28 pass, zero failures, 19 inherited plus 9 new; syntax check pass. Low barrier standing collision vs jump/lane clearance, overhead standing vs slide clearance, buffer and landing, lateral overlap, thin obstacle at exaggerated speed 600 stress case, idempotent terminal stop and obstacle validation. Browser physics probe at 390x844 and 1280x720: actual Chromium CDP touch swipes trigger jump/slide physics, collision and keyboard jump, Canvas2D, zero page errors. Earlier input and camera browser probes passed all three viewports and baseline Canvas draw passed. WebGL2 execution remains NOT_RUN/unavailable, physical devices NOT_RUN. The tests are diagnostic fixtures, not the final game.
+## Exact changed files
+- src/engine.cjs 2704e5e4e70fb60f11bd923a80f89e8c8bc92132
+- src/movement.test.cjs 4c0860206f03505e874bfb2327581f1ea9a81734
+- src/physics.test.cjs 095bdc1aeb276e56f322e459b2d930436f7a7f6f
+- src/physics_browser_probe.py 4a1f6cdfe74144b20d148b5508271ba0ad1932fa
+Readbacks match local tested blobs. No HTML exported.
+## Next
+MRR-05 deterministic procedural road segments and endless world generation; preserve physics and lane tests. MRR-06 path curves, forks and elevation plus first cumulative HTML. Existing GPU gate stays open. Four of 24 cycles implemented, not all acceptance gates closed.
