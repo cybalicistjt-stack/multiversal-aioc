@@ -1,0 +1,8 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']);page=b.new_page();page.set_content('<canvas id="a" width="320" height="480"></canvas><canvas id="b" width="320" height="480"></canvas>');page.add_script_tag(content=Path('engine.cjs').read_text());result=page.evaluate('''() => {const s=MRR.state(7), before=JSON.stringify(s), a=document.querySelector('#a'),b=document.querySelector('#b');window.r=MRR.renderer(a,b); const first=r.draw(MRR.scene(s));let actual=false,loss=false;if(first==='webgl2'){const gl=a.getContext('webgl2'),pix=new Uint8Array(320*480*4);gl.readPixels(0,0,320,480,gl.RGBA,gl.UNSIGNED_BYTE,pix);actual=pix.some((v,i)=>i%4===1&&v>80);const ex=gl.getExtension('WEBGL_lose_context');if(ex){window.ex=ex;ex.loseContext();loss=true}}else{actual=b.getContext('2d').getImageData(0,0,320,480).data.some((v,i)=>i%4===1&&v>80)}window.s=s;return {first,actual,loss,stateUnchanged:JSON.stringify(s)===before}}''');assert result['actual'] and result['stateUnchanged'],result
+ if result['loss']:
+  page.wait_for_function("r.mode==='canvas2d'");result['fallback']=page.evaluate("r.draw(MRR.scene(s))==='canvas2d' && document.querySelector('#b').getContext('2d').getImageData(0,0,320,480).data.some((v,i)=>i%4===1&&v>80)");assert result['fallback'];page.evaluate('ex.restoreContext()');page.wait_for_function("r.mode==='webgl2'",timeout=8000);result['restored']=page.evaluate("r.draw(MRR.scene(s))==='webgl2'");assert result['restored']
+ print(json.dumps(result));b.close()
