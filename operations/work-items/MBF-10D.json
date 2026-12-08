@@ -142,7 +142,7 @@
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "APP05_R2_private_delivered_owner_retest_pending",
+      "status": "APP05_R3_private_delivered_owner_retest_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -1692,24 +1692,74 @@
             "No publication or release approval; source patch/tests in private ZIP"
           ],
           "decision": "Owner retest required; no release authority inferred."
+        },
+        "owner_playtest_revision_r3": {
+          "cycle": "MBF-APP05-R3",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Prehistoric starting industry menu blank; audit entire game",
+            "Origin-specific onboarding and progression story, retain origin perspective through new realities",
+            "Reality-specific UI with persistent home visual identity, reuse earlier art and textures"
+          ],
+          "baseline_sha256": "46dd022eece12ac527ee8e08dbefd9d8bb928df2353a4ec5c70476fb843e46cc",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R3_Reality_Identity.html",
+              "bytes": 744643,
+              "sha256": "a7a40e22d409c80ff236ad615cdb0e2dc536fff14c7ce2680aac9b012dc814eb"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R3_Private_Playtest.zip",
+              "bytes": 699383,
+              "sha256": "3b6199c5527611ea9f37068cd7666d6471e378770b6c83988e1942315a883c87"
+            },
+            {
+              "filename": "MBF_R3_Reality_Visual_Previews.jpg",
+              "bytes": 354479,
+              "sha256": "45b6a482a94d028de0eafe9280342c4ab8c991e193630763975a47c71da1ca35"
+            }
+          ],
+          "root_cause": "All 16 founding industry options assigned value but omitted textContent; prior UI tests counted options without checking displayed labels. Reproduced 16 options and 0 visible labels; label fix shared across creation and expansion.",
+          "changes": [
+            "Fixed visible text for founding and expansion industry choice; audited all 11 dynamic option builders.",
+            "14 distinct origin onboarding profiles, 6 chapter templates shaped by home and current destination; derived home from rank-one charter without save schema changes.",
+            "Persistent home header, navigation, treasury frame, typographic and visual identity; current reality panels, borders, styles, patterns and backdrop; 13 new compact vector illustrations plus retained earlier Origin scene.",
+            "Preserved all 24 original embedded raster asset SHA-256 hashes and both economy/persistence scripts byte-for-byte."
+          ],
+          "save_version": 28,
+          "verification": {
+            "red_green": "Original selection text, origin narrative, visual identity and local environment fail; focused fixes pass.",
+            "menu_audit": "Exact final: 11 dynamic option builders; 224 previews each at 320/390/1440px (672 total); seven screens and 256 operation-profile selectors per viewport; real Prehistoric Mining start; 14 realities/16 industries represented by actual reset confirmations; all 13 destination expansion dialogs.",
+            "matrix": "Exact final 182 ordered origin/destination combinations via actual DOM handlers; 14 real state transitions, home switch, fresh-page simulated storage restoration and persistent chrome. Earlier pre-scene candidate separately tested real pointer clicks across all origins.",
+            "visual": "14 distinct computed home and local styles at 320/1440px, no overflow; final focused switch, reload, Quiet and High Contrast PASS. 14 distinct scene styles. Four actual browser captures visually reviewed/packaged.",
+            "engine": "6/6 focused engine tests and 4/4 legacy/advanced accounting/save regressions; engine and persistence scripts identical to R2; actual industry/reality charter and scroll-anchor browser tests 390/1440 PASS.",
+            "package": "Exact R2 deterministic patch rebuild; ZIP integrity and all manifest hashes; included game byte-identical."
+          },
+          "limitations": [
+            "Narrative uses compositional origin/destination profiles and six milestone chapter templates rather than 182 bespoke stories; late chapter human playtest outstanding.",
+            "New local art is compact vector scenery, not full custom raster artwork; all original 24 raster assets retained.",
+            "Browser storage simulated; final visual sweep reached both viewport PASS lines before execution window stopped, focused remaining test separately passed. No fresh complete arcade/late-stage/full native hardware regression or native rebuild.",
+            "Private source/test ZIP only; no public game upload or commercial signing."
+          ],
+          "decision": "Owner retest required. No release authority inferred."
         }
       }
     }
   },
-  "active_substep": "APP05-R2 ordered economy and storyline private candidate delivered; owner playtest",
-  "next_action": "Owner playtest R2 new ordered campaign; tune pacing based on human feedback; legacy saves preserved. Full ordered-mode advanced regression and native rebuild before release. Canonical checkpoint PR unmerged.",
+  "active_substep": "APP05-R3 selection fix, origin narrative and dual reality visual identity privately delivered; owner playtest",
+  "next_action": "Owner retest R3. Preserve v28 saves, validate narrative pacing and visual quality; full advanced/arcade/native regression before release. Canonical checkpoint PR unmerged.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
     "continue_turns": 20,
     "stall_nudges": 0,
-    "material_progress_seq": 25,
+    "material_progress_seq": 26,
     "progress_at_last_owner_command": 21,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 25,
-      "kind": "owner_feedback_ordered_progression_rework",
-      "evidence": "Private exact APP05-R2 HTML and ZIP; 224 start combinations, 14 reality traversal in two orders, local charter gates, persistent generic story, scroll and save regressions; full advanced/native regression not rerun."
+      "seq": 26,
+      "kind": "owner_feedback_reality_identity_rework",
+      "evidence": "Exact R3 private HTML/ZIP, visible menu fix and full selection audit, 182 ordered origin/destination UI combinations, home versus local styling, 24 existing raster assets unchanged, engine/persistence unchanged; native rebuild not rerun."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
