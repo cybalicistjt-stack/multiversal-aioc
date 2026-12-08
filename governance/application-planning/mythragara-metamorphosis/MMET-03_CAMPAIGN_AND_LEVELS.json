@@ -1,0 +1,939 @@
+{
+  "schema": 1,
+  "program": "MMET",
+  "cycle": "MMET-03",
+  "status": "design-verified-not-runtime",
+  "next": "MMET-04",
+  "exportHtml": false,
+  "sourcePins": {
+    "registry": "dc68cdb64f616c8fd2e5545ba7541f97526d4849",
+    "guide": "Mythragara vAlpha2.PDF v1 pp13–18,26–27,29–30; cultural setting and adventure hooks only"
+  },
+  "story": {
+    "title": "The Stolen Ink",
+    "theme": "True Form / True Essence: the right to determine one's own shape",
+    "cast": [
+      {
+        "id": "protagonist",
+        "name": "Player-defined",
+        "role": "Urban Adrenaline Gauntlet runner; starting animal chosen by player"
+      },
+      {
+        "id": "mara-vey",
+        "name": "Mara Vey",
+        "role": "Original runner mentor and relay contact"
+      },
+      {
+        "id": "kes-rin",
+        "name": "Kes Rin",
+        "role": "Original Silent Claw contact wrongly implicated"
+      },
+      {
+        "id": "sela-rootmark",
+        "name": "Sela Rootmark",
+        "role": "Original Veridokka trainer"
+      },
+      {
+        "id": "iri",
+        "name": "Iri",
+        "role": "Original rescued voluntary companion, introduced before pack training"
+      },
+      {
+        "id": "dr-voss",
+        "name": "Dr. Voss",
+        "role": "Original rogue researcher who believes forced stability protects people from involuntary form-altering magic; method violates consent"
+      }
+    ],
+    "arc": "Gauntlet sabotage → false clan signatures → evidence in jungle → supply network → consensual training and allies → disable coercive machinery → return to restored mural.",
+    "ending": "The researcher is stopped and the captured clan members regain agency. Final image: communal mural with distinct tattoo motifs and multiple voluntary forms. No claim these events are official lore.",
+    "canonBoundary": "All original dialogue, characters, enemies, sites and events proposed for standalone game only. Named clans/regions and hooks are source-grounded. Out-By combat outside Laurasgate neutral zone."
+  },
+  "campaign": [
+    {
+      "id": "ch01",
+      "name": "The Broken Gauntlet",
+      "region": "Old Vertigon",
+      "palette": [
+        "#00D4FF",
+        "#FF3EB5"
+      ],
+      "stages": [
+        {
+          "id": "01-01",
+          "title": "Run the Skyline",
+          "goal": "Cross the sabotaged course, locate the missing runner's signal and reach the clan relay.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [],
+          "scene": "The opening race becomes a rescue."
+        },
+        {
+          "id": "01-02",
+          "title": "The Shattered Mural",
+          "goal": "Recover the relay's stolen glyph fragments.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [],
+          "scene": "An ancient pack marking responds to the protagonist."
+        },
+        {
+          "id": "01-03",
+          "title": "The Gauntlet Breaker",
+          "goal": "Disable the corrupted course guardian and free the captured runners.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [
+            "ch02-access"
+          ],
+          "scene": "A recorder points to a false Silent Claw signature in Neon North."
+        }
+      ],
+      "boss": "gauntlet-breaker"
+    },
+    {
+      "id": "ch02",
+      "name": "False Claws",
+      "region": "Neon North",
+      "palette": [
+        "#9B5CFF",
+        "#FF3EB5"
+      ],
+      "stages": [
+        {
+          "id": "02-01",
+          "title": "The Wrong Signature",
+          "goal": "Investigate a counterfeit clan tag at a Teak Valley venue.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [],
+          "scene": "Rivenrize patrols and artists dispute the evidence."
+        },
+        {
+          "id": "02-02",
+          "title": "Behind the Broadcast",
+          "goal": "Infiltrate a relay station; avoid or fight sentries.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [],
+          "scene": "A Silent Claw contact provides a safe route."
+        },
+        {
+          "id": "02-03",
+          "title": "The Ink Mimic",
+          "goal": "Stop a projection-driven hunter; recover the transport route.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [
+            "ch03-access"
+          ],
+          "scene": "The markings were fabricated, not inherited."
+        }
+      ],
+      "boss": "ink-mimic"
+    },
+    {
+      "id": "ch03",
+      "name": "The Living Trail",
+      "region": "Verdokkan jungle corridors / Veridokka clan territory",
+      "palette": [
+        "#00E0A6",
+        "#FFC44D"
+      ],
+      "stages": [
+        {
+          "id": "03-01",
+          "title": "Roots and Wings",
+          "goal": "Complete a grounded training sequence before entering an aerial trial.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [
+            "raptor-bird"
+          ],
+          "scene": "Veridokka mentors authorize a trained avian form."
+        },
+        {
+          "id": "03-02",
+          "title": "Canopy of Echoes",
+          "goal": "Follow living glyph markers through canopy routes.",
+          "requires": [
+            "humanoid",
+            "raptor-bird"
+          ],
+          "grants": [],
+          "scene": "Find evidence of forced-form testing."
+        },
+        {
+          "id": "03-03",
+          "title": "The Fractured Warden",
+          "goal": "Disable a captive guardian's control collar.",
+          "requires": [
+            "humanoid",
+            "starter-animal",
+            "raptor-bird"
+          ],
+          "grants": [
+            "ch04-access"
+          ],
+          "scene": "The rescued guardian reveals a flooded distribution route."
+        }
+      ],
+      "boss": "fractured-warden"
+    },
+    {
+      "id": "ch04",
+      "name": "Under the Current",
+      "region": "Flooded industrial undercity (original game-local site)",
+      "palette": [
+        "#00D4FF",
+        "#00E0A6"
+      ],
+      "stages": [
+        {
+          "id": "04-01",
+          "title": "Beneath the Grates",
+          "goal": "Complete dry-land and shallow-water serpent training.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [
+            "serpent"
+          ],
+          "scene": "An ally shows how the lower tunnels can be traversed."
+        },
+        {
+          "id": "04-02",
+          "title": "Pressure Gates",
+          "goal": "Alternate between aquatic passages and dry controls.",
+          "requires": [
+            "humanoid",
+            "serpent"
+          ],
+          "grants": [],
+          "scene": "Collect supply manifests."
+        },
+        {
+          "id": "04-03",
+          "title": "The Sluice Keeper",
+          "goal": "Open emergency valves and stop the extraction machine.",
+          "requires": [
+            "humanoid",
+            "serpent"
+          ],
+          "grants": [
+            "ch05-access"
+          ],
+          "scene": "The manifests identify an unauthorized metamorphosis program."
+        }
+      ],
+      "boss": "sluice-keeper"
+    },
+    {
+      "id": "ch05",
+      "name": "The Right to Become",
+      "region": "Out-By near Laurasgate; trials outside the neutral zone",
+      "palette": [
+        "#FFC44D",
+        "#9B5CFF"
+      ],
+      "stages": [
+        {
+          "id": "05-01",
+          "title": "Council of Marks",
+          "goal": "Receive testimony and bind a willing companion.",
+          "requires": [
+            "humanoid"
+          ],
+          "grants": [
+            "story-companion",
+            "hybrid-training-access"
+          ],
+          "scene": "Peaceful audience in Laurasgate; no dominance contests in the neutral zone."
+        },
+        {
+          "id": "05-02",
+          "title": "The Totem Trail",
+          "goal": "Train a derived hybrid outside the council settlement, then cooperate with a companion.",
+          "requires": [
+            "humanoid",
+            "starter-animal",
+            "story-companion",
+            "hybrid-training-access"
+          ],
+          "grants": [
+            "story-hybrid"
+          ],
+          "scene": "The player's choice of form is affirmed."
+        },
+        {
+          "id": "05-03",
+          "title": "The Broken Totem",
+          "goal": "Free a corrupted trial sentinel using coordinated actions.",
+          "requires": [
+            "humanoid",
+            "starter-animal",
+            "story-hybrid",
+            "story-companion"
+          ],
+          "grants": [
+            "ch06-access"
+          ],
+          "scene": "A rescued courier delivers facility access."
+        }
+      ],
+      "boss": "broken-totem"
+    },
+    {
+      "id": "ch06",
+      "name": "No One Chooses for Us",
+      "region": "Metamorphosis Facility (original game-local site)",
+      "palette": [
+        "#FF3864",
+        "#9B5CFF"
+      ],
+      "stages": [
+        {
+          "id": "06-01",
+          "title": "The Null Corridor",
+          "goal": "Navigate suppressors using physical routes and tattoos outside general magic suppression.",
+          "requires": [
+            "humanoid",
+            "starter-animal"
+          ],
+          "grants": [],
+          "scene": "Meet the researcher and learn their rationale."
+        },
+        {
+          "id": "06-02",
+          "title": "The Unbound Pack",
+          "goal": "Rescue the captive Mythragara and disable forced-form machinery.",
+          "requires": [
+            "humanoid",
+            "starter-animal",
+            "serpent",
+            "raptor-bird",
+            "story-companion"
+          ],
+          "grants": [],
+          "scene": "Open escape routes; preserve all unlocked forms."
+        },
+        {
+          "id": "06-03",
+          "title": "The Shape of Freedom",
+          "goal": "Break the control network and confront its creator.",
+          "requires": [
+            "humanoid",
+            "starter-animal",
+            "story-hybrid",
+            "story-companion"
+          ],
+          "grants": [
+            "campaign-complete"
+          ],
+          "scene": "Return to the Gauntlet mural with restored clan marks."
+        }
+      ],
+      "boss": "shape-engine"
+    }
+  ],
+  "level": {
+    "id": "01-01",
+    "scope": "MMET-06 first playable; boss in 01-03 at MMET-12",
+    "size": [
+      3200,
+      720
+    ],
+    "viewport": [
+      960,
+      540
+    ],
+    "coordinateSystem": "x right; y down; rectangles [x,y,w,h]; player x center, y feet",
+    "spawn": [
+      104,
+      560
+    ],
+    "physics": {
+      "gravity": 1500,
+      "humanoidJumpVelocity": -650,
+      "animalJumpVelocity": -610,
+      "maxFallSpeed": 900,
+      "stepHz": 60,
+      "coyoteMs": 100,
+      "jumpBufferMs": 120,
+      "notes": "provisional; maximum ideal jump height humanoid 141px; animal 124px; clearances below deliberately conservative; implementation tested in cycle 04"
+    },
+    "solids": [
+      {
+        "id": "floor-a",
+        "rect": [
+          0,
+          560,
+          420,
+          160
+        ],
+        "material": "roof"
+      },
+      {
+        "id": "floor-b",
+        "rect": [
+          508,
+          560,
+          742,
+          160
+        ],
+        "material": "roof"
+      },
+      {
+        "id": "floor-c",
+        "rect": [
+          1350,
+          560,
+          500,
+          160
+        ],
+        "material": "roof"
+      },
+      {
+        "id": "floor-d",
+        "rect": [
+          1950,
+          560,
+          1250,
+          160
+        ],
+        "material": "roof"
+      },
+      {
+        "id": "ledge-a",
+        "rect": [
+          180,
+          470,
+          112,
+          16
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "ledge-b",
+        "rect": [
+          560,
+          462,
+          128,
+          16
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "collapsed-conduit",
+        "rect": [
+          760,
+          0,
+          280,
+          516
+        ],
+        "material": "sealed-roof",
+        "render": "dark building mass, lower edge hazard stripe, readable 44px passage; no top access"
+      },
+      {
+        "id": "ledge-c",
+        "rect": [
+          1430,
+          465,
+          140,
+          18
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "ledge-d",
+        "rect": [
+          1630,
+          380,
+          140,
+          18
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "ledge-e",
+        "rect": [
+          2070,
+          470,
+          140,
+          18
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "ledge-f",
+        "rect": [
+          2320,
+          465,
+          120,
+          18
+        ],
+        "material": "catwalk"
+      },
+      {
+        "id": "relay-gate",
+        "rect": [
+          2940,
+          0,
+          32,
+          560
+        ],
+        "material": "relay",
+        "dynamic": "remove when relay-used; visible closed state; cannot jump over"
+      }
+    ],
+    "hazards": [
+      {
+        "id": "void",
+        "rect": [
+          0,
+          680,
+          3200,
+          40
+        ],
+        "effect": "respawn"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-start",
+        "at": [
+          104,
+          560
+        ],
+        "form": "humanoid"
+      },
+      {
+        "id": "cp-conduit",
+        "at": [
+          1120,
+          560
+        ],
+        "form": "humanoid"
+      },
+      {
+        "id": "cp-relay",
+        "at": [
+          2230,
+          560
+        ],
+        "form": "humanoid"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "drone-a",
+        "kind": "patrol-drone",
+        "at": [
+          1490,
+          560
+        ],
+        "patrol": [
+          1410,
+          1780
+        ],
+        "hp": 3,
+        "contactDamage": 1,
+        "telegraphMs": 450
+      },
+      {
+        "id": "drone-b",
+        "kind": "patrol-drone",
+        "at": [
+          2560,
+          560
+        ],
+        "patrol": [
+          2470,
+          2770
+        ],
+        "hp": 3,
+        "contactDamage": 1,
+        "telegraphMs": 450
+      }
+    ],
+    "pickups": [
+      {
+        "id": "glyph-a",
+        "at": [
+          235,
+          438
+        ],
+        "kind": "optional-glyph"
+      },
+      {
+        "id": "glyph-b",
+        "at": [
+          890,
+          536
+        ],
+        "kind": "optional-glyph"
+      },
+      {
+        "id": "glyph-c",
+        "at": [
+          1700,
+          348
+        ],
+        "kind": "optional-glyph"
+      },
+      {
+        "id": "signal",
+        "at": [
+          2800,
+          528
+        ],
+        "kind": "story-signal",
+        "persistent": true
+      }
+    ],
+    "interactives": [
+      {
+        "id": "start-mural",
+        "at": [
+          125,
+          560
+        ],
+        "requires": "interact",
+        "dialogue": "intro",
+        "mandatory": false
+      },
+      {
+        "id": "relay",
+        "at": [
+          2860,
+          560
+        ],
+        "requires": "interact",
+        "requiresFlags": [
+          "signal-recovered"
+        ],
+        "sets": [
+          "relay-used"
+        ],
+        "opens": "relay-gate",
+        "mandatory": true
+      },
+      {
+        "id": "exit",
+        "at": [
+          3110,
+          560
+        ],
+        "requiresFlags": [
+          "relay-used"
+        ],
+        "sets": [
+          "stage-complete"
+        ],
+        "mandatory": true
+      }
+    ],
+    "route": [
+      {
+        "from": "start",
+        "to": "jump-a",
+        "form": "any-starter",
+        "action": "jump 88px gap"
+      },
+      {
+        "from": "jump-a",
+        "to": "conduit-west",
+        "form": "any-starter",
+        "action": "walk"
+      },
+      {
+        "from": "conduit-west",
+        "to": "conduit-east",
+        "form": "starter-animal",
+        "action": "shift and traverse 44px clearance"
+      },
+      {
+        "from": "conduit-east",
+        "to": "cp-conduit",
+        "form": "any-starter",
+        "action": "leave tunnel before shifting back"
+      },
+      {
+        "from": "cp-conduit",
+        "to": "cp-relay",
+        "form": "any-starter",
+        "action": "jump 100px gaps; evade or defeat drone"
+      },
+      {
+        "from": "cp-relay",
+        "to": "signal",
+        "form": "any-starter",
+        "action": "collect signal"
+      },
+      {
+        "from": "signal",
+        "to": "relay",
+        "form": "humanoid",
+        "action": "shift in open space and interact"
+      },
+      {
+        "from": "relay",
+        "to": "exit",
+        "form": "any-starter",
+        "action": "walk through unlocked gate"
+      }
+    ],
+    "events": [
+      {
+        "id": "intro",
+        "trigger": "new-game",
+        "lines": [
+          [
+            "Mara Vey",
+            "First run? Keep your eyes on the ink. The skyline has a rhythm."
+          ],
+          [
+            "Mara Vey",
+            "When the route narrows, let your other shape take the lead."
+          ],
+          [
+            "Announcer",
+            "Urban Adrenaline! The Gauntlet begins."
+          ]
+        ],
+        "skippable": true
+      },
+      {
+        "id": "sabotage",
+        "trigger": "x>=300",
+        "once": true,
+        "lines": [
+          [
+            "Announcer",
+            "Signal interruption. Runners, clear the course!"
+          ],
+          [
+            "Mara Vey",
+            "That pulse wasn't part of the race. Something has cut the relay."
+          ]
+        ],
+        "presentation": "nonblocking; reduced-motion version"
+      },
+      {
+        "id": "conduit-hint",
+        "trigger": "x>=650",
+        "once": true,
+        "lines": [
+          [
+            "HUD",
+            "Change to your animal form to pass under the collapsed conduit."
+          ]
+        ],
+        "presentation": "nonblocking"
+      },
+      {
+        "id": "mark-awakens",
+        "trigger": "cp-conduit",
+        "once": true,
+        "lines": [
+          [
+            "Protagonist",
+            "These markings... they weren't here when I started."
+          ],
+          [
+            "Mara Vey",
+            "Get to the relay. Someone else is still on the course."
+          ]
+        ],
+        "presentation": "nonblocking"
+      },
+      {
+        "id": "relay-hint",
+        "trigger": "signal-recovered",
+        "once": true,
+        "lines": [
+          [
+            "HUD",
+            "Use humanoid form to operate the clan relay."
+          ]
+        ],
+        "presentation": "nonblocking"
+      },
+      {
+        "id": "ending",
+        "trigger": "stage-complete",
+        "lines": [
+          [
+            "Relay recording",
+            "Transfer authorized. Signature: Silent Claw."
+          ],
+          [
+            "Mara Vey",
+            "No. That mark has been copied. We'll need proof."
+          ],
+          [
+            "Protagonist",
+            "Then we'll find the runners. All of them."
+          ]
+        ],
+        "skippable": true
+      }
+    ],
+    "checkpointPolicy": "Feet spawn in open floor, active form resets to humanoid; preserve selected animal and story flags, consumed glyphs and recovered signal; revive vitality; reset live patrols, shift timers and hazard state; relay state derived from relay-used. No loss of progression on retry. No compulsory skill purchase.",
+    "art": {
+      "foreground": "layered steel roofs, bevels and rivets, animated neon mural decals, silhouette readable collision edges",
+      "midground": "industrial facades, cables, broken course signage, wet reflective panels",
+      "background": "Vertigon skyline at three parallax depths, distant sky rails, haze and sparse light shafts",
+      "character": "hyena-muzzled digitigrade humanoid, visible tail and ears; stylized feline or canid anatomy; persistent tattoo motif, smooth shift silhouettes",
+      "palette": "UISK-11 dark structural surfaces; cyan navigation, magenta identity, gold collectibles, red hazard with symbol and pattern; no constant rainbow cycling",
+      "performance": "cache static layers, bounded particles, render only viewport objects; no GPU claims"
+    }
+  },
+  "boss": {
+    "id": "gauntlet-breaker",
+    "stage": "01-03",
+    "name": "The Gauntlet Breaker",
+    "description": "Original corrupted course guardian; a modular kinetic machine, not a Mythragara racial form. Disable control cores to stop it; captive runners are rescued afterward.",
+    "arena": {
+      "size": [
+        1000,
+        640
+      ],
+      "floorY": 560,
+      "leftCover": [
+        110,
+        480,
+        130,
+        80
+      ],
+      "rightCover": [
+        760,
+        480,
+        130,
+        80
+      ],
+      "lowDuctClearance": 44,
+      "interactStations": [
+        [
+          160,
+          560
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "entryCheckpoint": [
+        90,
+        560
+      ]
+    },
+    "health": 12,
+    "phases": [
+      {
+        "id": "p1",
+        "hpRange": [
+          9,
+          12
+        ],
+        "attacks": [
+          {
+            "id": "sweep",
+            "telegraphMs": 850,
+            "activeMs": 300,
+            "recoveryMs": 1250,
+            "counter": "jump or retreat; melee exposed core"
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "hpRange": [
+          5,
+          8
+        ],
+        "attacks": [
+          {
+            "id": "rail-charge",
+            "telegraphMs": 1000,
+            "activeMs": 550,
+            "recoveryMs": 1500,
+            "counter": "evade into low shelter in either starter animal; humanoid open jump alternative"
+          },
+          {
+            "id": "glyph-shield",
+            "telegraphMs": 700,
+            "activeMs": 0,
+            "recoveryMs": 1800,
+            "counter": "humanoid interact with clearly marked control to disable shield; no paid tattoo required"
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "hpRange": [
+          1,
+          4
+        ],
+        "attacks": [
+          {
+            "id": "alternating-sweep",
+            "telegraphMs": 800,
+            "activeMs": 300,
+            "recoveryMs": 1400,
+            "counter": "alternate jump and cover; shield disabled permanently after control"
+          }
+        ]
+      }
+    ],
+    "designConstraints": [
+      "Telegraph with pose, sound and outlined region; no color-only warning.",
+      "No mandatory form beyond humanoid + either starter animal; no XP cost or companion dependency.",
+      "No offscreen attacks; no simultaneous unavoidable attack patterns; checkpoint before encounter.",
+      "Every phase exposes at least one legal damage window; timers reset on death.",
+      "Only defeat after freeing control core, not by damage to captives."
+    ],
+    "implementation": "MMET-11; not in gate 06",
+    "reward": "captured runners rescued and ch02-access; optional XP award set in MMET-07"
+  },
+  "progressionPolicy": {
+    "mandatory": "Story milestones grant training access; to prevent XP softlocks the narrative hybrid trial grants adaptive-shapeshifter and prerequisite shapeshifting-mastery if not already owned, recorded once as story reward, and grants Clan Bond for story-companion. Pack gate's other paid perks remain optional; coordinated baseline companion action is a story mechanic, not a free advanced pack purchase.",
+    "optional": "Player chooses other XP feature purchases; chapter replay opens optional routes; no required paid perks. Exact XP values and training implementation deferred MMET-07/16/19/21.",
+    "unlockFlags": {
+      "story-hybrid": [
+        "shapeshifting-mastery",
+        "adaptive-shapeshifter"
+      ],
+      "story-companion": [
+        "clan-bond"
+      ]
+    },
+    "replay": "replay completed stages with unlocked forms; critical gates remain flag-based and cannot be skipped by flight."
+  },
+  "validation": {
+    "status": "pass",
+    "checks": [
+      "18 unique stages; forward requirement/grant traversal reaches campaign-complete",
+      "story feature references resolve in MMET-02 registry",
+      "44px tunnel excludes humanoid and admits both starters with >=8px clearance",
+      "ideal ballistic horizontal jump range exceeds widest mandatory gap plus body width and safety margin for all starting forms",
+      "three checkpoint spawn boxes clear and supported by floor",
+      "boss phase HP ranges cover 1–12; manual review counters independent of paid perks"
+    ],
+    "limitations": "Static geometry and symbolic progression only; acceleration, actual collision, wall-running, boss timings, camera, save and touch not run. Checkpoint flags and character arc require implementation."
+  }
+}
