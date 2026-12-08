@@ -1,0 +1,19 @@
+# MRR-12 — Difficulty progression, obstacle validation and second HTML milestone
+Date: 2026-12-08. Owner-approved standalone milestone. CURRENT revision 781, freeze false, MRR registered false. No protected main or other program modified. 
+## Implementation
+Exact MRR-11 source ZIP recovered SHA256 7c010b79734a89d4ec72d92fa024cf27342d52a450bf7371fde6e9fdb708bd69. Difficulty tiers 12/13.5/15/16.5/18 units/s at distances 0/100/220/360/600; speed caps, mounted speed fixed for duration and current tier restored after dismount. Shortening hazard periods; fixed 14-unit spacing retained. Shuttle amplitude reduced 2.3 to 1.05 to guarantee outer standing lanes outside motion envelope. Conservative offline lane planner treats obstacle motion envelopes and boarding gates as blocked intervals, accounts for 18 maximum on-foot speed and lateral shift time, verifies witness using actual cumulative simulation. Witness uses no power-ups (disabled for validation), jump/slide or vehicles. Not an autopilot or all-seed/vehicle-route proof. Existing six-chapter story, chase, rewards, powers, travel and Rainbow in the Dark preserved. Stage and movement buttons moved above detailed strips; compact status in scene, tier label, mobile stage sizing. Proxy geometry, story distance triggers, no real five environments or species yet.
+## Verification
+Baseline 78/78. Focused RED 1 pass/6 fail (missing APIs/behavior; not assertion-level mutation proof), GREEN 7/7; final node --test *.test.cjs 85/85 pass, syntax checks pass. 6400 hazard envelopes across 64 seeds, 64 plans to 1400, actual 64 deterministic simulations to >=1400 (minimum 1400.05), 6272 obstacles cleared, no rides, shield impacts or terminal hits. This is an oracle-planned on-foot route witness, not human playthrough or proof of arbitrary decisions. All ten inherited browser suites sequentially passed. Exact delivered HTML matched build bytes; Chromium offline set_content at 320x568,390x844,1280x720: start/advance/pause/resume/button, no test API without query, no horizontal overflow, actual controls bottom 520.36/603.66/634.44 px, no JS errors/network requests; browser witness to 700 pass. Direct file:// navigation ERR_BLOCKED_BY_ADMINISTRATOR, fallback in fresh page. GPU actual execution unavailable, Canvas2D observed. File-origin storage and reload persistence, physical devices, sustained performance, human/AT, every seed/ride/branch and final difficulty balance not verified. 
+## Exact artifacts
+- Multiversal_Rift_Runner_MRR-12_v0.12.0.html 63667 bytes SHA256 6b3a8d2449821f6cb140a401ed7e4e05a76c8a2cc1b54ef453bac5ac307cc732 attachment file_00000000d4c881fd9143b9e838501869. 
+- Multiversal_Rift_Runner_MRR-12_Source.zip 129274 bytes SHA256 f6d1ca6e692d8499ad9458388b920eda675bc83fe79040c007780f8c255f5f4e attachment file_00000000b0e481fda29eccd634b67ab6. 122 entries, ZIP integrity verified. Source and logs in archive, not committed to branch; recover this exact archive for next cycle. Build explicit 12/18/24 filename.
+Changed file SHA256:
+- difficulty.cjs 5c3433b2ab8e9b092eb51fe392dfd13f5b06acda594f0703c92e5e5a6545a6ed
+- hazards.cjs cb4fdeb82c3ba2d9896598a3ec12785957b638a5d0bb4bce8888f91beb398916
+- app.cjs 132aab125ccbf8535a8e152344a8a562ebfd728b0ccc8164d85565b06188e0fc
+- shell.txt b4dc64c3464e0dc4fa43b7b6e9befe7af558c7eb9de1adcfc8b4d9864489a1f
+- build.py a72e85ea760c1979ca8ed72837f9cc8111dea9d0f0cdbe10eeca2dad6bcff694
+- difficulty.test.cjs 2fbfef55b1915f6c1a7c3c9374d9e5867909e8e741780d825715fbebc8220824
+- difficulty_browser_probe.py 5a715cfcd3a9faf25d46d9a308e1bf083565c0f014ff8ddaf6d595ca327ba17f
+## Next
+MRR-13 medieval and cyberpunk realities. Phase B implementation milestone delivered; 12/24 cycles implemented, outstanding acceptance gates separate. Next HTML MRR-18. Formal OPS5 lane registration/publication outstanding.
