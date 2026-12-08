@@ -1,0 +1,17 @@
+# MRR-08 — Enemies, pursuers and chase mechanics
+Date: 2026-12-08. Owner-approved standalone source-only continuation. CURRENT revision 781, freeze inactive, MRR lane not registered. No protected main or other program changed.
+## Implementation
+Exact MRR-07 source ZIP recovered and SHA256 matched 1fa873db5f4df4c696e1351de2fb7a03a5535fca08341baa2d43456648cf7af1; baseline 48/48 tests pass. Introduced provisional Rift Stalker, an original arcade concept, not tabletop canon. Separate chase wrapper preserves engine, route, camera, input and hazards. Fixed-step chase gap starts 6.8, closes 1.2 game units/sec, each obstacle cleared without collision grants 1.8 units, cap 9.5, capture at 1.1. Delayed lateral tracking; route-relative proxy enemy geometry; explicit Clear/Closing in/Critical/Caught states, distance and accessible pressure meter. Terminal capture and restart, pause freeze; static/moving obstacle impact takes precedence over chase capture on same tick. No independent enemy pathfinding, physical pursuer contact, combat or multiple enemy types yet; abstract gap mechanic. Enemy can be outside camera frustum. Initial values provisional pending MRR-12 solvability/balancing. Rainbow in the Dark token foundation preserved; added obsidian pursuit strip and restrained violet accent, high-contrast white meter and explicit status text. No new asset dependency.
+## Verification
+Node RED on behaviorless baseline wrapper 0/7 (missing chase state/behavior); GREEN 55/55 cumulative tests, zero failures, all CJS syntax passes. Browser in-memory assembly with test seam at 320x568, 390x844, 1280x720: pressure closes, pause stable, critical status, caught terminal, restart reset, clearance gap 8.15, pursuer geometry behind runner, contrast/quiet settings, no page errors, network requests or horizontal overflow. All six earlier browser probes rerun and passed. Canvas2D compatibility mode observed. Actual GPU execution/context recovery, physical devices, file origin, persistent storage, sustained rendering and human/AT remain unverified. Full playable fairness not established.
+## Archive
+Multiversal_Rift_Runner_MRR-08_Source.zip, 52040 bytes, SHA256 e9f8eab48c95ead6a4e339c8e0996e0027d753133924ec494def330d5eaef6ee, conversation attachment file_00000000eb408212b2302cac82dd0eda. 45 entries, ZIP integrity pass, no HTML entries. Source archive contains source, tests, logs, README. Source bytes preserved in attached archive, not GitHub branch. Exact changed file SHA256:
+- chase.cjs 144aa3eeff36c327097aa9a749b58462d43196b34f8e78d63150a3a7cb9fb359
+- chase.test.cjs ba14314c54fddbcf7d15d6ecb95a739fd6f87629c175adeae3b540f1b5ed7d36
+- app.cjs 400bec9cdd86d0de7b9498eecd468082bc8d321b25acf5d38a12c66f0be25af7
+- shell.txt b3367a36be52535353c075362ef36575212be0dc9faa42e4f9bc09422a649252
+- build.py 5f2d156e84581a9b6625c96b5835036c748e277e60e6db03f89bcbb77ac17176
+- chase_browser_probe.py 0cc6927ee3bc2b92003cec86a06d39b9fe0483ed445dfacc8f0baa6113e0fe3a
+MRR-06 HTML remains unchanged, SHA256 7eaab8fb9e5a8fe2b066432d86168159108b2163e67c05f85de826890c3f7ea0. Build output guard still requires 12/18/24 milestone name. No intermediate HTML delivered.
+## Next
+MRR-09 credits, collectibles and scoring. Recover exact MRR-08 source archive. 8/24 implementation cycles, next cumulative HTML at 12. Formal OPS5 lane registration and protected-main publication still outstanding.
