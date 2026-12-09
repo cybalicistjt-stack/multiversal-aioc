@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "uai",
+  "program_id": "UAI",
+  "work_item_id": "UAI-01",
+  "attempt_id": "UAI-01-attempt-001",
+  "title": "Unified Application Integration source comparison and readiness audit",
+  "status": "completed_verified",
+  "proof_boundary": "Source-only audit and planning; no product integration or installed acceptance.",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue on 2026-12-09 following the attached UAI proposal and healthy Northflank/Neon setup.",
+  "authority_type": "on_demand_owner_selected_audit_only",
+  "implementation_authority": false,
+  "implementation_branch": "work/uai-01-source-readiness-audit-20261209",
+  "source_program": "governance/application-planning/unified-application-integration/UAI_PROGRAM.md",
+  "acceptance": [
+    "Pin actual final cumulative tester bytes and deployed app head.",
+    "Decode embedded blocks and syntax-check executable scripts.",
+    "Map all current tester routes to integration stages and existing owners.",
+    "Observe live health and account readiness without credential collection or user creation.",
+    "Inspect aggregate target database population and distinguish service schema creation from backup restore.",
+    "Record packaging/CSP, storage, identity, visibility and migration gaps.",
+    "Preserve existing persistent lanes and product gates."
+  ],
+  "evidence": {
+    "inventory": "governance/application-planning/unified-application-integration/UAI-01_SOURCE_INVENTORY.json",
+    "crosswalk": "governance/application-planning/unified-application-integration/UAI-01_ROUTE_CROSSWALK.csv",
+    "readiness": "governance/application-planning/unified-application-integration/UAI-01_READINESS_EVIDENCE.json",
+    "audit": "governance/application-planning/unified-application-integration/UAI-01_INTEGRATION_AUDIT.md"
+  },
+  "next_action": "Resolve PCV identity provider and backup provenance; UAI-02 shell integration remains a planned separately selected stage.",
+  "planned_successor": "UAI-02",
+  "successor_rule": "No automatic product implementation, PCV successor, deployment or release authority.",
+  "execution_guard": {
+    "continue_turns": 1,
+    "stall_nudges": 0,
+    "material_progress_seq": 1,
+    "progress_at_last_owner_command": 0,
+    "no_progress_cycles": 0,
+    "last_material_progress": {
+      "seq": 1,
+      "kind": "source_audit_and_real_service_database_observations",
+      "evidence": "25 routes, 129 embedded blocks, 41 syntax checks; HTTP health200/account503; target record count0; Render-only CSP/target confirmed."
+    },
+    "active_stall": false,
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "bounded_completion",
+      "evidence": "UAI-01 source-only audit and registration complete; connected acceptance and later implementation not claimed."
+    }
+  }
+}
