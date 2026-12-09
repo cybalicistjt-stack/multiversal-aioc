@@ -13,9 +13,11 @@ the tools and visual work without creating a second authoritative game.
 The owner supplied the Source reconciliation report conversation and directed
 continuation after Northflank/Neon became healthy. That conversation proposed
 14 stages; it did not establish installed proof or accept the final visual design.
-This registration selects UAI-01 source comparison only. UAI-02..14 remain planned
-in `UAI_PROGRAM_BACKLOG.json`; later implementation needs its CURRENT-backed
-selection and applicable PCV/domain authority.
+UAI-01 is published as PR #2199. The owner subsequently supplied the exact tester
+and directed Continue: CURRENT now selects UAI-02 account-first shell and
+navigation integration. UAI-03..14 remain planned in `UAI_PROGRAM_BACKLOG.json`;
+later implementation needs its CURRENT-backed selection and applicable
+PCV/domain authority.
 
 ## Pinned inputs
 
