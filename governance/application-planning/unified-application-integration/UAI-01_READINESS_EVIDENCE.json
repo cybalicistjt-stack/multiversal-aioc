@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-12-09T13:34:53.706382+00:00",
+  "aioc_base": "c02000ce79f558c2779cc096c01b9eeb63e419d0",
+  "application_head": "1f31bfbcf994dcdf273ad83b433ee62032fa6234",
+  "uxr_source": {
+    "library_file_id": "libfile_45542b02e8e881918c8dd4e921074cc7",
+    "file_id": "file_0000000085dc81f6a05cdd9d318b7937",
+    "filename": "Multiversal_UXR_Final_Cumulative_Playtest.html",
+    "sha256": "f78139c2846e11429db5ce9f3490cd8c7f3d1e1e5cb6ff9de5868dd25b1769db",
+    "bytes": 68473861
+  },
+  "live_service": {
+    "observed_at": "2026-12-09T13:34:53.706382+00:00",
+    "base_url": "https://html--multiversal-session-dev--fwl7mwdxkydr.code.run",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "multiversal-session-service",
+          "authority": "server",
+          "databaseCanonical": true,
+          "sourceHead": "1f31bfbcf994dcdf273ad83b433ee62032fa6234",
+          "diagnosticsRepositoryReady": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/v1/account",
+        "status": 503,
+        "body": {
+          "error": {
+            "code": "account_identity_unavailable",
+            "safeMessage": "Account sign-in is not configured.",
+            "retryable": true
+          }
+        }
+      }
+    ]
+  },
+  "database": {
+    "project_id": "orange-art-58983027",
+    "branch_id": "br-bitter-resonance-bdgdslze",
+    "database_name": "multiversal_pcv03f_certification",
+    "tables": [
+      "public.mv_pcv_records"
+    ],
+    "query": "SELECT collection, COUNT(*)::integer AS record_count FROM public.mv_pcv_records GROUP BY collection ORDER BY collection",
+    "result": [],
+    "record_count": 0,
+    "backup_restore_verified": false,
+    "data_loss_claimed": false
+  },
+  "confirmed_blockers": [
+    "account_sign_in_not_configured",
+    "no_records_in_target_database",
+    "native_csp_and_packaging_target_still_render",
+    "repository_diagnostics_not_configured"
+  ],
+  "source_checks": {
+    "embedded_blocks_decoded": 129,
+    "executable_script_syntax_passed": 41,
+    "executable_script_syntax_total": 41,
+    "routes_crosswalked": 25
+  },
+  "acceptance_not_run": [
+    "installed Windows/Android acceptance",
+    "UAI runtime integration",
+    "native import/recovery",
+    "human visual acceptance",
+    "end-to-end multiplayer",
+    "original tester gameplay regression"
+  ],
+  "credentials_collected": false,
+  "production_state_mutated": false,
+  "validation": {
+    "static_source": "PASS: 129 decoded embedded blocks and 41 host JavaScript syntax checks",
+    "registration_invariants": "PASS: 25 routes, 14 stages, source pins and existing persistent lanes preserved",
+    "full_governance_local": "UNAVAILABLE: sparse source snapshot; GitHub CLI reports no authenticated host and authorized Git clone did not yield a checkout. No full local repository validation claimed.",
+    "remote_acceptance_policy": "One immutable candidate for existing Operations V5 full-checkout workflow; no CI-as-REPL or unchanged product retry."
+  }
+}
