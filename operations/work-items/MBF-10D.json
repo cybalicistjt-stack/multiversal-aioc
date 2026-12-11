@@ -1783,7 +1783,7 @@
           "original_work": "MBF-10D",
           "original_build": "MBF-APP05-R4",
           "directive": "MAUX-BEYOND-FORTUNE_Directive.md v1.0 2026-12-09 owner attachment",
-          "status": "stage10_active_batch_A_verified",
+          "status": "stage10_scoped_verified_stage11_next_art_open",
           "stages": {
             "MAUX-BEYOND-FORTUNE-00": {
               "status": "verified_recovery",
@@ -2556,7 +2556,7 @@
               }
             },
             "MAUX-BEYOND-FORTUNE-10": {
-              "status": "in_progress_batch_A_verified",
+              "status": "scoped_performance_and_accessibility_verified_physical_and_full_quality_gates_open",
               "batch_A": {
                 "id": "MAUX-BEYOND-FORTUNE-10A",
                 "status": "implemented_focused_verified",
@@ -2642,6 +2642,64 @@
                   "delta_from_09B": 225,
                   "remaining_to_1MB": 684
                 }
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-10B",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                    "bytes": 999729,
+                    "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10B_Evidence.zip",
+                    "bytes": 133996,
+                    "sha256": "466ba5ecbecb75b2184e71c993892d13509d2ce00d4460966c0f61835ce18c96"
+                  }
+                ],
+                "changes": [
+                  "Dark inset Start focus ring on gold and white primary control, replaces white-on-white low contrast.",
+                  "Touch-action manipulation, selection and callout suppression on Workplace/nav buttons only; scoped contextmenu cancellation, native selects and body untouched."
+                ],
+                "verification": {
+                  "red_green": "Exact 10A fails normal and high contrast Start focus and scoped touch protection; exact 10B passes same three assertions. Computed solid background contrast ratios 1.58->11.5, 1->21. Both builds pass actual CDP emulated 2s held Start once/no scroll, viewport rotation during production, cancelled buy no debit, next tap exact 8 CR. Initial harness listener attached before document replacement and was lost; corrected before final red/green, no assertion removed.",
+                  "regression": "13 recorded regression/measurement commands exit zero plus focused green script: 6 initial and 6 return layouts; 48 visible primary target measurements >=44x44 across six viewports, Prehistoric; 14 reality loops and cap payout; 2 complex workflows; four production/audio groups, audio preference restoration, four lifecycle groups including enlarged text and keyboard pause/resume; 5 purchase groups incl 224 founders, 4 accounting groups; asset identity and exact rebuild. Actual high-contrast focus screenshot inspected. 31 raster and 13 SVG assets preserved; first two scripts byte-identical to R4.",
+                  "realtime": {
+                    "elapsed_ms": 30607.1,
+                    "treasury_before": 55,
+                    "treasury_after": 175,
+                    "expected": 175,
+                    "earned": 2440,
+                    "job_match": true,
+                    "post_gc_heap_bytes": [
+                      3815500,
+                      3952944,
+                      3997260,
+                      4092672
+                    ],
+                    "dom_nodes": [
+                      35741,
+                      35742,
+                      35743,
+                      35743
+                    ],
+                    "documents": 2
+                  },
+                  "accelerated_8h": {
+                    "treasury": 144055,
+                    "expected": 144055,
+                    "job_match": true,
+                    "operating_ms": 29472000,
+                    "mutations": 2
+                  },
+                  "limits": "Computed focus contrast only, not full-game contrast audit. Visible target audit sampled one origin; emulated touch and rotation, synthetic cancellable DOM contextmenu not physical OS/browser chrome. Real 30s automation and forced-GC heap samples not leak proof. Simulated localStorage/visibility and accelerated clocks in other tests. Physical-device, human listening/playtest, full late-game/arcade/native and artwork completeness remain open. No publication."
+                },
+                "budget": {
+                  "bytes": 999729,
+                  "delta_from_10A": 413,
+                  "remaining_to_1MB": 271
+                }
               }
             }
           },
@@ -2683,26 +2741,26 @@
               "replacement": "Preserve behavior across presentation migration"
             }
           ],
-          "next": "MAUX-BEYOND-FORTUNE-10B — accessibility and input quality gates: measure touch target dimensions, contrast/non-color status, keyboard focus, held/cancelled input, rotation and real-time long-session behavior where available; repair demonstrated defects, carry physical-device limitations explicitly. 684 bytes headroom; no unapproved asset loss or budget expansion. Advance to 11 when scoped gates verified, remaining art completeness open. Cumulative tester on changed build; no publication.",
+          "next": "MAUX-BEYOND-FORTUNE-11 — cumulative regression against exact 10B, including full ordered-economy late-game progression, all nine arcade games, save migration/recovery and content/accessibility coverage. Separate engine simulation, actual browser interactions, physical/native and human evidence. Repair reproducible failures without changing approved progression or discarding assets; 271-byte remaining target headroom, measure compaction or request owner budget choice if needed. Stage07/09 artwork completeness remains open. No release or final acceptance inferred.",
           "cadence": "Cumulative HTML each authorized MBF cycle; unchanged recovery/audit reuses exact R4. No release, new native build or public distribution."
         }
       }
     }
   },
-  "active_substep": "MAUX-BEYOND-FORTUNE-10A workplace fast path/background lifecycle verified; 10B accessibility/input next",
-  "next_action": "MAUX-BEYOND-FORTUNE-10B — accessibility and input quality gates: measure touch target dimensions, contrast/non-color status, keyboard focus, held/cancelled input, rotation and real-time long-session behavior where available; repair demonstrated defects, carry physical-device limitations explicitly. 684 bytes headroom; no unapproved asset loss or budget expansion. Advance to 11 when scoped gates verified, remaining art completeness open. Cumulative tester on changed build; no publication.",
+  "active_substep": "MAUX-BEYOND-FORTUNE-10B focus contrast, scoped input, real 30s automation and focused regression verified; Stage11 cumulative regression next",
+  "next_action": "MAUX-BEYOND-FORTUNE-11 — cumulative regression against exact 10B, including full ordered-economy late-game progression, all nine arcade games, save migration/recovery and content/accessibility coverage. Separate engine simulation, actual browser interactions, physical/native and human evidence. Repair reproducible failures without changing approved progression or discarding assets; 271-byte remaining target headroom, measure compaction or request owner budget choice if needed. Stage07/09 artwork completeness remains open. No release or final acceptance inferred.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 39,
+    "continue_turns": 40,
     "stall_nudges": 0,
-    "material_progress_seq": 48,
-    "progress_at_last_owner_command": 47,
+    "material_progress_seq": 49,
+    "progress_at_last_owner_command": 48,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 48,
-      "kind": "maux_stage10_batch_A",
-      "evidence": "Exact 999316-byte cumulative HTML, two red/green performance groups, measured 3s headless frame/CPU sample, eight-hour accelerated hidden treasury/job/tenure exact, all 12 regression exits zero, 44 assets and R4 engine unchanged, reproducible 43KB evidence."
+      "seq": 49,
+      "kind": "maux_stage10_batch_B",
+      "evidence": "Exact 999729-byte cumulative HTML; three red/green accessibility checks, held/cancelled input and rotation, 48 target measurements, 13 successful recorded regression/measurement commands plus focused green, actual 30s automation and 8h accelerated accounting exact; 44 assets and R4 engine unchanged, reproducible evidence. Physical and full quality gates open."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
