@@ -1783,7 +1783,7 @@
           "original_work": "MBF-10D",
           "original_build": "MBF-APP05-R4",
           "directive": "MAUX-BEYOND-FORTUNE_Directive.md v1.0 2026-12-09 owner attachment",
-          "status": "stage09_scoped_verified_stage10_next_art_open",
+          "status": "stage10_active_batch_A_verified",
           "stages": {
             "MAUX-BEYOND-FORTUNE-00": {
               "status": "verified_recovery",
@@ -2554,6 +2554,95 @@
                   "remaining_to_1MB": 909
                 }
               }
+            },
+            "MAUX-BEYOND-FORTUNE-10": {
+              "status": "in_progress_batch_A_verified",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-10A",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10A.html",
+                    "bytes": 999316,
+                    "sha256": "42df6e9b6e7f68ae6bda3507e7a4f507b8b63215992b667bac023419007e9dd1"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10A_Evidence.zip",
+                    "bytes": 42592,
+                    "sha256": "5f7b8a982eeccc38bad43d38ffe5f282510bf46df62aafc4c8fec996e5bc884b"
+                  }
+                ],
+                "changes": [
+                  "Workplace timer fast path skips hidden legacy management rendering when ledger unchanged; explicit interactions/full state changes still full-render.",
+                  "Hidden document timer saves/advances without interface paint; coach timer suppressed while hidden; visibility event clears old receipt tracking and forces fresh render when visible."
+                ],
+                "measurements": {
+                  "virtual": {
+                    "idle_3s_mutations": [
+                      1719,
+                      549
+                    ],
+                    "active_3s_mutations": [
+                      1755,
+                      555
+                    ],
+                    "background_26s_mutations": [
+                      15140,
+                      9
+                    ],
+                    "hidden_legacy_mutations_after": 0,
+                    "background_save_credits": 33
+                  },
+                  "realtime_3s_chromium144": {
+                    "task_cpu_ms": [
+                      338.2,
+                      228.5
+                    ],
+                    "script_ms": [
+                      83,
+                      34.8
+                    ],
+                    "frame_callbacks": [
+                      180,
+                      180
+                    ],
+                    "p95_ms": [
+                      16.7,
+                      16.8
+                    ],
+                    "nodes_delta": [
+                      816,
+                      6
+                    ],
+                    "js_heap_before": [
+                      6790068,
+                      6694856
+                    ],
+                    "js_heap_after": [
+                      8479504,
+                      7511996
+                    ],
+                    "limits": "One short sample each on local headless Chromium; not physical hardware, memory leak proof or statistically robust benchmark."
+                  },
+                  "accelerated_8h": {
+                    "elapsed_ms": 28800005,
+                    "credits_before": 55,
+                    "credits_after": 144055,
+                    "expected": 144055,
+                    "earned": 146320,
+                    "operating_ms": 29472000,
+                    "pending_job_match": true,
+                    "dom_mutations": 2
+                  }
+                },
+                "verification": "Two exact 09B performance failures reproduced, same assertions pass exact 10A. All 12 recorded regression command exits zero (including separate short/full matrix runs): six standard and returning layouts, 14 reality loops and capped tenure, two cross-reality flows, four lifecycle groups, four production/audio phase groups incl reduced motion, audio restore, five purchase and four accounting groups, eight-hour virtual hidden production exact treasury/job/tenure, identity check. First complex invocation omitted required fixture, corrected rerun pass. 31 raster and 13 decoded SVG assets unchanged; engine/persistence byte identical; deterministic reconstruction and ZIP manifest verified.",
+                "limits": "Simulated localStorage and visibility state, virtual time for most tests; 8h fast-forward not a real sustained memory test. Physical devices, extended real-time memory, touch cancellation/rotation and full contrast audit, actual listening, native/late-game/arcade acceptance, remaining art coverage still open. No publication.",
+                "budget": {
+                  "bytes": 999316,
+                  "delta_from_09B": 225,
+                  "remaining_to_1MB": 684
+                }
+              }
             }
           },
           "feedback": [
@@ -2594,26 +2683,26 @@
               "replacement": "Preserve behavior across presentation migration"
             }
           ],
-          "next": "MAUX-BEYOND-FORTUNE-10 — performance, stability and accessibility against exact 09B: measure runtime/long-session and viewport/input/accessibility behavior including actual audio pause/mute and reduced motion, repair demonstrated defects within 909-byte headroom via measured lossless compaction or owner-approved budget change. Stage07/09 visual completeness remains open, not commercial acceptance. Carry full arcade/late-game/physical/native/human gates forward. Cumulative HTML on changed build; no publication.",
+          "next": "MAUX-BEYOND-FORTUNE-10B — accessibility and input quality gates: measure touch target dimensions, contrast/non-color status, keyboard focus, held/cancelled input, rotation and real-time long-session behavior where available; repair demonstrated defects, carry physical-device limitations explicitly. 684 bytes headroom; no unapproved asset loss or budget expansion. Advance to 11 when scoped gates verified, remaining art completeness open. Cumulative tester on changed build; no publication.",
           "cadence": "Cumulative HTML each authorized MBF cycle; unchanged recovery/audit reuses exact R4. No release, new native build or public distribution."
         }
       }
     }
   },
-  "active_substep": "MAUX-BEYOND-FORTUNE-09B actual production phases, three actor motions and scoped sound verified; Stage10 next; art completeness remains open",
-  "next_action": "MAUX-BEYOND-FORTUNE-10 — performance, stability and accessibility against exact 09B: measure runtime/long-session and viewport/input/accessibility behavior including actual audio pause/mute and reduced motion, repair demonstrated defects within 909-byte headroom via measured lossless compaction or owner-approved budget change. Stage07/09 visual completeness remains open, not commercial acceptance. Carry full arcade/late-game/physical/native/human gates forward. Cumulative HTML on changed build; no publication.",
+  "active_substep": "MAUX-BEYOND-FORTUNE-10A workplace fast path/background lifecycle verified; 10B accessibility/input next",
+  "next_action": "MAUX-BEYOND-FORTUNE-10B — accessibility and input quality gates: measure touch target dimensions, contrast/non-color status, keyboard focus, held/cancelled input, rotation and real-time long-session behavior where available; repair demonstrated defects, carry physical-device limitations explicitly. 684 bytes headroom; no unapproved asset loss or budget expansion. Advance to 11 when scoped gates verified, remaining art completeness open. Cumulative tester on changed build; no publication.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 38,
+    "continue_turns": 39,
     "stall_nudges": 0,
-    "material_progress_seq": 47,
-    "progress_at_last_owner_command": 46,
+    "material_progress_seq": 48,
+    "progress_at_last_owner_command": 47,
     "no_progress_cycles": 0,
     "last_material_progress": {
-      "seq": 47,
-      "kind": "maux_stage09_batch_B",
-      "evidence": "Exact 999091-byte cumulative HTML, four red/green production and sound groups, 6+6 layouts, 14 reality matrix and cap payout, two complex workflows, 9 engine groups, four lifecycle groups and audio restore, 44 preserved assets and byte-identical R4 engine; verified compact archive. 909 bytes headroom; art completeness open."
+      "seq": 48,
+      "kind": "maux_stage10_batch_A",
+      "evidence": "Exact 999316-byte cumulative HTML, two red/green performance groups, measured 3s headless frame/CPU sample, eight-hour accelerated hidden treasury/job/tenure exact, all 12 regression exits zero, 44 assets and R4 engine unchanged, reproducible 43KB evidence."
     },
     "active_stall": false,
     "terminal_response_allowed": false,
