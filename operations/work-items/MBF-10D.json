@@ -57,7 +57,7 @@
         "Physical mobile devices and package builder on Windows/macOS not tested; PWA and native wrapper feasibility only. No publication or rights clearance. Source-only delivery."
       ]
     },
-    "artifact_status": "VERIFIED_CANDIDATE",
+    "artifact_status": "VERIFIED_PRIVATE_CUMULATIVE_APP05_DELIVERED",
     "acceptance": {
       "cycle": "MBF-10D",
       "status": "technical_candidate_verified_owner_decision_pending",
@@ -114,11 +114,35 @@
       "published": false,
       "limitations": [
         "No fresh native run needed for identical bytes; existing native evidence retained. Human playtest and actual target devices not tested. Rights documentation incomplete; no public release. Historical v1–12 saves unavailable; v13–26 initial states only. PWA/native wrapper feasibility only."
-      ]
+      ],
+      "superseded_by_app05": {
+        "artifacts": [
+          {
+            "filename": "Multiversal_Beyond_Fortune_APP05.html",
+            "bytes": 683882,
+            "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a"
+          },
+          {
+            "filename": "Multiversal_Beyond_Fortune_APP05_Private_Playtest.zip",
+            "bytes": 685664,
+            "sha256": "7b3d20a22450cd9309c9c94a81987ad4befd2e1fe902e486d9969e6af9158152"
+          }
+        ],
+        "status": "technical_candidate_verified_private_delivery_complete_owner_decision_pending",
+        "save_version": 26,
+        "windows_run": 47864250938,
+        "android_run": 47869916153,
+        "cumulative_run": 47869915911,
+        "source_transfer_run": 47873134927,
+        "owner_playtest": "PENDING",
+        "release_decision": "PENDING_OWNER",
+        "commercial_rights": "PENDING",
+        "published": false
+      }
     },
     "onboarding_refinement": {
       "owner_feedback": "Replace dense text guidance with contextual interactive popups; teach mechanics when available throughout progression. Study comparable games. Evaluate self-contained Windows/Android and optional Apple application.",
-      "status": "app04_apple_build_feasibility_verified_app05_active",
+      "status": "APP05_R4_private_delivered_owner_retest_pending",
       "baseline_sha256": "8384abf01a854c361805c1b3b290e86407aa0d8f1bf502bcfbd552ce1ed148e6",
       "preview_sha256": "ca4aa0ccac2e83db02f4b211d3f7a2639084eaf2ed724e72c9eec17dbc102118",
       "preview_bytes": 665328,
@@ -141,7 +165,8 @@
         "native_pending": true
       },
       "remaining": [
-        "Exact control cues, per-game interactive tutorials, specialist and transfer, bulk and synergy, offline-return lesson, advanced eligibility fixtures, accessibility and native regression."
+        "Owner human playtest and explicit acceptance/rework decision",
+        "Physical-device, Apple runtime, cross-version upgrade, production signing and commercial distribution only if separately authorized."
       ],
       "native_application": "Research only; proposed Tauri 2 Windows/Android first, optional Apple. No release/spend/installers authorized.",
       "onb01_native_smoke": {
@@ -1383,7 +1408,7 @@
       },
       "app05": {
         "cycle": "MBF-APP-05",
-        "status": "active_candidate_release_builds_and_cumulative_regression",
+        "status": "COMPLETE_TECHNICAL_PRIVATE_DELIVERY",
         "source": {
           "commit": "757c5b8f3c9a183f44bc3f50b759055bfab1907d",
           "branch": "work/mbf-app-05-preparation",
@@ -1406,8 +1431,8 @@
         "verification": {
           "local_red": "3 expected not-implemented assertion failures",
           "local_green": "3/3 contract tests passed; profile idempotent, conflicting profile rejected, ZIP metrics/ABI rejection; verified actual APP-03 Cargo manifest preserved except candidate profile",
-          "actual_release_compile": false,
-          "actual_apk_measurement": false,
+          "actual_release_compile": true,
+          "actual_apk_measurement": true,
           "local_cumulative": {
             "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
             "status": "PASS_WITH_FILE_ORIGIN_LIMITATION",
@@ -1424,39 +1449,1505 @@
           "native_candidates": {
             "windows": {
               "run_id": 47864250938,
-              "status": "in_progress",
-              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade."
+              "status": "PASS",
+              "scope": "Optimized locked Rust compile, native filesystem tests, actual per-user silent NSIS install, runtime regression from installed executable, silent uninstall. Not version upgrade.",
+              "head": "b2636ae7dc99d29221f16e1b67a84394075055ef",
+              "artifact_id": 16080273689,
+              "artifact_digest": "sha256:343a6c90e7c8021f35469fb8781a640bcc03e1e550f5a440174c4f234ef0b3e6",
+              "rust_tests": "4 passed",
+              "executable_bytes": 6849024,
+              "installer_bytes": 1866240,
+              "executable_sha256": "3e313f54dd428f62d87ef9423ce32f9c9069db43f5fa24441dbc132077d725c7",
+              "installer_sha256": "a3247f7b5f4511d3f9391594f24b88f51b4de177797a3fd72bb6dc2d12575036",
+              "verified": "actual NSIS install and uninstall, WebView2 earned credits, portable v26 export, reload, CSP, native journal closed-app relaunch"
             },
             "android": {
               "run_id": 47864250827,
-              "status": "in_progress",
-              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled."
+              "status": "FAILED_TEST_HARNESS_AFTER_BUILD_AUDIT_INSTALL",
+              "scope": "Optimized non-debug split release APKs; ephemeral CI-only certificate, zipalign and signature audit, permission/package/ABI/min SDK audit; package/native library size metrics, installed x86-64 emulator actual offline accessibility interaction, force-stop relaunch and same-version reinstall. Not version upgrade; no production signing or debug tooling enabled.",
+              "head": "b2636ae7dc99d29221f16e1b67a84394075055ef",
+              "artifact_id": 16081890519,
+              "artifact_digest": "sha256:db3b3818846c34b92028252e2b5443f6b29fcc4b357f3f6ef674c2c5c4d17200",
+              "first_failure": "UI wait for nonexistent Start Commerce. Game visible; installed offline; source declares Start Market stall, static 8 CR payout is not a wallet assertion.",
+              "arm64": {
+                "bytes": 8202827,
+                "sha256": "215fbb35a458c845ce5b30f2ca68f7a1f372fe1716a0960a9bc0812b560736a1",
+                "native_bytes": 6465224
+              },
+              "x86_64": {
+                "bytes": 8612424,
+                "sha256": "7a0330ad05d2e29906ef48952410f2872cde365be65d84b62ff928703c0ff289",
+                "native_bytes": 6877584
+              },
+              "non_debug": true,
+              "min_sdk": 24,
+              "target_sdk": 37,
+              "permissions": [
+                "android.permission.INTERNET",
+                "com.newcaledoniagroup.multiversal.beyondfortune.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              ],
+              "signing": "ephemeral CI-only"
+            }
+          },
+          "repair": {
+            "head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+            "branch": "work/mbf-app-05-regression",
+            "source_readback_exact": true,
+            "scope": "Test-only repair: actual Market stall label, bounded scrolling, exact first wallet balance 25 -> 33 and persistence after restart and reinstall. No change to production game/shell. Independent existing native/full progression/recovery/stress/portable save suite added in separate cumulative workflow.",
+            "local": "Local extracted predicate reproduction red 2/4 failed as expected, green 4/4; no adb executable, actual emulator and full source unit checks require hosted proof. Not a real boundary pass.",
+            "android": {
+              "run_id": 47869916153,
+              "status": "PASS",
+              "head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+              "job_id": 146806296521,
+              "artifact_id": 16082248996,
+              "artifact_digest": "sha256:14f86c5602dc61820cb9fae80a5fce8ebe5eb574ee231e9e3b2fc31bd5df0f39",
+              "verified": "Actual non-debug split release compile and signed alignment/ABI/permissions audit; offline accessibility touch and earned credit display; force-stop relaunch and same-version reinstall preserve credits. Ephemeral CI-only signing.",
+              "arm64": {
+                "bytes": 8202827,
+                "sha256": "640465bf5118b116ab3184b393fde826e11c0c17a60e93574609e0f2a6ed373e"
+              },
+              "x86_64": {
+                "bytes": 8612424,
+                "sha256": "0ea5d6ea126d6b0f94495be5ea3c3e152ccd9f17cf3178002a67201d8a2c4ed3"
+              },
+              "non_debug": true,
+              "min_sdk": 24,
+              "target_sdk": 37,
+              "artifact_contains_apk": false
+            },
+            "cumulative": {
+              "run_id": 47869915911,
+              "status": "PASS",
+              "head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+              "artifact_id": 16082398520,
+              "artifact_digest": "sha256:ecb802ab7cbf95a2b7a4c6971c8720aea32df50461e80645d728fce63d53a0d6",
+              "html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+              "html_bytes": 683882,
+              "save_version": 26,
+              "verified": {
+                "native_keyboard_viewports": 5,
+                "textscale_200_percent_viewports": 3,
+                "arcade_win_paths": 9,
+                "operations": 128,
+                "realities": 14,
+                "research": 3,
+                "ascension": 2,
+                "legacy_mask": 7,
+                "elapsed_ms": 849616000,
+                "save_recovery_cases": 7,
+                "historical_initial_migrations": "v13-v26 (14)",
+                "simultaneous_jobs": 1792,
+                "bulk_quotes": 12800,
+                "offline_cap_hours": 8,
+                "package_reproducibility": true,
+                "portable_transfer_viewports": 5
+              },
+              "limitations": [
+                "Initial-state historical migration only; older v1-v12 unavailable.",
+                "No physical devices, actual OS upgrades or owner acceptance."
+              ],
+              "artifact_contains_html": false
             }
           }
         },
         "scope": "Candidate release build profile, split APK complete/native-library compressed/uncompressed byte measurements and SHA-256. No production profile adoption until actual compiler/runtime regression; actual platform manifest and signature audit remains separate. Debug versus optimized release comparison is not an isolated optimization benchmark.",
-        "next": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+        "next": "Owner playtest and explicit acceptance/rework decision; separately authorize any public release, commercial rights clearance and signing. Canonical checkpoint still subject to protected-main integration.",
         "limitations": [
           "Apple build feasibility complete; no actual Apple runtime or commercial distribution acceptance.",
-          "Cumulative local UI regression passed; genuine file-origin blocked by local policy and broad engine/full progression proof pending.",
-          "Candidate optimized release build sizes and runtime, actual install/uninstall, same-version reinstall pending. Same-version reinstall is not version upgrade.",
+          "Hosted real file-origin and broad cumulative gameplay/save regression PASS; local file-origin blocked by policy.",
+          "Windows actual install/runtime/uninstall and Android non-debug x86_64 emulator offline runtime and same-version reinstall PASS; not actual version upgrade or ARM64 device runtime.",
           "Physical hardware, sudden power-loss, OS file picker/download and actual cross-version update remain unverified.",
-          "CI-only ephemeral Android certificate permitted for internal proof, not production signing; no credentials, APKs or cumulative HTML distributed."
-        ]
+          "CI-only ephemeral Android certificate not production signing; final HTML/ZIP privately delivered; no APK distributed and no public release."
+        ],
+        "wait_handoff_limitation": "Generic OPS4 wait validator requires implementation_authority=true; MBF is expressly standalone on-demand with false product implementation authority, so generic guard rejects it. Preserve authority unchanged; pending external CI runs, no completion claim.",
+        "private_delivery": {
+          "status": "verified_local_reconstruction_and_private_chat_delivery",
+          "filename": "MBF_APP05_Private_Rebuild.py",
+          "sha256": "db7498fd4f9df4b96c65daabc5b445236d467210c98eabd074dfed5efa1554cb",
+          "bytes": 5445,
+          "gate_run_ids": [
+            47869916153,
+            47869915911
+          ],
+          "source_head": "a2bbd99e81a9488b4325be01b97c85263c7960b7",
+          "expected_html_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "expected_html_bytes": 683882,
+          "local_tests": "8/8 fixture unit tests passed: exact success, pending/failed/wrong-head rejection, no command or HTML before gate, isolated workflow extraction, hash rejection, no overwrite.",
+          "limitations": "Browser file-origin runtime verified hosted, local reconstruction verified by exact hash; no physical device or owner acceptance claim.",
+          "source_transfer": {
+            "commit": "c7cc7830944ce7b4ee9d9ee5890d0eace8b4e875",
+            "branch": "work/mbf-app05-private-source-transfer",
+            "scope": "Transfer only already committed public reconstruction inputs; no new cumulative game publication. Connector mounted cumulative proof ZIP in current container, SHA verified. New workflow archives pinned source inputs only; final local reconstruction and hash check pending.",
+            "run_id": 47873134927,
+            "status": "PASS",
+            "artifact_id": 16084150904,
+            "artifact_digest": "sha256:006aec40c2a2e947e55b89d7713e24185aadb5ec3f437c4625fc6a2ccd373d98",
+            "retention_days": 1,
+            "local_artifact_hash_verified": true
+          },
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05.html",
+              "bytes": 683882,
+              "sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_Private_Playtest.zip",
+              "bytes": 685664,
+              "sha256": "7b3d20a22450cd9309c9c94a81987ad4befd2e1fe902e486d9969e6af9158152"
+            }
+          ],
+          "verification": "Mounted already-committed sources through connector; verified transfer ZIP digest; extracted pinned reconstruction workflow, ran complete deterministic build locally, all intermediate and final hash assertions passed. Final HTML byte-identical to exact hosted acceptance. ZIP four actual package tests passed (reproducible bytes, exact game/manifest, no overwrite, tamper rejection); ZIP integrity passed. Both actual files delivered through private chat sandbox. No new cumulative game publicly uploaded."
+        },
+        "owner_playtest_revision": {
+          "cycle": "MBF-APP05-R1",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Progression too fast",
+            "Second manager cheaper than first",
+            "Start job sometimes jumps to top"
+          ],
+          "baseline_sha256": "2d1065c9828c7b9914576901cf6ea3a12df0f03fca26c74d3472308840129f5a",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R1.html",
+              "bytes": 685617,
+              "sha256": "d1afc12a6900019c77137bbb3a0e31f0dc80e7c74758f38dd07e5e1a1cc38c86"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R1_Private_Playtest.zip",
+              "bytes": 322012,
+              "sha256": "4989e4983521f2c77054a4c6aa33fe3a887b286555822a1b6d293f93d255ea15"
+            }
+          ],
+          "changes": [
+            "New production durations 2x at unchanged rewards; pending historical jobs keep original durations.",
+            "Global manager recruitment floor 1200 CR, step at least 600 CR above highest paid, operation floor rounded up to 600 CR; old payments retained.",
+            "Start button viewport anchor and prevent-scroll keyboard focus restoration."
+          ],
+          "save_version": 27,
+          "verification": {
+            "red": "Engine regression 4 expected failures of 5; actual mobile scroll reproduced 3577 to 164 scrollY.",
+            "green": "5/5 engine; 4/4 pointer scroll on/off tutorials at 390/1440; 5 keyboard accessibility viewports; 3 textscale viewports; full progression 128 operations, 14 realities, research 3, ascension 2, legacy 7; ZIP integrity and byte identity.",
+            "simulated_ms_before": 849616000,
+            "simulated_ms_after": 1242032000,
+            "starter_reinvest_manager_ms_before": 76000,
+            "starter_reinvest_manager_ms_after": 152000,
+            "starter_reinvest_reality_ms_before": 88000,
+            "starter_reinvest_reality_ms_after": 176000,
+            "limitations": "Full policy first reality actually earlier after altered spending order; starter comparisons separately controlled. Browser storage simulated, no refreshed native build, no human approval. Patch and tests privately bundled, not committed to public repository."
+          },
+          "decision": "Owner retest required; no release or native rebuilding authority inferred."
+        },
+        "owner_playtest_revision_r2": {
+          "cycle": "MBF-APP05-R2",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Progression still too fast; parallel industry and reality income collapses motivation",
+            "Choose starting reality and industry; unlock order controls economy rather than theme",
+            "Vertical industry growth easier than horizontal expansion, which is easier than reality expansion",
+            "Generic inherent storyline"
+          ],
+          "baseline_sha256": "d1afc12a6900019c77137bbb3a0e31f0dc80e7c74758f38dd07e5e1a1cc38c86",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R2.html",
+              "bytes": 705371,
+              "sha256": "46dd022eece12ac527ee8e08dbefd9d8bb928df2353a4ec5c70476fb843e46cc"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R2_Private_Playtest.zip",
+              "bytes": 342040,
+              "sha256": "6ceceedc01e4c5993bf863799be6c5f94ec1ff3814846970485e3a87a20ed1bb"
+            }
+          ],
+          "economy": {
+            "starting_capital": 25,
+            "starting_businesses": 1,
+            "standard_founder_job_ms": 24000,
+            "starting_reward": 8,
+            "first_operation_base_price": 25,
+            "first_operation_reward": "R*(7+I)",
+            "unit_cost_scale": "R^2*I",
+            "operation_capacity": "5 + 5 per 10 completed minutes",
+            "manager_gate": "5 historical units, 5 completed minutes; R1 ascending prices retained",
+            "industry_charter": "12000*R^2*(I-1) + first unit; previous industry 15 historical starter units and 60*(I-1) minutes capped at 480; local earnings >= twice charter",
+            "reality_charter": "500000*(R-1)^3; latest reality 3 industries with 25 historical starter units and 360 completed minutes each; local earnings >= twice charter; one selected founding industry in new reality",
+            "story": "Six generic milestone-driven chapters; chronological journal, current goal and persistent highest chapter."
+          },
+          "save_version": 28,
+          "save_compatibility": "Actual v27 imports preserve original economy/jobs/treasury. Start a new ordered campaign for R2; no destructive automatic migration.",
+          "verification": {
+            "focused": "6/6 engine groups including 224 start combinations, 15 second industry choices, shared cash cannot bypass local gates, observed RED then GREEN for core APIs, capacity and industry ordinal",
+            "additional": "4/4 actual legacy v27, prestige/restructure retired accounting, pending reward and tamper rejection",
+            "browser": "3 viewports 320/390/1440, plus actual industry/reality charter clicks, scroll regression and persistent story at 390/1440; simulated localStorage due container navigation policy",
+            "simulation": "Two theme orders traversed 14 realities with identical milestones/accounting, 3 first-operation industries per region developed to 25 units; first manager 816000ms, first industry 1.010h, third 3.017h, second reality 9.023h, third 31.027h, reality14 4098.19h; deliberately modest strategy, not predicted player duration or all-operation completion.",
+            "package": "Reconstruction from R1 byte identical; ZIP manifest and integrity verified."
+          },
+          "limitations": [
+            "Pacing numeric choices are provisional owner-playtest values",
+            "Full ordered-mode 128-operation and all nine arcade regression not rerun",
+            "Local storage simulated; native Windows/Android packages not rebuilt",
+            "No publication or release approval; source patch/tests in private ZIP"
+          ],
+          "decision": "Owner retest required; no release authority inferred."
+        },
+        "owner_playtest_revision_r3": {
+          "cycle": "MBF-APP05-R3",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": [
+            "Prehistoric starting industry menu blank; audit entire game",
+            "Origin-specific onboarding and progression story, retain origin perspective through new realities",
+            "Reality-specific UI with persistent home visual identity, reuse earlier art and textures"
+          ],
+          "baseline_sha256": "46dd022eece12ac527ee8e08dbefd9d8bb928df2353a4ec5c70476fb843e46cc",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R3_Reality_Identity.html",
+              "bytes": 744643,
+              "sha256": "a7a40e22d409c80ff236ad615cdb0e2dc536fff14c7ce2680aac9b012dc814eb"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R3_Private_Playtest.zip",
+              "bytes": 699383,
+              "sha256": "3b6199c5527611ea9f37068cd7666d6471e378770b6c83988e1942315a883c87"
+            },
+            {
+              "filename": "MBF_R3_Reality_Visual_Previews.jpg",
+              "bytes": 354479,
+              "sha256": "45b6a482a94d028de0eafe9280342c4ab8c991e193630763975a47c71da1ca35"
+            }
+          ],
+          "root_cause": "All 16 founding industry options assigned value but omitted textContent; prior UI tests counted options without checking displayed labels. Reproduced 16 options and 0 visible labels; label fix shared across creation and expansion.",
+          "changes": [
+            "Fixed visible text for founding and expansion industry choice; audited all 11 dynamic option builders.",
+            "14 distinct origin onboarding profiles, 6 chapter templates shaped by home and current destination; derived home from rank-one charter without save schema changes.",
+            "Persistent home header, navigation, treasury frame, typographic and visual identity; current reality panels, borders, styles, patterns and backdrop; 13 new compact vector illustrations plus retained earlier Origin scene.",
+            "Preserved all 24 original embedded raster asset SHA-256 hashes and both economy/persistence scripts byte-for-byte."
+          ],
+          "save_version": 28,
+          "verification": {
+            "red_green": "Original selection text, origin narrative, visual identity and local environment fail; focused fixes pass.",
+            "menu_audit": "Exact final: 11 dynamic option builders; 224 previews each at 320/390/1440px (672 total); seven screens and 256 operation-profile selectors per viewport; real Prehistoric Mining start; 14 realities/16 industries represented by actual reset confirmations; all 13 destination expansion dialogs.",
+            "matrix": "Exact final 182 ordered origin/destination combinations via actual DOM handlers; 14 real state transitions, home switch, fresh-page simulated storage restoration and persistent chrome. Earlier pre-scene candidate separately tested real pointer clicks across all origins.",
+            "visual": "14 distinct computed home and local styles at 320/1440px, no overflow; final focused switch, reload, Quiet and High Contrast PASS. 14 distinct scene styles. Four actual browser captures visually reviewed/packaged.",
+            "engine": "6/6 focused engine tests and 4/4 legacy/advanced accounting/save regressions; engine and persistence scripts identical to R2; actual industry/reality charter and scroll-anchor browser tests 390/1440 PASS.",
+            "package": "Exact R2 deterministic patch rebuild; ZIP integrity and all manifest hashes; included game byte-identical."
+          },
+          "limitations": [
+            "Narrative uses compositional origin/destination profiles and six milestone chapter templates rather than 182 bespoke stories; late chapter human playtest outstanding.",
+            "New local art is compact vector scenery, not full custom raster artwork; all original 24 raster assets retained.",
+            "Browser storage simulated; final visual sweep reached both viewport PASS lines before execution window stopped, focused remaining test separately passed. No fresh complete arcade/late-stage/full native hardware regression or native rebuild.",
+            "Private source/test ZIP only; no public game upload or commercial signing."
+          ],
+          "decision": "Owner retest required. No release authority inferred."
+        },
+        "owner_playtest_revision_r4": {
+          "cycle": "MBF-APP05-R4",
+          "status": "PRIVATE_REVISED_HTML_DELIVERED_OWNER_RETEST_PENDING",
+          "owner_feedback": "Progression too slow; affordable purchases of unlocked things must be allowed.",
+          "baseline_sha256": "a7a40e22d409c80ff236ad615cdb0e2dc536fff14c7ce2680aac9b012dc814eb",
+          "artifacts": [
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R4.html",
+              "bytes": 744215,
+              "sha256": "5a16ba03d43198d15b9b684cdf53431a40d88952c20ede70b54c85ebbfc341a9"
+            },
+            {
+              "filename": "Multiversal_Beyond_Fortune_APP05_R4_Private_Playtest.zip",
+              "bytes": 346575,
+              "sha256": "48dd22292f23599827a1ddf2ad9ce43e92145e1f8b73ef9f36368476c3282c54"
+            }
+          ],
+          "changes": [
+            "Remove timed operation capacity; retain existing max-level, finite price-table, affordability and numeric safeguards.",
+            "Remove unit/tenure manager recruitment qualification for owned operations, including roster and transfer eligibility.",
+            "Remove obsolete UI capacity/wait text; retain operation unlock, industry and reality charter gates, all prices, themes, story and job duration."
+          ],
+          "save_version": 28,
+          "save_compatibility": "R3 imports remain supported. R4 saves above former timed caps may be rejected by R3; retain backup.",
+          "verification": {
+            "red_green": "5/5 focused engine groups failed on R3 and passed R4, including 224 funded founder combinations, actual single/10/100/max purchases, immediate manager, advanced operation, lock enforcement, saved active-job snapshot; R3 browser test failed manager eligibility as expected, R4 passed mobile and desktop real clicks and fresh-page storage restoration.",
+            "regression": "4 legacy/accounting tests; Prehistoric visible selection; actual industry and reality charter clicks, story and scroll anchor at 390/1440 widths; embedded image data unchanged; exact deterministic rebuild and ZIP integrity.",
+            "simulation": "Controlled three-reality strategy: first 25 units 0.677h -> 0.287h; second reality 9.023h -> 9.020h; third 31.027h -> 30.367h; first manager under this reinvestment-first policy 0.227h -> 0.307h, now by spending choice rather than lock. Swapped origins equal."
+          },
+          "limitations": [
+            "Retained timed prerequisites for content not yet unlocked; no changes to production duration or charter fees.",
+            "Browser storage simulated; full late-stage/arcade/native build regression not rerun.",
+            "No public release or native rebuild."
+          ]
+        },
+        "remaster": {
+          "namespace": "MAUX-BEYOND-FORTUNE",
+          "original_work": "MBF-10D",
+          "original_build": "MBF-APP05-R4",
+          "directive": "MAUX-BEYOND-FORTUNE_Directive.md v1.0 2026-12-09 owner attachment",
+          "status": "expanded_artwork_active_stage09_batch_C_verified",
+          "stages": {
+            "MAUX-BEYOND-FORTUNE-00": {
+              "status": "verified_recovery",
+              "html_sha256": "5a16ba03d43198d15b9b684cdf53431a40d88952c20ede70b54c85ebbfc341a9",
+              "html_bytes": 744215,
+              "source_zip_sha256": "48dd22292f23599827a1ddf2ad9ce43e92145e1f8b73ef9f36368476c3282c54",
+              "save_version": 28,
+              "operations": 128,
+              "pathways": 16,
+              "realities": 14,
+              "arcade_games": 9,
+              "embedded_raster_assets": 24
+            },
+            "MAUX-BEYOND-FORTUNE-01": {
+              "status": "rendered_baseline_audited_with_limitations",
+              "evidence_file": "MAUX-BEYOND-FORTUNE-01_Evidence.zip",
+              "evidence_sha256": "f9149e3fe34a318fc4cbabc415110587e41aa1a43dafc816a021ec1cf35ff351",
+              "evidence_bytes": 1853117,
+              "results": "Six required viewport dimensions: real founding, start, 25->33 CR virtual-clock completion, buy second unit; no horizontal overflow or runtime exceptions. 390 and 1366 complex navigation, 19 screenshots incl diagnostic, inspected contact sheet. Existing 5 purchase groups incl 224 combinations, 4 legacy/accounting groups, 390/1440 real manager/charter/scroll and fresh-page restoration pass.",
+              "metrics": {
+                "mobile_job_top_px": 3448.56,
+                "desktop_job_top_px": 2503.11,
+                "mobile_page_height_px": 4237,
+                "desktop_page_height_px": 3066,
+                "rendered_buttons_mobile": 36,
+                "rendered_buttons_desktop": 37,
+                "text_sample_below_14": 7,
+                "text_sample_total": 53,
+                "min_font_px": 12.8,
+                "first_play_buttons_below_44": 0,
+                "set_content_ms_range": [
+                  278,
+                  726
+                ]
+              },
+              "limits": "Simulated storage, accelerated browser clock, file:// blocked by administrator. No separate title/pause/settings in baseline; full arcade, late game, physical device, hold/cancel, human enjoyment and cold startup not run. No score or commercial acceptance."
+            },
+            "MAUX-BEYOND-FORTUNE-02": {
+              "status": "visual_reference_review_complete_interaction_not_run",
+              "references": [
+                {
+                  "game": "AdVenture Capitalist",
+                  "screen": "https://steamcommunity.com/app/346900",
+                  "support": "https://store.steampowered.com/app/346900/AdVenture_Capitalist/",
+                  "adapt": "wallet, quote, timer and automation clarity; contextual teaching; not list layout"
+                },
+                {
+                  "game": "Cookie Clicker",
+                  "screen": "https://www.3djuegospc.com/accion/cookie-clicker-llega-a-steam-ahora-sera-posible-conseguir-600-logros-haces-millones-galletas",
+                  "support": "https://store.steampowered.com/app/1454400/Cookie_Clicker/",
+                  "adapt": "visible production growth and payout focal point; no permanent giant store"
+                },
+                {
+                  "game": "Idle Miner Tycoon",
+                  "screen": "https://idleminertycoon.fandom.com/wiki/Fundamental_Gameplay",
+                  "support": "https://kolibri-games.helpshift.com/hc/en/3-idle-miner-tycoon/section/24-general-gameplay/?l=en&p=all",
+                  "adapt": "worker, facility and contextual manager states; no new resource bottleneck"
+                },
+                {
+                  "game": "Egg, Inc.",
+                  "screen": "https://www.bluestacks.com/apps/simulation/egg-inc-on-pc.html",
+                  "support": "https://apps.apple.com/us/app/egg-inc/id993492744",
+                  "adapt": "illustrated world dominates; compact rates; advanced research separated"
+                }
+              ],
+              "targets": [
+                "Start and affordable Buy visible without scrolling at six required viewport sizes; <=10 initial controls, <=2 interactions to resume; visible response target <100ms; initial real 24s job",
+                "Workplace scene area target >=55% portrait, >=60% wide, accessibility exceptions; actual ownership/idle/running/automated visual states and later original audio",
+                "Existing wallet/rate/quotes and R4 economic gates unchanged; no dead labels/scroll/diagnostic exposure; all content/save/recovery preserved"
+              ],
+              "limitations": "Actual screenshots reviewed; no independent game play, audio or motion timing; no reference assets copied. Stage 06 needs implemented equivalent-state comparison."
+            },
+            "MAUX-BEYOND-FORTUNE-03": {
+              "status": "structural_design_prepared_not_implemented_or_owner_accepted",
+              "artifacts": [
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-02-03_Experience_Contract.md",
+                  "sha256": "0afb04dfad0d54d78f3dc8ba25d5670bac3c1293dc9394bf7f7d933e46373dc8",
+                  "bytes": 15280
+                },
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-03_Workplace_Schematic.png",
+                  "sha256": "24d2062d0139dd33413859d37525b1b8b44c79f3a6e3a874daa737807f82afed",
+                  "bytes": 153095
+                }
+              ],
+              "screen_map": "Title/founding -> Workplace (default), Portfolio, Expansion atlas, More -> Staff, contracts, arcade/discovery, journal/ledger, settings/help/save/recovery; permanent advancement contextually revealed; diagnostics developer-only. No features removed.",
+              "architecture": "Pin existing engine and persistence scripts; projection and routing to real UI/engine commands, stable nodes on timer ticks, no duplicate balance or save schema change, no global gesture blocking. Preserve home chrome and local environment.",
+              "slice": "Prehistoric Mining Flint gathering site: 25 CR -> start real 24s +8 CR -> buy unit at 25 CR -> actual funded 1200 CR manager hire and two automatic cycles -> actual eligible next industry charter, negative gate and exact debit -> switch/return and v28 save. Explicitly identified accelerated/advanced fixtures separate from human play.",
+              "asset_budget": "R4 744215 bytes; 255785 bytes headroom to 1 MB target. <=80KB initial slice increment target, original assets, no external reference imagery; reusable industry/reality layers.",
+              "limits": "Schematic is static spatial design, not gameplay or approved art. Targets not measured against new implementation. No gameplay code changed; exact R4 hash reverified. No new HTML duplicate, native build, public release or owner acceptance."
+            },
+            "MAUX-BEYOND-FORTUNE-04": {
+              "status": "workplace_architecture_implemented_focused_verified_slice_art_pending",
+              "original_build": "MBF-APP05-R4",
+              "artifacts": [
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-04.html",
+                  "bytes": 759142,
+                  "sha256": "15bc2dde68199ad70cc349ed6e0d0618fe4130e733fceb5bbbac4e131e467e57"
+                },
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-04_Evidence.zip",
+                  "bytes": 1630569,
+                  "sha256": "ac8ae30daff7d4e88a6e11a43dacc030e89853483e77a97a112dff357ba2b389"
+                }
+              ],
+              "changes": [
+                "Workplace-first new shell, compact home-identity HUD, destination scene, canonical production status/progress, quotes, quantity and recruitment commands",
+                "Four primary navigation destinations plus contextual More; retain all seven R4 routes including journey/ledger and existing management views",
+                "Hide player-visible developer roadmap/artwork simulator; correct obsolete two-business guide; avoid existing coach scroll restoration for Workplace",
+                "Use existing artwork payloads; temporary visual scene composition not approved for propagation"
+              ],
+              "verification": {
+                "red": "Exact R4 fails missing Workplace assertion",
+                "green": "Six viewports real charter, job, earning and purchase clicks; eight visible initial controls; no horizontal overflow/runtime errors; Start and Buy in first viewport. Actual navigation and diagnostic absence in 390/1366.",
+                "complex": "390/1366 actual Fantasy charter with Modern home, 10-unit purchase and immediate hire, at least 2 auto cycles, seven routes and journal, v28 fresh-page simulated storage restoration.",
+                "engine": "5 purchase groups incl 224 founder combinations and 4 legacy/accounting groups PASS; initial invocation of regression test used wrong args, corrected and passed. Engine and persistence scripts byte-identical; all 24 unique original WebP payloads byte-identical. Deterministic rebuild byte-identical; evidence ZIP integrity verified.",
+                "metrics": {
+                  "viewports": [
+                    [
+                      390,
+                      844
+                    ],
+                    [
+                      844,
+                      390
+                    ],
+                    [
+                      360,
+                      640
+                    ],
+                    [
+                      768,
+                      1024
+                    ],
+                    [
+                      1366,
+                      768
+                    ],
+                    [
+                      1920,
+                      1080
+                    ]
+                  ],
+                  "startY": [
+                    600,
+                    131,
+                    392,
+                    781,
+                    304,
+                    460
+                  ],
+                  "sceneAreaPercent": [
+                    55.4,
+                    41,
+                    42.3,
+                    64.1,
+                    61.5,
+                    71.7
+                  ],
+                  "initialControls": 8,
+                  "deltaBytes": 14927
+                }
+              },
+              "limits": [
+                "Rendered inspected architecture only: existing generic mining illustration conflicts with prehistoric backdrop, requires cohesive authored production scene at 05; not polished art.",
+                "360x640 and 844x390 scene area below target to keep actions visible.",
+                "Title/continue, full interactive teaching, pause/focus lifecycle, audio and developer build separation remain open; existing management views retained, not yet remastered. No independent human or owner acceptance.",
+                "Accelerated browser clock, simulated localStorage, no full arcade/late-game, physical devices or native build."
+              ],
+              "preserved": "R4 economy, all data/content and v28 storage unchanged; no publication or native signing."
+            },
+            "MAUX-BEYOND-FORTUNE-05": {
+              "status": "playable_visual_slice_implemented_and_focused_verified_quality_gate_pending",
+              "artifacts": [
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-05.html",
+                  "bytes": 774704,
+                  "sha256": "3be914d2c6be6f19c1716fe9a6f24f34955e1e526067bc5c2eced87f0646575e"
+                },
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-05_Evidence.zip",
+                  "bytes": 2881787,
+                  "sha256": "f1470c84623f3f737610a79ae4249994ba5fc05bf7bc35ce8edc6714a19e32d0"
+                },
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-05_Comparison.jpg",
+                  "bytes": 156268,
+                  "sha256": "c9db6917bc304a656e5d8ed411e82479a7c2d1db881f023b088eb93676584592"
+                }
+              ],
+              "changes": [
+                "Original inline vector Prehistoric Mining camp, landscape and articulated worker, production motion and visual transport, three development tiers at 1/2–9/10+ units, automated manager state, payout feedback tied to actual job completion. Other scenes unchanged.",
+                "Reproduced industry charter unreachable from primary destinations because nested under hidden legacy overview; moved existing panel to Expansion; no charter rules changed."
+              ],
+              "verification": {
+                "red": "04 missing integrated flint scene; initial charter UI timeout while panel hidden. Corrected final browser tests pass.",
+                "real_time": "25 -> 33 CR in 24.071s, purchase -> 8 CR; click plus observable state 66.6ms local Chromium.",
+                "focused": "Touch, animated state, actual +8 CR payout, tier 2 growth, reduced motion; six viewport initial controls; two complex routes at 390/1366; actual funded manager and >=2 accelerated cycles; engine-produced fixture actual next industry 12050 CR exact debit, switch and return, reload; five purchase and four legacy/accounting test groups pass.",
+                "identity": "Exact deterministic rebuild; engine and persistence scripts and 24 unique WebP payloads byte-identical to R4. ZIP manifest and integrity pass. +15562 bytes."
+              },
+              "limits": [
+                "Only Prehistoric Mining founding operation is newly illustrated; style not accepted or propagated. Original stylized vector art is not certified commercial polish.",
+                "Real-time first job; remaining browser fixtures accelerated and simulated localStorage; no physical device or human approval. Title/continue, complete pause/focus lifecycle, audio, full arcade/late-stage/offline file-origin regression and native rebuild remain pending.",
+                "No public release or commercial acceptance."
+              ]
+            },
+            "MAUX-BEYOND-FORTUNE-06": {
+              "status": "owner_art_direction_accepted_rollout_authorized_remaining_global_quality_gates_open",
+              "artifacts": [
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-06.html",
+                  "bytes": 777506,
+                  "sha256": "fe56cf4eb266f5005c7c8c24a752a564ba04dd000dbfcdbf5e35088c2f894ce0"
+                },
+                {
+                  "filename": "MAUX-BEYOND-FORTUNE-06_Evidence.zip",
+                  "bytes": 636082,
+                  "sha256": "827b476631be987391fbe32bdedc8b2d31a10e4d5edaaced293f87b4d1d842c9"
+                }
+              ],
+              "changes": [
+                "Stable keyboard focus during Start job via aria-disabled and explicit dispatcher guard, 14px nav, visible focus ring.",
+                "Direct return report for earnings, >=60s elapsed, backwards clock or storage/recovery warnings, accessible dialog and save recovery action.",
+                "Adaptive portrait height avoids fixed bottom nav covering Hire on return."
+              ],
+              "verification": {
+                "red_green": "Three focused failures on exact Stage05 passed after repair. Additional return layout failed 390/360/768 then passed all six; exact repeated Enter earns once and retains focus. Final six fresh viewport and two complex workflow tests, touch slice/reduced motion, 5 purchase groups, 4 accounting groups and actual industry charter pass. Rebuild byte identical; engine/persistence and 24 original WebP assets byte-identical. ZIP manifest and integrity pass.",
+                "metrics": {
+                  "bytes": 777506,
+                  "delta": 2802,
+                  "return_layout_viewports": 6,
+                  "focused_groups": 3,
+                  "nav_font_px": 14
+                }
+              },
+              "art_gate": "Inspected actual matched Stage04/05 first-state comparison and Stage06 screenshots. Improved scene-first visual hierarchy and production feedback, but flat geometric scenery and worker silhouette do not yet meet illustrated commercial target. No subjective score or owner acceptance; do not propagate.",
+              "limits": [
+                "Simulated storage and virtual clock; real-time 24s proof is prior Stage05, not repeated here. Test harness initially missing industry-ready fixture, repaired and reran.",
+                "Full audio, 200% text, touch hold/cancel, title/continue/pause, physical hardware, late game/arcade, native and independent human review still open. No release."
+              ],
+              "repair_B": {
+                "status": "implemented_focused_verified_art_gate_open",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06B.html",
+                    "bytes": 808225,
+                    "sha256": "d6bd08dc4e6de80caa6243a8fe27faad9f76752436f17a1d062f9ab1eacdd31f"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06B_Evidence.zip",
+                    "bytes": 1477515,
+                    "sha256": "b2216177a42e122188a996a8acbced6ce03611db1b5397766cef77f5d6ad9e4d"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06B_Comparison.jpg",
+                    "bytes": 285765,
+                    "sha256": "147c5a58fe7283b19cb1baa60e0f4458980a2f1d97e74eef43484cb7b6ffb81c"
+                  }
+                ],
+                "changes": [
+                  "Original layered illustrated valley, detailed trees and fracture stone, modeled worker, hide stitching and tool detail, torso follow-through and strike grit; only Prehistoric Mining founding scene. No new mechanics."
+                ],
+                "verification": {
+                  "focused": "Baseline missing detail layer red; final browser actual touch start, exact payout and visual tier update pass. Intermediate path replacement targeted wrong repeated marker, corrected before final. Six fresh and six return viewport checks, three keyboard/return quality checks, touch and reduced motion, two complex workflows, exact industry debit and switch/reload, five purchase groups including 224 founders and four accounting groups PASS. Initial purchase invocation omitted fixture directory; rerun with correct args green.",
+                  "input": "Actual 10.18s Chromium emulated touch hold, one click, no observed DOM contextmenu or scroll; cancelled purchase no debit, next tap works. Physical-device/browser-chrome behavior not certified.",
+                  "identity": "Deterministic rebuild identical, engine/persistence scripts and all 24 original embedded WebP payloads unchanged from R4; ZIP integrity and byte readback pass.",
+                  "bytes_added": 30719
+                },
+                "visual_gate": "Actual matched mobile and desktop renders inspected. Better detail but still flat vector art, not commercial art acceptance. Stop incremental refinements to same flat approach; next repair use materially different layered original painted/raster environment with animated transparent workers/props and scoped audio within remaining size budget. No propagation before gate and owner acceptance.",
+                "limits": "Simulated storage and accelerated clock outside real-time emulated hold. No physical hardware, audio, title/pause, 200% text, file-origin, full late-game/arcade, native or independent human acceptance. No release."
+              },
+              "repair_C": {
+                "status": "painted_background_and_optional_audio_implemented_focused_verified_art_gate_open",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06C.html",
+                    "bytes": 959985,
+                    "sha256": "2bed20151a9b5958ec418ea00c3c94a339d320a822637f9befceeb4e16dee905"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06C_Evidence.zip",
+                    "bytes": 3119887,
+                    "sha256": "0922fd32c6a3ec68899dd418b25613c4c3e526d4a9869e705d809f1bf2b2f6aa"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06C_Comparison.jpg",
+                    "bytes": 261031,
+                    "sha256": "fa99523d0135c4084b5dc09b9270c746a6826d6a0909522c137f9f8e6a3068ea"
+                  }
+                ],
+                "changes": [
+                  "Original painted environment generated for Prehistoric Mining (gen_id 99426e9c-b2d9-4226-ab61-b6239c4c4a60), optimized 900x648 WebP 132066 bytes, replacing static vector backdrop. Original articulated worker and growth props remain independently animated; two attempted generated sprite assets produced unrelated infographics, rejected and not integrated or treated as evidence.",
+                  "Opt-in Web Audio synthesized start, buy, manager and exact flint payout cues. Separate volume and mute settings; saved preference, no autoplay on restore, mute on hidden document. No music or ambience."
+                ],
+                "verification": {
+                  "red_green": "Exact 06B missing painted layer and sound setting assertions fail; exact 06C actual decoded raster asset, real oscillator starts for accepted actions/payout, duplicate and mute guard, real reward and purchase pass. Audio settings reload without autoplay and next user gesture starts audio.",
+                  "regression": "Six fresh and six returning viewport passes; three keyboard/return quality tests; actual touch and reduced motion, two complex workflows, exact industry charter; five purchase groups incl 224 founders and four legacy/accounting groups. Initial accounting test invocation omitted required args, corrected and passed. Engine/persistence and all 24 original raster payloads identical to R4; 25 total. Exact deterministic rebuild and ZIP integrity pass.",
+                  "limitations": "Audio graph verified, not human listening or actual speaker output. Virtual production clock and simulated storage. No new physical touch proof, full late-game/arcade, native, title/pause, 200% text or owner acceptance."
+                },
+                "delta_bytes": 151760,
+                "budget_headroom_bytes": 40015,
+                "visual_gate": "Actual 390 and 1366 screenshots inspected; substantial painted landscape improvement but original vector characters and props visibly mismatched. Do not propagate. New art budget nearly exhausted; further work needs reusable compressed assets and explicit asset budget tradeoffs before extending to all realities."
+              },
+              "repair_D": {
+                "status": "painted_worker_optimized_assets_implemented_focused_verified_art_gate_open",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06D.html",
+                    "bytes": 985613,
+                    "sha256": "a308c4e272113c1fda8ec7629c6a44db0555632025dc0067e666fb53b1a0478f"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06D_Evidence.zip",
+                    "bytes": 394415,
+                    "sha256": "c2236c99e52a8ed27476fb9b6cc43adce76a7826493788c91584efc15319c13d"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06D_Comparison.jpg",
+                    "bytes": 213843,
+                    "sha256": "37cd5692b3c754edaf981518efa4545516fe05a3b30f846bfd37b85520ed04d0"
+                  }
+                ],
+                "changes": [
+                  "Generated original transparent painted worker asset gen_id 1c9f12be-eba4-4700-8f34-5390bd5eb3f3; optimized and integrated with ground anchored whole-pose lean, existing production particles and real growth state. No claim of articulated new frame animation.",
+                  "Prop-generation attempt returned unrelated UI mockup; excluded. Original authored shelter, basket, facility, carrier and manager rendered into independent textured raster layers; still stylized.",
+                  "Reencoded new landscape and sprite assets, removed unused slice-only SVG definitions; original 24 WebP payloads unchanged. Initial 1032505 bytes reduced to 985613 (46892 bytes recovered); 14387 bytes headroom, net growth 25628 from 06C."
+                ],
+                "verification": {
+                  "red_green": "06C fails missing painted character assertion; exact final passes decoded worker and prop layers, actual start, 25->33 CR payout, buy->8 CR, growth and reduced motion.",
+                  "regression": "Six initial and six returning viewports, two complex flows, exact industry debit and switch/restore, three quality groups, audio graph and settings restore, five purchase groups incl 224 founders and four legacy/accounting groups pass. Initial complex invocation lacked fixture, corrected and passed. Engine/persistence scripts byte-identical R4; all 24 original raster payloads unchanged, 31 unique total. Deterministic rebuild from 06C with included WebPs and ZIP manifest verified.",
+                  "limits": "Simulated storage and accelerated time; no new physical device, speaker listening, human approval, full arcade or late-game or native regression. Original generated PNGs separate, hashes in compact evidence; no mockup counted as gameplay."
+                },
+                "visual_gate": "Matched real mobile and desktop renders inspected; main character materially improved, simplified equipment and manager remain mismatched, single pose animation limited. No propagation. Asset budget now nearly exhausted; reusable palette/atlas model and user art assessment required before broad rollout."
+              },
+              "repair_E": {
+                "status": "keyed_catalog_and_shelter_repair_implemented_focused_verified_art_gate_open",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06E.html",
+                    "bytes": 969658,
+                    "sha256": "7f30d8035130bd4a63cd5efc3fdc0b40373d87672158025cdfe20fdc69fac5d2"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06E_Evidence.zip",
+                    "bytes": 327093,
+                    "sha256": "e545e39db5c3dfb9358b1da8c0b0a6150649c4ae699a545149a83faf695b02b3"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06E_Comparison.jpg",
+                    "bytes": 159768,
+                    "sha256": "f6436db5575cc755c8adc56573ceacff589ca178e6c1950de3f55da9bc5cdf72"
+                  }
+                ],
+                "changes": [
+                  "Audit found 31 distinct raster payloads, no duplicate payload savings. Seven new scene assets moved into keyed catalog; independent keyed layout and reusable mounting function with DOM retained across timer ticks. Only Prehistoric Mining layout implemented; no cross-layout reuse claimed.",
+                  "Original authored perspective hide shelter raster with shading, lashings and woven storage; generated replacement returned unrelated mockup and excluded.",
+                  "Reencode only new valley and worker from originals; all 24 original raster payloads and engine/persistence scripts unchanged."
+                ],
+                "verification": {
+                  "red_green": "Exact 06D failed keyed scene mount assertion; exact final passed seven resolved decoded layers, stable worker and scene DOM through job ticks, exact 25->33->8 CR purchase, growth, navigation.",
+                  "regression": "Six initial and six return viewports; two complex workflows; exact 12050 CR industry charter and switch/restore; keyboard/return checks; audio graph and preferences; actual touch production, purchase and reduced motion; 5 purchasing groups incl 224 founders and 4 accounting groups PASS. Deterministic rebuild identical and ZIP manifest verified; actual matched renders inspected.",
+                  "limits": "Simulated storage and accelerated time; no physical device, actual listening, full late-game/arcade, native, or owner acceptance. Single pose worker motion and simplified manager/facility props remain."
+                },
+                "budget": {
+                  "raw_catalog_bytes": 145374,
+                  "encoded_catalog_bytes": 194005,
+                  "non_catalog_bytes": 775653,
+                  "delta_from_06D": -15955,
+                  "remaining_1MB_bytes": 30342,
+                  "projected_14_equivalent_backgrounds_only_bytes": 2477593,
+                  "scope": "projection excludes extra sprites and code; compact tester target retained; future reusable environment families and prop sets; richer offline package only proposal."
+                },
+                "visual_gate": "No propagation. Improved shelter but remaining flat props and single pose limit visual fidelity; actual owner evaluation still pending."
+              },
+              "repair_F": {
+                "status": "session_lifecycle_and_enlarged_text_implemented_focused_verified_owner_art_review_pending",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06F.html",
+                    "bytes": 978624,
+                    "sha256": "32d3891b68da374dbccd51bb2dcba52a64d74c48614104193b3177d61062b7c2"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06F_Evidence.zip",
+                    "bytes": 173580,
+                    "sha256": "43c1914457e61759631f2d062daf3b40f3ea4924cbd011f8b97dd4903dddd273"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-06F_Screens.jpg",
+                    "bytes": 148876,
+                    "sha256": "f7c680f77390c8cb10f1b1ebe8a75afea212eb3270f7b321e4d618c7d2a3f891"
+                  }
+                ],
+                "changes": [
+                  "Title dialog, Play/Continue, cancel-safe founding and new campaign, settings/save recovery routes, return-to-title guard, persistent 200% text preference, modal pause with focus restoration.",
+                  "Pause means interaction, workplace animations and audio pause; economy and time continue explicitly, no economic freeze. Existing recovery confirmation retained.",
+                  "Enlarged text reflows Workplace and nav in scrollable document rather than clipping fixed height panels. No art changed."
+                ],
+                "verification": {
+                  "red_green": "06E missing title, pause and enlarged text: 3 focused failures; 06F final 4 lifecycle groups PASS. Recovery test initially targeted hidden legacy new-charter button, corrected to visible reset-save; implemented recovery navigation guard. Actual title, pause, normal and enlarged screens inspected.",
+                  "regression": "Six normal and six return viewport checks, 3 enlarged-text viewports (390x844,844x390,1366x768), two complex workflows, three keyboard/return checks, actual 12050 CR industry charter, audio graph and restoration, stable seven-layer catalog, 5 purchase groups incl 224 founders and 4 accounting groups PASS. Exact pause job 25->33, no audio during pause, resume buy ->8 CR; new campaign cancel preserved save; import and text persistence tested. Original tests explicitly enter Play/Continue, existing assertions unchanged.",
+                  "identity": "Deterministic rebuild byte-identical, engine/persistence scripts byte-identical R4, all 31 raster payloads identical 06E including original 24; ZIP manifest integrity verified.",
+                  "limits": "Simulated storage and accelerated time; enlarged text verified Workplace/Settings, not all advanced screens; no new physical device, speaker listening, independent human playtest, full late-stage or native proof. Title is functional, not final polished art. Art gate open."
+                },
+                "delta_bytes": 8966,
+                "headroom_bytes": 21376
+              },
+              "owner_art_direction": {
+                "status": "owner_accepted",
+                "reviewer": "John Brandon Turner (owner, current conversation)",
+                "statement": "I approve the current artistic direction. Continue toward MAUX-BEYOND-FORTUNE-07.",
+                "accepted_build": "MAUX-BEYOND-FORTUNE-06F",
+                "sha256": "32d3891b68da374dbccd51bb2dcba52a64d74c48614104193b3177d61062b7c2",
+                "scope": "Art direction approval for expansion, not final commercial acceptance, physical-device proof, new spending, or release."
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-07": {
+              "status": "structural_rollout_verified_batches_A_through_F_art_coverage_gate_open",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-07A",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07A.html",
+                    "bytes": 987774,
+                    "sha256": "efeb978725ad6158c864274da9de5439a80a674ca3f1ca71f09ebf7d763368a9"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07A_Evidence.zip",
+                    "bytes": 44234,
+                    "sha256": "2e680d08c96bca62dc9332e27c270afe93ba2518b04c3766469393581fcb846c"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07A_Screens.jpg",
+                    "bytes": 226036,
+                    "sha256": "3a1bd800be53c69cfb6433ac66c75ae6b007d74970384a1a316df4664a5d455d"
+                  }
+                ],
+                "changes": [
+                  "Reuse keyed painted valley and existing assets for all eight Prehistoric Mining operations with distinct site-material groups; founding Commerce and Agriculture variants with trade/seed props, no mining worker or flint supplies in unrelated industries.",
+                  "Common observed job-completion feedback and sound for other workplaces retaining their original art, world-specific selection key, stable scene DOM, no receipt replay on view/operation switch.",
+                  "Subtle texture and material corrections after actual render review. 10 supported scene configurations, nine newly migrated; no new raster payloads."
+                ],
+                "verification": {
+                  "red_green": "06F failed all three targeted tests (advanced quarry scene missing, Commerce scene missing, general payout absent). Exact final 07A passes same tests for 8 mining operations, 2 founding variants, Modern Commerce payout, state/tier and switch safety. Mining fixture generated via actual engine through eight tiers and decoded, not fabricated ownership.",
+                  "regression": "Six standard and six returning layouts, two multi-reality workflows, industry charter exact 12050 CR debit, stable catalog/worker, 3 quality checks, audio and preference restoration, 4 lifecycle groups, 3 enlarged-text viewports, 5 purchase groups incl 224 founder combinations, 4 legacy/accounting groups PASS. Engine and persistence identical R4; all 31 image payloads identical 06F including 24 R4; deterministic rebuild and ZIP hashes verified. Actual screen contact sheet inspected.",
+                  "limits": "Virtual clock, simulated localStorage; no physical device or human audio/playtest, full arcade/late-game/native regression. New props use comparatively stylized authored shapes, shared valley is not a unique location for each site, Commerce/Agriculture no new worker pose; completion feedback for unseen/batched or capped-tenure events not comprehensive."
+                },
+                "budget": {
+                  "bytes": 987774,
+                  "delta_from_06F": 9150,
+                  "remaining_to_1MB": 12226,
+                  "scene_configurations": 10,
+                  "new_configurations": 9
+                }
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-07B",
+                "status": "implemented_focused_verified",
+                "artifact": {
+                  "filename": "MAUX-BEYOND-FORTUNE-07B.html",
+                  "bytes": 993637,
+                  "sha256": "50611b0c1908875e4a39bf31cb58bb8eb1e8cb43e824242b8cbd737ad72d2747"
+                },
+                "changes": [
+                  "Reusable local scene adapter for non-specialized operations, seven environment families using original 14 reality backdrops, existing industry artwork and distinct family growth modules. Painted valley reused in remaining Prehistoric fallback scenes. Retains specialized 07A ten configurations.",
+                  "Fix completion receipt after operatingMs reaches 86400000 cap by tracking prior job snapshot and actual earned delta; exact prior reward when single completion, generic feedback for observed batches; no change to engine."
+                ],
+                "verification": "Three red tests against 07A, final green for representative founding loops across all 14 realities and cap fixture generated by actual engine. Six standard and six return viewport checks, two reality expansion workflows and nine engine regression groups passed against 07B.",
+                "limits": "Fallback art remains stylized, some original art mismatches the setting. Not a unique painted scene for each of 1792 possible reality/operation combinations."
+              },
+              "batch_C": {
+                "id": "MAUX-BEYOND-FORTUNE-07C",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07C.html",
+                    "bytes": 998423,
+                    "sha256": "cddd9898afbf6a7342171043a835b788529ee2234cc7104fcfabe437bf975563"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07C_Evidence.zip",
+                    "bytes": 52489,
+                    "sha256": "847322c18a673ed7e90a37b146970be149d89338b14e3dd8399ca8f41e1befef"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07C_Screens.jpg",
+                    "bytes": 192678,
+                    "sha256": "c3aba001500ba0e11c46328d9b4e4c2dc324ac66030d15fca9a4a861279e0772"
+                  }
+                ],
+                "changes": [
+                  "Original authored vector Modern corner shop and Space dock messenger foregrounds replace inappropriate legacy illustrations, real production lighting and dock movement; existing theme and controls maintained."
+                ],
+                "verification": {
+                  "red_green": "Two specific foreground checks red on 07B; green on 07C with real 25->33->8 CR production and purchase.",
+                  "regression": "Final 14 reality interaction loops, actual cap payout, six standard and six return viewports, two expansion workflows, 8 actual Prehistoric Mining tiers and two founding scenes, exact industry debit, keyboard/return/audio/catalog, 4 lifecycle groups and three enlarged text viewports, five purchasing groups incl 224 founders and four save/accounting groups pass. Exact deterministic rebuild and ZIP integrity. Engine and save scripts identical R4, 31 WebP payloads preserved."
+                },
+                "budget": {
+                  "bytes": 998423,
+                  "remaining_to_1MB": 1577,
+                  "delta_from_07A": 10649
+                },
+                "limits": [
+                  "Scene-specific art only two additional foregrounds; remaining generic artwork/props and backgrounds need quality work; no claim of all art complete. Simulated storage and accelerated time, no new physical-device, audio listening, full late game/arcade/native regression. No publication."
+                ]
+              },
+              "batch_D": {
+                "id": "MAUX-BEYOND-FORTUNE-07D",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07D.html",
+                    "bytes": 997945,
+                    "sha256": "acdc59c262a73d66a1aaa7a369ac91d163a947d6d7039fff69000736e814f0d0"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07D_Evidence.zip",
+                    "bytes": 51084,
+                    "sha256": "a8ff34ca1e871473d8c7cfb75efe1691477f1a44e265e5c97a66147f141328e3"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07D_Comparison.jpg",
+                    "bytes": 197929,
+                    "sha256": "c30022ad40a2566e3a6afd88b208d54c3dd3aed21c507725659a549954fda6a8"
+                  }
+                ],
+                "changes": [
+                  "Optional compact field guide disclosure replaces always-expanded guide on management screens; existing guidance, Alt+Shift+T, Show me target, disable and dismiss retained. Reset disclosure on route changes.",
+                  "Expansion screen prioritizes industry/reality charters before research, ascension and legacy panels; all controls retained. Correct obsolete two-business and v26 copy for ordered/legacy modes and v28.",
+                  "Original authored vector Cyberpunk Implant Service clinic (repair operation), replacing generic technology badge. Existing state and feedback remain authoritative.",
+                  "Compacted non-executing CSS/JS comments and obsolete copy; no reencoding of raster assets."
+                ],
+                "verification": {
+                  "red_green": "Three exact 07C targeted failures (no guide disclosure, research preceding reality cards, no implant-specific foreground); exact 07D passes same tests. Additional real Show me click retains focus on highlighted control.",
+                  "regression": "Six standard and six return viewports, 14 reality founding loops plus capped-tenure payout, 2 complex expansion workflows, exact 12050 CR industry charter, 5 purchase groups including 224 founders and 4 legacy/accounting groups, 3 quality checks, 4 lifecycle groups, 3 Workplace/Settings enlarged-text viewports, audio graph and preference restoration all pass. Advanced six views at three 200% text viewports: 18 no-page-width-overflow checks, baseline and final captures. Engine/persistence scripts byte-identical to R4; all 31 existing WebP payloads unchanged including original 24. Rebuild byte-identical and ZIP integrity verified. Matched actual screenshots inspected.",
+                  "limits": "200% audit measures width, not full usability; native select labels may truncate at enlarged size. Clinic remains stylized vector. Other generic/incorrect foregrounds remain; no comprehensive unique art claim. Browser storage simulated and time accelerated; no physical devices, human listening/playtest, full arcade/late-game or native regression. No publication."
+                },
+                "budget": {
+                  "bytes": 997945,
+                  "delta_from_07C": -478,
+                  "remaining_to_1MB": 2055
+                }
+              },
+              "batch_E": {
+                "id": "MAUX-BEYOND-FORTUNE-07E",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07E.html",
+                    "bytes": 999768,
+                    "sha256": "f333151425370aa446d5ed733f40e1eae4b87ee7db1e0034ae83588c28883530"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07E_Evidence.zip",
+                    "bytes": 51373,
+                    "sha256": "e47c62f7ce95a5bae4b285e4fdf0053bcee88724cbbebe33dad19bc4ff4e3d66"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07E_Comparison.jpg",
+                    "bytes": 368319,
+                    "sha256": "1a1fa3238fba01be90a3a7f7c8ad4c02d833ef890b9f5f0dcd65a9cc90b0a316"
+                  }
+                ],
+                "changes": [
+                  "Portfolio removes decorative opening banner and instructional block from primary flow, contextual industry filters, owned operations ordered first with focus restoration, synergy and production help after roster; all 128 operations, quantity and full roster controls retained.",
+                  "Personnel keeps status and filters, moves original recruitment/training guidance and specialist crosswalk after actual roster; matched mobile screenshot recruit control visible above bottom navigation.",
+                  "200% text displays full current native option as wrapping supplemental visual text, including operating reality outside individual management views and open charter dialogs; no replacement of native select or accessible label.",
+                  "Flint gathering site Portfolio thumbnail reuses existing painted valley instead of fantasy crystal image, scoped to Prehistoric Mining; no new image payload."
+                ],
+                "verification": {
+                  "red_green": "Four exact 07D baseline failures, same four groups pass final 07E; real recruit to reserve and assign, full roster eight Mining operations, filter disclosure, full selection labels and actual local art. Additional global operating reality assertion after intermediate render inspection passes final.",
+                  "regression": "Six standard and six return viewports, 18 advanced 200% width checks, three Workplace/Settings enlarged text sizes, 14 reality interaction loops + tenure cap, two complex cross-reality flows, exact 12050 CR industry charter, four lifecycle groups, audio graph and restore, three guide/expansion/clinic checks, three keyboard/return groups, five purchase groups including 224 founders and four accounting groups PASS. Exact deterministic rebuild; first two engine/persistence scripts identical R4, all 31 embedded raster assets identical 07D, original 24 retained; ZIP hashes and integrity verified. Six matched actual 390x844 screenshots inspected.",
+                  "limits": [
+                    "Native select text itself still truncates at 200%; full wrapping current choice now visible beside/below native control. Not proof of every selector interaction or full accessibility compliance.",
+                    "Portfolio first card still low on mobile; need compact operating-reality/quantity controls and less oversized management chrome. Remaining generic art mismatches and incomplete advanced-screen migration.",
+                    "Simulated localStorage and accelerated clock, no new physical device, listening, full arcade/late-game or native acceptance. No release."
+                  ]
+                },
+                "budget": {
+                  "bytes": 999768,
+                  "delta_from_07D": 1823,
+                  "remaining_to_1MB": 232
+                }
+              },
+              "batch_F": {
+                "id": "MAUX-BEYOND-FORTUNE-07F",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07F.html",
+                    "bytes": 999296,
+                    "sha256": "c6d18dbe935174e77789b80f75335c8a8f60cc7b1a7c7c8447002beef810a018"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07F_Evidence.zip",
+                    "bytes": 55669,
+                    "sha256": "2546d7ece18c07d66bedfbc69c94aafdb99de5b56d16a3e24d92db054774a979"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-07F_Comparison.jpg",
+                    "bytes": 178940,
+                    "sha256": "83087ecd43f6d50e5e759e8bcb1e293c3b9be9d5d76fb501f93d69bb2ff94843"
+                  }
+                ],
+                "changes": [
+                  "UI-only token whitespace compaction with identical Acorn syntax tree (261 bytes). Re-encoded 13 local SVG URL payloads in base64 (1839 bytes), exact decoded byte equality and XML parsing. All 31 raster payloads and economy/persistence scripts identical.",
+                  "Compact shared operating-reality controls, single-row purchase quantities, contextual filter/roster toolbar, concise Portfolio title. Retain original production explanation in guide and full enlarged-text layout, all commands and 44px controls."
+                ],
+                "verification": {
+                  "red_green": "Exact 07E first owned card starts y751.5,747.8,531.1 at 390x844,360x640,1366x768; all three fail <=450px target. Intermediate desktop 454.6 fails; corrected final 426.2,447.2,381.0 pass same tests; filter, full roster, guide and controls preserved.",
+                  "regression": "Six standard and six return layouts, two complex reality flows, four Portfolio/Personnel/label groups, three guide/charter/clinic groups, 18 advanced 200% width checks, 14 representative reality founding loops and tenure cap, five purchase groups incl 224 founders, four accounting groups, three keyboard/return tests, four lifecycle groups incl three large text viewports, exact industry charter, audio graph/restore and seven-layer catalog PASS. All 15 regression command exits zero. Exact deterministic rebuild and manifest verified. Actual mobile before/after and 14-reality montage inspected.",
+                  "limits": "First card visible sooner, full operation controls still require scroll. Simulated storage and virtual clock; no physical device, actual audio listening, full arcade/late-game/native acceptance. Native select still uses supplemental full labels at 200%. No release."
+                },
+                "budget": {
+                  "bytes": 999296,
+                  "delta_from_07E": -472,
+                  "lossless_compaction_bytes": 2100,
+                  "remaining_to_1MB": 704
+                },
+                "art_audit": "14 actual representative screens inspected. Many fallback scenes remain icon-based; prioritize Frontier Creature Husbandry, Visium Entertainment, Abyssus Somni Political and other generic foregrounds. Do not call unique art complete; record for stage09. No art payload lost."
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-08": {
+              "status": "onboarding_and_recovery_scoped_verified_full_cumulative_acceptance_open",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-08A",
+                "status": "implemented_focused_verified_broader_final_regression_partial",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-08A.html",
+                    "bytes": 999849,
+                    "sha256": "34fc20f9cd452f7d215acc61b92764f16286eb2021360c11f5cd4ecc62650542"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-08A_Evidence.zip",
+                    "bytes": 35228,
+                    "sha256": "e580708b41ad4373c85c94aec5f65dfe96266cd8d7e830c5820aaea5f64b2c93"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-08A_Screens.jpg",
+                    "bytes": 134479,
+                    "sha256": "5be3c2234bca98eabc5478e0d75b76aed8492ab9828fdf6bbe58fb9717e2d591"
+                  }
+                ],
+                "changes": [
+                  "Live workplace hint derives actual first-job reward/duration, pending reward, unit quote, manager affordability/savings, assignment or resume and expansion readiness from existing engine.",
+                  "Ready reality charter prioritized over further industry; ordered-rank hints guarded for legacy campaigns. Existing optional tips and replay controls retained.",
+                  "Existing offline report visible in Continue title copy; no duplicate credit, no storage or economy changes.",
+                  "Presentation-only AST-equivalent token compaction and CSS inter-rule whitespace removal."
+                ],
+                "verification": {
+                  "red_green": "Four exact 07F failures reproduced; added ready-reality priority test exposed interim candidate giving Industry 4 rather than ready Reality 2; corrected. Exact final six focused onboarding groups PASS including actual v27 automated legacy campaign; first/upgrade/savings, opt-out/replay, hire/pause, industry/ready reality routes and no duplicate return earnings.",
+                  "final": "Six initial and six returning-player viewports, five purchase groups incl 224 founders and four accounting/save groups pass exact final. Lifecycle exact final rerun passed first two groups before tool execution limit; remaining two groups incomplete. Deterministic rebuild byte-identical; engine and persistence byte-identical R4, all 31 raster and 13 encoded SVG unchanged. ZIP manifest verified; actual rendered screenshots inspected.",
+                  "intermediate": "Pre-legacy-guard candidate dc0ab858fea130517f03aa0f50bf88191665232ba61e5f1d4740562205fd2bb6 passed four lifecycle groups, quality, exact 12050 CR industry charter, scene catalog. Not represented as final exact-head proof.",
+                  "limits": "Final complex/matrix/audio regression not rerun to completion; simulated storage and accelerated clock, no physical device, human comprehension, full arcade/late-game or native acceptance. Full onboarding gate open. Current hint recommends available single purchase or saving; detailed advanced goals and recovery edge cases still need validation. No release."
+                },
+                "budget": {
+                  "bytes": 999849,
+                  "delta_from_07F": 553,
+                  "remaining_to_1MB": 151
+                }
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-08B",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-08B.html",
+                    "bytes": 999834,
+                    "sha256": "07a1e71b1f63d6e3b04254aef1d7f356c4ad401482d3d951850a753dfdcc6ab2"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-08B_Evidence.zip",
+                    "bytes": 141487,
+                    "sha256": "9a9348d8f1fc83d32668128f2f897c9c155cd5d35e3e0c71566862cf51d1a387"
+                  }
+                ],
+                "changes": [
+                  "Use actual industry prerequisite reason (operation, total and remaining production time, local earnings), show cash shortfall when eligible, prioritize next reality requirements when 3 industries established or reality eligible.",
+                  "Corrupt save title displays existing concrete recovery report; unreadable primary bytes remain untouched until user recovery action.",
+                  "Reduce portrait scene height by 24px to accommodate longer hints on fresh/returning layouts. No new assets or economy changes."
+                ],
+                "verification": {
+                  "red_green": "08A three focused failures reproduced. Candidate passed same checks; additional hint layout red on four of six portrait cases; exact final six of six pass. Exact final all three focused tests, six previous onboarding groups, 14 origin Mining actual first-job/payout/purchase/savings loops, four lifecycle groups, two cross-reality workflows, audio restore, six standard and six returning layouts pass. Engine purchase/accounting groups (5+4) passed pre-layout candidate; final engine/persistence unchanged byte-identically to R4. All 31 WebP and 13 base64 SVG payloads identical 08A; deterministic patch rebuild and ZIP readback verified.",
+                  "limits": "Simulated storage, accelerated clock. 14 origins verified with Mining, not all 224 onboarding UI combinations. Longer hints measured on representative industry fixture at three portrait sizes, not every late-game string. No physical device, human comprehension/listening, full arcade/late-game/native acceptance. No release."
+                },
+                "budget": {
+                  "bytes": 999834,
+                  "delta_from_08A": -15,
+                  "remaining_to_1MB": 166
+                }
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-09": {
+              "status": "expanded_art_budget_approved_batch_C_verified_art_coverage_open",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-09A",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09A.html",
+                    "bytes": 997826,
+                    "sha256": "a7befa1f649b067d92bdd79532ad6ea69a5b5adb4f212ba950752cff9a877358"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09A_Evidence.zip",
+                    "bytes": 35307,
+                    "sha256": "7a50bbf5cdb885a60ec033399b2cb97dc25cd8d59219913d964a93186abe1fc2"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09A_Comparison.jpg",
+                    "bytes": 278607,
+                    "sha256": "e7c37c62d90c89d5dc47a21d7f5ac64ceff5b6166cc6bd6d045d548fba834745"
+                  }
+                ],
+                "changes": [
+                  "52-entry lossless shared dictionary for 13 original SVG backgrounds. Synchronous reconstruction of exact original stylesheet before UI initialization; no dependency or added script tag. 5785 bytes recovered before new art; all 31 WebP payloads and engine/persistence scripts unchanged.",
+                  "Three original authored SVG foregrounds for Frontier Creature Care, Visium Lucid Theater, and Abyssus Somni Echo Liaison. Actual job state drives existing production lighting animation, reduced-motion disables it; existing growth system retained. Other art unchanged."
+                ],
+                "verification": {
+                  "red_green": "Three exact 08B failures (missing scene-specific art); same focused tests pass 09A: real start, 25->33 CR payout, 25 CR purchase ->8 CR, tier change and reduced motion. Initial compression encoder collided with marker boundaries, corrected before output; exact reconstruction verified. Initial browser dimension assertion used viewBox as intrinsic size; corrected to exact stylesheet comparison and successful nonzero image decoding.",
+                  "regression": "Exact final 13 SVG backgrounds restore exact stylesheet and decode, 31 WebP and first two engine/save scripts identical. Six standard and six returning layouts, 14 representative reality loops plus tenure-cap payout, two reality charter/automation/save restoration workflows, audio preference restoration/no autoplay, 5 purchase groups incl 224 founders, 4 legacy/accounting groups PASS. Actual matched screenshot comparison inspected; deterministic rebuild byte-identical and ZIP manifest verified.",
+                  "limits": "New art is stylized vector, not painted; no new character limb animation or audio cues yet. Other generic foregrounds, full 1792 reality/operation combinations and full arcade/late-game/native acceptance remain open. Browser simulated storage and accelerated clock, no physical device or human listening/acceptance. No release."
+                },
+                "budget": {
+                  "bytes": 997826,
+                  "delta_from_08B": -2008,
+                  "lossless_recovery": 5785,
+                  "remaining_to_1MB": 2174
+                }
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-09B",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09B.html",
+                    "bytes": 999091,
+                    "sha256": "f41f680fd84963b54e71db9523be20f44c44df8ecd9a40702f18d117c9e78745"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09B_Evidence.zip",
+                    "bytes": 35892,
+                    "sha256": "4d5b2c39d162b488522947a8f52c8676b280c36bb28fea57a72a671a7ab08add"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09B_Screens.jpg",
+                    "bytes": 76308,
+                    "sha256": "701a2a718f091bd77eb24bc39dfc1de653f5c0c974e04a144cc962070bb7f34e"
+                  }
+                ],
+                "changes": [
+                  "Preparation/active work/finishing phases derived from actual pending job timestamps (15/70/15 percent), status label, finish progress color; no added wait or economy modification.",
+                  "Independent scoped movement of Frontier creature, Visium performer and Abyssus delegates, respects reduced motion and quiet/contrast settings; retains existing pause rules. Not full limb articulation.",
+                  "Distinct synthesized production-start cues for orbital and dream environments versus existing default; retains mute/volume/pause and actual credit reward. No new image/audio assets."
+                ],
+                "verification": {
+                  "red_green": "Exact 09A four missing preparation phase failures, exact 09B same four real gesture job/payout/purchase loops pass with expected phase transitions, three actor animations and reduced-motion checks, actual oscillator frequency scheduling.",
+                  "regression": "Six standard and six returning layouts, 14 representative reality loops plus tenure-cap payout, two cross-reality charter and automation restoration flows, audio preference restoration/no autoplay, four lifecycle groups including silent pause and 3 enlarged text viewports, 5 purchasing incl 224 founders and 4 accounting groups PASS. Exact 13 SVG background source restored and decodes, 31 raster payloads preserved and both scripts byte identical to R4. Initial identity test timing race due to separate browser calls corrected by atomic computed style read; exact final pass. Deterministic rebuild and ZIP integrity verified; Frontier finishing screenshot inspected.",
+                  "limits": "Virtual clock and simulated storage, no human listening, physical device, full arcade/late-game/native verification. Remaining generic art, single-pose and stylized animations, music/ambience and commercial quality remain open. No publication."
+                },
+                "budget": {
+                  "bytes": 999091,
+                  "delta_from_09A": 1265,
+                  "remaining_to_1MB": 909
+                }
+              },
+              "batch_C": {
+                "id": "MAUX-BEYOND-FORTUNE-09C",
+                "status": "expanded_artwork_batch_1_implemented_focused_verified",
+                "baseline_sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09C_Illustrated.html",
+                    "bytes": 1808778,
+                    "sha256": "3502c4f4a5bb3fe1b32d9b94bb0726864bf2fd08f8f81c0b17f2eda4dc20b012"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09C_Evidence.zip",
+                    "bytes": 657706,
+                    "sha256": "62b741fcadc0ceca6c733a2b04e1a43709987818a50eabf73d30a588c8b78c79"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-09C_Comparison.jpg",
+                    "bytes": 422227,
+                    "sha256": "f8a6ff75d1c47b22bbd50239fe594885b77b9a7c8e4f5435f0eb05592a9a8543"
+                  }
+                ],
+                "changes": [
+                  "Original generated painted 2x2 atlas (gen_id 08e1eb7d-8941-4a23-9f04-39d5e67eef3c, original SHA ae7d0a3ea6d97b0245a0297e9fefc936eccb2b0c22a71ecc13a627ec8eb26b36), cropped into four optimized full-workplace backgrounds. Exact keys modern/commerce, space/courier, cyberpunk/repair, frontier/creature_care.",
+                  "Four matching hand-masked transparent WebP cutouts extracted from original paintings; retained actual work-phase motion, production tier additions at 2 and 10 units, finish effects and existing supervisor status. Replaced generic vector foregrounds on these four exact keys, original vector art still preserved in source. All other workplaces unchanged.",
+                  "Rejected separately generated promotional mockup gen_id d85788f0-25e1-438e-bb06-7f5d90a2b582; not incorporated or used as evidence."
+                ],
+                "verification": {
+                  "red_green": "Eight exact 10B missing painted-site failures, intermediate candidate growth transition opacity assertion failed on eight; immediate state reveal fixed. Exact final 8/8 mobile/desktop actual founder/job/payout/purchase, decoded background/prop, reduced motion, stable mounted scene and no page-width overflow pass. Actual renders inspected.",
+                  "regression": "Ten recorded regression commands exits zero: six fresh and six returning layouts, 14 representative reality loops and cap payout, two cross-reality workflows, four lifecycle groups, four phase/audio groups, audio restore, five purchase groups incl 224 founders, four accounting groups and identity. 31 original WebP and 13 original SVG decoded backgrounds preserved; eight new WebPs; engine and persistence byte-identical to R4. Exact rebuild from 10B and eight assets, ZIP CRC and manifest verified.",
+                  "limits": "Simulated browser storage and clock; props whole-image translation, not articulated animation; exact four operations, not all operations in four realities; full 1792 visual coverage and lore-specific art not proven. Full Stage11 cumulative, physical/native, human acceptance and real-time performance for richer art not newly verified. No release."
+                },
+                "budget": {
+                  "ceiling_bytes": 10000000,
+                  "bytes": 1808778,
+                  "delta_bytes": 809049,
+                  "remaining_bytes": 8191222,
+                  "new_assets": 8
+                }
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-10": {
+              "status": "scoped_performance_and_accessibility_verified_physical_and_full_quality_gates_open",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-10A",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10A.html",
+                    "bytes": 999316,
+                    "sha256": "42df6e9b6e7f68ae6bda3507e7a4f507b8b63215992b667bac023419007e9dd1"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10A_Evidence.zip",
+                    "bytes": 42592,
+                    "sha256": "5f7b8a982eeccc38bad43d38ffe5f282510bf46df62aafc4c8fec996e5bc884b"
+                  }
+                ],
+                "changes": [
+                  "Workplace timer fast path skips hidden legacy management rendering when ledger unchanged; explicit interactions/full state changes still full-render.",
+                  "Hidden document timer saves/advances without interface paint; coach timer suppressed while hidden; visibility event clears old receipt tracking and forces fresh render when visible."
+                ],
+                "measurements": {
+                  "virtual": {
+                    "idle_3s_mutations": [
+                      1719,
+                      549
+                    ],
+                    "active_3s_mutations": [
+                      1755,
+                      555
+                    ],
+                    "background_26s_mutations": [
+                      15140,
+                      9
+                    ],
+                    "hidden_legacy_mutations_after": 0,
+                    "background_save_credits": 33
+                  },
+                  "realtime_3s_chromium144": {
+                    "task_cpu_ms": [
+                      338.2,
+                      228.5
+                    ],
+                    "script_ms": [
+                      83,
+                      34.8
+                    ],
+                    "frame_callbacks": [
+                      180,
+                      180
+                    ],
+                    "p95_ms": [
+                      16.7,
+                      16.8
+                    ],
+                    "nodes_delta": [
+                      816,
+                      6
+                    ],
+                    "js_heap_before": [
+                      6790068,
+                      6694856
+                    ],
+                    "js_heap_after": [
+                      8479504,
+                      7511996
+                    ],
+                    "limits": "One short sample each on local headless Chromium; not physical hardware, memory leak proof or statistically robust benchmark."
+                  },
+                  "accelerated_8h": {
+                    "elapsed_ms": 28800005,
+                    "credits_before": 55,
+                    "credits_after": 144055,
+                    "expected": 144055,
+                    "earned": 146320,
+                    "operating_ms": 29472000,
+                    "pending_job_match": true,
+                    "dom_mutations": 2
+                  }
+                },
+                "verification": "Two exact 09B performance failures reproduced, same assertions pass exact 10A. All 12 recorded regression command exits zero (including separate short/full matrix runs): six standard and returning layouts, 14 reality loops and capped tenure, two cross-reality flows, four lifecycle groups, four production/audio phase groups incl reduced motion, audio restore, five purchase and four accounting groups, eight-hour virtual hidden production exact treasury/job/tenure, identity check. First complex invocation omitted required fixture, corrected rerun pass. 31 raster and 13 decoded SVG assets unchanged; engine/persistence byte identical; deterministic reconstruction and ZIP manifest verified.",
+                "limits": "Simulated localStorage and visibility state, virtual time for most tests; 8h fast-forward not a real sustained memory test. Physical devices, extended real-time memory, touch cancellation/rotation and full contrast audit, actual listening, native/late-game/arcade acceptance, remaining art coverage still open. No publication.",
+                "budget": {
+                  "bytes": 999316,
+                  "delta_from_09B": 225,
+                  "remaining_to_1MB": 684
+                }
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-10B",
+                "status": "implemented_focused_verified",
+                "artifacts": [
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                    "bytes": 999729,
+                    "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7"
+                  },
+                  {
+                    "filename": "MAUX-BEYOND-FORTUNE-10B_Evidence.zip",
+                    "bytes": 133996,
+                    "sha256": "466ba5ecbecb75b2184e71c993892d13509d2ce00d4460966c0f61835ce18c96"
+                  }
+                ],
+                "changes": [
+                  "Dark inset Start focus ring on gold and white primary control, replaces white-on-white low contrast.",
+                  "Touch-action manipulation, selection and callout suppression on Workplace/nav buttons only; scoped contextmenu cancellation, native selects and body untouched."
+                ],
+                "verification": {
+                  "red_green": "Exact 10A fails normal and high contrast Start focus and scoped touch protection; exact 10B passes same three assertions. Computed solid background contrast ratios 1.58->11.5, 1->21. Both builds pass actual CDP emulated 2s held Start once/no scroll, viewport rotation during production, cancelled buy no debit, next tap exact 8 CR. Initial harness listener attached before document replacement and was lost; corrected before final red/green, no assertion removed.",
+                  "regression": "13 recorded regression/measurement commands exit zero plus focused green script: 6 initial and 6 return layouts; 48 visible primary target measurements >=44x44 across six viewports, Prehistoric; 14 reality loops and cap payout; 2 complex workflows; four production/audio groups, audio preference restoration, four lifecycle groups including enlarged text and keyboard pause/resume; 5 purchase groups incl 224 founders, 4 accounting groups; asset identity and exact rebuild. Actual high-contrast focus screenshot inspected. 31 raster and 13 SVG assets preserved; first two scripts byte-identical to R4.",
+                  "realtime": {
+                    "elapsed_ms": 30607.1,
+                    "treasury_before": 55,
+                    "treasury_after": 175,
+                    "expected": 175,
+                    "earned": 2440,
+                    "job_match": true,
+                    "post_gc_heap_bytes": [
+                      3815500,
+                      3952944,
+                      3997260,
+                      4092672
+                    ],
+                    "dom_nodes": [
+                      35741,
+                      35742,
+                      35743,
+                      35743
+                    ],
+                    "documents": 2
+                  },
+                  "accelerated_8h": {
+                    "treasury": 144055,
+                    "expected": 144055,
+                    "job_match": true,
+                    "operating_ms": 29472000,
+                    "mutations": 2
+                  },
+                  "limits": "Computed focus contrast only, not full-game contrast audit. Visible target audit sampled one origin; emulated touch and rotation, synthetic cancellable DOM contextmenu not physical OS/browser chrome. Real 30s automation and forced-GC heap samples not leak proof. Simulated localStorage/visibility and accelerated clocks in other tests. Physical-device, human listening/playtest, full late-game/arcade/native and artwork completeness remain open. No publication."
+                },
+                "budget": {
+                  "bytes": 999729,
+                  "delta_from_10A": 413,
+                  "remaining_to_1MB": 271
+                }
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-11": {
+              "status": "scoped_cumulative_regression_verified_final_acceptance_open",
+              "batch_A": {
+                "id": "MAUX-BEYOND-FORTUNE-11A",
+                "status": "verified_no_game_changes",
+                "baseline": {
+                  "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                  "bytes": 999729,
+                  "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7"
+                },
+                "artifact": {
+                  "filename": "MAUX-BEYOND-FORTUNE-11A_Evidence.zip",
+                  "bytes": 19233,
+                  "sha256": "19e2b302d364bd3ff11344185f3b4c56689c68be5e43eb9385a747f0453583d0"
+                },
+                "verification": {
+                  "ordered_progression": "Two fresh 14-reality simulations with swapped Modern/Fantasy origins, 3 founding operations per reality. Identical milestone timing, earned 49248193026, spent 4212671190, final credits 45035521861, simulated ms 14744712000; saves round-tripped at checkpoints. Not 128-operation or actual real-time playthrough.",
+                  "arcade_engine": "All 9 games, all 27 tiers solved and first-clear rewards exact 810 CR; invalid and duplicate transcripts rejected, premature tier 2 rejected for each game, save roundtrip every tier.",
+                  "arcade_browser": "Actual cumulative HTML at 390x844, all 27 tiers completed via real button clicks, 9 first-tier repeat wins rejected for duplicate rewards; exported state has 27 claims and 835 CR, no horizontal overflow or reported page errors. Simulated storage and clock.",
+                  "accounting": "Five purchase groups incl 224 founders and four accounting/migration groups (actual v27 import, prestige/restructure retired accounting, pending reward/tamper) freshly passed. Engine and persistence byte-identical R4. Evidence archive integrity checked."
+                },
+                "limits": "No new game changes, no duplicate tester. Full ordered 128-operation and late-game advancement/contract playthrough, exhaustive migration and recovery, physical-device and native proof, human review and art completeness remain open. No release."
+              },
+              "batch_B": {
+                "id": "MAUX-BEYOND-FORTUNE-11B",
+                "status": "verified_no_game_changes",
+                "baseline": {
+                  "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                  "bytes": 999729,
+                  "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7"
+                },
+                "artifact": {
+                  "filename": "MAUX-BEYOND-FORTUNE-11B_Evidence.zip",
+                  "bytes": 68436,
+                  "sha256": "73d01c9b0800f481caaf38350ee058fc19d4a0229efde9ffbf397285c00b127c"
+                },
+                "verification": {
+                  "ordered_full": "Started from actual Stage11A engine-generated Modern Science reality-ready fixture. All 128 operations and 16 industries purchased through real quotes and accepted commands, all 128 eventually completed production and hired staff; developed Fantasy and Space and restructured all three. All research ranks 3/3, ascension 2/2, legacy 3/3, stale/duplicate upgrade and restructuring tokens rejected. Final credits 57621610909, earned 1527364646528, spent 1469743035644, simulated ms 7229028000. Round-trip full regional state and exact treasury reconciliation. 4013 purchase actions, 131 new hires plus 3 existing, 2001 advances. Not simultaneous full development of all 14 realities.",
+                  "contracts": "Separate legitimate branch from full-128 save, found Fantasy Commerce, developed required industries through real engine; all 21 contracts across seven factions and three tiers accepted and claimed. 5950 CR total exact reward; premature tier/claim, wrong-region and duplicate claim denied; Raven/Serpent conflict and abandon/reaccept tested. Roundtrip after every claim.",
+                  "browser": "Actual 390x844 Chromium clicks, research and legacy exact debit, restructuring confirmation and cancellation, contract claim/status/reward and duplicate control hidden, corrupted primary recovery from valid backup, invalid import preserves treasury. Late-game branch renders 128 owned operation cards and 128 staff entries, disabled max research/ascension/legacy, no observed page-width overflow on Portfolio and Personnel, exact exported world state/treasury/advancement. No reported page errors.",
+                  "migration": "Original source-transfer archive rebuilt historical exact builds via existing cumulative CI commands with hashes. Recovery suite adapted v28 output/v29 future version rejection; all seven failure/recovery groups and actual initial saves v13–27 passed, including redundant v26 builds. Not all historical non-initial permutations or v1–12.",
+                  "identity": "Exact unchanged 10B SHA verified and both engine/save scripts byte-identical R4; packaged reproducible scripts, fixtures and logs; manifest and ZIP integrity pass."
+                },
+                "limits": [
+                  "Simulation time, simulated browser storage, no physical devices or human testing. 128 operations in one realm, three-reality advancement branch; all 14 separately covered in 11A. Actual browser advancement checks representative, not every rank/control. Earlier v1–12 and non-initial migration coverage not exhaustive. Full art completeness and native builds remain open. No new release or commercial acceptance."
+                ]
+              },
+              "batch_C": {
+                "id": "MAUX-BEYOND-FORTUNE-11C",
+                "status": "verified_no_game_changes",
+                "baseline": {
+                  "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                  "bytes": 999729,
+                  "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7"
+                },
+                "artifact": {
+                  "filename": "MAUX-BEYOND-FORTUNE-11C_Evidence.zip",
+                  "bytes": 7723,
+                  "sha256": "347a28a3163ad765cf3f4e6a7721dbbc32c74c63fc7ee645d724197e10734ca7"
+                },
+                "verification": {
+                  "registry": "1792 reality-operation keys and distinct local names, nonempty description and manager, domain equality; 56576 specialist eligibility checks (4624 eligible, 51952 ineligible), not lore review.",
+                  "engine": "Actual 11B developed fixtures: specialist recruitment and invalid species rejection, three training ranks exact debits and cap, assignment 2500bps, blocked busy/occupied transfer, cross-reality transfer retains serial/rank/species, zero-fee case, live/batch/offline parity. All 384 operating profiles started and completed, immutable job snapshots and per-operation save roundtrip. All 128 capped synergy projections, all five enterprise prestige ranks and stale-token rejection.",
+                  "browser": "Actual 390x844 mobile Chromium controls: specialist species/role selection and recruitment, three paid training clicks, max disabled, cross-reality transfer, destination assignment with exact staff bonus; profile selection and prestige cancellation/confirmation, exact treasury and save state. Simulated storage and clock.",
+                  "migration": "Seven recovery tests freshly passed; historical initial v11 (04B) and v12 (04C) imports passed. Together with 11B v13–27, initial versions 11–27 tested. Earlier actual sources unavailable in recovered archive; noninitial permutations not exhaustive.",
+                  "identity": "Exact 10B hash, first two engine/persistence scripts byte-identical R4. Compact archive includes reproducible scripts and logs, requires previous 11B fixtures, manifest/readback verified."
+                },
+                "limits": [
+                  "Registry audit not actual gameplay in 1792 combinations; 384 profiles operated in one reality. Zero-fee transfer only; nonzero top-up not newly tested. No physical devices, human evaluation, native rebuild, comprehensive contrast, sustained memory, v1–10 exhaustive migrations, or artwork completeness. No publication."
+                ]
+              }
+            },
+            "MAUX-BEYOND-FORTUNE-12": {
+              "status": "prior_private_handoff_preserved_successor_artwork_candidate_active",
+              "original_work": "MBF-10D",
+              "original_build": "MBF-APP05-R4",
+              "candidate": {
+                "filename": "MAUX-BEYOND-FORTUNE-10B.html",
+                "bytes": 999729,
+                "sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7",
+                "save_version": 28,
+                "changed_this_cycle": false
+              },
+              "artifact": {
+                "filename": "MAUX-BEYOND-FORTUNE-12_Private_Handoff.zip",
+                "bytes": 151221,
+                "sha256": "b0c34cf5717bc33753cb444b6fbfe2e30580be8a4a35fc8610bd08dd9a38e857"
+              },
+              "fresh_verification": {
+                "reconstruction": "All 20 build steps from exact R4 byte-identical to historical intermediate HTML and final 10B. Second independent reconstruction using only R4 and patch archives, no intermediate HTML inputs, produced exact 10B. Handoff rebuild script tested.",
+                "archive_integrity": "23 evidence ZIP CRC checks pass; 22 internal SHA-256 manifests all entries pass; Stage01 lacks internal manifest, outer digest indexed. New handoff archive verified manifest and CRC; exact files and patch chain in machine-readable MANIFEST.json.",
+                "smoke": "Six required viewports fresh actual browser founding, first job 25->33 CR, purchase ->8 CR, no observed page errors or horizontal overflow; Start/Buy in first viewport. At 390x844 Start y576 vs R4 baseline 3448.56; desktop y303.89 vs 2503.11; eight initial controls, actual matched-state mobile and desktop renders inspected. Simulated storage and virtual time.",
+                "identity": "31 raster payloads identical to 08B; 13 exact restored SVG decode. Direct first two scripts byte-identical R4; engine SHA256 5c338fee4bb73d7f30b0c78f31b91301a3b1f6da0c22fee6ae32dbb36ab78c5b; persistence 22ed223f6a1cfc73db97e4c75edc8934de4bf81b56a08e38e80dc8ce072a613d."
+              },
+              "directive_reconciliation": "Handoff records stages 00–12, feedback F01–F06, specific hard-gate limitations, and open acceptance scorecard. Owner accepted art direction at 06F, not commercial candidate. No fabricated score. No new game code, duplicate HTML, file deletion, public upload, native build, or protected-main merge.",
+              "budget": {
+                "bytes": 999729,
+                "remaining_to_1MB": 271,
+                "baseline_bytes": 744215,
+                "net_growth_bytes": 255514
+              },
+              "open_gates": [
+                "Stage07/09 art coverage and fidelity, articulation, music/ambience; select larger budget or constrained art strategy before substantive expansion",
+                "Independent human enjoyment/comprehension/listening and owner final candidate acceptance",
+                "Physical-device testing, actual file-origin storage, sustained memory and full contrast, exhaustive cross-reality gameplay and migration variants v1–10/noninitial, nonzero transfer fee not newly verified",
+                "Native package rebuild/signing/release approval, canonical checkpoint integration"
+              ],
+              "scorecard": {
+                "status": "INCOMPLETE_NOT_SCORED",
+                "reason": "Human and owner acceptance missing; hard gates open."
+              },
+              "next": "Owner private playtest and budget/art priority decision; specific defects may be repaired under standalone scope. Physical/native/human gates and separately authorized release before publication.",
+              "post_handoff_audit": {
+                "status": "reversible_budget_audit_and_paid_transfer_verified_owner_budget_decision_pending",
+                "baseline_sha256": "e1b16c4d0f8400bff341de30117967063c78d3ec466b209803822bc379aa28f7",
+                "artifact": {
+                  "filename": "MAUX-BEYOND-FORTUNE-12_Post_Handoff_Audit.zip",
+                  "bytes": 7512,
+                  "sha256": "f5d1e7e91c0dd80967910a97dfa43d1997a14f257cba25e9f0270871ce89a75d"
+                },
+                "verification": "Fresh ordered Prehistoric Mining campaign, 63 production iterations with actual purchases and manager hire. Transfer to Clay Pit fee 1200 CR, treasury 1808->608, personnel paid 2400 and serial preserved, exact save roundtrip and duplicate denied. Actual 390x844 Chromium personnel transfer control same debit and fee label; first harness attempt targeted nonexistent recruitment summary on existing reserve staff, corrected and passed. Simulated storage and clock; no physical-device evidence.",
+                "budget": {
+                  "html_bytes": 999729,
+                  "remaining_bytes": 271,
+                  "webp_count": 31,
+                  "raw_webp_bytes": 358402,
+                  "encoded_webp_bytes": 477912,
+                  "gzip_transport_bytes": 494137,
+                  "specialized_compositions": 16,
+                  "shared_fallback_combinations": 1776,
+                  "scope": "Source branch inventory, not unique painted art or exhaustive visual review.",
+                  "projected_13_backgrounds_at_current_painted_encoding": 2507365,
+                  "scenario_60KB_background_30KB_kit": 2679729,
+                  "scenario_90KB_background_45KB_kit": 3519729,
+                  "scenario_scope": "13 additional backgrounds, 16 reusable industry kits, existing game included, excludes new code/audio",
+                  "recommendation": "3 MB initial target, 4 MB standalone ceiling subject to explicit owner approval; no inferred budget expansion or deployment."
+                },
+                "limits": "No changed HTML. Original art and economy preserved, commercial acceptance, physical/human/native and budget gates remain. Same-reality nonzero transfer verified; nonzero cross-reality transfer still untested."
+              }
+            }
+          },
+          "feedback": [
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F01",
+              "status": "focused_verified_workplace_layout_owner_retest_pending",
+              "issue": "First job buried below 3449px mobile and 2503px desktop; guide/header/hero/task directory precede gameplay",
+              "replacement": "Illustrated workplace first, Start and upgrade immediately accessible, compact HUD and contextual teaching"
+            },
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F02",
+              "status": "owner_art_direction_accepted_partial_migration_verified",
+              "issue": "Repeated dense dashboard and limited local art",
+              "replacement": "World-first scene, separate contextual management, preserve home identity and local art"
+            },
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F03",
+              "status": "focused_verified_hidden_diagnostics_corrected_guide",
+              "issue": "Visible Simulate missing artwork control and development roadmap, obsolete simultaneous two-business guide",
+              "replacement": "Diagnostics isolation and current ordered-campaign guidance"
+            },
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F04",
+              "status": "scoped_audio_implemented_browser_graph_verified_human_listening_pending",
+              "issue": "No Web Audio or new Audio marker, no audio UI",
+              "replacement": "Original offline audio feedback and independent controls"
+            },
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F05",
+              "status": "focused_regression_pass_owner_retest_pending",
+              "issue": "Affordable unlocked purchases and progressive charters",
+              "replacement": "Preserve R4 economy and manager price invariants"
+            },
+            {
+              "id": "MAUX-BEYOND-FORTUNE-F06",
+              "status": "focused_regression_pass_owner_retest_pending",
+              "issue": "Menu labels, scroll, origin identity, v28 saves",
+              "replacement": "Preserve behavior across presentation migration"
+            }
+          ],
+          "next": "MAUX-BEYOND-FORTUNE-09D — continue commercial art with another bounded set of distinct painted reality/industry scenes, reusable foregrounds and independently animated props; prioritize Fantasy, post-apocalyptic, supernatural horror and other underrepresented settings, preserve approved 10 MB ceiling and exact R4 economy. Expand shared artwork families across appropriate operation keys without wrong-era reuse. Actual rendered checks and focused regressions; cumulative tester when changed. Final handoff/regression to be refreshed after art expansion; no public release.",
+          "cadence": "Cumulative HTML each authorized MBF cycle; unchanged recovery/audit reuses exact R4. No release, new native build or public distribution.",
+          "expanded_art_budget": {
+            "status": "owner_approved",
+            "statement": "I approve a 10 MB standalone game size allowance. Continue commercial artwork development.",
+            "ceiling_bytes": 10000000,
+            "scope": "Standalone private cumulative game asset allowance; not spending, deployment or release approval.",
+            "baseline_bytes": 999729
+          }
+        }
       }
     }
   },
-  "active_substep": "APP-05 optimized native packaging and cumulative regression",
-  "next_action": "Inspect APP-05 optimized Windows run 47864250938 and Android run 47864250827, reconcile actual failures and package metrics; run cumulative hosted file-origin/full-engine/save compatibility regression and verify update/transfer or clearly bound unresolved acceptance limits. Only after APP-05 technical completion may deliver cumulative standalone HTML with exact evidence and user handoff. No public release or spending.",
+  "active_substep": "MAUX-BEYOND-FORTUNE-09C 10 MB owner allowance recorded; four new painted workplaces, eight assets and scoped regression verified; 09D next",
+  "next_action": "MAUX-BEYOND-FORTUNE-09D — continue commercial art with another bounded set of distinct painted reality/industry scenes, reusable foregrounds and independently animated props; prioritize Fantasy, post-apocalyptic, supernatural horror and other underrepresented settings, preserve approved 10 MB ceiling and exact R4 economy. Expand shared artwork families across appropriate operation keys without wrong-era reuse. Actual rendered checks and focused regressions; cumulative tester when changed. Final handoff/regression to be refreshed after art expansion; no public release.",
   "planned_successor": null,
   "successor_rule": "Advance after verified cumulative artifact and canonical closeout.",
   "execution_guard": {
-    "continue_turns": 16,
+    "continue_turns": 46,
     "stall_nudges": 0,
-    "material_progress_seq": 18,
-    "progress_at_last_owner_command": 17,
+    "material_progress_seq": 55,
+    "progress_at_last_owner_command": 54,
     "no_progress_cycles": 0,
-    "last_material_progress": "Apple iOS ARM64 simulator actual build PASS, macOS build PASS. APP-05 optimized Windows install and Android non-debug release proof dispatched; local cumulative UI, advanced and accessibility regressions PASS with simulated storage limitation. No cumulative HTML delivered.",
+    "last_material_progress": {
+      "seq": 55,
+      "kind": "maux_expanded_art_budget_batch_C",
+      "evidence": "Owner-approved 10 MB ceiling; exact 1808778-byte private build with four painted workplaces and matching extracted props, 8/8 targeted red/green cases, ten regression commands exit zero, 44 old assets and R4 engine preserved, exact reproducible build and verified source archive."
+    },
     "active_stall": false,
     "terminal_response_allowed": false,
     "stop_reason": null
