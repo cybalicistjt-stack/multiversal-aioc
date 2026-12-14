@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B10",
+  "attempt_id": "MAYDAY-B10-attempt-001",
+  "title": "Mayday B10 — Storage Monitoring, Backups and Retention",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Explicit owner B10 execution command, 2026-12-14; B10 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B09",
+    "b09_ncg_closeout": "98f5fbe5e483811dc66f01ef5f0ca8c83",
+    "b09_mayday_closeout": "f4034bf02391b40d3dfdb4e94c86b7aa660de0cf",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B10"
+  ],
+  "initial_milestone": "MAYDAY-B10",
+  "selection_policy": "CURRENT alone selects B10. Execute B10 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Measure exact pinned source tree logical bytes, growth between revisions, available staging and artifact inventory, and distinguish provider-reported capacity, unique bytes and unknowns.",
+    "Implement read-only storage monitoring and advisory retention with fail-closed policy, configurable thresholds, preservation of source/history, accepted and unique artifacts, unsynced staging and protected assets. No deletion or schedule activation.",
+    "Create and independently restore a complete disposable checkpoint backup with manifest and exact-byte integrity checks, including corruption and missing-file rejection. Preserve provenance; distinguish fixture and live provider proof. Existing free resources only."
+  ],
+  "prohibited": [
+    "No C01 or later, product work, live migration, paid resources, publication, destructive cleanup, secret export or live retention changes.",
+    "No claim of independent disaster recovery from a same-provider copy; no fabricated quota, staging inventory or restore measurements."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B10.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B10 only)",
+      "B09 evidence",
+      "Relevant pinned backup, staging and storage sources only"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Focused tests cover size/growth, unknown/truncated inventories, retention eligibility guards, backup integrity, exact restore and tampering.",
+    "Capture live scoped GitHub inventory and available isolated stage/artifact evidence; verify actual backup and independent restore of disposable source. Record unavailable boundaries honestly.",
+    "Persist source, tests, receipts and exact readback in private GitHub; reconcile NCG and Mayday records; no cleanup authority."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B10 only.",
+  "successor_rule": "No automatic C01 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only if needed; disposable fixtures, no new provisioning, paid resources or deletion",
+    "approved_on": "2026-12-14"
+  }
+}
