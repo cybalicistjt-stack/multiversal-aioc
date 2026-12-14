@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B02",
+  "attempt_id": "MAYDAY-B02-attempt-001",
+  "title": "Mayday B02 — independent development lane management",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B01 closeout, 2026-12-14; B02 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B01",
+    "b01_ncg_closeout": "b9e0cc03bdfb9aff12743a617a5fae38ca00c394",
+    "b01_mayday_closeout": "f08030de8e5b98329ca702f3cde0fdf5a06af6e4",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B02"
+  ],
+  "initial_milestone": "MAYDAY-B02",
+  "selection_policy": "CURRENT alone selects B02. Execute only B02 after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Independent per-game development state and isolated repository or branch mappings; per-game execution lease semantics, expected revision, expiration and monotonic fencing; demonstrate isolation and conflict rejection with disposable fixtures.",
+    "No global development lock; no durable staging service or production deployment. Preserve B01 and planning policy."
+  ],
+  "prohibited": [
+    "No B03 or later cycle without fresh canonical selection; no product implementation, persistent slot, spending, live game migration, publication or cleanup.",
+    "No inferred production concurrency, distributed lease durability or capacity proof."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B02.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B02 only)",
+      "private Mayday REGISTRY.json and B01 registry implementation"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Demonstrate two independent game lanes and per-game leases, rejection of competing same-game owners, stale fences and revisions, safe expiration/release and independent progress.",
+    "Use disposable private GitHub branches for actual isolation evidence, focused tests and exact remote readback. Document unproven distributed boundaries."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B02 only.",
+  "successor_rule": "No automatic B03 or product scope expansion."
+}
