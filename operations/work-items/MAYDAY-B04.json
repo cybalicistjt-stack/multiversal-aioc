@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B04",
+  "attempt_id": "MAYDAY-B04-attempt-001",
+  "title": "Mayday B04 — atomic source and state transactions",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B03 closeout, 2026-12-14; B04 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B03",
+    "b03_ncg_closeout": "8128057f219c74d38542ae6a66d2e864b7a86cc3",
+    "b03_mayday_closeout": "2ffe7b292c1355b078ad793c12232269bbb81dd1",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B04"
+  ],
+  "initial_milestone": "MAYDAY-B04",
+  "selection_policy": "CURRENT alone selects B04. Execute B04 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement atomic logical checkpoint transactions covering source, tests, state, immutable manifest and acknowledgement identity; enforce per-game expected revision, generation, fence and idempotency; finalize portable canonical digest representation with focused fixtures.",
+    "Integrate exactly-once initial planning receipt into same transaction as initial plan and state; preserve five policy defaults version 2, prevent reinjection on resume and reject conflicting receipt changes.",
+    "Use only disposable private GitHub and existing dedicated free-tier Mayday Neon fixtures. No new projects, paid resources, unrelated project mutation or live game registration. Test interrupted transactions, stale fences/revisions, replay, conflicts and actual readback; preserve B03 proof."
+  ],
+  "prohibited": [
+    "No B05 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live game migration, public deployment or cleanup.",
+    "Do not infer distributed atomicity across GitHub and Neon; distinguish durable stage from independently verified Git publication, reconcile ambiguous acknowledgements, no force updates."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B04.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B04 only)",
+      "private Mayday checkpoint/acknowledgement schemas",
+      "B01 planning receipt logic and policy v2",
+      "B02 lane reference and B03 verified staging SQL"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Verify portable canonical manifest and exact payload hashes; all source/state/receipt components visible together or none; reject invalid, stale or conflicting attempts with no mutation.",
+    "Demonstrate initial planning receipt persisted with plan and state, duplicate replay idempotent, resume does not reissue planning policy, failed plan leaves no receipt. Preserve receipt and policy source across subsequent checkpoints.",
+    "Actual isolated Neon transaction and private Git branch proof; focused tests and immutable readback; disclose missing production authentication, dispatcher, concurrency and cross-provider failure boundaries."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B04 only.",
+  "successor_rule": "No automatic B05 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only; B04 disposable fixtures, no new provisioning, live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
+}
