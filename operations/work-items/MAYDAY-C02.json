@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-C02",
+  "attempt_id": "MAYDAY-C02-attempt-001",
+  "title": "Mayday C02 — Modular HTML, JavaScript and CSS Architecture",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified C01, 2026-12-14; C02 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-C01",
+    "c01_ncg_closeout": "c8668a813a2610169d4321e3297ac675cb879c86",
+    "c01_mayday_closeout": "65b4b4b6e1ca06405e3f7e97f003f7d2301fc953",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-C02"
+  ],
+  "initial_milestone": "MAYDAY-C02",
+  "selection_policy": "CURRENT alone selects C02. Execute C02 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement a reusable versioned modular source/build architecture on disposable C01 Beacon Track, separating gameplay rules, presentation, input, narrative and asset declarations from HTML shell and CSS; no new live game.",
+    "Resolve explicit pinned module dependencies in deterministic order; reject missing, duplicate, unsafe, cyclic or out-of-scope inputs. Rebuild self-contained offline HTML without unrelated source reads or runtime external dependencies; preserve source history and exact asset provenance.",
+    "Prove behavior parity with pinned C01 baseline, independently recover and rebuild, demonstrate selective module edit without rewriting unrelated source or reinjecting planning policy. Use actual browser interaction where available; distinguish fixture proof from live migration or commercial acceptance."
+  ],
+  "prohibited": [
+    "No C03 or later, live migration, registration, paid services, release, public deployment, destructive cleanup, other lane changes or new authority.",
+    "No behavior-loss concealment, fabricated device/browser proof, implicit external downloads, unpinned module dependencies, planning reinjection or routine cumulative Library artifacts."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-C02.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (C02 only)",
+      "C01 evidence and pinned fixture source",
+      "Relevant build, manifest and recovery tools only"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Executable modular build and graph validation tests, deterministic builds, fail-closed dependency/integrity cases, selective change with unchanged unrelated hashes.",
+    "Pinned C01 baseline comparison for gameplay, controls, narrative/tutorial and responsive browser behavior where available; independent private GitHub retrieval and exact rebuild. Document unavailable gates and known baseline limitations.",
+    "Persist source/tests/receipts and exact readback in private GitHub; reconcile NCG and Mayday CURRENT/roadmap; no automatic C03."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute C02 only.",
+  "successor_rule": "No automatic C03 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated free Mayday resources only if needed; no provisioning, paid resources or live games",
+    "approved_on": "2026-12-14"
+  }
+}
