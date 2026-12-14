@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-C04",
+  "attempt_id": "MAYDAY-C04-attempt-001",
+  "title": "Mayday C04 — NCG shared asset catalog integration",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Standing owner-directed successor preflight, 2026-12-14; prepare and validate only. Merge and C04 execution require next owner Continue.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-C03",
+    "c03_ncg_closeout": "5e71934615f23587a2df12d2294a46d4b98465a2",
+    "c03_mayday_closeout": "0b2a52f7d9051de74171e4ba13f976cc95738a03",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-C04"
+  ],
+  "initial_milestone": "MAYDAY-C04",
+  "selection_policy": "CURRENT alone selects C04 after next owner Continue and verified protected-main merge. Pending successor preflight does not select or grant execution authority.",
+  "scope": [
+    "Inventory live NCG main assets/ including sounds and relevant subdirectories by exact pinned revision using read-only metadata, not binary content dumps; distinguish missing, truncated, unsupported or unknown entries and license/provenance.",
+    "Implement compact shared-asset catalog, scoped deterministic search and selective retrieval metadata with stable identifiers and path/revision/blob integrity; fail closed on stale pins, ambiguous matches, missing assets or incomplete inventory. Do not infer licensing or import unknown rights.",
+    "Verify actual pinned NCG inventory and disposable catalog consumer; record relevant coverage, byte/record counts and remote source/test evidence. After verified C04 closeout, prepare C05 bounded selection PR and trigger validation under standing owner instruction; do not merge or execute C05 before next Continue."
+  ],
+  "prohibited": [
+    "No live game migration, registration, paid services, release, public deployment, destructive cleanup, edits to NCG assets, other lane changes or new authority.",
+    "No C05 implementation or canonical successor merge before next owner Continue; no indiscriminate binary retrieval, external acquisition, licensing assumptions, planning reinjection, fabricated coverage or routine Library artifacts."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-C04.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (C04 only; C05 scope at closeout)",
+      "C03 evidence",
+      "NCG assets tree metadata at exact main revision",
+      "Relevant asset schema/catalog/retrieval sources only"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Executable catalog/index and selective lookup tests cover path safety, scope, identity, missing/ambiguous data, stale pins, incomplete inventory and known/unknown provenance.",
+    "Actual NCG asset tree at pinned revision, sounds coverage and a scoped disposable consumer; capture exact source and verification evidence without downloading unrelated binaries.",
+    "Persist source/tests/receipts and exact readback, reconcile NCG and Mayday CURRENT/roadmap. Then submit exactly one next selection PR for C05 and trigger its exact-head validation before terminal response, recording pending PR/head/run or concrete external blocker."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "Upon next owner Continue, verify exact head and fresh base, merge via OPS5, reconcile and execute C04 only; at verified closeout prepare C05 preflight.",
+  "successor_rule": "Standing owner directive 2026-12-14: after verified cycle closeout, prepare and submit exactly one next roadmap selection PR and trigger exact-head validation before ending. Carry this rule forward into each subsequent Mayday work item through D phase. At next owner Continue verify that exact head and fresh base, merge via applicable OPS5 path, execute that bounded cycle, then repeat preflight. No automatic successor merge or execution, no pending candidate in READY, no new owner-only scope or spending, stop at roadmap end or concrete blocker.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated free Mayday resources only if needed; no provisioning, paid resources or live games",
+    "approved_on": "2026-12-14"
+  },
+  "successor_preflight": {
+    "enabled": true,
+    "owner_directive": "Each cycle should begin with the verification check, run through the work, then trigger the check for the next one before ending.",
+    "mode": "prepare_validate_only_after_verified_closeout",
+    "next": "MAYDAY-C05",
+    "merge_requires_next_owner_continue": true,
+    "propagate_through": "MAYDAY-D08_or_actual_roadmap_end",
+    "no_pending_ready": true
+  }
+}
