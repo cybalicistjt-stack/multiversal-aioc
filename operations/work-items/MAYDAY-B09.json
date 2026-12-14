@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B09",
+  "attempt_id": "MAYDAY-B09-attempt-001",
+  "title": "Mayday B09 — lightweight context retrieval and module indexing",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B08 closeout, 2026-12-14; B09 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B08",
+    "b08_ncg_closeout": "6eee3620810b301a2539f4cfb82507de72799978",
+    "b08_mayday_closeout": "cb393b2d7d6909759f9731a7311ac0d54c716bc9",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B09"
+  ],
+  "initial_milestone": "MAYDAY-B09",
+  "selection_policy": "CURRENT alone selects B09. Execute B09 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement compact revision-pinned module index and deterministic dependency retrieval for Mayday bootstrap/resume/task source, with strict scope, identity, freshness and integrity checks. Exclude unrelated games, archives and unchanged material from repeated context, preserve all authoritative requirements.",
+    "Measure actual retrieved source and projected model context with a declared tokenizer/measurement method; report OPS5 and Mayday separately and combined against 5000-token initial bootstrap target excluding task-specific source. If canonical reads exceed budget, disclose and propose governed optimization; never omit authority or declare target met from estimates alone.",
+    "Use disposable fixtures and private GitHub references, local execution where available, and existing free Neon only if needed. Preserve B01 planning receipt and B08 recovery behavior; no reapplication on resume, no live registration, paid resources, new projects or unrelated changes."
+  ],
+  "prohibited": [
+    "No B10 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live migration, public deployment or cleanup.",
+    "No alternate authority, stale-cache override, unsafe traversal, unverified source pins, fabricated token counts or arbitrary truncation of required instructions. Do not alter OPS5 global operating contract in this bounded cycle; record optimization proposal if needed."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B09.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B09 only)",
+      "B01 registry and planning receipt",
+      "B08 recovery contract and evidence",
+      "relevant pinned module sources only"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Verify selective retrieval, dependency closure, exact pinned source, missing/stale/corrupt references and unknown module rejection; test initial versus resume lifecycle and unchanged planning receipt.",
+    "Measure baseline and compact startup separately for OPS5 and Mayday with documented method, task-specific bytes separately, honest 5000-token pass/fail or measurement unavailable. Preserve mandatory authority reads, explain any unresolved budget overrun.",
+    "Persist implementation, tests and measured evidence in private GitHub with exact readback; reconcile both CURRENT records. No B10 or production claim."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B09 only.",
+  "successor_rule": "No automatic B10 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only if needed; B09 disposable fixtures, no new provisioning, live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
+}
