@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B03",
+  "attempt_id": "MAYDAY-B03-attempt-001",
+  "title": "Mayday B03 — durable checkpoint storage",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B02 closeout, 2026-12-14; B03 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B02",
+    "b02_ncg_closeout": "d51c07e2b48939a6711f44ecb8283e5368fca2ed",
+    "b02_mayday_closeout": "45f9ad01f5d4efc63c4d47ea68398e5e12ed1d9d",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B03"
+  ],
+  "initial_milestone": "MAYDAY-B03",
+  "selection_policy": "CURRENT alone selects B03. Execute B03 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Durable staging protocol for pending checkpoint source and metadata, integrity verification, recoverable immutable manifests, replay and restart behavior, safe rejection without a durable acknowledgement.",
+    "Use disposable private fixture storage; evaluate actual available independent durable backend capability without spending, provisioning a service or writing live game data. If unavailable, explicitly record GitHub-outage durability as unverified and keep the applicable acceptance gate open.",
+    "Preserve B01/B02 and planning policy. No production atomic source/state publication until B04."
+  ],
+  "prohibited": [
+    "No B04 or later cycle without fresh canonical selection; no product implementation, persistent slot, spending, live game migration, publication or cleanup.",
+    "No claim of GitHub-outage recovery using GitHub-only storage; no claim of independent remote durable storage using process-local or container-local temporary files."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B03.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B03 only)",
+      "Mayday checkpoint and acknowledgement schemas",
+      "Mayday B02 lease reference implementation; relevant storage capability evidence"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Verify complete staged payload and metadata integrity, reject corrupt or partial stages, demonstrate idempotent recovery of an acknowledged stage after restart.",
+    "Demonstrate recovery at an actual independent durable storage boundary during GitHub unavailability, or record the missing capability and leave that gate open; no fabricated evidence.",
+    "Use disposable fixtures, focused tests, and exact remote readback of durable source and evidence; retain approved game registry and five planning defaults."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B03 only.",
+  "successor_rule": "No automatic B04 or product scope expansion."
+}
