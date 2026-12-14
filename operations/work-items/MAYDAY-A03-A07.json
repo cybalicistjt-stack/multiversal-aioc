@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-A03-A07",
+  "attempt_id": "MAYDAY-A03-A07-attempt-001",
+  "title": "Mayday foundation and connectivity — bounded on-demand authorization",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner directed A01 and Continue for formal A02 registration on 2026-12-14.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "cycle": "MAYDAY-A02",
+    "a01_commit": "627653755e290dbe83ff058cff4b442516922b5f",
+    "source_repository": "cybalicistjt-stack/NCG",
+    "source_ref": "main",
+    "directory": "Mayday/",
+    "route_active_only_after_verified_protected_main_merge_and_NCG_handoff_reconciliation": true
+  },
+  "authorized_milestones": [
+    "MAYDAY-A03",
+    "MAYDAY-A04",
+    "MAYDAY-A05",
+    "MAYDAY-A06",
+    "MAYDAY-A07"
+  ],
+  "initial_milestone": "MAYDAY-A03",
+  "selection_policy": "CURRENT alone selects this bounded work item. Owner explicitly names or continues Mayday to execute one next unmet milestone in order; verify prior milestone receipt, scope and live freeze. External checkpoint reports execution progress only; cannot select or authorize work independently. No unattended scheduler; no successor beyond A07 without fresh canonical selection.",
+  "scope": [
+    "Private control repo and schema/registry architecture; provision only within existing free authorized access, no new spending.",
+    "Test actual authenticated connector, native Git worker and service transport options; least privilege and pinned source references.",
+    "End-to-end isolated disposable game source proof; independent new conversation recovery, modification and reproducible build without attachments."
+  ],
+  "prohibited": [
+    "No fourth persistent product slot or changes to existing lane selections, protected-main rules or canon.",
+    "No production deployment, paid service, irreversible provider commitment, live game migration, destructive cleanup, publishing, or authorization of B/C/D phases.",
+    "No secret disclosure; no inferred runtime proof or capacity claims."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-A03-A07.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (active milestone only)"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "A03 private repo architecture and durable source records; preserve NCG handoff until verified transfer.",
+    "A04–A06 actual transport, permissions, source transfer and recovery evidence, not inferred.",
+    "A07 genuinely separate conversation retrieves, modifies and rebuilds functioning game without attachments. Gate B behind proof and new canonical authority."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After registration is durably merged and NCG state reconciled, owner Continue executes MAYDAY-A03.",
+  "successor_rule": "No automatic B-phase selection or product scope expansion."
+}
