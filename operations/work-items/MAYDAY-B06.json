@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B06",
+  "attempt_id": "MAYDAY-B06-attempt-001",
+  "title": "Mayday B06 — native Git synchronization and rate management",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B05 closeout, 2026-12-14; B06 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B05",
+    "b05_ncg_closeout": "9cc6f2739f67a311a87ad1c6b40a8e6d50309fde",
+    "b05_mayday_closeout": "67e13316814caa3183ae8b49ba67c038367d1df3",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B06"
+  ],
+  "initial_milestone": "MAYDAY-B06",
+  "selection_policy": "CURRENT alone selects B06. Execute B06 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement native Git synchronization reference with multiple individual development-cycle commits per bounded push, exact expected-head/ancestry checks, non-force publication, independent remote verification and idempotent receipt reconciliation.",
+    "Implement bounded rate management with provider Retry-After, exponential backoff with jitter, retry budgets, retryable versus permanent failures, and interrupted or uncertain push recovery; exercise controlled timing and fault injection.",
+    "Use only disposable local Git repositories and private GitHub fixture refs; existing dedicated free-tier Mayday Neon may be used for bounded fixtures. Preserve B05 evidence and all five planning defaults; no live game registration, new projects or paid resources."
+  ],
+  "prohibited": [
+    "No B07 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live migration, public deployment or cleanup.",
+    "No force pushes, credential extraction or broad repository mutation. Do not claim native GitHub authenticated transport, actual provider throttling or real session capacity unless directly observed. Never promote staging acknowledgements to Git verification absent exact independent readback."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B06.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B06 only)",
+      "private Mayday checkpoint/acknowledgement schemas",
+      "B04 atomic staging and B05 dispatcher source/evidence",
+      "B01 planning receipt logic and policy v2"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Verify native Git batch push retains distinct individual cycle commits and exact files; stale or divergent head rejected without overwrite; recovery of ambiguous push reconciles actual remote head and content.",
+    "Verify Retry-After, bounded exponential jitter, exhausted budgets, permanent failure stop, and duplicate/replay handling through deterministic fault fixtures. Distinguish simulated rate limits from live provider observations.",
+    "Actual local native Git and isolated private GitHub fixture evidence, source and test readback; record any unavailable native authenticated GitHub transport and production deployment limits. Preserve prior planning receipts and version-2 policy."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B06 only.",
+  "successor_rule": "No automatic B07 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only; B06 disposable fixtures, no new provisioning, live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
+}
