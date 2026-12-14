@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-C03",
+  "attempt_id": "MAYDAY-C03-attempt-001",
+  "title": "Mayday C03 — Existing Game Migration Utilities",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified C02, 2026-12-14; C03 only; standing successor preflight directive.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-C02",
+    "c02_ncg_closeout": "c540895baf23cb123eea4ad88d860a4776f92ecc",
+    "c02_mayday_closeout": "304797d64c3d88546d5c0c2cd3be3051103ebb7d",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-C03"
+  ],
+  "initial_milestone": "MAYDAY-C03",
+  "selection_policy": "CURRENT alone selects C03. Execute C03 only after verified protected-main selection and NCG reconciliation. Successor preflight does not select or grant execution authority.",
+  "scope": [
+    "Implement migration utilities that reconcile an exact pinned cumulative HTML baseline and ordered subsequent source deltas; preserve original bytes, provenance, cycle IDs, history, owner feedback and existing planning receipt without reinjection.",
+    "Use disposable fixture(s) only; fail closed on missing, conflicting, stale, duplicate, unsafe or out-of-order deltas; avoid implicit deletion and unverifiable identity; retain original and produce explicit migration report and modular candidate with deterministic standalone reconstruction.",
+    "Verify selective migration, source/manifest integrity, behavior parity where runtime available, independent GitHub recovery and reproducible build. After verified C03 closeout, prepare C04 bounded selection PR and trigger validation under standing owner instruction; do not merge or execute C04 before next Continue."
+  ],
+  "prohibited": [
+    "No live game migration, registration, paid services, release, public deployment, destructive cleanup, other lane changes or new authority.",
+    "No C04 implementation or canonical successor merge before next owner Continue; no unverified parity or invented history, no planning reinjection, no routine Library artifacts."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-C03.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (C03 only; C04 scope at closeout)",
+      "C02 evidence and relevant pinned source",
+      "Existing migration, checkpoint and modular build tools only"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Executable migration/reconciliation tests for ordered deltas, identity, provenance and fail-closed conflicts; preserve original, state, feedback and exact cycles.",
+    "Disposable migration candidate independently recovered from private GitHub with deterministic rebuild and scoped parity evidence; report unsupported boundaries.",
+    "Persist source/tests/receipts and exact readback, reconcile NCG and Mayday CURRENT/roadmap. Then submit exactly one next selection PR for C04 and trigger its exact-head validation before terminal response, recording pending PR/head/run or concrete external blocker."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute C03 only; at verified closeout prepare C04 preflight.",
+  "successor_rule": "Standing owner directive 2026-12-14: after verified cycle closeout, prepare and submit exactly one next roadmap selection PR and trigger exact-head validation before ending. Carry this rule forward into each subsequent Mayday work item through D phase. At next owner Continue verify that exact head and fresh base, merge via applicable OPS5 path, execute that bounded cycle, then repeat preflight. No automatic successor merge or execution, no pending candidate in READY, no new owner-only scope or spending, stop at roadmap end or concrete blocker.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated free Mayday resources only if needed; no provisioning, paid resources or live games",
+    "approved_on": "2026-12-14"
+  },
+  "successor_preflight": {
+    "enabled": true,
+    "owner_directive": "Each cycle should begin with the verification check, run through the work, then trigger the check for the next one before ending.",
+    "mode": "prepare_validate_only_after_verified_closeout",
+    "next": "MAYDAY-C04",
+    "merge_requires_next_owner_continue": true,
+    "propagate_through": "MAYDAY-D08_or_actual_roadmap_end",
+    "no_pending_ready": true
+  }
+}
