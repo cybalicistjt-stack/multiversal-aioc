@@ -8,7 +8,7 @@
   "title": "Mayday B03 — durable checkpoint storage",
   "status": "selected_not_started",
   "owner_selected": true,
-  "selected_by_owner": "Owner Continue after verified B02 closeout, 2026-12-14; B03 only.",
+  "selected_by_owner": "Owner Continue after verified B02 closeout, 2026-12-14; B03 only. Owner explicitly approved dedicated Mayday Neon database restricted to free-tier resources, no paid upgrades, on 2026-12-14.",
   "authority_type": "on_demand_owner_scoped_operations_infrastructure",
   "implementation_authority": false,
   "implementation_branch": null,
@@ -17,7 +17,9 @@
     "predecessor": "MAYDAY-B02",
     "b02_ncg_closeout": "d51c07e2b48939a6711f44ecb8283e5368fca2ed",
     "b02_mayday_closeout": "45f9ad01f5d4efc63c4d47ea68398e5e12ed1d9d",
-    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d"
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "b03_local_checkpoint": "d4aa20a5957a3145153d5db5a1cafa0d4b81b432",
+    "b03_ncg_blocker": "66c4a3ac5d6583dd9104d51b26997869c936bcfe"
   },
   "authorized_milestones": [
     "MAYDAY-B03"
@@ -26,11 +28,11 @@
   "selection_policy": "CURRENT alone selects B03. Execute B03 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
   "scope": [
     "Durable staging protocol for pending checkpoint source and metadata, integrity verification, recoverable immutable manifests, replay and restart behavior, safe rejection without a durable acknowledgement.",
-    "Use disposable private fixture storage; evaluate actual available independent durable backend capability without spending, provisioning a service or writing live game data. If unavailable, explicitly record GitHub-outage durability as unverified and keep the applicable acceptance gate open.",
+    "Provision at most one isolated Mayday Neon project in the verified Free organization; use minimum compute, no paid upgrade or charges, disposable fixture data only. Verify actual remote stage/readback/recovery independent of GitHub. No unrelated project mutation.",
     "Preserve B01/B02 and planning policy. No production atomic source/state publication until B04."
   ],
   "prohibited": [
-    "No B04 or later cycle without fresh canonical selection; no product implementation, persistent slot, spending, live game migration, publication or cleanup.",
+    "No B04 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live game migration, publication or cleanup.",
     "No claim of GitHub-outage recovery using GitHub-only storage; no claim of independent remote durable storage using process-local or container-local temporary files."
   ],
   "startup": {
@@ -66,5 +68,13 @@
     "disposition": "execution_evidence_not_authority"
   },
   "next_action": "After verified protected-main merge and NCG reconciliation execute B03 only.",
-  "successor_rule": "No automatic B04 or product scope expansion."
+  "successor_rule": "No automatic B04 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "isolated Mayday staging, disposable fixtures; no live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
 }
