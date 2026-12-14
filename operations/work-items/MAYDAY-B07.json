@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B07",
+  "attempt_id": "MAYDAY-B07-attempt-001",
+  "title": "Mayday B07 — concurrent development conflict protection",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B06 closeout, 2026-12-14; B07 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B06",
+    "b06_ncg_closeout": "bf509d381393c3ef25b0b54df6d254713b744c9c",
+    "b06_mayday_closeout": "b8d55f021245a54002e127566bbbfc3f78f1a121",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B07"
+  ],
+  "initial_milestone": "MAYDAY-B07",
+  "selection_policy": "CURRENT alone selects B07. Execute B07 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement bounded per-game concurrent-writer protection across checkpoint staging and publication intent: authoritative expected revision/generation/fence checks, monotonic claim takeover, immutable candidate identity and idempotent reconciliation.",
+    "Exercise competing same-game writers at actual available storage/ref boundaries, independent game advancement, stale writer rejection, and ambiguous update recovery without losing accepted revisions. Address B06 preflight/read-to-push race with a fail-closed publication protocol; do not infer atomic cross-provider fencing from preflight or non-force alone.",
+    "Use disposable local Git, private GitHub fixture refs, and existing dedicated free-tier Mayday Neon fixtures only. No live game registration, new projects, paid resources, unrelated mutation or policy reinjection."
+  ],
+  "prohibited": [
+    "No B08 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live migration, public deployment or cleanup.",
+    "No force pushes, broad ref changes, unverified Git receipts, or invented concurrency proof. No global execution lock. Do not claim strict remote CAS or production fencing across providers unless actually proved; preserve unresolved transport/identity boundaries."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B07.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B07 only)",
+      "B02 lane reference",
+      "B04 atomic staging and B05 dispatcher source/evidence",
+      "B06 native Git sync source/evidence",
+      "B01 planning receipt logic and policy v2"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Demonstrate a single accepted same-game winner and unchanged accepted revision under competing stale candidates; verify monotonic fence takeover and stale owner/claim rejection against actual transactional storage and available Git ref boundaries.",
+    "Demonstrate independent game progression, exact checkpoint/receipt preservation, safe recovery of ambiguous publication, and fail-closed behavior when expected-head or publication identity is uncertain. Record actual parallel versus sequential/fault-injected evidence separately.",
+    "Preserve source and tests in private GitHub with exact readback; retain B01–B06 evidence, all five planning defaults, and free-only scope. Disclose any unproved strict remote CAS, authenticated native worker or real concurrent-session capacity."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B07 only.",
+  "successor_rule": "No automatic B08 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only; B07 disposable fixtures, no new provisioning, live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
+}
