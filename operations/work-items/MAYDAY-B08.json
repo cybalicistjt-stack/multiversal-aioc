@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B08",
+  "attempt_id": "MAYDAY-B08-attempt-001",
+  "title": "Mayday B08 — interrupted-cycle recovery",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified B07 closeout, 2026-12-14; B08 only.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-B07",
+    "b07_ncg_closeout": "02f7182748c811566ac1ea749138f35a3cfb8c03",
+    "b07_mayday_closeout": "584278e78f9ecc32645eff9538ff900da2b2700e",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "neon_project_id": "sparkling-river-12900226"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B08"
+  ],
+  "initial_milestone": "MAYDAY-B08",
+  "selection_policy": "CURRENT alone selects B08. Execute B08 only after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Implement recovery from durable state after interruption at pre-stage, committed stage, pending publication and published-but-unacknowledged boundaries; distinguish provisional/staged work from accepted Git source and recover exact payload and next action without history or Library files.",
+    "Reconcile existing immutable publication intents using independently verified Git ref/ancestry/content and staged checkpoint identity. Fail closed on corruption, divergent or missing remote evidence, unknown stage or stale lease; do not repeat completed work or reapply planning defaults.",
+    "Use disposable local process/Git, private GitHub and existing dedicated free-tier Neon fixtures only. No live registration, new projects, paid resources or unrelated mutation."
+  ],
+  "prohibited": [
+    "No B09 or later cycle without fresh canonical selection; no product implementation, persistent slot, paid spending, live migration, public deployment or cleanup.",
+    "No force pushes, blind replay, deletion, unverifiable acknowledgement, or claimed recovery of never-staged work. Distinguish actual process restart, separate connector invocation and simulated fault evidence."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B08.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B08 only)",
+      "B03 durable staging and B04 atomic checkpoint sources",
+      "B05 dispatcher, B06 synchronization and B07 conflict sources/evidence",
+      "B01 planning receipt logic and policy v2"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Verify restart reconstruction from durable records alone, exact manifest/payload and state/receipt preservation, correct next action for staged versus accepted versus absent work; reject corruption and ambiguous evidence.",
+    "Demonstrate recoverable interrupted staging/publication and idempotent reconciliation against actual isolated Neon and GitHub fixtures, preserving accepted revisions and all five planning defaults. Record boundary limits including absence of actual conversation or provider outage if untested.",
+    "Preserve exact source/tests/evidence in private GitHub and reconcile both CURRENT records; no B09 or production claims."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B08 only.",
+  "successor_rule": "No automatic B09 or product scope expansion.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated Mayday Neon project only; B08 disposable fixtures, no new provisioning, live staging or upgrades",
+    "approved_on": "2026-12-14"
+  }
+}
