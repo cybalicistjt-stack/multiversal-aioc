@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-B01",
+  "attempt_id": "MAYDAY-B01-attempt-001",
+  "title": "Mayday B01 — game registry and automatic project discovery",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Owner Continue after verified A07 closeout on 2026-12-14; one next milestone only; owner additionally directed one-time new-game planning defaults.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-A03-A07",
+    "a07_ncg_closeout": "52732b5be106dd6778bf4513b23a2e16eab5ca22",
+    "a07_mayday_closeout": "cb8229d9607c31b9c21c48507148ca1735a82498",
+    "planning_policy_blob": "e0f8f9c430033ccc4b8ee1e383984e34ddedceb4"
+  },
+  "authorized_milestones": [
+    "MAYDAY-B01"
+  ],
+  "initial_milestone": "MAYDAY-B01",
+  "selection_policy": "CURRENT alone selects B01. Execute only B01 after verified protected-main selection and NCG reconciliation. No autonomous successor.",
+  "scope": [
+    "Stable game IDs, aliases, authoritative private repository/ref/state mapping and selective discovery; validate ambiguity, missing records and exact source pointers using disposable fixtures only.",
+    "Honor owner-directed one-time new-game planning policy standards/NEW_GAME_PLANNING.json; design initial-plan receipt and do not reinject on resume; do not provision or migrate actual games."
+  ],
+  "prohibited": [
+    "No B02 or subsequent cycle without fresh canonical selection; no product implementation, persistent slot, production publication, spending, live game migration or cleanup.",
+    "No inferred live concurrency or capacity proof, no secrets."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-B01.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (B01 only)",
+      "private Mayday REGISTRY.json",
+      "standards/NEW_GAME_PLANNING.json (policy integration design only; no new game created)"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "NOT_MEASURED; report actual combined OPS5+Mayday context excluding task-specific source separately and combined at D05. If canonical startup alone exceeds target, propose canonical optimization; never bypass."
+  },
+  "acceptance": [
+    "Validate unique IDs, alias ambiguity rejection, exact repository/ref/path validation and minimal discovery from durable source.",
+    "Verify policy reference and one-time planning receipt semantics; demonstrate fixture tests and exact GitHub readback; registry remains free of unapproved live game registrations."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "After verified protected-main merge and NCG reconciliation execute B01 only.",
+  "successor_rule": "No automatic B02 or product scope expansion."
+}
