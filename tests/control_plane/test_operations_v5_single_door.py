@@ -84,6 +84,24 @@ class Ops5ActivationTests(unittest.TestCase):
         self.assertIn("expected-head",workflow)
         self.assertIn("pull_request",workflow)
         self.assertNotIn("git push origin main",workflow)
+    def test_mayday_on_demand_registration_preserves_authority(self):
+        lane=self.state["lanes"]["mayday"]
+        record=load(lane["checkpoint_path"])
+        route=[x for x in self.lanes["lanes"] if x["id"]=="mayday"]
+        self.assertEqual(len(route),1)
+        self.assertEqual(route[0]["current_state_source"],"operations/CURRENT.json#/lanes/mayday")
+        self.assertNotIn("mayday",self.lanes["persistent_implementation_lanes"])
+        self.assertEqual(lane["selected_work_item"],record["work_item_id"])
+        self.assertEqual(lane["attempt_id"],record["attempt_id"])
+        self.assertFalse(lane["implementation_authority"])
+        self.assertFalse(record["implementation_authority"])
+        self.assertEqual(record["authorized_milestones"],["MAYDAY-A03","MAYDAY-A04","MAYDAY-A05","MAYDAY-A06","MAYDAY-A07"])
+        self.assertEqual(record["startup"]["canonical_selector"],"operations/CURRENT.json")
+        self.assertEqual(record["startup"]["initial_bootstrap_target_tokens"],5000)
+        self.assertEqual(record["progress_record"]["disposition"],"execution_evidence_not_authority")
+        external=[x for x in self.registry["surfaces"] if x["system"]=="NCG" and x["path"].startswith("Mayday/")]
+        self.assertTrue(external)
+        self.assertTrue(all(not x["can_select_work"] for x in external))
 if __name__=="__main__":
     unittest.main()
 
