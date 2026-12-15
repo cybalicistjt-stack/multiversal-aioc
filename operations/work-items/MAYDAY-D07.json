@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "system": "OPS5",
+  "lane": "mayday",
+  "program_id": "MAYDAY",
+  "work_item_id": "MAYDAY-D07",
+  "attempt_id": "MAYDAY-D07-attempt-001",
+  "title": "Mayday D07 — Arcade control center and additional migrations",
+  "status": "selected_not_started",
+  "owner_selected": true,
+  "selected_by_owner": "Standing owner-directed successor preflight of 2026-12-14. Preparation and validation only. Merge and D07 execution require next owner Continue.",
+  "authority_type": "on_demand_owner_scoped_operations_infrastructure",
+  "implementation_authority": false,
+  "implementation_branch": null,
+  "execution_authority": "owner_scoped_foundation_infrastructure_only",
+  "registration": {
+    "predecessor": "MAYDAY-D06",
+    "planning_policy_blob": "b6b0d393477e2a473c54b3fbf036707625a4a47d",
+    "existing_game_migration_requirements_blob": "3c4afce132d01893e27f21b19c08093f0e793250",
+    "game_inventory_blob": "ed4cdcf68b0e5a1a53862452d16deab8b651b065",
+    "neon_project_id": "sparkling-river-12900226",
+    "d06_ncg_closeout": "ee172d3d761713932fd20650176bc8783dc70bdd",
+    "d06_mayday_closeout": "fccdc1476605e4859323d4f71f78413bf5d0cb9b",
+    "d06_evidence_blob": "ab357dce74b2e74aadda9361adf18db36811b575"
+  },
+  "authorized_milestones": [
+    "MAYDAY-D07"
+  ],
+  "initial_milestone": "MAYDAY-D07",
+  "selection_policy": "Only canonical CURRENT after verified protected merge selects D07. Pending PR confers no authority.",
+  "scope": [
+    "Bounded private arcade control center for status, authenticated preview and recovery using existing Mayday capabilities. Keep candidate, accepted, validated, durable and published states distinct. No production website changes.",
+    "Migrate additional existing games in waves only within owner-approved scope after exact source recovery, independent build, gameplay and visual parity for each game. Preserve active handoffs, distributed versions, development history, directives, rights, defects, dependencies and tester cadence. Include dormant games and demonstrate reopening without historical attachment chains. Record concrete gaps and defer affected migrations.",
+    "Preserve OPS5 selection, fencing, idempotency, independent readback and rollback. After verified D07 closeout prepare only the D08 selection PR and initiate exact-head validation."
+  ],
+  "prohibited": [
+    "No execution before owner Continue and verified selection merge. No unverified migration, substitution of a website build or metadata for missing source, reinjection of new-game planning, cleanup, deletion, production access, publication, paid service, new infrastructure or other lane change.",
+    "No acceptance or game integration by implication. No successor merge or execution without subsequent owner Continue."
+  ],
+  "startup": {
+    "canonical_door": "operations/BOOTSTRAP.md",
+    "canonical_contract": "operations/OPERATING_CONTRACT.md",
+    "canonical_selector": "operations/CURRENT.json",
+    "canonical_lane_registry": "operations/LANES.json",
+    "work_item": "operations/work-items/MAYDAY-D07.json",
+    "required_external_reads": [
+      "Mayday/CURRENT.json",
+      "Mayday/CONTRACT.md",
+      "Mayday/ROADMAP.json (D07 active row only)",
+      "Private Mayday D06_EVIDENCE.json, GAME_INVENTORY_REVIEW.json and standards/EXISTING_GAME_MIGRATION.json at registration pins",
+      "Relevant existing registry, portal, security, recovery, preview and regression tools and exact game-specific source, provenance and test evidence for each authorized wave"
+    ],
+    "optional_external_reads": [
+      "Mayday/ARCHITECTURE.md",
+      "Mayday/A01_EVIDENCE.json"
+    ],
+    "strategy": "Read canonical OPS5 live; project exact relevant JSON fields and requested milestone from connector responses; preserve source revisions, fail closed on conflicts or incomplete authority; do not omit global contract or relevant guards. Reuse already read unchanged source within session, never use stale projection as fresh authority. No unrelated lane state, archives, assets or game histories.",
+    "initial_bootstrap_target_tokens": 5000,
+    "target_status": "D05 measured source bytes and estimates materially above target; actual model token count unavailable. Preserve mandatory authority; no bypass."
+  },
+  "acceptance": [
+    "Verify D06 closeout and demonstrate private status, authenticated preview and recovery with exact revision and independent boundary evidence. No public deployment.",
+    "Verify parity, durable readback, safe rollback and attachment-free reopening for migrated games including dormant games. Preserve original materials and reconcile unresolved inventory gaps. No false completeness.",
+    "Reconcile Mayday and NCG checkpoints, roadmap and measured context. After verified D07 closeout submit exactly one D08 selection PR for validation only. Owner approval remains required for transition."
+  ],
+  "progress_record": {
+    "repository": "cybalicistjt-stack/NCG",
+    "ref": "main",
+    "path": "Mayday/CURRENT.json",
+    "disposition": "execution_evidence_not_authority"
+  },
+  "next_action": "On next owner Continue verify exact head, fresh base, D06 closeout and OPS5 publication gates before merge. Execute only selected D07 scope.",
+  "successor_rule": "Standing owner directive 2026-12-14: after verified cycle closeout, prepare and submit exactly one next roadmap selection PR and trigger exact-head validation before ending. Carry this rule forward into each subsequent Mayday work item through D phase. At next owner Continue verify that exact head and fresh base, merge via applicable OPS5 path, execute that bounded cycle, then repeat preflight. No automatic successor merge or execution, no pending candidate in READY, no new owner-only scope or spending, stop at roadmap end or concrete blocker.",
+  "owner_resource_approval": {
+    "provider": "Neon",
+    "plan": "free",
+    "max_projects": 1,
+    "max_paid_spend_usd": 0,
+    "scope": "Existing isolated free Mayday resources only within prior approval. No provisioning, added cost or new commitment.",
+    "approved_on": "2026-12-14"
+  },
+  "successor_preflight": {
+    "enabled": true,
+    "owner_directive": "Each cycle should begin with the verification check, run through the work, then trigger the check for the next one before ending.",
+    "mode": "prepare_validate_only_after_verified_closeout",
+    "next": "MAYDAY-D08",
+    "merge_requires_next_owner_continue": true,
+    "propagate_through": "MAYDAY-D08_or_actual_roadmap_end",
+    "no_pending_ready": true
+  }
+}
