@@ -144,6 +144,7 @@ class Ops5ActivationTests(unittest.TestCase):
         self.assertTrue(record["successor_preflight"]["no_pending_ready"])
         self.assertEqual(record["owner_resource_approval"],d07["owner_resource_approval"])
         self.assertEqual(record["startup"]["canonical_selector"],"operations/CURRENT.json")
+        self.assertEqual(record["startup"]["work_item"],lane["checkpoint_path"])
         self.assertEqual(record["startup"]["initial_bootstrap_target_tokens"],5000)
         self.assertEqual(record["progress_record"]["disposition"],"execution_evidence_not_authority")
         external=[x for x in self.registry["surfaces"] if x["system"]=="NCG" and x["path"].startswith("Mayday/")]
