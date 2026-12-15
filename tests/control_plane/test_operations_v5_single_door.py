@@ -147,6 +147,14 @@ class Ops5ActivationTests(unittest.TestCase):
         registration=record["project_registration"]
         self.assertEqual(lane["project_registration"],"private_metadata_only")
         self.assertEqual(registration["owner_requested_entries"],4)
+        apps=record["application_pilot"]
+        self.assertEqual(lane["application_scope"],apps["id"])
+        self.assertEqual(apps["registered_batch_size"],4)
+        self.assertEqual(apps["entry"],"D08_PILOT.md")
+        for key in ("private_only","owner_task_required","verified_source_required","independent_readback","offline_validation"):
+            self.assertTrue(apps[key])
+        for key in ("integration_counts","automatic_development","game_defaults","external_actions","other_lane_writes","paid","publication","certification"):
+            self.assertFalse(apps[key])
         archive=record["owner_handoff_archive"]
         self.assertEqual(lane["handoff_scope"],"two_private_originals")
         self.assertEqual(archive["maximum_originals"],2)
