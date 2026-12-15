@@ -143,6 +143,16 @@ class Ops5ActivationTests(unittest.TestCase):
         self.assertTrue(record["successor_preflight"]["merge_requires_next_owner_continue"])
         self.assertTrue(record["successor_preflight"]["no_pending_ready"])
         self.assertEqual(record["owner_resource_approval"],d07["owner_resource_approval"])
+        pilot=record["controlled_pilot"]
+        self.assertEqual(lane["pilot_scope"],pilot["id"])
+        self.assertEqual(pilot["entry"],"D08_PILOT.md")
+        for key in ("owner_game_request","independent_git_readback","private_only","real_evidence_only"):
+            self.assertTrue(pilot[key])
+        for key in ("automatic_activation","dormant_resume","new_infrastructure","publication","final_certification"):
+            self.assertFalse(pilot[key])
+        self.assertEqual(pilot["allowed_routes"],["active_continue","new_initial_plan","explicit_planned_start"])
+        self.assertEqual(record["owner_resource_approval"]["max_paid_spend_usd"],0)
+        self.assertFalse(lane["implementation_authority"])
         self.assertEqual(record["startup"]["canonical_selector"],"operations/CURRENT.json")
         self.assertEqual(record["startup"]["work_item"],lane["checkpoint_path"])
         self.assertEqual(record["startup"]["initial_bootstrap_target_tokens"],5000)

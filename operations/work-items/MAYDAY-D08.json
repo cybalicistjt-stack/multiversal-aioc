@@ -32,10 +32,11 @@
   "scope": [
     "Review D07 closeout, actual operating evidence, original roadmap capacity criteria, open risks, recovery and fallback. Reconcile the full inventory, original sources, owner-confirmed exceptions and deferred games. Keep reconstructed and distributed material distinct from original development source.",
     "Validate real parallel development and recovery only in owner-authorized active sessions on existing approved resources. Respect each game’s scope, tester cadence, independent saves, leases, idempotency, rollback and release gates. Distinguish demonstrated real capacity from simulations and targets. Defer unapproved work and report blockers.",
-    "Prepare a documented fallback and staged rollout plan. Obtain explicit owner acceptance for the final operational gate. This selection alone grants no production transition, public access or publishing permission. Preserve OPS5 and all previously required approvals."
+    "Prepare a documented fallback and staged rollout plan. Obtain explicit owner acceptance for the final operational gate. This selection alone grants no production transition, public access or publishing permission. Preserve OPS5 and all previously required approvals.",
+    "Conduct the bounded private operational pilot under controlled_pilot using the existing Mayday architecture. This is an amendment within D08, not a successor milestone or an autonomous work queue."
   ],
   "prohibited": [
-    "No execution before owner Continue and verified protected selection. No activation of dormant or planned projects, advancement of unapproved game cycles, automatic acceptance, commercial release, website replacement, deployment, cleanup, deletion, new infrastructure, paid service, new budget or change of other lanes.",
+    "No execution before owner Continue and verified protected selection. No activation of dormant games or automatic activation of planned projects, advancement of unapproved game cycles, automatic acceptance, commercial release, website replacement, deployment, cleanup, deletion, new infrastructure, paid service, new budget or change of other lanes.",
     "Never infer authority from an archive, technical validation, a previous milestone, the selection PR or a preview. Do not use a distribution as original source. No successor beyond the authorized roadmap."
   ],
   "startup": {
@@ -49,7 +50,8 @@
       "Mayday/CONTRACT.md",
       "Mayday/ROADMAP.json (D08 active row and applicable acceptance gates)",
       "Private Mayday D07_EVIDENCE.json, D07_MIGRATIONS.json, GAME_INVENTORY_REVIEW.json and standards/EXISTING_GAME_MIGRATION.json at registration pins",
-      "Only relevant existing capacity, recovery, registry, owner approval, security, regression and unresolved inventory records. Confirm live heads and preserve private content."
+      "Only relevant existing capacity, recovery, registry, owner approval, security, regression and unresolved inventory records. Confirm live heads and preserve private content.",
+      "For owner-directed pilot sessions, verify private Mayday D08_PILOT.md, the live registry and the single requested project. Read the pinned planning standard only on first confirmed planning. Preserve mandatory OPS5 checks."
     ],
     "optional_external_reads": [
       "Mayday/ARCHITECTURE.md",
@@ -70,7 +72,7 @@
     "path": "Mayday/CURRENT.json",
     "disposition": "execution_evidence_not_authority"
   },
-  "next_action": "On the next owner Continue verify the D07 closeout, exact candidate head, fresh base and all OPS5 publication gates before any merge. Execute only selected D08 scope.",
+  "next_action": "Continue the D08 operational review with genuine receipts from independent owner-directed pilot sessions. Keep production and certification on hold. No successor.",
   "successor_rule": "The standing preflight directive ends with D08. Stop at roadmap end. No D09 or additional authority is implied.",
   "owner_resource_approval": {
     "provider": "Neon",
@@ -88,5 +90,31 @@
     "merge_requires_next_owner_continue": true,
     "propagate_through": "MAYDAY-D08_or_actual_roadmap_end",
     "no_pending_ready": true
+  },
+  "controlled_pilot": {
+    "id": "MAYDAY-D08-private-pilot",
+    "entry": "D08_PILOT.md",
+    "repository": "cybalicistjt-stack/Mayday",
+    "allowed_routes": [
+      "active_continue",
+      "new_initial_plan",
+      "explicit_planned_start"
+    ],
+    "owner_game_request": true,
+    "private_only": true,
+    "independent_git_readback": true,
+    "real_evidence_only": true,
+    "automatic_activation": false,
+    "dormant_resume": false,
+    "new_infrastructure": false,
+    "publication": false,
+    "final_certification": false,
+    "authority": "Owner-authorized D08 operational pilot within Mayday only. No standing product implementation slot. Use the private operating instructions as procedure only. Never treat a prompt, registry entry or receipt alone as authority.",
+    "limits": [
+      "Require an authenticated owner request naming one game, its scope and the intended action. An existing game may continue only from an active verified state. No activation of a planned entry without an explicit owner request to start that exact game and verification of the plan, branch and ownership. A dormant, ambiguous or incomplete project stays on hold.",
+      "For an expressly requested new game, allow isolated private branch creation, initial plan and one-time planning receipt, collision-checked registration and bounded development. Registration changes only the necessary mapping and retrieval pins. Independent game sessions write only their own game branch after registration. No changes to other games, production assets or other lanes.",
+      "Apply the existing contract, private authenticated Git, expected heads, per-game generation, expiry, fencing, idempotency, exact source and tests, independent readback, recovery and per-game tester cadence. Limit work to the requested cycle or bounded result. No authority to infer game, commercial or release acceptance.",
+      "Record actual session intervals and durable cycle evidence on the specific game branch. Count only independently verifiable post-authorization activity. Exclude prior conversations, simulated jobs, planning alone, replays and unsupported claims. Hold production and certification pending full evidence and separate explicit owner decisions."
+    ]
   }
 }
