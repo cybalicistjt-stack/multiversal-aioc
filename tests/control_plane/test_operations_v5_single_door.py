@@ -144,6 +144,12 @@ class Ops5ActivationTests(unittest.TestCase):
         self.assertTrue(record["successor_preflight"]["no_pending_ready"])
         self.assertEqual(record["owner_resource_approval"],d07["owner_resource_approval"])
         pilot=record["controlled_pilot"]
+        registration=record["project_registration"]
+        self.assertEqual(lane["project_registration"],"private_metadata_only")
+        self.assertEqual(registration["owner_requested_entries"],4)
+        self.assertTrue(registration["independent_readback"])
+        for key in ("activation","source_migration","implementation","capacity_credit","other_lane_writes"):
+            self.assertFalse(registration[key])
         self.assertEqual(lane["pilot_scope"],pilot["id"])
         self.assertEqual(pilot["entry"],"D08_PILOT.md")
         for key in ("owner_game_request","independent_git_readback","private_only","real_evidence_only"):
