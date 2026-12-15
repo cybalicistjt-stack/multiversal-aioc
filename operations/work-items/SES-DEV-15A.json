@@ -6,7 +6,7 @@
   "work_item_id": "SES-DEV-15A",
   "attempt_id": "SES-DEV-15A-attempt-001",
   "title": "End-to-end scientific regression",
-  "status": "selected_not_started",
+  "status": "completed_verified",
   "owner_selected": true,
   "selected_by_owner": "Owner-approved cumulative SES roadmap; successor to verified bounded 14D.",
   "authority_type": "owner_scoped_standalone_ses_tester",
@@ -93,7 +93,7 @@
         "Independent human security review, authenticated rights, actual device testing and production qualification NOT_RUN."
       ]
     },
-    "artifact_status": "PROVISIONAL_R2_FIXTURE_AUDIT_HOSTED_ACCEPTANCE_PENDING",
+    "artifact_status": "EXACT_BOUNDED_SCIENTIFIC_AUDIT_BROWSER_ACCEPTANCE_VERIFIED_FULL_SCIENCE_OPEN",
     "candidate": {
       "filename": "Multiversal_SES_15A_r2_Candidate.html",
       "bytes": 526897,
@@ -142,20 +142,94 @@
         "55 fixtures blocked or unmapped, 13 broader requirements open. Semantic reject mapping not exact failure-code parity; matched synthetic arithmetic is not full scientific conformance.",
         "Earth calibration, full empirical, device, independent security and release qualification remain blocked."
       ]
+    },
+    "standalone_15a": {
+      "version": "15A-r2",
+      "filename": "Multiversal_SES_15A_r2_Candidate.html",
+      "bytes": 526897,
+      "sha256": "438a3a6787d859073148931d538fb3a4acdd2184484cc397668761b1cb916a4d",
+      "source_and_tests": {
+        "filename": "Multiversal_SES_15A_r2_Source_and_Test_Package.zip",
+        "bytes": 314259,
+        "sha256": "3b4c1a2ee9bf94055106c56af10396e6c582bb46b3838a13d2b4525cf73ca7ca"
+      },
+      "durable_reconstruction": {
+        "repository": "cybalicistjt-stack/multiversal-aioc",
+        "commit": "e67c2201beaf04c9a5334d05ec7a40b27b3dbf3a",
+        "path": "evidence/ses/15a-browser-proof/",
+        "method": "python evidence/ses/15a-browser-proof/prepare.py"
+      },
+      "verification": {
+        "deterministic_build": "PASS",
+        "focused": "9/9 plus cumulative hosted focused",
+        "independent_browser": {
+          "run_id": 47711915427,
+          "test_commit": "e67c2201beaf04c9a5334d05ec7a40b27b3dbf3a",
+          "artifact_id": 16013962500,
+          "artifact_bytes": 190567,
+          "artifact_sha256": "6b838ff0ccd02d3b778091bd0236c0a8ea01eecbf130ee7077a4e511942294de",
+          "passed": 8,
+          "prior_passed": 1279,
+          "prior_groups": 41,
+          "all_receipts_match_exact_html": true,
+          "origin": "file://",
+          "checks": [
+            "file title",
+            "actual matched fixture and explicit blocked counts",
+            "full raw audit preserves negative and unsupported scope, no live draft mutation",
+            "actual complete receipt download",
+            "deterministic repeated audit",
+            "clear only audit",
+            "320px reflow",
+            "no external requests or page errors"
+          ]
+        }
+      },
+      "fixture_audit": {
+        "registry": {
+          "repository": "cybalicistjt-stack/NCG",
+          "commit": "da89c27b8b4ae7bd8e92fa5670b34b641718a8d6",
+          "path": "docs/studies/ses/benchmarks/L04-fixture-registry.json",
+          "blob": "ecef8725b2b625def54a06c5dde614b90e0f22e6"
+        },
+        "total": 86,
+        "pass": 31,
+        "fail": 0,
+        "blocked": 55,
+        "full_qualification_requirements_open": 13,
+        "additional_matches": [
+          "L04-B036 expected two-patch movement with explicit retention/transit loss",
+          "L04-B038 occupancy old snapshot",
+          "L04-B039 empty snapshot occupancy"
+        ],
+        "note": "Actual production migrationReference; expected count distinct from realized census. B037 remains blocked; invalid matrix cannot be directly encoded as valid route. No kernel changes."
+      },
+      "limitations": [
+        "55 fixtures blocked or unmapped, 13 broader requirements open. Semantic reject mapping not exact failure-code parity; matched synthetic arithmetic is not full scientific conformance.",
+        "Earth calibration, full empirical, device, independent security and release qualification remain blocked."
+      ]
     }
   },
-  "active_substep": "scientific_regression_acceptance",
-  "next_action": "Inspect exact run 47711915427 at e67c2201beaf04c9a5334d05ec7a40b27b3dbf3a; diagnose failure or verify exact downloaded receipts and frozen registry checks before 15B.",
+  "active_substep": "verified_bounded_scientific_audit",
+  "next_action": "Select SES-DEV-15B after guarded publication",
   "planned_successor": "SES-DEV-15B",
   "successor_rule": "Preserve cumulative standalone deliverables and follow authorized SES roadmap; no automatic product integration.",
   "execution_guard": {
-    "continue_turns": 0,
+    "continue_turns": 2,
     "stall_nudges": 0,
-    "material_progress_seq": 0,
-    "progress_at_last_owner_command": 0,
+    "material_progress_seq": 2,
+    "progress_at_last_owner_command": 1,
     "no_progress_cycles": 0,
-    "last_material_progress": null,
+    "last_material_progress": {
+      "seq": 2,
+      "kind": "exact_browser_acceptance",
+      "evidence": "Run 47711915427 success; exact downloaded HTML and 42 receipts verified; 8 new + 1279 prior browser checks. 31 matched pass, 55 blocked."
+    },
     "active_stall": false,
-    "terminal_response_allowed": false
+    "terminal_response_allowed": true,
+    "stop_reason": {
+      "kind": "completed",
+      "evidence": "Bounded scientific fixture audit acceptance; full scientific qualification remains open."
+    }
   }
 }
